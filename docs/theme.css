@@ -1,0 +1,21 @@
+.theme-toggle{position:fixed;right:12px;bottom:12px;z-index:50;min-height:44px;padding:8px 14px;border-radius:999px;font:inherit;font-weight:600;cursor:pointer;background:var(--card);color:var(--ink);border:1px solid var(--line-strong);box-shadow:var(--shadow)}
+body{padding-bottom:64px}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#071329;--card:#102343;--line:#263b5c;--line-strong:#3a5580;--ink:#f5f8ff;--slate:#c3d2ea;--muted:#a9bcd8;--emerald-soft:#0e3440;--emerald-line:#1f6b5c;--amber-bg:#33290f;--amber-line:#6b561c;--amber-ink:#fde68a}
+[data-theme="dark"] body{background:var(--bg);color:var(--ink)}
+[data-theme="dark"] :is(.card,.quote,.provider,.stat,.prose,.chip,.best-value,.best-box,.notice,.unavailable,.quote-taptap,.amount-input,.amount-ccy,.amount-pill,.btn-outline,.btn-ghost,.badge-soft,.badge-quote,.route-chip,.range-tabs,.corridor-grid a,.avatar-pill,.rank-num,.rank-badge,.rate-mode-banner,.provider-feed-note,.taptap-badge,.rates-table th,.route-chip-btn){background:var(--card);color:var(--ink);border-color:var(--line)}
+[data-theme="dark"] :is(h1,h2,h3,h4,label,strong,th,td,dt,dd,summary,#result,.quote-amount,.bv-amount){color:var(--ink)}
+[data-theme="dark"] :is(.card,.quote,.best-value,.best-box,.prose) :is(p,li,small,.fine){color:var(--muted)}
+[data-theme="dark"] :is(input,select,textarea,.more-select option){background:#152b4c;color:var(--ink);border-color:var(--line-strong)}
+[data-theme="dark"] .card a:not(.btn):not([class*="btn"]):not(#compare a),[data-theme="dark"] .prose a{color:#6ee7b7}
+[data-theme="dark"] .dash .up{background:#0f3d31}
+[data-theme="dark"] .dash .down{background:#4a1f27}
+[data-theme="dark"] .logo-badge img{background:#fff}
+[data-theme="dark"] :is(.best-box,.best-box *,.stat,.stat *,.quote *,.rates-table tr,.rates-table tr *){color:var(--ink)}
+[data-theme="dark"] :is(.best-box,.stat,.rates-table tr.selected){background:var(--card)}
+[data-theme="dark"] :is(.best-kicker,.provider-details-link,.best-box a,.quote a:not([class*="btn"])){color:#6ee7b7}
+[data-theme="dark"] :is(.badge,.badge *){background:#152b4c;color:#f5f8ff}
+[data-theme="dark"] :is(.btn-primary,.btn-primary *){color:#fff}
+[data-theme="dark"] :is(.dest-card.active,.dest-card.active *){color:#0b162c!important}
+@media (max-width:640px){header .nav{flex-wrap:nowrap!important;overflow-x:auto;max-width:100%;justify-content:flex-start}header .nav a{white-space:nowrap;flex:none}}
+#dir li a,#dir-status~ul a{display:inline-block;min-height:40px;line-height:40px}
+#search{min-height:44px;font:inherit}
