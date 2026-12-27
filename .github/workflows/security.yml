@@ -1,0 +1,70 @@
+name: Security and tests
+
+on:
+  push:
+    branches: [main, "security/**"]
+  pull_request:
+  schedule:
+    - cron: "17 3 * * 1" # weekly: catches newly published advisories
+
+permissions:
+  contents: read
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with: { persist-credentials: false }
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6.3.0
+        with: { python-version: "3.12" }
+      - run: pip install -r bot/requirements.txt && pip check
+      - run: python -m unittest discover -s bot -v
+        env: { SENDRATE_OFFLINE: "1" }
+      - run: python verify_security.py
+
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with: { persist-credentials: false }
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6.3.0
+        with: { python-version: "3.12" }
+      - run: pip install playwright==1.63.0 && playwright install --with-deps chromium
+      - run: python tests/web_security_test.py
+      - run: python tests/theme_test.py
+      - run: python tests/features_test.py
+
+  dependency-audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with: { persist-credentials: false }
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6.3.0
+        with: { python-version: "3.12" }
+      - run: pip install pip-audit==2.10.1
+      - run: pip-audit --strict -r bot/requirements.txt
+
+  secret-scan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with: { fetch-depth: 0, persist-credentials: false }
+      - name: Scan the full Git history
+        run: docker run --rm -v "$PWD:/repo:ro" ghcr.io/gitleaks/gitleaks:v8.30.1 git /repo --redact --verbose
+
+  container:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with: { persist-credentials: false }
+      - run: docker build -t sendrate-bot bot
+      - name: Image runs as non-root and imports cleanly (the bot is not started)
+        run: |
+          test "$(docker run --rm --entrypoint id sendrate-bot -u)" = "10001"
+          docker run --rm --network none --entrypoint python sendrate-bot -c "import bot"
