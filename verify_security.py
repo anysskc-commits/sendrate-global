@@ -51,7 +51,7 @@ def check_pages():
     for folder in (WEB, DOCS):
         label = os.path.basename(folder)
         pages = sorted(f for f in os.listdir(folder) if f.endswith(".html"))
-        check(f"{label}/ has 41 HTML pages", len(pages) == 41, f"found {len(pages)}")
+        check(f"{label}/ has 44 HTML pages", len(pages) == 44, f"found {len(pages)}")
         for page in pages:
             html = read(os.path.join(folder, page))
             metas = re.findall(r'<meta\s+http-equiv="Content-Security-Policy"\s+content="([^"]*)"', html, re.I)
@@ -92,8 +92,8 @@ def check_sync():
     check("docs/.nojekyll exists", os.path.isfile(os.path.join(DOCS, ".nojekyll")))
     check("docs/vercel.json does not exist", not os.path.exists(os.path.join(DOCS, "vercel.json")))
     check("docs/_headers does not exist", not os.path.exists(os.path.join(DOCS, "_headers")))
-    check("docs/ has 58 files (57 site files + .nojekyll)", len(docs_files) == 58, f"found {len(docs_files)}")
-    check("web/ has 59 files (57 site files + vercel.json + _headers)", len(os.listdir(WEB)) == 59, f"found {len(os.listdir(WEB))}")
+    check("docs/ has 63 files (62 site files + .nojekyll)", len(docs_files) == 63, f"found {len(docs_files)}")
+    check("web/ has 64 files (62 site files + vercel.json + _headers)", len(os.listdir(WEB)) == 64, f"found {len(os.listdir(WEB))}")
     expected_docs = sorted(web_files + [".nojekyll"])
     check("docs/ file list equals web/ minus vercel.json and _headers plus .nojekyll", docs_files == expected_docs,
           f"docs-only {sorted(set(docs_files) - set(expected_docs))}, web-only {sorted(set(expected_docs) - set(docs_files))}")

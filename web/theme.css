@@ -19,3 +19,31 @@ body{padding-bottom:64px}
 @media (max-width:640px){header .nav{flex-wrap:nowrap!important;overflow-x:auto;max-width:100%;justify-content:flex-start}header .nav a{white-space:nowrap;flex:none}}
 #dir li a,#dir-status~ul a{display:inline-block;min-height:40px;line-height:40px}
 #search{min-height:44px;font:inherit}
+/* ===== Brand: midnight navy, electric blue, cyan ===== */
+:root{--navy-950:#071329;--navy-900:#0b1b3a;--navy-800:#102343;--navy-700:#1b3563;--emerald:#0b63d9;--emerald-dark:#0852b5;--emerald-bright:#22b8ff;--emerald-soft:#eaf3ff;--emerald-line:#b6d6ff;--radius:17px}
+[data-theme="dark"]{--emerald-soft:#0d2c57;--emerald-line:#2a5a9e}
+body{font-variant-numeric:tabular-nums}
+.site-header,.site-footer{background:#071329}
+.hero{background:radial-gradient(900px 400px at 85% -10%,#1677ff55,transparent),#071329}
+.btn-primary{background:#0b63d9;border-color:#0b63d9;color:#fff}
+.hero .pill,.hero li::before,.brand strong,.brand span span,.site-footer a{color:#22b8ff}
+[data-theme="dark"] :is(.best-kicker,.provider-details-link,.best-box a,.quote a:not([class*="btn"]),.card a:not([class*="btn"]):not(#compare a),.prose a){color:#6cc8ff}
+.home-wide{margin-top:20px}
+.movers{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.movers ul{list-style:none;padding:0;margin:0}
+.movers li{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid var(--line)}
+.gain{color:#087a50}.loss{color:#c02f3c}
+[data-theme="dark"] .movers .gain{color:#4ade80}[data-theme="dark"] .movers .loss{color:#fda4af}
+.link-grid{display:flex;flex-wrap:wrap;gap:10px}
+.link-grid a{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border:1px solid var(--line-strong);border-radius:12px;text-decoration:none}
+.brand > span:last-child{color:#22b8ff}
+.brand-mark{background:linear-gradient(135deg,#1677ff,#22b8ff);box-shadow:0 4px 12px rgba(22,119,255,.35)}
+.nav a:hover{color:#8fd6ff}
+.picks{display:flex;flex-wrap:wrap;gap:4px 16px;border:1px solid var(--line);border-radius:12px}
+.picks label{display:inline-flex;align-items:center;gap:6px;min-height:44px}
+#base,#days{min-height:44px;font:inherit}
+#an-chart{width:100%;height:auto;border:1px solid var(--line);border-radius:12px}
+/* loading placeholder for the homepage snapshot */
+.movers:empty{min-height:120px;border-radius:12px;background:var(--line);animation:pulse 1.2s ease-in-out infinite alternate}
+@keyframes pulse{to{opacity:.4}}
+@media (prefers-reduced-motion:reduce){.movers:empty{animation:none}}
