@@ -116,7 +116,7 @@ def main():
     threading.Thread(target=server.serve_forever, daemon=True).start()
     base = f"http://127.0.0.1:{server.server_port}/"
     pages = sorted(p.name for p in SITE.glob("*.html"))
-    check("41 pages present", len(pages) == 41, str(len(pages)))
+    check("44 pages present", len(pages) == 44, str(len(pages)))
     with sync_playwright() as p:
         exe = os.environ.get("CHROME_PATH")
         browser = p.chromium.launch(**({"executable_path": exe} if exe else {}))

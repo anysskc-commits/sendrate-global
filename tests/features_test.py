@@ -38,6 +38,22 @@ with sync_playwright() as p:
     page.route("**/*", lambda r: r.continue_() if "127.0.0.1" in r.request.url else r.fulfill(json=[{"date": str(W.TODAY), "base": "USD", "quote": "EUR", "rate": 0.9}], headers={"Access-Control-Allow-Origin": "*"}))
     page.goto(base + "usd-to-eur.html", wait_until="networkidle")
     W.check("pair page amounts", "900" in page.inner_text("#pair-rows"))
+    pts = [{"date": str(W.TODAY - __import__("datetime").timedelta(days=d)), "base": "USD", "quote": c, "rate": r}
+           for c, old, new in (("EUR", 1.0, 0.8), ("GBP", 1.0, 1.25)) for d, r in ((1, old), (0, new))]
+    page.unroute("**/*")
+    page.route("**/*", lambda r: r.continue_() if "127.0.0.1" in r.request.url else r.fulfill(json=pts if "quotes=EUR,GBP" in r.request.url else {"providers": []}, headers={"Access-Control-Allow-Origin": "*"}))
+    page.goto(base + "index.html", wait_until="networkidle")
+    cols = page.locator("#snapshot > div")
+    W.check("snapshot ranks gainers and decliners", "EUR" in cols.nth(0).inner_text() and "+25.00%" in cols.nth(0).inner_text() and "-20.00%" in cols.nth(1).inner_text())
+    W.check("homepage fits a phone", page.evaluate("document.documentElement.scrollWidth <= innerWidth"))
+    page.screenshot(path="/tmp/home.png")
+    hist = [{"date": str(W.TODAY - __import__("datetime").timedelta(days=d)), "base": "USD", "quote": c, "rate": r}
+            for c, old, new in (("EUR", 1.0, 1.1), ("GBP", 2.0, 1.0)) for d, r in ((5, old), (0, new))]
+    page.unroute("**/*")
+    page.route("**/*", lambda r: r.continue_() if "127.0.0.1" in r.request.url else r.fulfill(json=hist, headers={"Access-Control-Allow-Origin": "*"}))
+    page.goto(base + "analytics.html", wait_until="networkidle")
+    W.check("analytics compares two currencies", page.locator("#an-chart polyline").count() == 2 and "+10.00%" in page.inner_text("#an-rows") and "-50.00%" in page.inner_text("#an-rows"))
+    W.check("analytics fits a phone", page.evaluate("document.documentElement.scrollWidth <= innerWidth"))
     W.check("no script errors", not errors, "; ".join(errors))
     br.close()
 print(f"{sum(W.results)}/{len(W.results)} checks passed")

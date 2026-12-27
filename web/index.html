@@ -22,6 +22,7 @@
   <script src="home.js" defer></script>
   <link rel="stylesheet" href="theme.css">
   <script src="theme.js"></script>
+  <script src="snapshot.js" defer></script>
 </head>
 <body data-page="home">
   <a class="sr-only" href="#main-content">Skip to main content</a>
@@ -35,6 +36,8 @@
         <a href="index.html#compare">Compare Transfers</a>
         <a href="convert.html">Currency Converter</a>
         <a href="markets.html">Markets</a>
+        <a href="analytics.html">Analytics</a>
+        <a href="insights.html">Insights</a>
         <a href="providers.html">Providers</a>
         <a href="alerts.html">Rate Alerts</a>
         <a href="methodology.html">Methodology</a>
@@ -87,6 +90,9 @@
     <section class="card next-links">
       <p><a href="convert.html">Convert any of 160+ world currencies →</a> · Sending to Nepal or India? <a href="nepal-india.html">Open the detailed Nepal and India calculator →</a></p>
     </section>
+    <section class="card home-wide"><h2>Global market snapshot</h2><p id="snapshot-status" role="status">Loading market data…</p><div class="movers" id="snapshot"></div><p><a href="markets.html">NPR and INR performance</a> · <a href="convert.html">Charts for any pair</a></p></section>
+    <section class="card home-wide"><h2>Popular currency pairs</h2><div class="link-grid"><a href="usd-to-eur.html">USD → EUR</a><a href="gbp-to-usd.html">GBP → USD</a><a href="usd-to-jpy.html">USD → JPY</a><a href="usd-to-php.html">USD → PHP</a><a href="usd-to-mxn.html">USD → MXN</a><a href="usd-to-inr.html">USD → INR</a><a href="usd-to-npr.html">USD → NPR</a></div></section>
+    <section class="card home-wide"><h2>Explore</h2><div class="link-grid"><a href="currencies.html">Currency directory</a><a href="countries.html">Countries</a><a href="providers.html">Providers</a><a href="dashboard.html">Dashboard</a><a href="methodology.html">Data and methodology</a></div></section>
   </main>
 
   <footer class="site-footer">
@@ -96,7 +102,7 @@
         <p><strong>Update frequency:</strong> Market reference rates update daily (central-bank close) · Provider quotes refresh hourly from Wise Comparison API.</p>
         <p><strong>Contact / Feedback:</strong> <a href="https://github.com/anysskc-commits/sendrate-global/issues" target="_blank" rel="noopener noreferrer">Report a rate discrepancy or ask a question</a></p>
       </div>
-      <nav class="footer-links" aria-label="Footer"><a href="dashboard.html">Dashboard</a><a href="methodology.html">Methodology</a><a href="about.html">About</a><a href="privacy.html">Privacy</a><a href="disclosure.html">Affiliate disclosure</a></nav>
+      <nav class="footer-links" aria-label="Footer"><a href="dashboard.html">Dashboard</a><a href="pricing.html">Plans</a> <a href="methodology.html">Methodology</a><a href="about.html">About</a><a href="privacy.html">Privacy</a><a href="disclosure.html">Affiliate disclosure</a></nav>
     </div>
   </footer>
 </body>
