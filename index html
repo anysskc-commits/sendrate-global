@@ -1,0 +1,230 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#071329">
+<meta name="description" content="SendRate Global — convert currencies and make smarter international money transfer decisions.">
+<title>SendRate Global | Compare. Convert. Send Smarter.</title>
+<style>
+:root{color-scheme:dark;--bg:#071329;--surface:#102343;--raised:#152b4c;--text:#f5f8ff;--muted:#a9bcd8;--line:#263b5c;--blue:#1677ff;--cyan:#22b8ff;--green:#20c997;--shadow:0 18px 55px #0003}
+[data-theme=light]{color-scheme:light;--bg:#f5f8fd;--surface:#fff;--raised:#edf2f9;--text:#14233b;--muted:#52647c;--line:#dfe6f0;--shadow:0 18px 45px #14233b12}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.5}
+button,input,select{font:inherit}
+button{cursor:pointer}
+a{color:inherit;text-decoration:none}
+.wrap{width:min(1160px,92%);margin:auto}
+header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.nav{height:72px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.brand{display:flex;align-items:center;gap:10px;font-size:21px;font-weight:850;letter-spacing:-.7px}
+.logo{width:37px;height:37px;border-radius:12px;background:linear-gradient(135deg,var(--blue),var(--cyan));display:grid;place-items:center;color:white;font-weight:900}
+.brand span:last-child{color:var(--cyan)}
+.navlinks{display:flex;align-items:center;gap:25px;color:var(--muted);font-size:14px}
+.navlinks a:hover{color:var(--text)}
+.theme{border:1px solid var(--line);background:var(--surface);color:var(--text);padding:9px 13px;border-radius:11px}
+.hero{padding:66px 0 35px;text-align:center}
+.eyebrow{display:inline-flex;gap:8px;align-items:center;color:#65c5ff;background:#1677ff18;border:1px solid #1677ff44;padding:7px 12px;border-radius:30px;font-size:12px;font-weight:750;letter-spacing:.7px;text-transform:uppercase}
+.dot{width:7px;height:7px;background:var(--green);border-radius:50%}
+h1{font-size:clamp(36px,6vw,62px);line-height:1.08;letter-spacing:-2.7px;margin:20px 0 15px}
+.gradient{background:linear-gradient(100deg,#4e9bff,#35d3df);background-clip:text;-webkit-background-clip:text;color:transparent}
+.hero p{max-width:650px;margin:auto;color:var(--muted);font-size:17px}
+.section{padding:30px 0 55px}
+.converter{max-width:790px;margin:auto;background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:27px;box-shadow:var(--shadow)}
+.cardhead{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:22px}
+.cardhead h2{font-size:20px;margin:0}
+.live{font-size:12px;color:var(--green);font-weight:700}
+.fields{display:grid;grid-template-columns:1fr 48px 1fr;gap:12px;align-items:end}
+.field label{display:block;color:var(--muted);font-size:12px;font-weight:700;margin-bottom:9px}
+.amount,.currency{width:100%;height:54px;border:1px solid var(--line);border-radius:12px;background:var(--raised);color:var(--text);padding:0 14px;outline:none}
+.amount{font-size:21px;font-weight:750;min-width:0}
+.currency:focus,.amount:focus{border-color:var(--blue);box-shadow:0 0 0 3px #1677ff22}
+.swap{height:45px;width:45px;border-radius:50%;border:1px solid var(--line);background:var(--raised);color:var(--cyan);font-size:22px;margin-bottom:4px}
+.result{margin-top:20px;padding:20px;border-radius:15px;background:linear-gradient(120deg,#1677ff1c,#22b8ff0b);border:1px solid #1677ff44}
+.resultlabel{color:var(--muted);font-size:13px}
+.output{font-size:clamp(27px,5vw,38px);font-weight:850;letter-spacing:-1px;overflow-wrap:anywhere;margin:5px 0}
+.rate{color:var(--muted);font-size:13px}
+.status{margin-top:13px;color:var(--muted);font-size:12px}
+.features{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;margin-top:23px}
+.feature{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:20px}
+.feature .ico{font-size:22px}
+.feature h3{font-size:15px;margin:10px 0 5px}
+.feature p{font-size:13px;color:var(--muted);margin:0}
+.sectiontitle{font-size:27px;letter-spacing:-.8px;margin:0 0 7px}
+.sub{color:var(--muted);margin:0 0 22px}
+.marketgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:13px}
+.market{background:var(--surface);border:1px solid var(--line);border-radius:15px;padding:17px}
+.market small{color:var(--muted)}
+.market strong{display:block;font-size:19px;margin:8px 0 3px}
+.market span{font-size:12px;color:var(--muted)}
+.transfer{background:linear-gradient(120deg,#102b50,#102343);border:1px solid #2a4b77;border-radius:20px;padding:28px;display:flex;justify-content:space-between;align-items:center;gap:20px}
+.transfer h2{margin:0 0 8px;font-size:23px}
+.transfer p{color:#b8cce5;margin:0;max-width:610px}
+.coming{white-space:nowrap;background:#1677ff;color:white;border-radius:10px;padding:10px 14px;font-size:12px;font-weight:800}
+.note{font-size:12px;color:var(--muted);margin-top:18px}
+footer{border-top:1px solid var(--line);padding:27px 0;color:var(--muted);font-size:12px}
+.foot{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
+.error{color:#ff9c9c}
+@media(max-width:700px){.navlinks{display:none}.hero{padding-top:47px}.fields{grid-template-columns:1fr 42px 1fr;gap:7px}.amount,.currency{padding:0 8px;font-size:15px}.amount{font-size:18px}.swap{width:40px;height:40px}.converter{padding:18px}.features{grid-template-columns:1fr}.marketgrid{grid-template-columns:repeat(2,1fr)}.transfer{align-items:flex-start;flex-direction:column}h1{letter-spacing:-1.7px}}
+@media(prefers-reduced-motion:no-preference){button,a{transition:background .18s,border-color .18s,transform .18s}button:hover{transform:translateY(-1px)}}
+</style>
+</head>
+<body>
+<header>
+ <div class="wrap nav">
+  <a class="brand" href="#"><span class="logo">S</span>Send<span>Rate</span></a>
+  <nav class="navlinks"><a href="#converter">Converter</a><a href="#markets">Markets</a><a href="#transfers">Money transfers</a></nav>
+  <button class="theme" id="themeBtn" aria-label="Toggle colour theme">☀ Light</button>
+ </div>
+</header>
+
+<main>
+<section class="hero wrap">
+ <div class="eyebrow"><span class="dot"></span> Global currency platform</div>
+ <h1>Money moves.<br><span class="gradient">Make every rate count.</span></h1>
+ <p>Convert currencies, follow global exchange rates and prepare for smarter international money transfers — all in one place.</p>
+</section>
+
+<section class="section wrap" id="converter">
+ <div class="converter">
+  <div class="cardhead"><h2>Currency converter</h2><span class="live">● Reference rates</span></div>
+  <div class="fields">
+   <div class="field"><label for="amount">YOU SEND</label><input class="amount" id="amount" type="number" min="0" step="any" value="1000" inputmode="decimal"></div>
+   <button class="swap" id="swap" aria-label="Swap currencies" title="Swap currencies">⇄</button>
+   <div class="field"><label for="to">YOU RECEIVE</label><select class="currency" id="to"><option>Loading…</option></select></div>
+  </div>
+  <div class="field" style="margin-top:13px"><label for="from">SEND CURRENCY</label><select class="currency" id="from"><option>Loading…</option></select></div>
+  <div class="result">
+   <div class="resultlabel">Estimated converted amount</div>
+   <div class="output" id="output">Loading rates…</div>
+   <div class="rate" id="rate">Fetching latest available reference rate…</div>
+  </div>
+  <div class="status" id="status" aria-live="polite">Connecting to exchange-rate data…</div>
+ </div>
+ <div class="features">
+  <article class="feature"><div class="ico">🌍</div><h3>Global currencies</h3><p>Search and convert across currencies supported by our exchange-rate data source.</p></article>
+  <article class="feature"><div class="ico">📊</div><h3>Market awareness</h3><p>Explore reference exchange rates for major global currencies.</p></article>
+  <article class="feature"><div class="ico">💸</div><h3>Transfer intelligence</h3><p>Our next development stage will compare real international transfer quotes.</p></article>
+ </div>
+</section>
+
+<section class="section wrap" id="markets">
+ <h2 class="sectiontitle">Global market snapshot</h2>
+ <p class="sub">Selected currencies against the US dollar · latest available reference data</p>
+ <div class="marketgrid" id="marketgrid">
+  <div class="market"><small>EUR / USD</small><strong>Loading…</strong><span>Waiting for data</span></div>
+  <div class="market"><small>GBP / USD</small><strong>Loading…</strong><span>Waiting for data</span></div>
+  <div class="market"><small>JPY / USD</small><strong>Loading…</strong><span>Waiting for data</span></div>
+  <div class="market"><small>INR / USD</small><strong>Loading…</strong><span>Waiting for data</span></div>
+ </div>
+ <p class="note" id="marketdate"></p>
+</section>
+
+<section class="section wrap" id="transfers">
+ <div class="transfer">
+  <div><h2>Send money across borders with confidence.</h2><p>Compare providers by the amount your recipient gets, transfer fees, exchange rates and delivery time. We are building this comparison engine next. No invented provider quotes or fees.</p></div>
+  <span class="coming">TRANSFER COMPARISON · IN DEVELOPMENT</span>
+ </div>
+</section>
+
+<section class="wrap" style="padding-bottom:55px">
+ <h2 class="sectiontitle">Built on transparency</h2>
+ <p class="sub">Exchange-rate reference data is not the same as a money-transfer provider's executable quote. Banks and transfer services may apply their own rates, fees and limits. Always confirm the final amount with your provider before sending money.</p>
+</section>
+</main>
+
+<footer><div class="wrap foot"><span>© <span id="year"></span> SendRate Global. All rights reserved.</span><span>Compare. Convert. Send Smarter.</span></div></footer>
+
+<script>
+const API="https://api.frankfurter.dev/v1";
+const $=id=>document.getElementById(id);
+let currencies={};
+let latest={};
+const fmt=(n,code)=>new Intl.NumberFormat(undefined,{style:"currency",currency:code,maximumFractionDigits:2}).format(n);
+function setStatus(message,error=false){$("status").textContent=message;$("status").className="status"+(error?" error":"");}
+function addOptions(select,selected){
+ select.innerHTML="";
+ Object.entries(currencies).sort((a,b)=>a[0].localeCompare(b[0])).forEach(([code,name])=>{
+  const option=document.createElement("option");
+  option.value=code;option.textContent=code+" — "+name;
+  select.appendChild(option);
+ });
+ select.value=selected;
+}
+async function loadCurrencies(){
+ const response=await fetch(API+"/currencies");
+ if(!response.ok)throw new Error("Currency list unavailable");
+ currencies=await response.json();
+ addOptions($("from"),"USD");
+ addOptions($("to"),"EUR");
+}
+async function getRate(base,target){
+ if(base===target)return {rate:1,date:"Same currency"};
+ const url=API+"/latest?base="+encodeURIComponent(base)+"&symbols="+encodeURIComponent(target);
+ const response=await fetch(url);
+ if(!response.ok)throw new Error("Rate unavailable");
+ const data=await response.json();
+ if(!data.rates||!data.rates[target])throw new Error("Rate unavailable");
+ return {rate:data.rates[target],date:data.date};
+}
+async function convert(){
+ const amount=Number($("amount").value);
+ const from=$("from").value,to=$("to").value;
+ if(!Number.isFinite(amount)||amount<0){$("output").textContent="Enter a valid amount";$("rate").textContent="";return;}
+ $("output").textContent="Calculating…";
+ try{
+  const data=await getRate(from,to);
+  $("output").textContent=fmt(amount*data.rate,to);
+  $("rate").textContent="1 "+from+" = "+new Intl.NumberFormat(undefined,{maximumFractionDigits:6}).format(data.rate)+" "+to;
+  setStatus(data.date==="Same currency"?"Same currency selected.":"Reference rate date: "+data.date+". Rates are indicative, not provider quotes.");
+ }catch(error){$("output").textContent="Rate temporarily unavailable";$("rate").textContent="Please try again shortly.";setStatus(error.message,true);}
+}
+async function loadMarkets(){
+ const pairs=["EUR","GBP","JPY","INR"];
+ try{
+  const response=await fetch(API+"/latest?base=USD&symbols="+pairs.join(","));
+  if(!response.ok)throw new Error("Market data unavailable");
+  const data=await response.json();latest=data.rates;
+  $("marketgrid").innerHTML=pairs.map(code=>{
+   const value=1/data.rates[code];
+   return '<div class="market"><small>'+code+' / USD</small><strong>'+value.toFixed(code==="JPY"?5:4)+'</strong><span>1 '+code+' in USD</span></div>';
+  }).join("");
+  $("marketdate").textContent="Data date: "+data.date+" · Source: Frankfurter reference exchange rates.";
+ }catch(error){$("marketgrid").innerHTML='<div class="market">Market data temporarily unavailable.</div>';}
+}
+$("swap").addEventListener("click",()=>{
+ const old=$("from").value;
+ $("from").value=$("to").value;
+ $("to").value=old;
+ convert();
+});
+$("amount").addEventListener("input",convert);
+$("from").addEventListener("change",convert);
+$("to").addEventListener("change",convert);
+$("themeBtn").addEventListener("click",()=>{
+ const next=document.documentElement.dataset.theme==="light"?"dark":"light";
+ document.documentElement.dataset.theme=next;
+ $("themeBtn").textContent=next==="light"?"☾ Dark":"☀ Light";
+ try{localStorage.setItem("sendrate-theme",next);}catch(e){}
+});
+try{
+ const saved=localStorage.getItem("sendrate-theme");
+ const theme=saved||"dark";
+ document.documentElement.dataset.theme=theme;
+ $("themeBtn").textContent=theme==="light"?"☾ Dark":"☀ Light";
+}catch(e){document.documentElement.dataset.theme="dark";}
+$("year").textContent=new Date().getFullYear();
+(async()=>{
+ try{
+  await loadCurrencies();
+  await convert();
+  await loadMarkets();
+ }catch(error){
+  setStatus("Could not load currency data. Please check your internet connection and refresh.",true);
+  $("output").textContent="Data unavailable";
+ }
+})();
+</script>
+</body>
+</html>
