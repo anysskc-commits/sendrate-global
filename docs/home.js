@@ -383,7 +383,7 @@
 
       $("status").textContent = list.length
         ? list.length + " country-verified quote" + (list.length === 1 ? "" : "s") + " for " + names.of(sc) + " (" + s + ") to " + names.of(tc) + " (" + t + "). Retrieved " + new Date(e.at).toLocaleString() + (e.stale ? " (saved copy — live service could not be reached)" : "") + "."
-        : "No country-verified live quotes were returned for " + names.of(sc) + " (" + s + ") to " + names.of(tc) + " (" + t + "). This does not mean no provider serves this route — see the directory below or check providers directly.";
+        : "No verified quotes for " + names.of(sc) + " (" + s + ") to " + names.of(tc) + " (" + t + "). This does not mean no provider serves this route — see the directory below or check providers directly.";
 
       if (list.length) {
         var byPayout = sortItems(list, "payout");

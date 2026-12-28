@@ -23,7 +23,7 @@
       if (excluded.indexOf(alias) !== -1) return;
       if (dest && p.destinations.indexOf(dest) === -1) return;
 
-      var card = el("section", "", box, "card");
+      var card = el("article", "", box, "card");
       var head = el("div", "", card, "quote-head");
       el("h2", p.name, head);
       var hasFeed = LIVE_FEED_ALIASES.indexOf(alias) !== -1;
