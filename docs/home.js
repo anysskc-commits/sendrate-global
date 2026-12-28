@@ -37,6 +37,8 @@
   var currentList = [];
   var currentMeta = null;
   var currentSort = "payout";
+  var currentRefRate = null;
+  var currentRefSource = "";
   var currentFilter = "all";
   var autoRefreshEnabled = true;
   var autoRefreshTimer = null;
@@ -287,9 +289,13 @@
 
   function renderReferenceRates(refs, amt, s, t) {
     var box = $("ref");
+    currentRefRate = null;
+    currentRefSource = "";
     if (!box) return;
     box.textContent = "";
     if (!refs || !refs.length) return;
+    var bench = refs.filter(function (x) { return x.alias === "frankfurter" && x.exchangeRate > 0; })[0] || refs[0];
+    if (bench && bench.exchangeRate > 0) { currentRefRate = bench.exchangeRate; currentRefSource = bench.source || "indicative mid-market"; }
     refs.forEach(function (r) {
       var chip = el("div", "", box, "ref-chip");
       var badge = dataStatusMeta(r);
@@ -480,13 +486,25 @@
         el("span", "Bank", pInfo, "type-pill type-bank");
       }
 
-      // 2. Exchange Rate
-      var tdRate = el("td", "1 " + meta.s + " = " + num(item.exchangeRate) + " " + meta.t, tr, "cmp-num");
-      tdRate.setAttribute("data-label", "Exchange Rate");
+      // 2. Exchange Rate + effective all-in rate after fees
+      var tdRate = el("td", "", tr, "cmp-num cmp-cell-rate");
+      tdRate.setAttribute("data-label", "Exchange rate");
+      el("span", "1 " + meta.s + " = " + num(item.exchangeRate) + " " + meta.t, tdRate, "rate-main");
+      var effRate = meta.amt > 0 ? (item.recipientGets / meta.amt) : item.exchangeRate;
+      if (item.transferFee > 0 && effRate > 0) {
+        el("span", "All-in: 1 " + meta.s + " = " + num(effRate) + " " + meta.t, tdRate, "rate-sub");
+      }
 
-      // 3. Transfer Fee
-      var tdFee = el("td", num(item.transferFee) + " " + item.feeCurrency, tr, "cmp-num");
-      tdFee.setAttribute("data-label", "Transfer Fee");
+      // 3. Transfer Fee / Service charge
+      var tdFee = el("td", "", tr, "cmp-num cmp-cell-fee");
+      tdFee.setAttribute("data-label", "Transfer fee");
+      if (item.transferFee <= 0) {
+        el("span", "0 " + item.feeCurrency, tdFee, "fee-main fee-free");
+        el("span", "No upfront fee", tdFee, "fee-sub");
+      } else {
+        el("span", num(item.transferFee) + " " + item.feeCurrency, tdFee, "fee-main");
+        el("span", "Service charge", tdFee, "fee-sub");
+      }
 
       // 4. Recipient payout + savings delta vs best
       var tdGets = el("td", "", tr, "cmp-cell-payout");
@@ -533,19 +551,65 @@
       var detailTd = el("td", "", detailTr);
       detailTd.colSpan = 7;
 
-      var dGrid = el("div", "", detailTd, "detail-grid");
+      var dCard = el("div", "", detailTd, "detail-card");
+      var dGrid = el("div", "", dCard, "detail-grid");
       var rowTotal = typeof item.totalCost === "number" ? item.totalCost : meta.amt;
-      el("div", "Total cost: " + num(rowTotal) + " " + meta.s + " (transfer fee: " + num(item.transferFee) + " " + item.feeCurrency + ")", dGrid);
-      el("div", "Source: " + item.source, dGrid);
-      el("div", "Quote collected: " + formatFullTimestamp(item.quoteTimestamp), dGrid);
-      el("div", "Retrieved: " + formatFullTimestamp(item.retrievedAt), dGrid);
-      el("div", "Recalculated net payout: (" + num(meta.amt) + " − " + num(item.transferFee) + ") × " + num(item.exchangeRate) + " = " + num(item.recalculatedRecipientGets) + " " + meta.t, dGrid);
-      el("div", "Effective all-in rate: 1 " + meta.s + " = " + num(item.recipientGets / meta.amt) + " " + meta.t, dGrid);
-      if (item.notes) {
-        el("div", item.notes, dGrid, "detail-note");
+
+      function addTile(label, val, sub, extraCls) {
+        var tile = el("div", "", dGrid, "detail-tile" + (extraCls ? " " + extraCls : ""));
+        el("span", label, tile, "detail-tile-label");
+        el("strong", val, tile, "detail-tile-val");
+        if (sub) el("span", sub, tile, "detail-tile-sub");
       }
 
-      var actionRow = el("div", "", detailTd, "detail-actions");
+      addTile(
+        "Transfer fee / charge",
+        item.transferFee <= 0 ? "0 " + item.feeCurrency + " (Free)" : num(item.transferFee) + " " + item.feeCurrency,
+        "Total cost: " + num(rowTotal) + " " + meta.s,
+        item.transferFee <= 0 ? "detail-tile-good" : ""
+      );
+
+      addTile(
+        "Effective all-in rate",
+        "1 " + meta.s + " = " + num(effRate) + " " + meta.t,
+        "Quoted rate: 1 " + meta.s + " = " + num(item.exchangeRate) + " " + meta.t
+      );
+
+      if (currentRefRate && currentRefRate > 0) {
+        var markupPct = ((currentRefRate - item.exchangeRate) / currentRefRate) * 100;
+        if (markupPct <= 0.01) {
+          addTile("Est. FX markup", "At or better than mid-market", "vs indicative mid-market (" + num(currentRefRate) + ")", "detail-tile-good");
+        } else {
+          var estMarkupCost = (markupPct / 100) * Math.max(0, meta.amt - item.transferFee);
+          addTile("Est. FX markup", markupPct.toFixed(2) + "% (~" + num(estMarkupCost) + " " + meta.s + ")", "vs indicative mid-market (" + num(currentRefRate) + ")");
+        }
+      } else {
+        addTile("Est. FX markup", "Not available", "Indicative mid-market reference unavailable");
+      }
+
+      addTile(
+        "Recalculated net payout",
+        num(item.recalculatedRecipientGets) + " " + meta.t,
+        "(" + num(meta.amt) + " − " + num(item.transferFee) + ") × " + num(item.exchangeRate)
+      );
+
+      addTile(
+        "Delivery & source",
+        speedText,
+        "Source: " + item.source
+      );
+
+      addTile(
+        "Quote timestamp",
+        formatTimestamp(item.quoteTimestamp),
+        "Retrieved: " + formatFullTimestamp(item.retrievedAt)
+      );
+
+      if (item.notes) {
+        el("div", item.notes, dCard, "detail-note");
+      }
+
+      var actionRow = el("div", "", dCard, "detail-actions");
       if (item.officialUrl) {
         var visit = el("a", "Visit " + item.name + " ↗", actionRow, "btn-primary");
         visit.href = item.officialUrl;
@@ -710,7 +774,7 @@
       clearInterval(autoRefreshTimer);
       autoRefreshTimer = null;
     }
-    var ms = Number(CFG.autoRefreshMs) || 300000;
+    var ms = Number(CFG.autoRefreshMs) || 120000;
     if (!autoRefreshEnabled || ms < 60000) return;
     autoRefreshTimer = setInterval(function () {
       if (!document.hidden) compare(true);
@@ -843,7 +907,7 @@
       autoRefreshEnabled = !autoRefreshEnabled;
       var btn = $("toggle-autorefresh");
       btn.setAttribute("aria-pressed", autoRefreshEnabled ? "true" : "false");
-      btn.textContent = autoRefreshEnabled ? "Auto-refresh: 5m" : "Auto-refresh: Paused";
+      btn.textContent = autoRefreshEnabled ? "Auto-refresh: 2m" : "Auto-refresh: Paused";
       scheduleAutoRefresh();
     });
   }

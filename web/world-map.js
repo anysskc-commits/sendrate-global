@@ -46,29 +46,23 @@ window.SENDRATE_MAP = (function () {
       pathMap[iso] = svgEl("path", { d: COUNTRIES[iso], "data-iso": iso, "class": "ne-country" }, gLand);
     });
 
-    // Background network lines connecting 12 key supported countries (clean curves, no arrows, no labels)
     var gNet = svgEl("g", { "class": "ne-network", "aria-hidden": "true" }, svg);
-    NET.forEach(function (pair) {
-      var a = CENTROIDS[pair[0]], b = CENTROIDS[pair[1]];
-      if (a && b) svgEl("path", { d: curveD(a, b), "class": "ne-net-line" }, gNet);
-    });
-    HUBS.forEach(function (iso) {
-      var pt = CENTROIDS[iso];
-      if (pt) svgEl("circle", { cx: pt[0], cy: pt[1], r: 3.2, "class": "ne-hub-dot" }, gNet);
-    });
-
     var gOverlay = svgEl("g", { "class": "ne-overlay" }, svg);
 
     container._srMapReady = true;
     container._srSvg = svg;
     container._srPaths = pathMap;
+    container._srNet = gNet;
     container._srOverlay = gOverlay;
   }
+
+  var DEST_HUBS = ["IN", "NP", "PH", "PK", "BD", "MX", "BR", "CO", "NG", "KE", "MA", "TR", "VN", "ID", "GB", "US", "CA", "AU", "DE", "SG", "JP", "KR"];
 
   function render(container, fromIso, toIso, fromLabel, toLabel) {
     if (!container) return;
     init(container);
     var paths = container._srPaths;
+    var net = container._srNet;
     var overlay = container._srOverlay;
     var svg = container._srSvg;
 
@@ -82,12 +76,26 @@ window.SENDRATE_MAP = (function () {
       paths[toIso].parentNode.appendChild(paths[toIso]);
     }
 
+    net.textContent = "";
     overlay.textContent = "";
     if (fromLabel && toLabel) {
-      svg.setAttribute("aria-label", "Global transfer network highlighting " + fromLabel + " to " + toLabel);
+      svg.setAttribute("aria-label", "Global transfer network radiating from " + fromLabel + " to " + toLabel);
     }
 
     var p1 = CENTROIDS[fromIso], p2 = CENTROIDS[toIso];
+    if (p1) {
+      var spokes = [];
+      for (var i = 0; i < DEST_HUBS.length && spokes.length < 16; i++) {
+        var dst = DEST_HUBS[i];
+        if (dst !== fromIso && dst !== toIso && CENTROIDS[dst]) spokes.push(dst);
+      }
+      spokes.forEach(function (dst) {
+        var pt = CENTROIDS[dst];
+        svgEl("path", { d: curveD(p1, pt), "class": "ne-net-line", "data-spoke": fromIso + "-" + dst }, net);
+        svgEl("circle", { cx: pt[0], cy: pt[1], r: 2.8, "class": "ne-hub-dot" }, net);
+      });
+    }
+
     if (p1 && p2) {
       var arcD = curveD(p1, p2);
       svgEl("path", { d: arcD, "class": "ne-route-glow" }, overlay);
