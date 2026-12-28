@@ -433,7 +433,7 @@
     var table = el("table", "", box, "cmp-table");
     var thead = el("thead", "", table);
     var hr = el("tr", "", thead);
-    ["Provider / Bank", "Exchange Rate", "Transfer Fee", "Recipient Gets", "Delivery Time", "Data Status", "Last Updated"].forEach(function (label) {
+    ["Provider", "Exchange rate", "Transfer fee", "Recipient payout", "Delivery", "Status", "Action"].forEach(function (label) {
       var th = el("th", label, hr);
       th.scope = "col";
     });
@@ -450,7 +450,9 @@
       pWrap.appendChild(makeAvatar(item.name, item.logos, item.alias));
       var pInfo = el("div", "", pWrap, "provider-meta");
       el("span", item.name, pInfo, "provider-name");
-      el("span", isBankItem(item) ? "Bank" : "Transfer service", pInfo, "type-pill " + (isBankItem(item) ? "type-bank" : "type-transfer"));
+      if (isBankItem(item)) {
+        el("span", "Bank", pInfo, "type-pill type-bank");
+      }
 
       // 2. Exchange Rate
       var tdRate = el("td", "1 " + meta.s + " = " + num(item.exchangeRate) + " " + meta.t, tr, "cmp-num");
@@ -479,14 +481,13 @@
       var stMeta = dataStatusMeta(item);
       el("span", stMeta.label, tdStatus, stMeta.cls);
 
-      // 7. Last Updated + Send pill + details toggle
+      // 7. Action + subtle Details toggle
       var tdUpd = el("td", "", tr, "cmp-updated");
-      tdUpd.setAttribute("data-label", "Last Updated");
+      tdUpd.setAttribute("data-label", "Action");
       var updWrap = el("div", "", tdUpd, "updated-cell");
-      el("span", formatTimestamp(item.quoteTimestamp), updWrap, "updated-time");
       var rowActs = el("div", "", updWrap, "row-actions");
       if (item.officialUrl) {
-        var sendPill = el("a", "Send", rowActs, "btn-row-send");
+        var sendPill = el("a", "Send Money", rowActs, "btn-row-send");
         sendPill.href = item.officialUrl;
         sendPill.target = "_blank";
         sendPill.rel = "noopener noreferrer";
@@ -495,6 +496,7 @@
       var toggle = el("button", "Details", rowActs, "btn-expand");
       toggle.type = "button";
       toggle.setAttribute("aria-expanded", "false");
+      el("span", formatTimestamp(item.quoteTimestamp), updWrap, "updated-time");
 
       // Expandable detail row
       var detailTr = el("tr", "", tbody, "cmp-detail-row");
@@ -657,10 +659,17 @@
     }, ms);
   }
 
+  function updateHeroMap(sc, tc) {
+    var box = $("hero-world-map");
+    if (!box || !window.SENDRATE_MAP || typeof window.SENDRATE_MAP.render !== "function") return;
+    window.SENDRATE_MAP.render(box, sc, tc, names.of(sc), names.of(tc));
+  }
+
   function compare(bypassCache) {
     reset();
     var s = $("fromCur").value, t = $("toCur").value;
     var sc = $("fromCountry").value, tc = $("toCountry").value;
+    updateHeroMap(sc, tc);
     var amt = parseAmt($("amount").value), id = seq;
     if (!(amt > 0 && amt <= MAX_AMOUNT)) {
       $("status").textContent = "Enter an amount above zero and no more than 1,000,000,000.";

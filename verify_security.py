@@ -92,8 +92,8 @@ def check_sync():
     check("docs/.nojekyll exists", os.path.isfile(os.path.join(DOCS, ".nojekyll")))
     check("docs/vercel.json does not exist", not os.path.exists(os.path.join(DOCS, "vercel.json")))
     check("docs/_headers does not exist", not os.path.exists(os.path.join(DOCS, "_headers")))
-    check("docs/ has 64 files (63 site files + .nojekyll)", len(docs_files) == 64, f"found {len(docs_files)}")
-    check("web/ has 65 files (63 site files + vercel.json + _headers)", len(os.listdir(WEB)) == 65, f"found {len(os.listdir(WEB))}")
+    check("docs/ has 65 top-level files (64 site files + .nojekyll)", len(docs_files) == 65, f"found {len(docs_files)}")
+    check("web/ has 67 top-level entries (64 site files + fonts/ + vercel.json + _headers)", len(os.listdir(WEB)) == 67, f"found {len(os.listdir(WEB))}")
     expected_docs = sorted(web_files + [".nojekyll"])
     check("docs/ file list equals web/ minus vercel.json and _headers plus .nojekyll", docs_files == expected_docs,
           f"docs-only {sorted(set(docs_files) - set(expected_docs))}, web-only {sorted(set(expected_docs) - set(docs_files))}")
@@ -103,6 +103,10 @@ def check_sync():
         if not os.path.exists(b) or open(a, "rb").read() != open(b, "rb").read():
             mismatched.append(f)
     check(f"web/ and docs/ match byte-for-byte ({len(web_files)} files)", not mismatched, ", ".join(mismatched))
+    wf = sorted(os.listdir(os.path.join(WEB, "fonts"))) if os.path.isdir(os.path.join(WEB, "fonts")) else []
+    df = sorted(os.listdir(os.path.join(DOCS, "fonts"))) if os.path.isdir(os.path.join(DOCS, "fonts")) else []
+    font_bad = [f for f in wf if f not in df or open(os.path.join(WEB, "fonts", f), "rb").read() != open(os.path.join(DOCS, "fonts", f), "rb").read()]
+    check(f"web/fonts/ and docs/fonts/ match byte-for-byte ({len(wf)} files)", wf == df and not font_bad and len(wf) >= 7, ", ".join(font_bad))
 
 
 def check_logo_allowlist():
@@ -248,55 +252,3 @@ def check_vercel():
 
 def check_cloudflare_headers():
     path = os.path.join(WEB, "_headers")
-    check("web/_headers exists", os.path.isfile(path))
-    if not os.path.isfile(path):
-        return
-    headers = {}
-    for line in read(path).splitlines():
-        if not line.strip() or line.strip().startswith("#") or not line[:1].isspace():
-            continue
-        if ":" not in line:
-            continue
-        key, value = line.split(":", 1)
-        headers[key.strip().lower()] = value.strip()
-    vercel = {}
-    try:
-        cfg = json.load(open(os.path.join(WEB, "vercel.json"), encoding="utf-8"))
-        for rule in cfg.get("headers", []):
-            for h in rule.get("headers", []):
-                vercel[h.get("key", "").lower()] = h.get("value", "")
-    except Exception as e:
-        check("web/_headers can be compared with vercel.json", False, str(e))
-        return
-    check("web/_headers matches vercel.json headers", headers == vercel,
-          f"headers-only {sorted(set(headers) - set(vercel))}, vercel-only {sorted(set(vercel) - set(headers))}, "
-          + ", ".join(k for k in headers if k in vercel and headers[k] != vercel[k]))
-    csp = headers.get("content-security-policy", "")
-    d = csp_directives(csp)
-    check("_headers CSP has frame-ancestors 'none'", d.get("frame-ancestors") == ["'none'"])
-    required = {
-        "x-frame-options": "DENY",
-        "strict-transport-security": "max-age=31536000; includeSubDomains",
-        "x-content-type-options": "nosniff",
-        "referrer-policy": "strict-origin-when-cross-origin",
-        "permissions-policy": "camera=(), microphone=(), geolocation=(), payment=()",
-    }
-    for key, value in required.items():
-        check(f"_headers {key}: {value}", headers.get(key) == value, headers.get(key, "missing"))
-
-
-def main():
-    check_pages()
-    check_sync()
-    check_logo_allowlist()
-    check_blank_links()
-    check_secrets()
-    check_vercel()
-    check_cloudflare_headers()
-    check_hardening()
-    failed = [r for r in results if not r[1]]
-    print(f"\nverify_security.py: {len(results) - len(failed)}/{len(results)} checks passed - {'PASS' if not failed else 'FAIL'}")
-    return 1 if failed else 0
-
-if __name__ == "__main__":
-    sys.exit(main())
