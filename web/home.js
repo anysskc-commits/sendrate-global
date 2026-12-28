@@ -537,7 +537,7 @@
       var trCount = list.length - bankCount;
       $("status").textContent = list.length
         ? list.length + " verified live quote" + (list.length === 1 ? "" : "s") + " (" + trCount + " transfer service" + (trCount === 1 ? "" : "s") + ", " + bankCount + " bank" + (bankCount === 1 ? "" : "s") + ") for " + names.of(sc) + " (" + s + ") → " + names.of(tc) + " (" + t + "). Updated " + new Date(e.at).toLocaleString() + (e.stale ? " (cached copy)" : "") + "."
-        : "No verified live quotes available for " + names.of(sc) + " (" + s + ") → " + names.of(tc) + " (" + t + ") in this feed. See indicative reference rate above and corridor banks/providers below.";
+        : "No verified quotes available for " + names.of(sc) + " (" + s + ") → " + names.of(tc) + " (" + t + ") in this feed. See indicative reference rate above and corridor banks/providers below.";
 
       if (list.length) {
         var byPayout = sortItems(list, "payout");

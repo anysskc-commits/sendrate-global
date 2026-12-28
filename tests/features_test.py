@@ -86,7 +86,7 @@ with sync_playwright() as p:
     page.unroute("**/*")
     page.route("**/*", lambda r: r.continue_() if "127.0.0.1" in r.request.url else r.fulfill(json={"providers": []} if "api.wise.com" in r.request.url else [{"date": str(W.TODAY), "base": "NPR", "quote": "INR", "rate": 0.62442}], headers={"Access-Control-Allow-Origin": "*"}))
     page.goto(base + "index.html?send=NP&receive=IN&amount=100000&sc=NPR&tc=INR", wait_until="networkidle")
-    W.check("NP->IN shows honest unavailable state, indicative rate, and corridor banks without TapTap", "No verified live quotes" in page.inner_text("#status") and "62,442" in page.inner_text("#ref") and "Nabil Bank" in page.inner_text("#directory-providers") and "Taptap" not in page.inner_text("#directory-providers"))
+    W.check("NP->IN shows honest unavailable state, indicative rate, and corridor banks without TapTap", "No verified quotes" in page.inner_text("#status") and "62,442" in page.inner_text("#ref") and "Nabil Bank" in page.inner_text("#directory-providers") and "Taptap" not in page.inner_text("#directory-providers"))
 
     # 4. UK -> Nepal, 1,000 GBP (live quotes + TapTap Send eligible in info-only section)
     page.unroute("**/*")
@@ -102,7 +102,7 @@ with sync_playwright() as p:
     page.unroute("**/*")
     page.route("**/*", lambda r: r.continue_() if "127.0.0.1" in r.request.url else r.fulfill(json={"providers": []} if "api.wise.com" in r.request.url else [{"date": str(W.TODAY), "base": "INR", "quote": "NPR", "rate": 1.6015}], headers={"Access-Control-Allow-Origin": "*"}))
     page.goto(base + "index.html?send=IN&receive=NP&amount=100000&sc=INR&tc=NPR", wait_until="networkidle")
-    W.check("IN->NP shows honest unavailable state, indicative rate, and Indo-Nepal banks without TapTap", "No verified live quotes" in page.inner_text("#status") and "160,150" in page.inner_text("#ref") and "State Bank of India" in page.inner_text("#directory-providers") and "Taptap" not in page.inner_text("#directory-providers"))
+    W.check("IN->NP shows honest unavailable state, indicative rate, and Indo-Nepal banks without TapTap", "No verified quotes" in page.inner_text("#status") and "160,150" in page.inner_text("#ref") and "State Bank of India" in page.inner_text("#directory-providers") and "Taptap" not in page.inner_text("#directory-providers"))
 
     W.check("no script errors", not errors, "; ".join(errors))
     br.close()
