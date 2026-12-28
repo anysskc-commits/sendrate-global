@@ -257,6 +257,7 @@
             if (isBankProv && scVal === req.sendCountry && tcVal === null) return true;
             if (alias === "xoom" && scVal === null && tcVal === req.receiveCountry && XOOM_SEND.indexOf(req.sendCountry) !== -1) return true;
             if (alias === "ofx" && scVal === null && tcVal === null && OFX_SEND.indexOf(req.sendCountry) !== -1) return true;
+            if (!isBankProv && scVal === null && tcVal === null && ["monese", "revolut", "paypal", "skrill"].indexOf(alias) !== -1) return true;
             return false;
           }).sort(function (a, b) { return Number(b.receivedAmount) - Number(a.receivedAmount); });
           if (!ok.length) return;
@@ -535,8 +536,23 @@
     return runBrowserAdapters(req, bypass, null);
   }
 
+  function getCached(req) {
+    var w = cacheGet(wiseAdapter.cacheKey(req), false);
+    if (!w || !w.value || !Array.isArray(w.value.quotes) || !w.value.quotes.length) return null;
+    var atIso = new Date(w.at).toISOString();
+    var quotes = markCached(w.value.quotes, atIso, wiseAdapter.cacheTtlSeconds)
+      .sort(function (a, b) { return b.recipientGets - a.recipientGets; });
+    var refs = [];
+    var boc = cacheGet(bocAdapter.cacheKey(req), false);
+    if (boc && boc.value && boc.value.referenceRates) refs = refs.concat(boc.value.referenceRates);
+    var fr = cacheGet(frankfurterAdapter.cacheKey(req), false);
+    if (fr && fr.value && fr.value.referenceRates) refs = refs.concat(fr.value.referenceRates);
+    return { corridor: req, generatedAt: atIso, mode: "cached_instant", quotes: quotes, referenceRates: refs, sourceStatuses: [] };
+  }
+
   window.SENDRATE_ENGINE = {
     compare: compare,
+    getCached: getCached,
     recalculatePayout: recalculatePayout
   };
 })();

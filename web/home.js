@@ -291,16 +291,41 @@
     box.textContent = "";
     if (!refs || !refs.length) return;
     refs.forEach(function (r) {
-      var row = el("div", "", box, "ref-item");
+      var chip = el("div", "", box, "ref-chip");
       var badge = dataStatusMeta(r);
-      el("span", badge.label, row, badge.cls);
-      el(
-        "span",
-        " 1 " + s + " = " + num(r.exchangeRate) + " " + t + " (" + num(amt) + " " + s + " ≈ " + num(r.recipientGets) + " " + t + ") · Source: " + r.source + " (" + r.quoteTimestamp + "). Not a customer transfer quote.",
-        row,
-        "ref-text"
-      );
+      el("span", badge.label, chip, badge.cls);
+      el("span", "1 " + s + " = " + num(r.exchangeRate) + " " + t, chip, "ref-rate");
+      el("span", "≈ " + num(r.recipientGets) + " " + t + " · " + r.source, chip, "ref-meta");
+      chip.title = "Source: " + r.source + " (" + r.quoteTimestamp + "). Reference benchmark — not a customer transfer quote.";
     });
+  }
+
+  function renderStatusChips(list, sc, tc, s, t, generatedAt, cachedCount) {
+    var box = $("status");
+    if (!box) return;
+    box.textContent = "";
+    var bankCount = list.filter(isBankItem).length;
+    var trCount = list.length - bankCount;
+    var lead = el("span", "", box, "status-chip status-chip-live");
+    el("span", "", lead, "status-dot");
+    el("span", list.length + " verified quote" + (list.length === 1 ? "" : "s"), lead);
+    el("span", trCount + " transfer service" + (trCount === 1 ? "" : "s") + " · " + bankCount + " bank" + (bankCount === 1 ? "" : "s"), box, "status-chip");
+    el("span", "Updated " + formatTimestamp(generatedAt) + (cachedCount === list.length ? " (cached)" : ""), box, "status-chip status-chip-muted");
+  }
+
+  function renderLoadingSkeleton() {
+    var box = $("results");
+    if (!box) return;
+    box.textContent = "";
+    var wrap = el("div", "", box, "skeleton-wrap");
+    wrap.setAttribute("aria-hidden", "true");
+    for (var i = 0; i < 4; i++) {
+      var row = el("div", "", wrap, "skeleton-row");
+      el("div", "", row, "sk-bar sk-prov");
+      el("div", "", row, "sk-bar sk-num");
+      el("div", "", row, "sk-bar sk-pay");
+      el("div", "", row, "sk-bar sk-btn");
+    }
   }
 
   function renderBestOffer(sortedByPayout, meta) {
@@ -439,14 +464,15 @@
     });
 
     var tbody = el("tbody", "", table);
-    sorted.forEach(function (item) {
+    sorted.forEach(function (item, idx) {
       var isBest = bestOverall && item.id === bestOverall.id;
-      var tr = el("tr", "", tbody, "cmp-row" + (isBest ? " cmp-row-best" : ""));
+      var tr = el("tr", "", tbody, "cmp-row cmp-row-interactive" + (isBest ? " cmp-row-best" : ""));
 
-      // 1. Provider / Bank
+      // 1. Provider / Bank + Rank badge
       var tdProv = el("td", "", tr, "cmp-cell-provider");
-      tdProv.setAttribute("data-label", "Provider / Bank");
+      tdProv.setAttribute("data-label", "Provider");
       var pWrap = el("div", "", tdProv, "provider-cell");
+      el("span", isBest ? "#1" : "#" + (idx + 1), pWrap, "rank-pill" + (isBest ? " rank-pill-best" : ""));
       pWrap.appendChild(makeAvatar(item.name, item.logos, item.alias));
       var pInfo = el("div", "", pWrap, "provider-meta");
       el("span", item.name, pInfo, "provider-name");
@@ -462,12 +488,15 @@
       var tdFee = el("td", num(item.transferFee) + " " + item.feeCurrency, tr, "cmp-num");
       tdFee.setAttribute("data-label", "Transfer Fee");
 
-      // 4. Recipient Gets
+      // 4. Recipient payout + savings delta vs best
       var tdGets = el("td", "", tr, "cmp-cell-payout");
-      tdGets.setAttribute("data-label", "Recipient Gets");
+      tdGets.setAttribute("data-label", "Recipient payout");
       el("strong", num(item.recipientGets) + " " + meta.t, tdGets, "payout-amount");
       if (isBest) {
-        el("span", "★ Best Rate", tdGets, "best-tag");
+        el("span", "★ Highest payout", tdGets, "best-tag");
+      } else if (bestOverall && bestOverall.recipientGets > item.recipientGets + 0.01) {
+        var gap = bestOverall.recipientGets - item.recipientGets;
+        el("span", "−" + num(gap) + " " + meta.t + " vs best", tdGets, "payout-delta-diff");
       }
 
       // 5. Delivery Time
@@ -524,11 +553,21 @@
         visit.rel = "noopener noreferrer";
       }
 
-      toggle.addEventListener("click", function () {
+      function toggleDetail() {
         var open = detailTr.hidden;
         detailTr.hidden = !open;
+        tr.classList.toggle("cmp-row-open", open);
         toggle.setAttribute("aria-expanded", open ? "true" : "false");
-        toggle.textContent = open ? "Hide" : "Details";
+        toggle.textContent = open ? "Hide ▴" : "Details ▾";
+      }
+      toggle.textContent = "Details ▾";
+      toggle.addEventListener("click", function (ev) {
+        ev.stopPropagation();
+        toggleDetail();
+      });
+      tr.addEventListener("click", function (ev) {
+        if (ev.target && ev.target.closest && ev.target.closest("a, button")) return;
+        toggleDetail();
       });
     });
   }
@@ -603,6 +642,25 @@
     if (!combined.length) { box.hidden = true; return; }
     box.hidden = false;
 
+    // Prominent TapTap Send callout whenever it genuinely supports this corridor without a public API
+    var taptapItem = dirProviders.filter(function (x) { return String(x.alias || "").toLowerCase() === "taptap-send"; })[0];
+    if (taptapItem && hasLiveQuotes) {
+      var ttCard = el("div", "", box, "taptap-featured-card");
+      var ttLeft = el("div", "", ttCard, "taptap-left");
+      ttLeft.appendChild(makeAvatar(taptapItem.name, null, taptapItem.alias));
+      var ttInfo = el("div", "", ttLeft, "taptap-info");
+      var ttHead = el("div", "", ttInfo, "taptap-head");
+      el("strong", taptapItem.name, ttHead, "taptap-name");
+      el("span", "Corridor supported · Official site rate", ttHead, "qbadge qbadge-dir");
+      el("p", taptapItem.summary + " — Live rate is shown directly on TapTap Send (no public API).", ttInfo, "taptap-desc");
+      if (taptapItem.url) {
+        var ttBtn = el("a", "Check TapTap Send Rate ↗", ttCard, "btn-taptap-cta");
+        ttBtn.href = taptapItem.url;
+        ttBtn.target = "_blank";
+        ttBtn.rel = "noopener noreferrer";
+      }
+    }
+
     var container = box;
     if (hasLiveQuotes) {
       // Compact collapsible drawer when live quotes ARE already populated — no scary "Live quotes unavailable" banner.
@@ -676,7 +734,7 @@
       return;
     }
     try { history.replaceState(null, "", "?send=" + sc + "&receive=" + tc + "&amount=" + amt + "&sc=" + s + "&tc=" + t); } catch (e) {}
-    $("status").textContent = "Querying configured live provider and bank sources…";
+    $("status").textContent = "Checking live provider and bank rates…";
 
     var req = {
       sendCountry: sc,
@@ -686,6 +744,20 @@
       sendAmount: amt,
       paymentMethod: "bank"
     };
+
+    var instant = (!bypassCache && ENGINE && typeof ENGINE.getCached === "function") ? ENGINE.getCached(req) : null;
+    if (instant && instant.quotes.length) {
+      currentList = instant.quotes;
+      currentMeta = { s: s, t: t, sc: sc, tc: tc, amt: amt, generatedAt: instant.generatedAt };
+      renderReferenceRates(instant.referenceRates, amt, s, t);
+      renderStatusChips(instant.quotes, sc, tc, s, t, instant.generatedAt, instant.quotes.length);
+      if ($("receive-preview")) $("receive-preview").textContent = formatCurAmount(instant.quotes[0].recipientGets, t);
+      renderBestOffer(sortItems(instant.quotes, "payout"), currentMeta);
+      if ($("calc-toolbar")) $("calc-toolbar").hidden = false;
+      renderTable();
+    } else {
+      renderLoadingSkeleton();
+    }
 
     ENGINE.compare(req, { bypassCache: !!bypassCache }).then(function (payload) {
       if (id !== seq) return;
@@ -709,12 +781,7 @@
       });
 
       if (list.length) {
-        $("status").textContent = list.length + " verified quote" + (list.length === 1 ? "" : "s")
-          + " (" + trCount + " transfer service" + (trCount === 1 ? "" : "s")
-          + ", " + bankCount + " bank" + (bankCount === 1 ? "" : "s") + ") for "
-          + names.of(sc) + " (" + s + ") → " + names.of(tc) + " (" + t + "). Updated "
-          + formatFullTimestamp(payload.generatedAt)
-          + (cachedCount === list.length ? " (served from cache)." : ".");
+        renderStatusChips(list, sc, tc, s, t, payload.generatedAt, cachedCount);
         var byPayout = sortItems(list, "payout");
         if ($("receive-preview")) {
           $("receive-preview").textContent = formatCurAmount(byPayout[0].recipientGets, t);

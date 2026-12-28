@@ -3152,3 +3152,235 @@ h1, h2, h3, h4,
     max-width: 100%;
   }
 }
+
+/* ==========================================================================
+   v4: 12-Country Network Lines, Unified Status Chips, Interactive Table & Speed
+   ========================================================================== */
+.ne-net-line {
+  fill: none;
+  stroke: rgba(13, 124, 117, 0.44);
+  stroke-width: 1.45;
+  stroke-dasharray: 3 4;
+  stroke-linecap: round;
+}
+.ne-hub-dot {
+  fill: #0d7c75;
+  fill-opacity: 0.72;
+  stroke: #ffffff;
+  stroke-width: 1;
+}
+[data-theme="dark"] .ne-net-line {
+  stroke: rgba(45, 212, 191, 0.46);
+}
+[data-theme="dark"] .ne-hub-dot {
+  fill: #2dd4bf;
+  fill-opacity: 0.78;
+  stroke: #041b1d;
+}
+
+/* Unified horizontal status & reference chips (no paragraph wall) */
+.cmp-meta-strip {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 4px 0 12px;
+}
+.status-chips,
+.ref-chips {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 7px;
+}
+.status-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 11px;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  background: var(--elevated);
+  border: 1px solid var(--line);
+  color: var(--ink);
+}
+.status-chip-live {
+  background: var(--emerald-soft);
+  border-color: var(--emerald-line);
+  color: var(--brand-blue-dark);
+}
+[data-theme="dark"] .status-chip-live {
+  color: #5eead4;
+}
+.status-chip-muted {
+  color: var(--muted);
+  font-weight: 500;
+}
+.status-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  background: #10b981;
+  box-shadow: 0 0 6px rgba(16, 185, 129, 0.7);
+}
+.ref-chip {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 7px;
+  padding: 5px 11px;
+  border-radius: 12px;
+  font-size: 0.8rem;
+  background: var(--card);
+  border: 1px solid var(--line);
+  color: var(--slate);
+}
+.ref-rate {
+  font-weight: 700;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+.ref-meta {
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Interactive Compare Transfer Providers rows, rank badges & savings delta */
+.cmp-row-interactive {
+  cursor: pointer;
+  transition: background-color 0.15s ease, transform 0.12s ease;
+}
+.cmp-row-interactive:hover {
+  background: var(--elevated);
+}
+.cmp-row-interactive.cmp-row-best:hover {
+  background: #dcf5ec;
+}
+[data-theme="dark"] .cmp-row-interactive.cmp-row-best:hover {
+  background: #124245;
+}
+.cmp-row-open {
+  background: var(--elevated);
+}
+.rank-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 26px;
+  height: 24px;
+  padding: 0 6px;
+  border-radius: 999px;
+  font-size: 0.74rem;
+  font-weight: 700;
+  background: var(--elevated);
+  border: 1px solid var(--line);
+  color: var(--muted);
+  flex: none;
+}
+.rank-pill-best {
+  background: linear-gradient(135deg, #fde047, #f59e0b);
+  border-color: transparent;
+  color: #1c1917;
+  font-weight: 800;
+}
+.payout-delta-diff {
+  display: block;
+  margin-top: 3px;
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: #b45309;
+  font-variant-numeric: tabular-nums;
+}
+[data-theme="dark"] .payout-delta-diff {
+  color: #fcd34d;
+}
+
+/* Prominent TapTap Send corridor card */
+.taptap-featured-card {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 16px;
+  padding: 14px 16px;
+  margin-bottom: 12px;
+  border-radius: 16px;
+  border: 1px solid var(--emerald-line);
+  background: linear-gradient(135deg, var(--emerald-soft) 0%, var(--card) 100%);
+  box-shadow: var(--shadow-sm);
+}
+.taptap-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+  flex: 1 1 260px;
+}
+.taptap-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.taptap-name {
+  font-family: "Manrope", "Inter", sans-serif;
+  font-size: 0.98rem;
+  font-weight: 800;
+  color: var(--ink);
+}
+.taptap-desc {
+  margin: 4px 0 0;
+  font-size: 0.82rem;
+  color: var(--muted);
+}
+.btn-taptap-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 38px;
+  padding: 8px 16px;
+  border-radius: 999px;
+  background: #0d7c75;
+  color: #ffffff !important;
+  font-size: 0.84rem;
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+  box-shadow: 0 4px 12px rgba(13, 124, 117, 0.24);
+  transition: transform 0.15s ease, background-color 0.15s ease;
+}
+.btn-taptap-cta:hover {
+  background: #0a6560;
+  transform: translateY(-1px);
+}
+
+/* Lightweight shimmer skeleton while fetching live quotes */
+.skeleton-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 8px 0;
+}
+.skeleton-row {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr 1fr 0.8fr;
+  gap: 14px;
+  padding: 14px;
+  border-radius: 14px;
+  border: 1px solid var(--line);
+  background: var(--card);
+}
+.sk-bar {
+  height: 16px;
+  border-radius: 8px;
+  background: linear-gradient(90deg, var(--elevated) 25%, var(--line) 50%, var(--elevated) 75%);
+  background-size: 200% 100%;
+  animation: srShimmer 1.3s ease-in-out infinite;
+}
+@keyframes srShimmer {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sk-bar { animation: none; }
+}
