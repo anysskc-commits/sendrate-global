@@ -20,14 +20,14 @@
   <meta property="og:title" content="Compare. Save. Send. | SendRate Global">
   <meta property="og:description" content="Get the best money transfer rates worldwide with real-time comparisons across transfer services and banks.">
   <meta property="og:url" content="https://anysskc-commits.github.io/sendrate-global/">
-  <script src="config.js?v=20261228h" defer></script>
+  <script src="config.js?v=20261228i" defer></script>
   <script src="data.js" defer></script>
-  <script src="world-map.js?v=20261228h" defer></script>
-  <script src="quote-engine.js?v=20261228h" defer></script>
-  <script src="home.js?v=20261228h" defer></script>
-  <link rel="stylesheet" href="theme.css?v=20261228h">
+  <script src="world-map.js?v=20261228i" defer></script>
+  <script src="quote-engine.js?v=20261228i" defer></script>
+  <script src="home.js?v=20261228i" defer></script>
+  <link rel="stylesheet" href="theme.css?v=20261228i">
   <script src="theme.js"></script>
-  <script src="snapshot.js?v=20261228h" defer></script>
+  <script src="snapshot.js?v=20261228i" defer></script>
 </head>
 <body data-page="home">
   <a class="sr-only" href="#main-content">Skip to main content</a>
@@ -139,18 +139,10 @@
                     <option value="speed">Sort: Fastest delivery</option>
                   </select>
                 </div>
-                <div class="calc-actions">
-                  <button type="button" id="save-comparison" class="btn-secondary">Save</button>
-                  <button type="button" id="copy-link" class="btn-secondary">Copy link</button>
+                <div class="engine-controls">
+                  <button type="button" id="refresh-quotes" class="btn-secondary btn-xs">Refresh</button>
+                  <button type="button" id="toggle-autorefresh" class="btn-secondary btn-xs" aria-pressed="true">Auto-refresh: 2m</button>
                 </div>
-              </div>
-            </div>
-
-            <div class="engine-bar" id="source-status-bar">
-              <div class="engine-pills" id="source-pills" aria-label="Configured quote data sources"></div>
-              <div class="engine-controls">
-                <button type="button" id="refresh-quotes" class="btn-secondary btn-xs">Refresh</button>
-                <button type="button" id="toggle-autorefresh" class="btn-secondary btn-xs" aria-pressed="true">Auto-refresh: 5m</button>
               </div>
             </div>
           </div>
@@ -160,6 +152,7 @@
         <div id="directory-providers" class="dir-section" hidden></div>
 
         <p class="disclaimer-line"><small>Live provider and bank quotes come from configured feeds (Wise Comparison API v4) and are separated from official central-bank published rates (Bank of Canada) and Frankfurter indicative market references. Confirm final checkout terms with the provider. SendRate never holds or sends money.</small></p>
+        <div class="source-footer-note" id="source-status-bar"><span class="source-footer-label">Data feeds:</span> <div class="engine-pills engine-pills-subtle" id="source-pills" aria-label="Configured quote data sources"></div></div>
       </div>
     </section>
 

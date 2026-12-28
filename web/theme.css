@@ -3384,3 +3384,228 @@ h1, h2, h3, h4,
 @media (prefers-reduced-motion: reduce) {
   .sk-bar { animation: none; }
 }
+
+/* ==========================================================================
+   v5: Full Country Names, Clean Filters & Sort, Polished Details Breakdown
+   ========================================================================== */
+
+/* Show full country names in From & To selectors without clipping */
+.calc-pill-row {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 8px;
+}
+.calc-pair-selects {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+}
+.calc-pair-selects select#fromCountry,
+.calc-pair-selects select#toCountry {
+  flex: 1 1 auto;
+  min-width: 0;
+  max-width: none;
+  width: 100%;
+  text-overflow: ellipsis;
+}
+.calc-pair-selects select#fromCur,
+.calc-pair-selects select#toCur {
+  flex: 0 0 auto;
+  width: 82px;
+  max-width: 82px;
+}
+
+/* Modern custom-styled Sort dropdown & clean Filters panel */
+.sort-select {
+  appearance: none;
+  -webkit-appearance: none;
+  padding: 7px 32px 7px 12px;
+  min-height: 36px;
+  border-radius: 10px;
+  border: 1px solid var(--line-strong);
+  background-color: var(--card);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%230d7c75' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 10px center;
+  color: var(--ink);
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+.sort-select:hover,
+.sort-select:focus {
+  border-color: #0d7c75;
+  box-shadow: 0 0 0 3px rgba(13, 124, 117, 0.14);
+  outline: none;
+}
+
+/* Subtle footer source-pills (outside Filters & Sort) */
+.source-footer-note {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 8px;
+  margin-top: 8px;
+  font-size: 0.72rem;
+  color: var(--muted);
+}
+.source-footer-label {
+  font-weight: 600;
+}
+.engine-pills-subtle {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+.engine-pills-subtle .engine-pill {
+  padding: 2px 8px;
+  font-size: 0.7rem;
+  font-weight: 500;
+  opacity: 0.85;
+}
+
+/* Rate & Fee subtitles in comparison table */
+.rate-main,
+.fee-main {
+  display: block;
+  font-weight: 700;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+.fee-free {
+  color: #047857;
+}
+[data-theme="dark"] .fee-free {
+  color: #34d399;
+}
+.rate-sub,
+.fee-sub {
+  display: block;
+  margin-top: 2px;
+  font-size: 0.73rem;
+  font-weight: 500;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Polished Send Money & Details controls */
+.row-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+.btn-row-send {
+  min-height: 34px;
+  padding: 6px 15px;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  box-shadow: 0 2px 8px rgba(13, 124, 117, 0.14);
+}
+.btn-expand {
+  min-height: 34px;
+  padding: 5px 11px;
+  border-radius: 999px;
+  border: 1px solid var(--line-strong);
+  background: var(--card);
+  color: var(--ink);
+  font-size: 0.78rem;
+  font-weight: 600;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+.btn-expand:hover {
+  background: var(--elevated);
+  border-color: #0d7c75;
+}
+
+/* Structured 6-tile Cost & Payout Breakdown card inside expanded Details */
+.cmp-detail-row td {
+  padding: 0 14px 16px !important;
+  background: transparent !important;
+}
+.detail-card {
+  padding: 16px;
+  border-radius: 16px;
+  border: 1px solid var(--emerald-line);
+  background: linear-gradient(180deg, var(--elevated) 0%, var(--card) 100%);
+  box-shadow: var(--shadow-sm);
+}
+.detail-card .detail-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+.detail-tile {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: var(--card);
+}
+.detail-tile-good {
+  border-color: var(--emerald-line);
+  background: var(--emerald-soft);
+}
+.detail-tile-label {
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: var(--muted);
+}
+.detail-tile-val {
+  font-family: "Manrope", "Inter", sans-serif;
+  font-size: 0.9rem;
+  font-weight: 800;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+.detail-tile-sub {
+  font-size: 0.74rem;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+.detail-card .detail-note {
+  margin-top: 10px;
+  padding: 8px 12px;
+  border-radius: 10px;
+  background: var(--elevated);
+  border: 1px solid var(--line);
+  font-size: 0.78rem;
+  color: var(--slate);
+}
+.detail-card .detail-actions {
+  margin-top: 12px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+@media (max-width: 820px) {
+  .detail-card .detail-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 520px) {
+  .detail-card .detail-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Exact horizontal alignment of You send & They receive rows in calculator pill */
+.calc-pill-row .calc-amount-wrap,
+.calc-pill-row .calc-recv-value {
+  flex: 0 0 auto;
+  min-height: 40px;
+  display: flex;
+  align-items: center;
+}
+.calc-pill-bar {
+  align-items: end;
+}
+.calc-pill-bar .swap-col,
+.calc-pill-bar .calc-cta-col {
+  align-self: center;
+}

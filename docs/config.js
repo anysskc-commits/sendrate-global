@@ -20,8 +20,8 @@ window.SENDRATE_CONFIG = {
   // Official central-bank daily published FX feed (Bank of Canada Valet API, CORS-enabled).
   bankOfCanadaApi: "https://www.bankofcanada.ca/valet/observations",
 
-  // Automatic background refresh interval in milliseconds (5 minutes).
-  autoRefreshMs: 300000,
+  // Automatic background refresh interval in milliseconds (2 minutes, active tab only).
+  autoRefreshMs: 120000,
 
   // Nepal Rastra Bank official forex page (linked on Nepal mode).
   nrbPage: "https://www.nrb.org.np/forex/",
