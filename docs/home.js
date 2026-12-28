@@ -97,8 +97,9 @@
       box.style.color = brand.fg;
       box.style.borderColor = "transparent";
     }
-    var logo = logos && logos.normal;
-    var src = safeLogoUrl(logo && (logo.svgUrl || logo.pngUrl));
+    var circleLogo = logos && logos.circle;
+    var normalLogo = logos && logos.normal;
+    var src = safeLogoUrl((circleLogo && (circleLogo.svgUrl || circleLogo.pngUrl)) || (normalLogo && (normalLogo.svgUrl || normalLogo.pngUrl)));
     if (src) {
       var img = document.createElement("img");
       img.src = src;
@@ -317,6 +318,11 @@
     var amtConverted = typeof top.amountConverted === "number" ? top.amountConverted : Math.max(0, meta.amt - top.transferFee);
     var topBadge = dataStatusMeta(top);
 
+    var secHead = el("div", "", box, "best-section-head");
+    var secLeft = el("div", "", secHead, "best-section-left");
+    el("span", "Featured Best Deal", secLeft, "best-section-eyebrow");
+    el("span", flag(meta.sc) + " " + names.of(meta.sc) + " → " + flag(meta.tc) + " " + names.of(meta.tc) + " · " + num(meta.amt) + " " + meta.s, secHead, "best-section-corridor");
+
     var banner = el("div", "", box, "summary-strip best-rate-featured");
     var svgNS = "http://www.w3.org/2000/svg";
     var waveWrap = el("div", "", banner, "best-wave-wrap");
@@ -376,7 +382,9 @@
     // 4. Prominent golden Send Money CTA (far right)
     var ctaCol = el("div", "", bodyRow, "best-cta-col");
     if (top.officialUrl) {
-      var link = el("a", "Send Money →", ctaCol, "btn-gold-cta");
+      var link = el("a", "", ctaCol, "btn-gold-cta");
+      el("span", "Send Money", link);
+      el("span", "→", link, "cta-arrow");
       link.href = top.officialUrl;
       link.target = "_blank";
       link.rel = "noopener noreferrer";
