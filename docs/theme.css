@@ -724,7 +724,7 @@ body {
 [data-theme="dark"] :is(.best-box, .stat, .rates-table tr.selected) {
   background: var(--card);
 }
-[data-theme="dark"] :is(.best-kicker, .provider-details-link, .best-box a, .quote a:not([class*="btn"]):not(.quote-cta), .card a:not([class*="btn"]):not(.quote-cta):not(#compare a), .prose a) {
+[data-theme="dark"] :is(.best-kicker, .provider-details-link, .best-box a, .quote a:not([class*="btn"]):not(.quote-cta), .card a:not([class*="btn"]):not(.quote-cta), .dir-card a, .prose a) {
   color: #6cc8ff;
 }
 [data-theme="dark"] :is(.badge, .badge *) {
