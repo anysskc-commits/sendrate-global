@@ -435,18 +435,24 @@
     var dirBanks = (CFG.banks || []).filter(function (b) {
       var alias = String(b.alias || "").toLowerCase();
       if (!alias || liveSet[alias]) return false;
+      if (b.countries && b.countries.length) {
+        var inCorridor = b.countries.indexOf(sc) !== -1 || b.countries.indexOf(tc) !== -1;
+        var destOk = !b.destinations || !b.destinations.length || b.destinations.indexOf(t) !== -1;
+        return inCorridor && destOk;
+      }
       var sendMatch = b.sendCountries && b.sendCountries.indexOf(sc) !== -1;
       var recvMatch = b.receiveCountries && b.receiveCountries.indexOf(tc) !== -1;
       var sendToTarget = sendMatch && (!b.receiveCountries || recvMatch);
       var localReceiveBank = b.receiveOnlyCountries && b.receiveOnlyCountries.indexOf(tc) !== -1;
       return sendToTarget || localReceiveBank;
     }).map(function (b) {
+      var ch = b.channels || b.payouts;
       return {
         name: b.name,
         type: "bank",
         url: b.url,
         detailsUrl: "",
-        summary: (b.payouts ? b.payouts.join(", ") : "International wire") + (b.speed ? " · " + b.speed : ""),
+        summary: (ch ? ch.join(", ") : "International wire") + (b.speed ? " · " + b.speed : ""),
         note: b.note || "Bank transfer rates are account-specific and not published via a public quote API."
       };
     });

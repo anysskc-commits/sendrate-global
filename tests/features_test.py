@@ -134,6 +134,7 @@ with sync_playwright() as p:
     ]}
     page.route("**/*", multi_route(gb_np_wise, [{"date": str(W.TODAY), "base": "GBP", "quote": "NPR", "rate": 190.07}]))
     page.goto(base + "index.html?send=GB&receive=NP&amount=1000&sc=GBP&tc=NPR", wait_until="networkidle")
+    page.click("#directory-providers summary.dir-summary")
     W.check("GB->NP renders live quotes and includes TapTap Send in info-only directory", page.locator("#results .cmp-row").count() == 2 and "188,680.65" in page.inner_text("#best-offer") and "Taptap Send" in page.inner_text("#directory-providers"))
 
     # India -> Nepal, 100,000 INR
