@@ -945,6 +945,14 @@ body {
   background: var(--amber-bg);
   color: var(--amber-ink);
 }
+:root[data-theme="dark"] .inst-tag-transfer {
+  background: #1e3a8a;
+  color: #dbeafe;
+}
+:root[data-theme="dark"] .inst-tag-bank {
+  background: #78350f;
+  color: #fef3c7;
+}
 .cell-strong {
   font-weight: 600;
   font-size: 0.94rem;
