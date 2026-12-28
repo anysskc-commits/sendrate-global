@@ -416,8 +416,10 @@
       var alias = String(p.alias || "").toLowerCase();
       if (!alias || excluded.indexOf(alias) !== -1 || liveSet[alias]) return false;
       if (p.destinations && p.destinations.indexOf(t) === -1) return false;
-      if (p.sendCountries && p.sendCountries.indexOf(sc) === -1) return false;
-      if (p.receiveCountries && p.receiveCountries.indexOf(tc) === -1) return false;
+      var sList = p.supportedSendCountries || p.sendCountries;
+      var rList = p.supportedReceiveCountries || p.receiveCountries;
+      if (sList && sList.indexOf(sc) === -1) return false;
+      if (rList && rList.indexOf(tc) === -1) return false;
       return true;
     }).map(function (p) {
       var payoutList = (p.payouts && p.payouts[t]) ? p.payouts[t].join(", ") : "Check provider website";
