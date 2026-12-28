@@ -1,3 +1,54 @@
+/* Self-hosted Manrope (headings) + Inter (body/UI) — strict font-src 'self' */
+@font-face {
+  font-family: "Manrope";
+  src: url("fonts/manrope-600.woff2") format("woff2");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Manrope";
+  src: url("fonts/manrope-700.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Manrope";
+  src: url("fonts/manrope-800.woff2") format("woff2");
+  font-weight: 800;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Inter";
+  src: url("fonts/inter-400.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Inter";
+  src: url("fonts/inter-500.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Inter";
+  src: url("fonts/inter-600.woff2") format("woff2");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Inter";
+  src: url("fonts/inter-700.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
 /* SendRate Global — Option 2: Clean Light Mint Design System (Light & Dark) */
 :root {
   --teal-950: #0a4d4c;
@@ -2843,4 +2894,261 @@ a {
 .snapshot-retry-btn {
   margin-left: 6px;
   vertical-align: middle;
+}
+
+/* ==========================================================================
+   Typography (Manrope + Inter + Tabular Numerals), Natural Earth Map & Simple Table
+   ========================================================================== */
+body,
+button,
+input,
+select,
+textarea {
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+h1, h2, h3, h4,
+.brand-word,
+.hero-display,
+.summary-title,
+.summary-payout,
+.calc-amount-wrap input#amount,
+.calc-recv-value,
+.payout-amount {
+  font-family: "Manrope", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+.calc-amount-wrap input#amount,
+.calc-recv-value,
+.summary-payout,
+.best-meta-rate,
+.best-meta-line,
+.breakdown-val,
+.cmp-num,
+.payout-amount,
+#snapshot {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Refined typography hierarchy: balanced sizes, clean sentence/title case */
+.hero-display {
+  font-size: clamp(2.15rem, 3.8vw, 3.05rem);
+  font-weight: 800;
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+}
+.hero-home .lede {
+  font-size: 1rem;
+  font-weight: 400;
+  line-height: 1.55;
+  color: var(--slate);
+}
+.compare-more-head h2,
+.home-wide h2 {
+  font-size: 1.18rem;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+}
+.best-section-eyebrow {
+  text-transform: none;
+  letter-spacing: 0.01em;
+  font-size: 0.86rem;
+  font-weight: 700;
+}
+.cmp-table thead th {
+  text-transform: none;
+  letter-spacing: 0;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+/* Geographically Accurate Natural Earth World Map */
+.hero-home .hero-layout {
+  grid-template-columns: minmax(0, 0.78fr) minmax(0, 1.32fr);
+  gap: 20px;
+}
+.hero-map {
+  pointer-events: auto;
+  justify-content: flex-end;
+}
+.ne-world-map {
+  width: 100%;
+  max-width: 620px;
+  height: auto;
+  display: block;
+  border-radius: 16px;
+}
+.ne-graticule path {
+  fill: none;
+  stroke: rgba(13, 124, 117, 0.09);
+  stroke-width: 0.7;
+}
+[data-theme="dark"] .ne-graticule path {
+  stroke: rgba(94, 234, 212, 0.1);
+}
+.ne-country {
+  fill: #cfece2;
+  stroke: #ffffff;
+  stroke-width: 0.65;
+  stroke-linejoin: round;
+  transition: fill 0.2s ease;
+}
+[data-theme="dark"] .ne-country {
+  fill: #133c40;
+  stroke: #072225;
+}
+.ne-country-send {
+  fill: #0d7c75;
+  stroke: #ffffff;
+  stroke-width: 1.1;
+}
+.ne-country-recv {
+  fill: #0891b2;
+  stroke: #ffffff;
+  stroke-width: 1.2;
+}
+[data-theme="dark"] .ne-country-send {
+  fill: #14b8a6;
+  stroke: #ecfeff;
+}
+[data-theme="dark"] .ne-country-recv {
+  fill: #f59e0b;
+  stroke: #fef3c7;
+}
+.ne-route-glow {
+  fill: none;
+  stroke: rgba(6, 182, 212, 0.28);
+  stroke-width: 6;
+  stroke-linecap: round;
+}
+.ne-route-arc {
+  fill: none;
+  stroke-width: 2.4;
+  stroke-dasharray: 6 5;
+  stroke-linecap: round;
+}
+.ne-small-halo {
+  fill: rgba(8, 145, 178, 0.18);
+  stroke: #0891b2;
+  stroke-width: 1.2;
+  stroke-dasharray: 3 3;
+}
+.ne-halo-send {
+  fill: rgba(13, 124, 117, 0.18);
+  stroke: #0d7c75;
+}
+[data-theme="dark"] .ne-small-halo {
+  fill: rgba(245, 158, 11, 0.24);
+  stroke: #fbbf24;
+}
+.ne-pin-ring {
+  fill: rgba(13, 124, 117, 0.22);
+}
+.ne-pin-send .ne-pin-core {
+  fill: #0d7c75;
+  stroke: #ffffff;
+  stroke-width: 2;
+}
+.ne-pin-recv .ne-pin-ring {
+  fill: rgba(245, 158, 11, 0.28);
+}
+.ne-pin-recv .ne-pin-core {
+  fill: #f59e0b;
+  stroke: #ffffff;
+  stroke-width: 2;
+}
+.ne-label rect {
+  fill: rgba(255, 255, 255, 0.94);
+  stroke: #b6ddd1;
+  stroke-width: 1;
+}
+.ne-label text {
+  font-family: "Inter", sans-serif;
+  font-size: 10.5px;
+  font-weight: 700;
+  fill: #112226;
+}
+.ne-label-recv rect {
+  stroke: #f59e0b;
+}
+[data-theme="dark"] .ne-label rect {
+  fill: rgba(4, 27, 29, 0.92);
+  stroke: #27646b;
+}
+[data-theme="dark"] .ne-label text {
+  fill: #eefaf8;
+}
+
+/* Compact Expandable Filters & Sort Disclosure */
+.filters-disclosure {
+  margin: 10px 0 14px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--elevated);
+  padding: 0;
+}
+.filters-summary {
+  list-style: none;
+  cursor: pointer;
+  padding: 9px 14px;
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: var(--ink);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  user-select: none;
+}
+.filters-summary::-webkit-details-marker {
+  display: none;
+}
+.filters-summary::after {
+  content: "▾";
+  font-size: 0.85rem;
+  color: var(--muted);
+  transition: transform 0.15s ease;
+}
+.filters-disclosure[open] .filters-summary::after {
+  transform: rotate(180deg);
+}
+.filters-body {
+  padding: 4px 14px 12px;
+  border-top: 1px solid var(--line);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.filters-body .calc-toolbar {
+  margin: 6px 0 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+.filters-body .engine-bar {
+  margin: 0;
+  padding: 8px 0 0;
+  background: transparent;
+  border: 0;
+  border-top: 1px solid var(--line);
+  border-radius: 0;
+}
+
+/* Clean, scannable Compare Transfer Providers rows */
+.btn-row-send {
+  white-space: nowrap;
+  padding: 6px 14px;
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+.updated-time {
+  font-size: 0.74rem;
+  color: var(--muted);
+}
+
+@media (max-width: 780px) {
+  .hero-home .hero-layout {
+    grid-template-columns: 1fr;
+  }
+  .ne-world-map {
+    max-width: 100%;
+  }
 }

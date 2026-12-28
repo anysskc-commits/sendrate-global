@@ -85,6 +85,7 @@ with sync_playwright() as p:
     W.check("snapshot ranks gainers and decliners", "EUR" in cols.nth(0).inner_text() and "+25.00%" in cols.nth(0).inner_text() and "-20.00%" in cols.nth(1).inner_text())
     W.check("default homepage corridor is USA -> India 1000 USD", page.input_value("#fromCountry") == "US" and page.input_value("#toCountry") == "IN" and page.input_value("#fromCur") == "USD" and page.input_value("#toCur") == "INR" and page.input_value("#amount") == "1000")
     W.check("default homepage populates unified transfer + bank quotes with distinct status labels", page.locator("#results .cmp-row").count() == 3 and "Live provider quote" in page.inner_text("#results") and "Bank transfer quote" in page.inner_text("#results") and "3,157.19" in page.inner_text("#best-offer"))
+    page.click("#filters-panel summary.filters-summary")
     W.check("official central-bank rate and indicative reference shown separately", "Official bank-published rate" in page.inner_text("#ref") and "Indicative market reference" in page.inner_text("#ref") and "Bank of Canada" in page.inner_text("#source-pills"))
     W.check("no scary Live quotes unavailable banner when valid quotes exist", "live quote unavailable" not in page.inner_text("#directory-providers").lower() and page.locator("#directory-providers details.dir-details").count() == 1)
     W.check("US->IN calculator breakdown displays You send, Transfer fee, Total cost, and Exchange rate", "Total cost" in page.inner_text("#best-offer") and "Transfer fee" in page.inner_text("#best-offer") and "1,000 USD" in page.inner_text("#best-offer"))
@@ -109,6 +110,7 @@ with sync_playwright() as p:
     page.unroute("**/*")
     page.route("**/*", multi_route({}, [{"date": str(W.TODAY), "base": "USD", "quote": "INR", "rate": 92.83}], BOC_US_IN, wise_status=503))
     page.goto(base + "index.html?send=US&receive=IN&amount=1000&sc=USD&tc=INR", wait_until="networkidle")
+    page.click("#filters-panel summary.filters-summary")
     W.check("failed quote source explains error without fabricating rows", page.locator("#results .cmp-row").count() == 0 and "could not be reached" in page.inner_text("#status") and "Unavailable" in page.inner_text("#source-pills"))
 
     hist = [{"date": str(W.TODAY - __import__("datetime").timedelta(days=d)), "base": "USD", "quote": c, "rate": r}
@@ -143,6 +145,10 @@ with sync_playwright() as p:
     page.goto(base + "index.html?send=GB&receive=NP&amount=1000&sc=GBP&tc=NPR", wait_until="networkidle")
     page.click("#directory-providers summary.dir-summary")
     W.check("GB->NP renders live quotes and includes TapTap Send in info-only directory", page.locator("#results .cmp-row").count() == 2 and "188,680.65" in page.inner_text("#best-offer") and "Taptap Send" in page.inner_text("#directory-providers"))
+
+    # USA -> Nepal Natural Earth map highlight & route arc check
+    page.goto(base + "index.html?send=US&receive=NP&amount=1000&sc=USD&tc=NPR", wait_until="networkidle")
+    W.check("US->NP Natural Earth map highlights US and NP with route arc", page.locator('#hero-world-map path.ne-country-send[data-iso="US"]').count() == 1 and page.locator('#hero-world-map path.ne-country-recv[data-iso="NP"]').count() == 1 and page.locator("#hero-world-map path.ne-route-arc").count() == 1)
 
     # India -> Nepal, 100,000 INR
     page.unroute("**/*")
