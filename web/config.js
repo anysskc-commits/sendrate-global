@@ -10,9 +10,18 @@ window.SENDRATE_CONFIG = {
   ratesApi: "https://api.frankfurter.dev/v2/rates",
   rateSourceLabel: "Frankfurter Central Bank Blend",
 
+  // Optional secure server-side Quote Engine API origin (see api/README.md).
+  // Leave empty on static GitHub Pages to run the built-in CORS-safe browser adapters.
+  quoteApi: "",
+
   // Multi-provider and bank quotes fetched from Wise Comparison API v4.
-  // Partner authorization and a server-side proxy are planned before scaling.
   comparisonApi: "https://api.wise.com/v4/comparisons",
+
+  // Official central-bank daily published FX feed (Bank of Canada Valet API, CORS-enabled).
+  bankOfCanadaApi: "https://www.bankofcanada.ca/valet/observations",
+
+  // Automatic background refresh interval in milliseconds (5 minutes).
+  autoRefreshMs: 300000,
 
   // Nepal Rastra Bank official forex page (linked on Nepal mode).
   nrbPage: "https://www.nrb.org.np/forex/",
@@ -168,6 +177,17 @@ window.SENDRATE_CONFIG = {
   // Scalable bank directory for international wire & bank-to-bank remittances.
   // No bank exchange rate or fee is hardcoded here — live quotes come only from verified APIs.
   banks: [
+    {
+      name: "Bank of America",
+      alias: "bank-of-america",
+      type: "bank",
+      url: "https://www.bankofamerica.com/foreign-exchange/wire-transfer/",
+      sendCountries: ["US"],
+      receiveCountries: ["IN", "NP", "GB", "CA", "AU", "MX", "PH"],
+      payouts: ["International wire transfer"],
+      speed: "Typically 1–3 business days depending on destination bank.",
+      note: "Customer wire rates are account-specific and not exposed via a public quote API."
+    },
     {
       name: "Chase (US)",
       alias: "chase",

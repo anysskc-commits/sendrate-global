@@ -2,6 +2,7 @@
   "use strict";
   var $ = function (i) { return document.getElementById(i); };
   var CFG = window.SENDRATE_CONFIG || {};
+  var ENGINE = window.SENDRATE_ENGINE;
   var seq = 0;
   var ALLOWED_LOGO_HOSTS = ["dq8dwmysp7hk1.cloudfront.net", "wise.com"];
   var C = {
@@ -15,10 +16,10 @@
     BR:"BRL", MX:"MXN", CO:"COP", PE:"PEN", AR:"ARS", CL:"CLP"
   };
   var POPULAR_CORRIDORS = [
-    { sc: "TH", tc: "IN", from: "THB", to: "INR", amount: 1000, label: "Thailand → India" },
     { sc: "US", tc: "IN", from: "USD", to: "INR", amount: 1000, label: "USA → India" },
-    { sc: "NP", tc: "IN", from: "NPR", to: "INR", amount: 100000, label: "Nepal → India" },
+    { sc: "TH", tc: "IN", from: "THB", to: "INR", amount: 1000, label: "Thailand → India" },
     { sc: "GB", tc: "NP", from: "GBP", to: "NPR", amount: 1000, label: "UK → Nepal" },
+    { sc: "NP", tc: "IN", from: "NPR", to: "INR", amount: 100000, label: "Nepal → India" },
     { sc: "IN", tc: "NP", from: "INR", to: "NPR", amount: 100000, label: "India → Nepal" },
     { sc: "US", tc: "NP", from: "USD", to: "NPR", amount: 1000, label: "USA → Nepal" }
   ];
@@ -29,9 +30,12 @@
   var currentMeta = null;
   var currentSort = "payout";
   var currentFilter = "all";
+  var autoRefreshEnabled = true;
+  var autoRefreshTimer = null;
+  var MAX_AMOUNT = 1000000000;
 
   function flag(c) { return String.fromCodePoint(127397 + c.charCodeAt(0), 127397 + c.charCodeAt(1)); }
-  function num(n) { return n.toLocaleString("en-US", { maximumFractionDigits: n < 1 ? 6 : 2 }); }
+  function num(n) { return Number(n).toLocaleString("en-US", { maximumFractionDigits: Number(n) < 1 ? 6 : 2 }); }
   function parseAmt(v) {
     var clean = String(v || "").replace(/[\u0966-\u096F]/g, function (d) { return String(d.charCodeAt(0) - 0x0966); }).replace(/[,\s]/g, "");
     return parseFloat(clean);
@@ -60,48 +64,34 @@
       return "";
     }
   }
-  function durationMinutes(v) {
-    var m = /^PT(?:(\d+)H)?(?:(\d+)M)?(?:([\d.]+)S)?$/.exec(v || "");
-    if (!m) return null;
-    var h = +(m[1] || 0), min = +(m[2] || 0), sec = +(m[3] || 0);
-    return h * 60 + min + sec / 60;
-  }
-  function formatDuration(v) {
-    var mins = durationMinutes(v);
-    if (mins === null) return "Not disclosed";
-    if (mins < 1) return "Under 1 min";
-    if (mins < 60) return Math.round(mins) + " min";
-    if (mins < 2880) return Math.round(mins / 60) + " h";
-    return Math.round(mins / 1440) + " days";
-  }
   function formatTimestamp(isoStr) {
-    if (!isoStr) return "";
+    if (!isoStr) return "—";
+    if (/^\d{4}-\d{2}-\d{2}$/.test(isoStr)) return isoStr;
     var d = new Date(isoStr);
-    return isNaN(d.getTime()) ? "" : d.toLocaleString();
+    return isNaN(d.getTime()) ? String(isoStr) : d.toLocaleString(undefined, { month: "short", day: "numeric", hour: "2-digit", minute: "2-digit" });
   }
-  function providerUrl(alias) {
-    var key = String(alias || "").toLowerCase();
-    var links = CFG.providerLinks || {};
-    var u = links[key] || "";
-    try {
-      var parsed = new URL(u);
-      return parsed.protocol === "https:" ? parsed.href : "";
-    } catch (e) {
-      return "";
-    }
+  function formatFullTimestamp(isoStr) {
+    if (!isoStr) return "—";
+    var d = new Date(isoStr);
+    return isNaN(d.getTime()) ? String(isoStr) : d.toLocaleString();
   }
   function isBankItem(item) {
-    return item && item.type === "bank";
+    return item && item.institutionType === "bank";
   }
   function makeAvatar(name, logos) {
     var box = el("span", "", null, "provider-avatar");
-    var url = logos && logos.circle && safeLogoUrl(logos.circle.svgUrl || logos.circle.pngUrl);
-    if (!url && logos && logos.normal) url = safeLogoUrl(logos.normal.svgUrl || logos.normal.pngUrl);
-    if (url) {
+    var logo = logos && logos.normal;
+    var src = safeLogoUrl(logo && (logo.svgUrl || logo.pngUrl));
+    if (src) {
       var img = document.createElement("img");
-      img.src = url;
-      img.alt = name;
+      img.src = src;
+      img.alt = "";
+      img.width = 24;
+      img.height = 24;
       img.loading = "lazy";
+      img.onerror = function () {
+        box.textContent = String(name || "?").slice(0, 2).toUpperCase();
+      };
       box.appendChild(img);
     } else {
       box.textContent = String(name || "?").slice(0, 2).toUpperCase();
@@ -109,55 +99,78 @@
     return box;
   }
 
-  Object.keys(C).sort(function (a, b) { return names.of(a).localeCompare(names.of(b)); }).forEach(function (k) {
-    opt($("fromCountry"), k, flag(k) + " " + names.of(k));
-    opt($("toCountry"), k, flag(k) + " " + names.of(k));
+  function dataStatusMeta(item) {
+    if (item.freshness === "cached") {
+      return {
+        label: item.institutionType === "bank" ? "Cached bank quote" : "Cached quote",
+        cls: "qbadge qbadge-cached"
+      };
+    }
+    if (item.dataType === "bank_transfer_quote" || item.institutionType === "bank") {
+      return { label: "Bank transfer quote", cls: "qbadge qbadge-bank" };
+    }
+    if (item.dataType === "official_bank_published_rate") {
+      return { label: "Official bank-published rate", cls: "qbadge qbadge-official" };
+    }
+    if (item.dataType === "indicative_market_reference") {
+      return { label: "Indicative market reference", cls: "qbadge qbadge-ref" };
+    }
+    return { label: "Live provider quote", cls: "qbadge qbadge-live" };
+  }
+
+  // Populate country and currency selectors
+  var countryCodes = Object.keys(C).sort(function (a, b) {
+    return names.of(a).localeCompare(names.of(b));
   });
-  Array.from(new Set(Object.values(C))).sort().forEach(function (k) {
-    opt($("fromCur"), k, k + " — " + cur.of(k));
-    opt($("toCur"), k, k + " — " + cur.of(k));
+  countryCodes.forEach(function (code) {
+    var label = flag(code) + " " + names.of(code);
+    opt($("fromCountry"), code, label);
+    opt($("toCountry"), code, label);
   });
 
-  // Default route: Thailand -> India, 1,000 THB -> INR (overridden by URL params when present)
+  var curCodes = Array.from(new Set(Object.values(C))).sort();
+  curCodes.forEach(function (code) {
+    var label = code + " — " + cur.of(code);
+    opt($("fromCur"), code, label);
+    opt($("toCur"), code, label);
+  });
+
+  // Read URL params or default to USA -> India, $1,000 USD -> INR
   var q = new URLSearchParams(location.search);
-  var qsSend = (q.get("send") || "").toUpperCase();
-  var qsRecv = (q.get("receive") || "").toUpperCase();
-  var a = C[qsSend] ? qsSend : "TH";
-  var b = C[qsRecv] ? qsRecv : (a === "IN" ? "NP" : "IN");
-  $("fromCountry").value = a;
-  $("toCountry").value = b;
-  $("fromCur").value = C[a];
-  $("toCur").value = C[b];
+  var defaultSend = "US", defaultReceive = "IN";
+  var sendInit = (q.get("send") || defaultSend).toUpperCase();
+  var recvInit = (q.get("receive") || defaultReceive).toUpperCase();
+  $("fromCountry").value = C[sendInit] ? sendInit : defaultSend;
+  $("toCountry").value = C[recvInit] ? recvInit : defaultReceive;
+  var scInit = (q.get("sc") || C[$("fromCountry").value]).toUpperCase();
+  var tcInit = (q.get("tc") || C[$("toCountry").value]).toUpperCase();
+  $("fromCur").value = curCodes.indexOf(scInit) !== -1 ? scInit : C[$("fromCountry").value];
+  $("toCur").value = curCodes.indexOf(tcInit) !== -1 ? tcInit : C[$("toCountry").value];
+  var aInit = parseAmt(q.get("amount"));
+  $("amount").value = (aInit > 0 && aInit <= MAX_AMOUNT) ? String(aInit) : "1000";
 
-  var MAX_AMOUNT = 1000000000;
-  var qAmt = parseAmt(q.get("amount"));
-  if (qAmt > 0 && qAmt <= MAX_AMOUNT) $("amount").value = qAmt;
-  [["sc", "fromCur"], ["tc", "toCur"]].forEach(function (p) {
-    var v = (q.get(p[0]) || "").toUpperCase();
-    if (Object.keys(C).some(function (k) { return C[k] === v; })) $(p[1]).value = v;
-  });
-
-  // Popular transfer corridors section
+  // Popular corridor cards
   var popBox = $("popular-corridors");
   if (popBox) {
-    POPULAR_CORRIDORS.forEach(function (c) {
-      var btn = el("button", "", popBox, "corridor-card");
+    POPULAR_CORRIDORS.forEach(function (p) {
+      var btn = el("button", "", popBox, "corridor-chip");
       btn.type = "button";
-      el("span", flag(c.sc) + " → " + flag(c.tc) + "  " + c.label, btn, "corridor-title");
-      el("span", num(c.amount) + " " + c.from + " → " + c.to, btn, "corridor-sub");
-      btn.onclick = function () {
-        $("fromCountry").value = c.sc;
-        $("toCountry").value = c.tc;
-        $("fromCur").value = c.from;
-        $("toCur").value = c.to;
-        $("amount").value = String(c.amount);
-        compare();
-        var cmp = $("compare");
-        if (cmp && cmp.scrollIntoView) cmp.scrollIntoView({ behavior: "smooth", block: "start" });
-      };
+      el("span", flag(p.sc) + " → " + flag(p.tc) + "  " + p.label, btn, "corridor-title");
+      el("span", num(p.amount) + " " + p.from + " → " + p.to, btn, "corridor-sub");
+      btn.addEventListener("click", function () {
+        $("fromCountry").value = p.sc;
+        $("toCountry").value = p.tc;
+        $("fromCur").value = p.from;
+        $("toCur").value = p.to;
+        $("amount").value = String(p.amount);
+        compare(false);
+        var target = $("compare");
+        if (target && target.scrollIntoView) target.scrollIntoView({ behavior: "smooth", block: "start" });
+      });
     });
   }
 
+  // Swap button
   if ($("swap-route")) {
     $("swap-route").addEventListener("click", function () {
       var fc = $("fromCountry").value, tc = $("toCountry").value;
@@ -166,42 +179,32 @@
       $("toCountry").value = fc;
       $("fromCur").value = tcur;
       $("toCur").value = fcur;
-      compare();
+      compare(false);
     });
   }
 
   function reset() {
     seq++;
+    $("results").textContent = "";
+    $("ref").textContent = "";
+    if ($("best-offer")) { $("best-offer").hidden = true; $("best-offer").textContent = ""; }
+    if ($("calc-toolbar")) $("calc-toolbar").hidden = true;
+    if ($("directory-providers")) { $("directory-providers").hidden = true; $("directory-providers").textContent = ""; }
     currentList = [];
     currentMeta = null;
-    currentFilter = "all";
-    $("results").textContent = "";
-    $("status").textContent = "Press Compare Rates to check live quotes.";
-    $("ref").textContent = "";
-    if ($("best-offer")) { $("best-offer").textContent = ""; $("best-offer").hidden = true; }
-    if ($("calc-toolbar")) $("calc-toolbar").hidden = true;
-    if ($("directory-providers")) { $("directory-providers").textContent = ""; $("directory-providers").hidden = true; }
   }
 
   function sortItems(list, mode) {
-    var copy = list.slice();
-    if (mode === "fee") {
-      copy.sort(function (x, y) { return x.q.fee - y.q.fee || y.q.receivedAmount - x.q.receivedAmount; });
-    } else if (mode === "rate") {
-      copy.sort(function (x, y) { return y.q.rate - x.q.rate || y.q.receivedAmount - x.q.receivedAmount; });
-    } else if (mode === "speed") {
-      copy.sort(function (x, y) {
-        var dx = durationMinutes(((x.q.deliveryEstimation || {}).duration || {}).max);
-        var dy = durationMinutes(((y.q.deliveryEstimation || {}).duration || {}).max);
-        if (dx === null && dy === null) return y.q.receivedAmount - x.q.receivedAmount;
-        if (dx === null) return 1;
-        if (dy === null) return -1;
-        return dx - dy || y.q.receivedAmount - x.q.receivedAmount;
-      });
-    } else {
-      copy.sort(function (x, y) { return y.q.receivedAmount - x.q.receivedAmount; });
-    }
-    return copy;
+    return list.slice().sort(function (a, b) {
+      if (mode === "fee") return a.transferFee - b.transferFee || b.recipientGets - a.recipientGets;
+      if (mode === "rate") return b.exchangeRate - a.exchangeRate || b.recipientGets - a.recipientGets;
+      if (mode === "speed") {
+        var am = (a.deliveryEstimate && a.deliveryEstimate.minMinutes != null) ? a.deliveryEstimate.minMinutes : 1e9;
+        var bm = (b.deliveryEstimate && b.deliveryEstimate.minMinutes != null) ? b.deliveryEstimate.minMinutes : 1e9;
+        return am - bm || b.recipientGets - a.recipientGets;
+      }
+      return b.recipientGets - a.recipientGets;
+    });
   }
 
   function filterItems(list, filterMode) {
@@ -209,250 +212,242 @@
     if (filterMode === "transfer") return list.filter(function (x) { return !isBankItem(x); });
     if (filterMode === "fast") {
       return list.filter(function (x) {
-        var m = durationMinutes(((x.q.deliveryEstimation || {}).duration || {}).max);
+        var m = x.deliveryEstimate ? x.deliveryEstimate.minMinutes : null;
         return m !== null && m <= 60;
       });
     }
     return list;
   }
 
-  function updateFilterCounts() {
-    var counts = {
-      all: currentList.length,
-      transfer: filterItems(currentList, "transfer").length,
-      bank: filterItems(currentList, "bank").length,
-      fast: filterItems(currentList, "fast").length
-    };
-    var labels = { all: "All", transfer: "Transfer services", bank: "Banks", fast: "Fast delivery" };
-    Array.prototype.forEach.call(document.querySelectorAll("#filter-bar .filter-btn"), function (btn) {
-      var key = btn.getAttribute("data-filter") || "all";
-      btn.textContent = labels[key] + " (" + counts[key] + ")";
-      btn.classList.toggle("active", key === currentFilter);
+  function renderSourceStatuses(statuses) {
+    var box = $("source-pills");
+    if (!box) return;
+    box.textContent = "";
+    (statuses || []).forEach(function (st) {
+      var pill = el("span", "", box, "source-pill source-pill-" + st.status);
+      var tag = st.status === "ok" ? "Live"
+        : st.status === "cached" ? "Cached"
+        : st.status === "empty" ? "No pair data"
+        : st.status === "rate_limited" ? "Rate limited"
+        : "Unavailable";
+      pill.textContent = st.label + " · " + tag + (st.quoteCount > 0 ? " (" + st.quoteCount + ")" : "");
+      pill.title = (st.detail || "") + " · Checked " + formatFullTimestamp(st.retrievedAt);
     });
   }
 
-  function renderBestOffer(byPayout, meta) {
+  function renderReferenceRates(refs, amt, s, t) {
+    var box = $("ref");
+    if (!box) return;
+    box.textContent = "";
+    if (!refs || !refs.length) return;
+    refs.forEach(function (r) {
+      var row = el("div", "", box, "ref-item");
+      var badge = dataStatusMeta(r);
+      el("span", badge.label, row, badge.cls);
+      el(
+        "span",
+        " 1 " + s + " = " + num(r.exchangeRate) + " " + t + " (" + num(amt) + " " + s + " ≈ " + num(r.recipientGets) + " " + t + ") · Source: " + r.source + " (" + r.quoteTimestamp + "). Not a customer transfer quote.",
+        row,
+        "ref-text"
+      );
+    });
+  }
+
+  function renderBestOffer(sortedByPayout, meta) {
     var box = $("best-offer");
     if (!box) return;
     box.textContent = "";
-    if (!byPayout || !byPayout.length) { box.hidden = true; return; }
+    if (!sortedByPayout.length) { box.hidden = true; return; }
     box.hidden = false;
-    var top = byPayout[0];
-    var wrap = el("div", "", box, "summary-card");
 
-    var topRow = el("div", "", wrap, "best-offer-top");
-    el("span", "Highest verified recipient payout", topRow, "best-offer-kicker");
-    el("span", meta.stale ? "Cached quote · Wise Comparison API v4" : "Live verified quote · Wise Comparison API v4", topRow, meta.stale ? "qbadge qbadge-stale" : "qbadge qbadge-live");
+    var top = sortedByPayout[0];
+    var worst = sortedByPayout.length > 1 ? sortedByPayout[sortedByPayout.length - 1] : null;
+    var diff = worst ? top.recipientGets - worst.recipientGets : 0;
 
-    // Plain-English explanation of the result
-    var leadText = "Sending " + num(meta.amt) + " " + meta.s + " from " + names.of(meta.sc) + " to " + names.of(meta.tc) + ": " + top.name + " currently delivers the highest payout at " + num(top.q.receivedAmount) + " " + meta.t + ".";
-    if (byPayout.length >= 2) {
-      var lowest = byPayout[byPayout.length - 1];
-      var diff = top.q.receivedAmount - lowest.q.receivedAmount;
-      if (diff > 0.01) {
-        leadText += " That is " + num(diff) + " " + meta.t + " more than the lowest live option (" + lowest.name + " at " + num(lowest.q.receivedAmount) + " " + meta.t + ").";
-      }
-    } else {
-      leadText += " Only 1 verified live quote was returned for this corridor — check banks and other providers below before sending.";
+    var banner = el("div", "", box, "summary-strip");
+    var left = el("div", "", banner, "summary-main");
+    var topBadge = dataStatusMeta(top);
+    el("span", "Best verified payout · " + topBadge.label, left, topBadge.cls);
+    var p = el("p", "", left, "summary-sentence");
+    p.textContent = "Sending " + num(meta.amt) + " " + meta.s + " from " + names.of(meta.sc) + " to " + names.of(meta.tc)
+      + ", " + top.name + " delivers the highest verified payout: " + num(top.recipientGets) + " " + meta.t
+      + " (1 " + meta.s + " = " + num(top.exchangeRate) + " " + meta.t + ", fee " + num(top.transferFee) + " " + top.feeCurrency + ").";
+
+    if (worst && diff > 0.01) {
+      el("p", "That is " + num(diff) + " " + meta.t + " more for your recipient than " + worst.name + " (" + num(worst.recipientGets) + " " + meta.t + ").", left, "summary-diff");
     }
-    el("p", leadText, wrap, "summary-lead");
 
-    var grid = el("div", "", wrap, "best-offer-grid");
-    var durText = formatDuration(((top.q.deliveryEstimation || {}).duration || {}).max);
-    var cells = [
-      ["You send", num(meta.amt) + " " + meta.s, false],
-      ["Recipient receives", num(top.q.receivedAmount) + " " + meta.t, true],
-      ["Exchange rate", "1 " + meta.s + " = " + num(top.q.rate) + " " + meta.t, false],
-      ["Transfer fee", num(top.q.fee) + " " + meta.s + (durText !== "Not disclosed" ? " · " + durText : ""), false]
-    ];
-    cells.forEach(function (c) {
-      var cell = el("div", "", grid, "metric-cell");
-      el("span", c[0], cell, "metric-label");
-      el("span", c[1], cell, c[2] ? "metric-val-lg" : "metric-val");
-    });
+    var right = el("div", "", banner, "summary-cta");
+    el("div", num(top.recipientGets) + " " + meta.t, right, "summary-payout");
+    el("div", "Source: " + top.source + " · " + formatTimestamp(top.quoteTimestamp), right, "summary-sub");
+    if (top.officialUrl) {
+      var link = el("a", "Go to " + top.name + " ↗", right, "btn-primary");
+      link.href = top.officialUrl;
+      link.target = "_blank";
+      link.rel = "noopener noreferrer";
+    }
   }
 
   function renderTable() {
-    var resultsBox = $("results");
-    resultsBox.textContent = "";
+    var box = $("results");
+    box.textContent = "";
     if (!currentList.length || !currentMeta) return;
 
-    updateFilterCounts();
     var meta = currentMeta;
     var filtered = filterItems(currentList, currentFilter);
-    if (!filtered.length) {
-      var emptyMsg = currentFilter === "bank"
-        ? "No live bank quotes were returned by the feed for this corridor. See corridor banks in the information-only section below."
-        : currentFilter === "fast"
-          ? "No live quotes with a disclosed delivery time under 1 hour were returned for this corridor."
-          : "No matching options for this filter.";
-      el("p", emptyMsg, resultsBox, "filter-empty");
+    var sorted = sortItems(filtered, currentSort);
+    var bestOverall = sortItems(currentList, "payout")[0];
+
+    // Sync filter button active state
+    Array.prototype.forEach.call(document.querySelectorAll("#filter-bar .filter-btn"), function (btn) {
+      var active = btn.getAttribute("data-filter") === currentFilter;
+      btn.classList.toggle("active", active);
+      btn.setAttribute("aria-pressed", active ? "true" : "false");
+    });
+
+    if (!sorted.length) {
+      var empty = el("p", "No live quotes match this filter for " + names.of(meta.sc) + " → " + names.of(meta.tc) + ". Switch back to All to see every available option.", box, "fine");
+      empty.style.padding = "12px 0";
       return;
     }
 
-    var sorted = sortItems(filtered, currentSort);
-    var allByPayout = sortItems(currentList, "payout");
-    var topRecv = allByPayout[0].q.receivedAmount;
-
-    var table = el("table", "", resultsBox, "cmp-table");
+    var table = el("table", "", box, "cmp-table");
     var thead = el("thead", "", table);
-    var headRow = el("tr", "", thead);
-    ["Provider / Bank", "Exchange Rate", "Transfer Fee", "Recipient Gets", "Delivery Time", "Quote Status"].forEach(function (h) {
-      el("th", h, headRow);
+    var hr = el("tr", "", thead);
+    ["Provider / Bank", "Exchange Rate", "Transfer Fee", "Recipient Gets", "Delivery Time", "Data Status", "Last Updated"].forEach(function (label) {
+      var th = el("th", label, hr);
+      th.scope = "col";
     });
 
     var tbody = el("tbody", "", table);
+    sorted.forEach(function (item) {
+      var isBest = bestOverall && item.id === bestOverall.id;
+      var tr = el("tr", "", tbody, "cmp-row" + (isBest ? " cmp-row-best" : ""));
 
-    sorted.forEach(function (item, idx) {
-      var x = item.q;
-      var isBest = x.receivedAmount === topRecv;
-      var isBank = isBankItem(item);
-      var d = (x.deliveryEstimation || {}).duration || {};
-      var ts = formatTimestamp(x.dateCollected || meta.at);
-      var detailId = "cmp-detail-" + idx;
+      // 1. Provider / Bank
+      var tdProv = el("td", "", tr, "cmp-cell-provider");
+      tdProv.setAttribute("data-label", "Provider / Bank");
+      var pWrap = el("div", "", tdProv, "provider-cell");
+      pWrap.appendChild(makeAvatar(item.name, item.logos));
+      var pInfo = el("div", "", pWrap, "provider-meta");
+      el("span", item.name, pInfo, "provider-name");
+      el("span", isBankItem(item) ? "Bank" : "Transfer service", pInfo, "type-pill " + (isBankItem(item) ? "type-bank" : "type-transfer"));
 
-      var tr = el("tr", "", tbody, isBest ? "cmp-row cmp-row-best" : "cmp-row");
-
-      // Col 1: Provider / Bank
-      var tdName = el("td", "", tr, "cmp-cell-brand");
-      tdName.setAttribute("data-label", "Provider / Bank");
-      var brandWrap = el("div", "", tdName, "quote-brand");
-      brandWrap.appendChild(makeAvatar(item.name, item.logos));
-      var nameStack = el("div", "", brandWrap, "brand-stack");
-      var titleLine = el("div", "", nameStack, "brand-title-line");
-      el("strong", item.name, titleLine);
-      if (isBest) el("span", "Best payout", titleLine, "best-pill");
-      el("span", isBank ? "Bank" : "Transfer service", nameStack, isBank ? "inst-tag inst-tag-bank" : "inst-tag inst-tag-transfer");
-
-      // Col 2: Exchange Rate
-      var tdRate = el("td", "", tr);
+      // 2. Exchange Rate
+      var tdRate = el("td", "1 " + meta.s + " = " + num(item.exchangeRate) + " " + meta.t, tr, "cmp-num");
       tdRate.setAttribute("data-label", "Exchange Rate");
-      el("div", "1 " + meta.s + " = " + num(x.rate) + " " + meta.t, tdRate, "cell-strong");
-      if (meta.mid) {
-        var diffPct = ((x.rate / meta.mid - 1) * 100);
-        el("div", (diffPct >= 0 ? "+" : "") + diffPct.toFixed(2) + "% vs ref", tdRate, "cell-sub");
-      }
 
-      // Col 3: Transfer Fee
-      var tdFee = el("td", "", tr);
+      // 3. Transfer Fee
+      var tdFee = el("td", num(item.transferFee) + " " + item.feeCurrency, tr, "cmp-num");
       tdFee.setAttribute("data-label", "Transfer Fee");
-      el("div", num(x.fee) + " " + meta.s, tdFee, "cell-strong");
-      if (isBank) el("div", "Intermediary fees may apply", tdFee, "cell-sub");
 
-      // Col 4: Recipient Gets (most prominent)
-      var tdRecv = el("td", "", tr, "cmp-cell-payout");
-      tdRecv.setAttribute("data-label", "Recipient Gets");
-      el("div", num(x.receivedAmount) + " " + meta.t, tdRecv, "payout-figure");
-      if (!isBest && topRecv > x.receivedAmount) {
-        el("div", "−" + num(topRecv - x.receivedAmount) + " " + meta.t + " vs best", tdRecv, "quote-diff");
-      } else if (isBest && currentList.length > 1) {
-        el("div", "Highest payout", tdRecv, "payout-best-note");
+      // 4. Recipient Gets
+      var tdGets = el("td", "", tr, "cmp-cell-payout");
+      tdGets.setAttribute("data-label", "Recipient Gets");
+      el("strong", num(item.recipientGets) + " " + meta.t, tdGets, "payout-amount");
+      if (isBest) {
+        el("span", "Best payout", tdGets, "best-tag");
       }
 
-      // Col 5: Delivery Time
-      var tdSpeed = el("td", "", tr);
+      // 5. Delivery Time
+      var speedText = (item.deliveryEstimate && item.deliveryEstimate.label) || "Not disclosed";
+      var tdSpeed = el("td", speedText, tr, "cmp-speed");
       tdSpeed.setAttribute("data-label", "Delivery Time");
-      el("div", formatDuration(d.max), tdSpeed, "cell-strong");
 
-      // Col 6: Quote Status & Actions
-      var tdStatus = el("td", "", tr, "cmp-cell-status");
-      tdStatus.setAttribute("data-label", "Quote Status");
-      el("span", meta.stale ? "Cached quote" : "Live verified quote", tdStatus, meta.stale ? "qbadge qbadge-stale" : "qbadge qbadge-live");
-      var actRow = el("div", "", tdStatus, "row-actions");
-      var detBtn = el("button", "Details", actRow, "btn-details");
-      detBtn.type = "button";
-      detBtn.setAttribute("aria-expanded", "false");
-      detBtn.setAttribute("aria-controls", detailId);
+      // 6. Data Status
+      var tdStatus = el("td", "", tr, "cmp-status");
+      tdStatus.setAttribute("data-label", "Data Status");
+      var stMeta = dataStatusMeta(item);
+      el("span", stMeta.label, tdStatus, stMeta.cls);
 
-      var href = providerUrl(item.alias);
-      if (href) {
-        var aLink = el("a", "Visit ↗", actRow, "row-visit");
-        aLink.href = href;
-        aLink.target = "_blank";
-        aLink.rel = "noopener noreferrer";
+      // 7. Last Updated + details toggle
+      var tdUpd = el("td", "", tr, "cmp-updated");
+      tdUpd.setAttribute("data-label", "Last Updated");
+      var updWrap = el("div", "", tdUpd, "updated-cell");
+      el("span", formatTimestamp(item.quoteTimestamp), updWrap, "updated-time");
+      var toggle = el("button", "Details", updWrap, "btn-expand");
+      toggle.type = "button";
+      toggle.setAttribute("aria-expanded", "false");
+
+      // Expandable detail row
+      var detailTr = el("tr", "", tbody, "cmp-detail-row");
+      detailTr.hidden = true;
+      var detailTd = el("td", "", detailTr);
+      detailTd.colSpan = 7;
+
+      var dGrid = el("div", "", detailTd, "detail-grid");
+      el("div", "Source: " + item.source, dGrid);
+      el("div", "Quote collected: " + formatFullTimestamp(item.quoteTimestamp), dGrid);
+      el("div", "Retrieved: " + formatFullTimestamp(item.retrievedAt), dGrid);
+      el("div", "Recalculated net payout: (" + num(meta.amt) + " − " + num(item.transferFee) + ") × " + num(item.exchangeRate) + " = " + num(item.recalculatedRecipientGets) + " " + meta.t, dGrid);
+      el("div", "Effective all-in rate: 1 " + meta.s + " = " + num(item.recipientGets / meta.amt) + " " + meta.t, dGrid);
+      if (item.notes) {
+        el("div", item.notes, dGrid, "detail-note");
       }
 
-      // Expandable Detail Row
-      var dtr = el("tr", "", tbody, "cmp-detail-row");
-      dtr.id = detailId;
-      dtr.hidden = true;
-      var dtd = el("td", "", dtr);
-      dtd.colSpan = 6;
-      var panel = el("div", "", dtd, "detail-panel");
-      var dGrid = el("div", "", panel, "detail-grid");
-      var detailPairs = [
-        ["Institution type", isBank ? "Bank (international wire / remittance)" : "Money transfer service"],
-        ["Effective rate", "1 " + meta.s + " = " + (x.receivedAmount / meta.amt).toPrecision(6) + " " + meta.t + " (after fee)"],
-        ["Quote source", "Wise Comparison API v4"],
-        ["Collected timestamp", ts || "Timestamp not supplied"]
-      ];
-      detailPairs.forEach(function (pair) {
-        var cell = el("div", "", dGrid, "detail-item");
-        el("span", pair[0], cell, "metric-label");
-        el("span", pair[1], cell, "metric-val");
-      });
-
-      if (Math.abs((meta.amt - x.fee) * x.rate - x.receivedAmount) > x.receivedAmount * 0.01) {
-        el("p", "Note: Recipient payout differs slightly from (amount − fee) × rate. Confirm exact fee breakdown on checkout.", panel, "quote-warning");
-      }
-      if (isBank) {
-        el("p", "Bank disclosure: Exchange rates and sending, intermediary, or receiving bank charges can vary by account tier, customer type, and transfer channel. Verify final terms directly with " + item.name + ".", panel, "fine");
-      } else {
-        el("p", "Payout methods and delivery speed depend on funding method and destination rules. Confirm final checkout terms directly with " + item.name + ".", panel, "fine");
+      var actionRow = el("div", "", detailTd, "detail-actions");
+      if (item.officialUrl) {
+        var visit = el("a", "Visit " + item.name + " ↗", actionRow, "btn-primary");
+        visit.href = item.officialUrl;
+        visit.target = "_blank";
+        visit.rel = "noopener noreferrer";
       }
 
-      detBtn.addEventListener("click", function () {
-        var open = dtr.hidden;
-        dtr.hidden = !open;
-        detBtn.setAttribute("aria-expanded", open ? "true" : "false");
-        detBtn.textContent = open ? "Hide details" : "Details";
+      toggle.addEventListener("click", function () {
+        var open = detailTr.hidden;
+        detailTr.hidden = !open;
+        toggle.setAttribute("aria-expanded", open ? "true" : "false");
+        toggle.textContent = open ? "Hide" : "Details";
       });
     });
   }
 
-  function renderDirectoryFallback(liveAliases, sc, tc, targetCur) {
+  function renderDirectoryFallback(liveAliases, sc, tc, t, hasLiveQuotes) {
     var box = $("directory-providers");
     if (!box) return;
     box.textContent = "";
-    var excluded = (CFG.excludedAliases || []).map(function (x) { return x.toLowerCase(); });
 
-    // Eligible money transfer providers without a live quote
+    var liveSet = {};
+    (liveAliases || []).forEach(function (a) { liveSet[String(a).toLowerCase()] = true; });
+    var excluded = (CFG.excludedAliases || ["instarem"]).map(function (x) { return x.toLowerCase(); });
+
+    // Corridor-eligible transfer services without a live quote in this feed
     var dirProviders = (CFG.providers || []).filter(function (p) {
-      var al = String(p.alias || "").toLowerCase();
-      if (excluded.indexOf(al) !== -1 || liveAliases.indexOf(al) !== -1) return false;
-      if (al === "taptap-send") {
-        var okSend = (p.supportedSendCountries || []).indexOf(sc) !== -1;
-        var okRecv = (p.supportedReceiveCountries || []).indexOf(tc) !== -1;
-        return okSend && okRecv;
-      }
-      if (targetCur === "NPR" || targetCur === "INR") {
-        return (p.destinations || []).indexOf(targetCur) !== -1;
-      }
+      var alias = String(p.alias || "").toLowerCase();
+      if (!alias || excluded.indexOf(alias) !== -1 || liveSet[alias]) return false;
+      if (p.destinations && p.destinations.indexOf(t) === -1) return false;
+      if (p.sendCountries && p.sendCountries.indexOf(sc) === -1) return false;
+      if (p.receiveCountries && p.receiveCountries.indexOf(tc) === -1) return false;
       return true;
     }).map(function (p) {
+      var payoutList = (p.payouts && p.payouts[t]) ? p.payouts[t].join(", ") : "Check provider website";
       return {
         name: p.name,
         type: "moneyTransferProvider",
         url: p.url,
-        detailsUrl: p.detailsUrl,
-        summary: (p.payouts && p.payouts[targetCur]) ? ("Payout options: " + p.payouts[targetCur].join(", ") + ".") : "Check supported payout options on official site.",
-        note: (p.speed && p.speed[targetCur]) || "No live quote returned in this feed for the selected route."
+        detailsUrl: p.detailsUrl || "",
+        summary: "Payout methods: " + payoutList,
+        note: p.note || "No open public quote API connected. Confirm live rate and fee directly on the official website."
       };
     });
 
-    // Relevant corridor banks (in sending or receiving country) without a live quote
+    // Corridor-eligible banks without a live quote in this feed
     var dirBanks = (CFG.banks || []).filter(function (b) {
-      var al = String(b.alias || "").toLowerCase();
-      if (excluded.indexOf(al) !== -1 || liveAliases.indexOf(al) !== -1) return false;
-      var inCountry = (b.countries || []).indexOf(sc) !== -1 || (b.countries || []).indexOf(tc) !== -1;
-      return inCountry;
+      var alias = String(b.alias || "").toLowerCase();
+      if (!alias || liveSet[alias]) return false;
+      var sendMatch = b.sendCountries && b.sendCountries.indexOf(sc) !== -1;
+      var recvMatch = b.receiveCountries && b.receiveCountries.indexOf(tc) !== -1;
+      var sendToTarget = sendMatch && (!b.receiveCountries || recvMatch);
+      var localReceiveBank = b.receiveOnlyCountries && b.receiveOnlyCountries.indexOf(tc) !== -1;
+      return sendToTarget || localReceiveBank;
     }).map(function (b) {
       return {
         name: b.name,
         type: "bank",
         url: b.url,
-        summary: "Channels: " + (b.channels || []).join(", ") + ".",
-        note: b.note || "Bank rates and fees vary by account type and channel."
+        detailsUrl: "",
+        summary: (b.payouts ? b.payouts.join(", ") : "International wire") + (b.speed ? " · " + b.speed : ""),
+        note: b.note || "Bank transfer rates are account-specific and not published via a public quote API."
       };
     });
 
@@ -460,15 +455,29 @@
     if (!combined.length) { box.hidden = true; return; }
     box.hidden = false;
 
-    el("h3", "Information only — live quote unavailable", box);
-    el("p", "These corridor banks and transfer services did not return a country-verified live quote in this feed. No rates, fees, or payouts are estimated — check their official websites directly.", box, "fine");
+    var container = box;
+    if (hasLiveQuotes) {
+      // Compact collapsible drawer when live quotes ARE already populated — no scary "Live quotes unavailable" banner.
+      var details = el("details", "", box, "dir-details");
+      el(
+        "summary",
+        "Other eligible providers & banks on this corridor (" + combined.length + " without an open quote API — check official sites)",
+        details,
+        "dir-summary"
+      );
+      el("p", "These institutions serve this corridor but require partner API credentials or customer login for live transfer quotes. No rates or fees are estimated.", details, "fine");
+      container = details;
+    } else {
+      el("h3", "Eligible providers & banks on this corridor (direct API not connected)", box);
+      el("p", "No configured live feed returned a country-verified quote for this corridor. Check official rates directly below instead of relying on estimates.", box, "fine");
+    }
 
-    var grid = el("div", "", box, "dir-grid");
+    var grid = el("div", "", container, "dir-grid");
     combined.forEach(function (item) {
       var card = el("article", "", grid, "dir-card");
       var head = el("div", "", card, "quote-head");
       el("h4", item.name, head);
-      el("span", item.type === "bank" ? "Bank · Quote unavailable" : "Transfer service · Quote unavailable", head, "qbadge qbadge-dir");
+      el("span", item.type === "bank" ? "Bank · Official site" : "Transfer service · Official site", head, "qbadge qbadge-dir");
       el("p", item.summary, card);
       el("p", item.note, card, "fine");
       if (item.url) {
@@ -487,7 +496,19 @@
     });
   }
 
-  function compare() {
+  function scheduleAutoRefresh() {
+    if (autoRefreshTimer) {
+      clearInterval(autoRefreshTimer);
+      autoRefreshTimer = null;
+    }
+    var ms = Number(CFG.autoRefreshMs) || 300000;
+    if (!autoRefreshEnabled || ms < 60000) return;
+    autoRefreshTimer = setInterval(function () {
+      if (!document.hidden) compare(true);
+    }, ms);
+  }
+
+  function compare(bypassCache) {
     reset();
     var s = $("fromCur").value, t = $("toCur").value;
     var sc = $("fromCountry").value, tc = $("toCountry").value;
@@ -497,59 +518,63 @@
       return;
     }
     try { history.replaceState(null, "", "?send=" + sc + "&receive=" + tc + "&amount=" + amt + "&sc=" + s + "&tc=" + t); } catch (e) {}
-    $("status").textContent = "Checking live provider and bank quotes…";
+    $("status").textContent = "Querying configured live provider and bank sources…";
 
-    var mid = null;
-    var ref = s === t ? Promise.resolve() : SR.get(CFG.ratesApi + "?base=" + s + "&quotes=" + t, 3600000).then(function (e) {
-      var r = e.data && e.data[0];
-      if (id !== seq || !r || !(r.rate > 0)) return;
-      mid = r.rate;
-      $("ref").textContent = "Indicative market reference rate (not a transfer quote): 1 " + s + " = " + num(r.rate) + " " + t + " (" + num(amt) + " " + s + " ≈ " + num(amt * r.rate) + " " + t + " · Source: Frankfurter, " + r.date + (e.stale ? ", cached" : "") + ").";
-    }).catch(function () {});
+    var req = {
+      sendCountry: sc,
+      receiveCountry: tc,
+      sourceCurrency: s,
+      targetCurrency: t,
+      sendAmount: amt,
+      paymentMethod: "bank"
+    };
 
-    var url = CFG.comparisonApi + "?sourceCurrency=" + s + "&targetCurrency=" + t + "&sendAmount=" + amt + "&sourceCountry=" + sc + "&targetCountry=" + tc;
-    Promise.all([SR.get(url, 300000), ref]).then(function (res) {
+    ENGINE.compare(req, { bypassCache: !!bypassCache }).then(function (payload) {
       if (id !== seq) return;
-      var e = res[0], list = [], liveAliases = [];
-      var excluded = (CFG.excludedAliases || ["instarem"]).map(function (x) { return x.toLowerCase(); });
-      (e.data && e.data.providers || []).forEach(function (p) {
-        var alias = String((p && p.alias) || "").toLowerCase();
-        if (!p || excluded.indexOf(alias) !== -1) return;
-        var ok = (p.quotes || []).filter(function (x) {
-          return x.receivedAmount > 0 && x.rate > 0 && x.fee >= 0 && x.sourceCountry === sc && x.targetCountry === tc;
-        }).sort(function (x, y) { return y.receivedAmount - x.receivedAmount; });
-        if (ok.length) {
-          liveAliases.push(alias);
-          list.push({
-            name: p.name || p.alias,
-            alias: alias,
-            type: p.type === "bank" ? "bank" : "moneyTransferProvider",
-            logos: p.logos || null,
-            q: ok[0]
-          });
-        }
-      });
+      var list = payload.quotes || [];
+      var refs = payload.referenceRates || [];
+      var statuses = payload.sourceStatuses || [];
+      var liveAliases = list.map(function (q) { return q.alias; });
+
+      renderSourceStatuses(statuses);
+      renderReferenceRates(refs, amt, s, t);
 
       currentList = list;
-      currentMeta = { s: s, t: t, sc: sc, tc: tc, amt: amt, mid: mid, at: e.at, stale: !!e.stale };
+      currentMeta = { s: s, t: t, sc: sc, tc: tc, amt: amt, generatedAt: payload.generatedAt };
 
       var bankCount = list.filter(isBankItem).length;
       var trCount = list.length - bankCount;
-      $("status").textContent = list.length
-        ? list.length + " verified live quote" + (list.length === 1 ? "" : "s") + " (" + trCount + " transfer service" + (trCount === 1 ? "" : "s") + ", " + bankCount + " bank" + (bankCount === 1 ? "" : "s") + ") for " + names.of(sc) + " (" + s + ") → " + names.of(tc) + " (" + t + "). Updated " + new Date(e.at).toLocaleString() + (e.stale ? " (cached copy)" : "") + "."
-        : "No verified quotes available for " + names.of(sc) + " (" + s + ") → " + names.of(tc) + " (" + t + ") in this feed. See indicative reference rate above and corridor banks/providers below.";
+      var cachedCount = list.filter(function (x) { return x.freshness === "cached"; }).length;
+      var failedQuoteSources = statuses.filter(function (st) {
+        return (st.category === "provider_aggregator" || st.category === "direct_provider")
+          && (st.status === "error" || st.status === "rate_limited");
+      });
 
       if (list.length) {
+        $("status").textContent = list.length + " verified quote" + (list.length === 1 ? "" : "s")
+          + " (" + trCount + " transfer service" + (trCount === 1 ? "" : "s")
+          + ", " + bankCount + " bank" + (bankCount === 1 ? "" : "s") + ") for "
+          + names.of(sc) + " (" + s + ") → " + names.of(tc) + " (" + t + "). Updated "
+          + formatFullTimestamp(payload.generatedAt)
+          + (cachedCount === list.length ? " (served from cache)." : ".");
         var byPayout = sortItems(list, "payout");
         renderBestOffer(byPayout, currentMeta);
         if ($("calc-toolbar")) $("calc-toolbar").hidden = false;
         renderTable();
+      } else if (failedQuoteSources.length) {
+        $("status").textContent = "Live quote service could not be reached right now ("
+          + failedQuoteSources.map(function (f) { return f.label + ": " + f.detail; }).join("; ")
+          + "). See official reference rates above and check providers directly below.";
+      } else {
+        $("status").textContent = "No verified quotes available for " + names.of(sc) + " (" + s + ") → " + names.of(tc) + " (" + t + ") from configured live feeds. See reference rates above and eligible corridor providers/banks below.";
       }
-      renderDirectoryFallback(liveAliases, sc, tc, t);
+
+      renderDirectoryFallback(liveAliases, sc, tc, t, list.length > 0);
+      scheduleAutoRefresh();
     }).catch(function () {
       if (id === seq) {
         $("status").textContent = "Live quote service could not be reached right now. Please try again shortly.";
-        renderDirectoryFallback([], sc, tc, t);
+        renderDirectoryFallback([], sc, tc, t, false);
       }
     });
   }
@@ -565,6 +590,22 @@
     $("sort-select").addEventListener("change", function () {
       currentSort = $("sort-select").value || "payout";
       renderTable();
+    });
+  }
+
+  if ($("refresh-quotes")) {
+    $("refresh-quotes").addEventListener("click", function () {
+      compare(true);
+    });
+  }
+
+  if ($("toggle-autorefresh")) {
+    $("toggle-autorefresh").addEventListener("click", function () {
+      autoRefreshEnabled = !autoRefreshEnabled;
+      var btn = $("toggle-autorefresh");
+      btn.setAttribute("aria-pressed", autoRefreshEnabled ? "true" : "false");
+      btn.textContent = autoRefreshEnabled ? "Auto-refresh: 5m" : "Auto-refresh: Paused";
+      scheduleAutoRefresh();
     });
   }
 
@@ -592,7 +633,7 @@
         t: currentMeta.t,
         amt: currentMeta.amt,
         bestProvider: top.name,
-        bestRecv: top.q.receivedAmount,
+        bestRecv: top.recipientGets,
         savedAt: new Date().toISOString()
       };
       try {
@@ -611,7 +652,7 @@
   $("fromCountry").onchange = function () { $("fromCur").value = C[$("fromCountry").value]; reset(); };
   $("toCountry").onchange = function () { $("toCur").value = C[$("toCountry").value]; reset(); };
   $("fromCur").onchange = $("toCur").onchange = reset;
-  $("amount").onkeydown = function (e) { if (e.key === "Enter") compare(); };
-  $("go").onclick = compare;
-  compare();
+  $("amount").onkeydown = function (e) { if (e.key === "Enter") compare(false); };
+  $("go").onclick = function () { compare(false); };
+  compare(false);
 })();

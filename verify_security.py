@@ -20,7 +20,7 @@ LOGO_HOSTS = ["dq8dwmysp7hk1.cloudfront.net", "wise.com"]
 EXPECTED_CSP = (
     "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; "
     "img-src 'self' data: " + " ".join("https://" + h for h in LOGO_HOSTS) + "; "
-    "connect-src 'self' https://api.frankfurter.dev https://api.wise.com; font-src 'self'; "
+    "connect-src 'self' https://api.frankfurter.dev https://api.wise.com https://www.bankofcanada.ca; font-src 'self'; "
     "object-src 'none'; base-uri 'self'; form-action 'self';"
 )
 REFERRER = '<meta name="referrer" content="strict-origin-when-cross-origin">'
@@ -92,8 +92,8 @@ def check_sync():
     check("docs/.nojekyll exists", os.path.isfile(os.path.join(DOCS, ".nojekyll")))
     check("docs/vercel.json does not exist", not os.path.exists(os.path.join(DOCS, "vercel.json")))
     check("docs/_headers does not exist", not os.path.exists(os.path.join(DOCS, "_headers")))
-    check("docs/ has 63 files (62 site files + .nojekyll)", len(docs_files) == 63, f"found {len(docs_files)}")
-    check("web/ has 64 files (62 site files + vercel.json + _headers)", len(os.listdir(WEB)) == 64, f"found {len(os.listdir(WEB))}")
+    check("docs/ has 64 files (63 site files + .nojekyll)", len(docs_files) == 64, f"found {len(docs_files)}")
+    check("web/ has 65 files (63 site files + vercel.json + _headers)", len(os.listdir(WEB)) == 65, f"found {len(os.listdir(WEB))}")
     expected_docs = sorted(web_files + [".nojekyll"])
     check("docs/ file list equals web/ minus vercel.json and _headers plus .nojekyll", docs_files == expected_docs,
           f"docs-only {sorted(set(docs_files) - set(expected_docs))}, web-only {sorted(set(expected_docs) - set(docs_files))}")
