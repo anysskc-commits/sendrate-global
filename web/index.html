@@ -3,19 +3,19 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#10243a">
+  <meta name="theme-color" content="#071329">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://dq8dwmysp7hk1.cloudfront.net https://wise.com; connect-src 'self' https://api.frankfurter.dev https://api.wise.com; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self';">
-  <title>Compare currencies and money transfer providers | SendRate</title>
-  <meta name="description" content="Compare currencies. Compare transfer providers. Make better international money decisions.">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230b162c'/%3E%3Cpath d='M8 20l6-6 4 4 6-8' stroke='%2310b981' stroke-width='3' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <title>Send Money Smarter. Get More. | SendRate Global</title>
+  <meta name="description" content="Compare international money transfer providers, discover better exchange rates and see exactly how much your recipient receives.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23071329'/%3E%3Cpath d='M8 20l6-6 4 4 6-8' stroke='%2322b8ff' stroke-width='3' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="styles.css">
   <link rel="preconnect" href="https://api.frankfurter.dev" crossorigin>
   <link rel="preconnect" href="https://api.wise.com" crossorigin>
   <link rel="canonical" href="https://anysskc-commits.github.io/sendrate-global/">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Compare currencies and money transfer providers | SendRate">
-  <meta property="og:description" content="Compare currencies. Compare transfer providers. Make better international money decisions.">
+  <meta property="og:title" content="Send Money Smarter. Get More. | SendRate Global">
+  <meta property="og:description" content="Compare international money transfer providers, discover better exchange rates and see exactly how much your recipient receives.">
   <meta property="og:url" content="https://anysskc-commits.github.io/sendrate-global/">
   <script src="config.js" defer></script>
   <script src="data.js" defer></script>
@@ -28,7 +28,7 @@
   <a class="sr-only" href="#main-content">Skip to main content</a>
   <header class="site-header">
     <div class="container header-inner">
-      <a class="brand" href="index.html" aria-label="SendRate home">
+      <a class="brand" href="index.html" aria-label="SendRate Global home">
         <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 16l5-5 4 4 7-8"/><path d="M15 7h5v5"/></svg></span> Send<span>Rate</span>
       </a>
       <nav class="nav" aria-label="Main">
@@ -40,69 +40,149 @@
         <a href="insights.html">Insights</a>
         <a href="providers.html">Providers</a>
         <a href="alerts.html">Rate Alerts</a>
-        <a href="methodology.html">Methodology</a>
+        <a href="dashboard.html">Dashboard</a>
       </nav>
     </div>
   </header>
 
-  <section class="hero">
+  <section class="hero hero-home">
     <div class="container">
       <div class="hero-copy">
-        <div class="pill-row"><span class="pill"><span class="dot" aria-hidden="true"></span> Free · Read-only · No money handled</span></div>
-        <h1>Compare currencies. Compare transfer providers. Make better international money decisions.</h1>
-        <p class="lede">Check country-verified provider quotes across 50+ countries alongside dated central-bank reference rates, with fees and net payouts shown clearly.</p>
+        <div class="pill-row"><span class="pill"><span class="dot" aria-hidden="true"></span> Compare. Convert. Send Smarter. · Free &amp; Read-Only</span></div>
+        <h1>Send Money Smarter. Get More.</h1>
+        <p class="lede">Compare international money transfer providers, discover better exchange rates and see exactly how much your recipient receives.</p>
       </div>
-      <ul class="trust-row"><li>Ranked by amount received</li><li>Country-verified quotes</li><li>We never hold your money</li></ul>
+      <ul class="trust-row"><li>Sorted by recipient payout</li><li>Country-verified live quotes</li><li>Reference rates clearly separated</li></ul>
     </div>
   </section>
 
-  <main class="container main-stack cv" id="main-content">
+  <main class="container main-stack cv hero-calc-anchor" id="main-content">
     <section class="card" id="compare">
-      <h2>Compare international transfers</h2>
+      <div class="calc-head">
+        <h2>International transfer calculator</h2>
+        <span class="qbadge qbadge-live">Live comparison + reference rates</span>
+      </div>
       <div class="quick-routes" id="quick-routes" role="group" aria-label="Popular transfer corridors"></div>
-      <div class="pairgrid">
+
+      <div class="pairgrid-enhanced">
         <div>
-          <label for="fromCountry">Send from</label>
+          <label for="fromCountry">Sending country</label>
           <select id="fromCountry"></select>
-          <label for="fromCur">You send</label>
+          <label for="fromCur">Sending currency</label>
           <select id="fromCur"></select>
         </div>
+        <div class="swap-col">
+          <button type="button" id="swap-route" class="btn-swap" aria-label="Swap sending and receiving countries and currencies">⇄</button>
+        </div>
         <div>
-          <label for="toCountry">Receive in</label>
+          <label for="toCountry">Receiving country</label>
           <select id="toCountry"></select>
-          <label for="toCur">They receive</label>
+          <label for="toCur">Receiving currency</label>
           <select id="toCur"></select>
         </div>
       </div>
+
       <div class="amount-bar">
         <div class="amount-field">
-          <label for="amount">Amount</label>
+          <label for="amount">Transfer amount</label>
           <input id="amount" type="text" inputmode="decimal" autocomplete="off" value="1000">
         </div>
-        <button type="button" id="go" class="btn-compare">Compare</button>
+        <button type="button" id="go" class="btn-compare">Compare providers</button>
       </div>
+
+      <div class="preset-row" id="amount-presets" role="group" aria-label="Quick amount presets">
+        <span class="preset-label">Quick amounts:</span>
+        <button type="button" class="preset-btn" data-amt="100">100</button>
+        <button type="button" class="preset-btn" data-amt="500">500</button>
+        <button type="button" class="preset-btn" data-amt="1000">1,000</button>
+        <button type="button" class="preset-btn" data-amt="5000">5,000</button>
+      </div>
+
       <p id="status" class="status-line" aria-live="polite"></p>
       <p id="ref" class="ref-line"></p>
+
+      <div id="best-offer" hidden></div>
+
+      <div class="calc-toolbar" id="calc-toolbar" hidden>
+        <div class="sort-bar" id="sort-bar" role="group" aria-label="Sort provider quotes">
+          <span class="preset-label">Sort by:</span>
+          <button type="button" class="sort-btn active" data-sort="payout">Best payout</button>
+          <button type="button" class="sort-btn" data-sort="fee">Lowest fees</button>
+          <button type="button" class="sort-btn" data-sort="speed">Fastest</button>
+          <button type="button" class="sort-btn" data-sort="rate">Best rate</button>
+        </div>
+        <div class="calc-actions">
+          <button type="button" id="save-comparison" class="btn-secondary">Save comparison</button>
+          <button type="button" id="copy-link" class="btn-secondary">Copy link</button>
+        </div>
+      </div>
+
       <div id="results" class="quote-cards"></div>
-      <p class="disclaimer-line"><small>Estimates, not guaranteed offers. Check the final price with the provider. SendRate never holds or sends money.</small></p>
+      <div id="directory-providers" class="dir-section" hidden></div>
+
+      <p class="disclaimer-line"><small>Quotes are collected from the Wise Comparison API v4 and clearly separated from Frankfurter central-bank reference rates. Confirm final fees and delivery times on the provider's checkout page. SendRate never holds or sends money.</small></p>
     </section>
 
     <section class="card next-links">
-      <p><a href="convert.html">Convert any of 160+ world currencies →</a> · Sending to Nepal or India? <a href="nepal-india.html">Open the detailed Nepal and India calculator →</a></p>
+      <p><a href="convert.html">Open global currency converter (160+ currencies) →</a> · Sending to Nepal or India? <a href="nepal-india.html">Open the dedicated Nepal &amp; India calculator →</a></p>
     </section>
-    <section class="card home-wide"><h2>Global market snapshot</h2><p id="snapshot-status" role="status">Loading market data…</p><div class="movers" id="snapshot"></div><p><a href="markets.html">NPR and INR performance</a> · <a href="convert.html">Charts for any pair</a></p></section>
-    <section class="card home-wide"><h2>Popular currency pairs</h2><div class="link-grid"><a href="usd-to-eur.html">USD → EUR</a><a href="gbp-to-usd.html">GBP → USD</a><a href="usd-to-jpy.html">USD → JPY</a><a href="usd-to-php.html">USD → PHP</a><a href="usd-to-mxn.html">USD → MXN</a><a href="usd-to-inr.html">USD → INR</a><a href="usd-to-npr.html">USD → NPR</a></div></section>
-    <section class="card home-wide"><h2>Explore</h2><div class="link-grid"><a href="currencies.html">Currency directory</a><a href="countries.html">Countries</a><a href="providers.html">Providers</a><a href="dashboard.html">Dashboard</a><a href="methodology.html">Data and methodology</a></div></section>
+
+    <section class="card home-wide">
+      <div class="calc-head">
+        <h2>Global market snapshot</h2>
+        <span class="qbadge qbadge-ref">Indicative reference rates</span>
+      </div>
+      <p id="snapshot-status" role="status">Loading market data…</p>
+      <div class="movers" id="snapshot"></div>
+      <p><a href="markets.html">Full Markets dashboard</a> · <a href="analytics.html">Historical analytics (7D–5Y)</a> · <a href="convert.html">Convert any pair</a></p>
+    </section>
+
+    <section class="card home-wide">
+      <h2>Popular global currency pairs &amp; corridors</h2>
+      <div class="link-grid">
+        <a href="usd-to-eur.html">USD → EUR</a>
+        <a href="gbp-to-usd.html">GBP → USD</a>
+        <a href="usd-to-jpy.html">USD → JPY</a>
+        <a href="usd-to-inr.html">USD → INR</a>
+        <a href="usd-to-npr.html">USD → NPR</a>
+        <a href="gbp-to-npr.html">GBP → NPR</a>
+        <a href="aud-to-npr.html">AUD → NPR</a>
+        <a href="aed-to-npr.html">AED → NPR</a>
+        <a href="usd-to-php.html">USD → PHP</a>
+        <a href="usd-to-mxn.html">USD → MXN</a>
+      </div>
+    </section>
+
+    <section class="card home-wide">
+      <h2>Explore SendRate Global</h2>
+      <div class="link-grid">
+        <a href="providers.html">Provider directory</a>
+        <a href="currencies.html">Currency directory</a>
+        <a href="countries.html">Country pages</a>
+        <a href="insights.html">Insights &amp; guides</a>
+        <a href="dashboard.html">Personal dashboard</a>
+        <a href="pricing.html">Plans</a>
+        <a href="methodology.html">Data &amp; methodology</a>
+      </div>
+    </section>
   </main>
 
   <footer class="site-footer">
     <div class="container">
-      <p><strong>Market rate (not a transfer quote)</strong> — Source: Frankfurter Central Bank Blend (via Frankfurter API v2). <strong>Estimated bank-transfer quotes</strong> — Source: Wise Comparison API, collected roughly hourly; not a guaranteed checkout quote. SendRate is a free, read-only information service: it never holds, sends or exchanges money, and does not deal in crypto.</p>
+      <p><strong>Market reference rate (not a transfer quote)</strong> — Source: Frankfurter Central Bank Blend (Frankfurter API v2). <strong>Provider transfer quotes</strong> — Source: Wise Comparison API v4; confirm final checkout terms with the provider. SendRate is a free, read-only financial information platform: it never holds, sends, or exchanges money.</p>
       <div class="trust-note">
-        <p><strong>Update frequency:</strong> Market reference rates update daily (central-bank close) · Provider quotes refresh hourly from Wise Comparison API.</p>
+        <p><strong>Data separation:</strong> Verified live provider quotes, indicative reference rates, historical data, and directory-only provider entries are always labelled separately.</p>
         <p><strong>Contact / Feedback:</strong> <a href="https://github.com/anysskc-commits/sendrate-global/issues" target="_blank" rel="noopener noreferrer">Report a rate discrepancy or ask a question</a></p>
       </div>
-      <nav class="footer-links" aria-label="Footer"><a href="dashboard.html">Dashboard</a><a href="pricing.html">Plans</a> <a href="methodology.html">Methodology</a><a href="about.html">About</a><a href="privacy.html">Privacy</a><a href="disclosure.html">Affiliate disclosure</a></nav>
+      <nav class="footer-links" aria-label="Footer">
+        <a href="dashboard.html">Dashboard</a>
+        <a href="alerts.html">Rate Alerts</a>
+        <a href="pricing.html">Pricing</a>
+        <a href="methodology.html">Methodology</a>
+        <a href="about.html">About</a>
+        <a href="privacy.html">Privacy</a>
+        <a href="disclosure.html">Affiliate disclosure</a>
+      </nav>
     </div>
   </footer>
 </body>

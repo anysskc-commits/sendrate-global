@@ -54,6 +54,11 @@ with sync_playwright() as p:
     page.goto(base + "analytics.html", wait_until="networkidle")
     W.check("analytics compares two currencies", page.locator("#an-chart polyline").count() == 2 and "+10.00%" in page.inner_text("#an-rows") and "-50.00%" in page.inner_text("#an-rows"))
     W.check("analytics fits a phone", page.evaluate("document.documentElement.scrollWidth <= innerWidth"))
+    page.unroute("**/*")
+    th_wise = {"providers": [{"name": "Wise", "alias": "wise", "quotes": [{"receivedAmount": 2612.42, "rate": 2.74143, "fee": 47.06, "sourceCountry": "TH", "targetCountry": "IN", "deliveryEstimation": {"duration": {"min": "PT1S", "max": "PT1S"}}, "dateCollected": str(W.TODAY) + "T06:00:00Z"}]}]}
+    page.route("**/*", lambda r: r.continue_() if "127.0.0.1" in r.request.url else r.fulfill(json=th_wise if "api.wise.com" in r.request.url else [{"date": str(W.TODAY), "base": "THB", "quote": "INR", "rate": 2.7297}], headers={"Access-Control-Allow-Origin": "*"}))
+    page.goto(base + "index.html?send=TH&receive=IN&amount=1000&sc=THB&tc=INR", wait_until="networkidle")
+    W.check("TH->IN URL restores corridor and renders best offer", page.input_value("#fromCountry") == "TH" and page.input_value("#toCountry") == "IN" and page.input_value("#amount") == "1000" and "2,612.42" in page.inner_text("#best-offer") and "Under 1 min" in page.inner_text("#best-offer"))
     W.check("no script errors", not errors, "; ".join(errors))
     br.close()
 print(f"{sum(W.results)}/{len(W.results)} checks passed")

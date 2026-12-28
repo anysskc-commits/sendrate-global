@@ -89,4 +89,53 @@
     ["pair", "conv-amount", "old-rate"].forEach(function (id) { $(id).addEventListener("input", calc); });
     calc();
   });
+
+  /* Saved transfer comparisons from homepage calculator (localStorage only) */
+  (function renderSavedComparisons() {
+    var box = document.getElementById("saved-comparisons");
+    var clearBtn = document.getElementById("clear-saved-comp");
+    if (!box) return;
+    function draw() {
+      box.textContent = "";
+      var items = [];
+      try { items = JSON.parse(localStorage.getItem("sendrate:saved-comparisons") || "[]") || []; } catch (e) {}
+      if (!items.length) {
+        var p = document.createElement("p");
+        p.className = "fine";
+        p.textContent = "No saved transfer comparisons yet. Run a comparison on the homepage and click “Save comparison” to pin it here.";
+        box.appendChild(p);
+        return;
+      }
+      var grid = document.createElement("div");
+      grid.className = "dir-grid";
+      items.forEach(function (it) {
+        var card = document.createElement("article");
+        card.className = "dir-card";
+        var h = document.createElement("h4");
+        h.textContent = it.sc + " (" + it.s + ") → " + it.tc + " (" + it.t + ")";
+        card.appendChild(h);
+        var p1 = document.createElement("p");
+        p1.textContent = "Sent " + Number(it.amt).toLocaleString("en-US") + " " + it.s + " · Best quote: " + it.bestProvider + " (" + Number(it.bestReceived).toLocaleString("en-US", { maximumFractionDigits: 2 }) + " " + it.t + ")";
+        card.appendChild(p1);
+        var p2 = document.createElement("p");
+        p2.textContent = "Saved " + new Date(it.at).toLocaleString();
+        card.appendChild(p2);
+        if (it.url && it.url.charAt(0) === "?") {
+          var a = document.createElement("a");
+          a.href = "index.html" + it.url;
+          a.textContent = "Re-check live quotes →";
+          card.appendChild(a);
+        }
+        grid.appendChild(card);
+      });
+      box.appendChild(grid);
+    }
+    if (clearBtn) {
+      clearBtn.addEventListener("click", function () {
+        try { localStorage.removeItem("sendrate:saved-comparisons"); } catch (e) {}
+        draw();
+      });
+    }
+    draw();
+  })();
 })();

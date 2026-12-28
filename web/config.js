@@ -137,6 +137,20 @@ window.SENDRATE_CONFIG = {
       }
     },
     {
+      name: "Western Union",
+      alias: "western-union",
+      url: "https://www.westernunion.com/",
+      destinations: ["NPR", "INR"],
+      payouts: {
+        NPR: ["Cash pickup", "Bank deposit", "Mobile wallet"],
+        INR: ["Bank deposit", "Cash pickup"]
+      },
+      speed: {
+        NPR: "Cash pickup can be ready in minutes; bank deposits typically take 1–2 business days.",
+        INR: "Cash pickup in minutes; bank deposits vary by payment method."
+      }
+    },
+    {
       name: "Taptap Send",
       alias: "taptap-send",
       url: "https://www.taptapsend.com/",
