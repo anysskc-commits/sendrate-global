@@ -205,7 +205,7 @@ window.SENDRATE_CONFIG = {
       // Does NOT send from Thailand, Nepal, or India.
       supportedSendCountries: ["US", "GB", "CA", "AU", "AE", "BH", "BR", "DE", "FR", "ES", "IT", "NL", "IE", "PT", "AT", "BE"],
       supportedReceiveCountries: ["NP", "IN", "PH", "MX", "NG", "GH", "KE", "PK", "BD", "VN", "CO", "BR", "LK", "ID", "TH", "MY", "KR", "JP", "SG", "CN", "ZA", "TR", "UA", "AR", "CL", "PE", "MA", "ET", "UG", "TZ"],
-      destinations: ["NPR", "INR", "PHP", "BDT", "PKR", "VND", "MXN", "NGN", "KES", "GHS", "UGX", "ETB", "XOF", "MAD", "EGP", "COP", "BRL", "LKR"],
+      destinations: ["NPR"],
       payouts: {
         NPR: ["Bank transfer", "Mobile wallet (IME Pay, Khalti, Prabhu Pay)", "Cash pickup"],
         INR: ["Bank transfer (IMPS / NEFT)"],
