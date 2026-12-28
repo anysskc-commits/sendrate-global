@@ -3,7 +3,7 @@
   "use strict";
   if (window.top !== window.self) return;
   var NS = "http://www.w3.org/2000/svg";
-  var COLORS = ["#1677ff", "#20c997", "#f59e0b"];
+  var COLORS = ["#0d7c75", "#06b6d4", "#f59e0b"];
   var base = document.getElementById("base");
   var days = document.getElementById("days");
   var status = document.getElementById("an-status");
@@ -119,7 +119,7 @@
         }
 
         /* Interactive crosshair & tooltip */
-        var marker = svgEl("line", { x1: 48, x2: 48, y1: 16, y2: 214, stroke: "#22b8ff", "stroke-width": 1.2, "stroke-dasharray": "4 3", opacity: "0" }, chart);
+        var marker = svgEl("line", { x1: 48, x2: 48, y1: 16, y2: 214, stroke: "#06b6d4", "stroke-width": 1.2, "stroke-dasharray": "4 3", opacity: "0" }, chart);
         function showDateIndex(idx) {
           var d = dates[Math.max(0, Math.min(dates.length - 1, idx))];
           if (!d || !tip) return;

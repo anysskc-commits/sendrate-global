@@ -108,7 +108,7 @@
       img.loading = "lazy";
       box.classList.add("provider-avatar-logo");
       box.style.background = "#ffffff";
-      box.style.color = "#14233b";
+      box.style.color = "#0f3d3e";
       img.onerror = function () {
         box.classList.remove("provider-avatar-logo");
         if (brand) { box.style.background = brand.bg; box.style.color = brand.fg; }
@@ -304,14 +304,35 @@
     var totalCost = typeof top.totalCost === "number" ? top.totalCost : meta.amt;
     var amtConverted = typeof top.amountConverted === "number" ? top.amountConverted : Math.max(0, meta.amt - top.transferFee);
 
-    var banner = el("div", "", box, "summary-strip");
+    var banner = el("div", "", box, "summary-strip best-rate-featured");
+    var svgNS = "http://www.w3.org/2000/svg";
+    var waveWrap = el("div", "", banner, "best-wave-wrap");
+    waveWrap.setAttribute("aria-hidden", "true");
+    var waveSvg = document.createElementNS(svgNS, "svg");
+    waveSvg.setAttribute("class", "best-wave-svg");
+    waveSvg.setAttribute("viewBox", "0 0 1200 180");
+    waveSvg.setAttribute("preserveAspectRatio", "none");
+    waveSvg.setAttribute("aria-hidden", "true");
+    waveSvg.setAttribute("focusable", "false");
+    var waveBack = document.createElementNS(svgNS, "path");
+    waveBack.setAttribute("class", "best-wave-path best-wave-back");
+    waveBack.setAttribute("d", "M0,96 C180,152 360,40 580,94 C780,144 980,58 1200,104 L1200,180 L0,180 Z");
+    var waveFront = document.createElementNS(svgNS, "path");
+    waveFront.setAttribute("class", "best-wave-path best-wave-front");
+    waveFront.setAttribute("d", "M0,126 C220,76 420,162 660,116 C880,74 1040,146 1200,112 L1200,180 L0,180 Z");
+    waveSvg.appendChild(waveBack);
+    waveSvg.appendChild(waveFront);
+    waveWrap.appendChild(waveSvg);
+
     var topRow = el("div", "", banner, "summary-top");
     var left = el("div", "", topRow, "summary-main");
     var topBadge = dataStatusMeta(top);
     var leadHead = el("div", "", left, "summary-lead-head");
     leadHead.appendChild(makeAvatar(top.name, top.logos, top.alias));
     var leadTitles = el("div", "", leadHead);
-    el("span", "Best Deal · " + topBadge.label, leadTitles, topBadge.cls);
+    var badgeRow = el("div", "", leadTitles, "best-badge-row");
+    el("span", "★ Best Rate", badgeRow, "badge-best-rate");
+    el("span", topBadge.label, badgeRow, "badge-best-status");
     el("h2", top.name + " delivers the highest verified payout", leadTitles, "summary-title");
 
     if (worst && diff > 0.01) {
@@ -402,7 +423,7 @@
       tdGets.setAttribute("data-label", "Recipient Gets");
       el("strong", num(item.recipientGets) + " " + meta.t, tdGets, "payout-amount");
       if (isBest) {
-        el("span", "Best payout", tdGets, "best-tag");
+        el("span", "★ Best Rate", tdGets, "best-tag");
       }
 
       // 5. Delivery Time

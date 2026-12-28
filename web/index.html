@@ -3,12 +3,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#071329">
+  <meta name="theme-color" content="#0d7c75">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://dq8dwmysp7hk1.cloudfront.net https://wise.com; connect-src 'self' https://api.frankfurter.dev https://api.wise.com https://www.bankofcanada.ca; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self';">
   <title>Find the Best Way to Send Money Worldwide | SendRate Global</title>
   <meta name="description" content="Compare exchange rates, fees and recipient payouts from money transfer services and banks in one place.">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23071329'/%3E%3Cpath d='M8 20l6-6 4 4 6-8' stroke='%2322b8ff' stroke-width='3' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230d7c75'/%3E%3Cpath d='M8 20l6-6 4 4 6-8' stroke='%235eead4' stroke-width='3' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="styles.css">
   <link rel="preconnect" href="https://api.frankfurter.dev" crossorigin>
   <link rel="preconnect" href="https://api.wise.com" crossorigin>
@@ -47,8 +47,9 @@
   </header>
 
   <section class="hero hero-home">
-    <div class="container">
+    <div class="container hero-layout">
       <div class="hero-copy">
+        <span class="hero-kicker">Global Remittance Comparison</span>
         <h1>Find the Best Way to Send Money Worldwide.</h1>
         <p class="lede">Compare exchange rates, fees and recipient payouts from money transfer services and banks in one place.</p>
         <ul class="hero-trust" aria-label="Platform guarantees">
@@ -56,6 +57,45 @@
           <li>Transfer services &amp; banks together</li>
           <li>Zero fabricated rates</li>
         </ul>
+      </div>
+      <div class="hero-globe" aria-hidden="true">
+        <svg class="hero-globe-svg" viewBox="0 0 360 320" fill="none" xmlns="http://www.w3.org/2000/svg" focusable="false">
+          <defs>
+            <radialGradient id="srGlobeGlow" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#14b8a6" stop-opacity="0.24"/>
+              <stop offset="65%" stop-color="#06b6d4" stop-opacity="0.09"/>
+              <stop offset="100%" stop-color="#06b6d4" stop-opacity="0"/>
+            </radialGradient>
+            <linearGradient id="srArcTeal" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#06b6d4"/>
+              <stop offset="50%" stop-color="#0d7c75"/>
+              <stop offset="100%" stop-color="#f59e0b"/>
+            </linearGradient>
+            <linearGradient id="srArcMint" x1="0%" y1="100%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#0d7c75"/>
+              <stop offset="100%" stop-color="#22d3ee"/>
+            </linearGradient>
+          </defs>
+          <circle cx="185" cy="160" r="144" fill="url(#srGlobeGlow)"/>
+          <circle cx="185" cy="160" r="114" class="globe-ring" stroke-width="1.5"/>
+          <circle cx="185" cy="160" r="134" class="globe-orbit" stroke-width="1" stroke-dasharray="4 6"/>
+          <ellipse cx="185" cy="160" rx="114" ry="42" class="globe-grid" stroke-width="1.1"/>
+          <ellipse cx="185" cy="160" rx="114" ry="82" class="globe-grid" stroke-width="1"/>
+          <ellipse cx="185" cy="160" rx="46" ry="114" class="globe-grid" stroke-width="1.1"/>
+          <ellipse cx="185" cy="160" rx="86" ry="114" class="globe-grid" stroke-width="1"/>
+          <line x1="71" y1="160" x2="299" y2="160" class="globe-grid" stroke-width="1"/>
+          <line x1="185" y1="46" x2="185" y2="274" class="globe-grid" stroke-width="1"/>
+          <path d="M116,132 Q184,74 252,148" stroke="url(#srArcTeal)" stroke-width="2.4" stroke-linecap="round" class="globe-arc"/>
+          <path d="M150,104 Q216,118 266,174" stroke="url(#srArcMint)" stroke-width="2" stroke-linecap="round" stroke-dasharray="5 4" class="globe-arc"/>
+          <path d="M108,188 Q186,232 260,180" stroke="url(#srArcMint)" stroke-width="1.8" stroke-linecap="round" opacity="0.8"/>
+          <circle cx="116" cy="132" r="5" fill="#06b6d4"/>
+          <circle cx="116" cy="132" r="10" fill="#06b6d4" fill-opacity="0.22"/>
+          <circle cx="252" cy="148" r="5.5" fill="#f59e0b"/>
+          <circle cx="252" cy="148" r="11" fill="#f59e0b" fill-opacity="0.24"/>
+          <circle cx="150" cy="104" r="4" fill="#0d7c75"/>
+          <circle cx="266" cy="174" r="4.5" fill="#14b8a6"/>
+          <circle cx="108" cy="188" r="4" fill="#0d7c75"/>
+        </svg>
       </div>
     </div>
   </section>
