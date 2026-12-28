@@ -239,13 +239,25 @@
           if (!alias || excluded.indexOf(alias) !== -1) return;
           var name = typeof p.name === "string" && p.name.trim() ? p.name.trim() : alias;
           var rawQuotes = Array.isArray(p.quotes) ? p.quotes : [];
+          var isBankProv = String(p.type || "").toLowerCase() === "bank";
+          var XOOM_SEND = ["US", "CA", "GB", "DE", "FR", "ES", "IT", "NL", "IE", "BE", "AT", "PT"];
+          var OFX_SEND = ["US", "GB", "CA", "AU", "NZ", "SG", "HK", "DE", "FR", "ES", "IT", "NL", "IE"];
           var ok = rawQuotes.filter(function (x) {
-            return x && typeof x === "object"
-              && Number(x.receivedAmount) > 0
-              && Number(x.rate) > 0
-              && Number(x.fee) >= 0
-              && x.sourceCountry === req.sendCountry
-              && x.targetCountry === req.receiveCountry;
+            if (!x || typeof x !== "object"
+              || !(Number(x.receivedAmount) > 0)
+              || !(Number(x.rate) > 0)
+              || !(Number(x.fee) >= 0)) {
+              return false;
+            }
+            if (x.sourceCountry != null && typeof x.sourceCountry !== "string") return false;
+            if (x.targetCountry != null && typeof x.targetCountry !== "string") return false;
+            var scVal = typeof x.sourceCountry === "string" && x.sourceCountry.trim() ? x.sourceCountry.trim().toUpperCase() : null;
+            var tcVal = typeof x.targetCountry === "string" && x.targetCountry.trim() ? x.targetCountry.trim().toUpperCase() : null;
+            if (scVal === req.sendCountry && tcVal === req.receiveCountry) return true;
+            if (isBankProv && scVal === req.sendCountry && tcVal === null) return true;
+            if (alias === "xoom" && scVal === null && tcVal === req.receiveCountry && XOOM_SEND.indexOf(req.sendCountry) !== -1) return true;
+            if (alias === "ofx" && scVal === null && tcVal === null && OFX_SEND.indexOf(req.sendCountry) !== -1) return true;
+            return false;
           }).sort(function (a, b) { return Number(b.receivedAmount) - Number(a.receivedAmount); });
           if (!ok.length) return;
           var best = ok[0];
@@ -274,6 +286,9 @@
             exchangeRate: rate,
             transferFee: fee,
             feeCurrency: req.sourceCurrency,
+            totalCost: req.sendAmount,
+            amountConverted: Math.max(0, Math.round((req.sendAmount - fee) * 100) / 100),
+            feeMode: "included_in_send",
             recipientGets: recv,
             recalculatedRecipientGets: recalc,
             payoutMethod: "provider_quoted",

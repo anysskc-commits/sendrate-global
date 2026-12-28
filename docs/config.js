@@ -156,21 +156,70 @@ window.SENDRATE_CONFIG = {
       }
     },
     {
+      name: "MoneyGram",
+      alias: "moneygram",
+      type: "moneyTransferProvider",
+      url: "https://www.moneygram.com/",
+      supportedSendCountries: ["US", "GB", "CA", "AU", "DE", "FR", "ES", "IT", "NL", "IE", "AE", "SG"],
+      supportedReceiveCountries: ["IN", "NP", "MX", "PH", "NG", "PK", "BD", "VN", "CO", "BR", "KE", "GH"],
+      destinations: ["NPR", "INR"],
+      payouts: {
+        NPR: ["Cash pickup", "Bank deposit", "Mobile wallet"],
+        INR: ["Bank deposit", "Cash pickup"],
+        MXN: ["Cash pickup", "Bank deposit"],
+        PHP: ["Cash pickup", "Bank deposit", "Mobile wallet"],
+        NGN: ["Bank deposit", "Cash pickup"]
+      },
+      speed: {
+        NPR: "Cash pickup can arrive in minutes; bank deposits depend on receiving bank cut-off times.",
+        INR: "Bank deposits and cash pickup vary by payment method."
+      },
+      note: "Direct public quote API unavailable without partner credentials. Check live rates and fees on MoneyGram's website."
+    },
+    {
+      name: "Xoom (PayPal)",
+      alias: "xoom",
+      type: "moneyTransferProvider",
+      url: "https://www.xoom.com/",
+      supportedSendCountries: ["US", "CA", "GB", "DE", "FR", "ES", "IT", "NL", "IE", "BE", "AT", "PT"],
+      supportedReceiveCountries: ["IN", "NP", "MX", "PH", "NG", "PK", "BD", "VN", "CO", "BR", "KE", "GH", "LK"],
+      destinations: ["NPR", "INR"],
+      payouts: {
+        NPR: ["Bank deposit", "Cash pickup"],
+        INR: ["Bank deposit", "UPI", "Cash pickup"],
+        MXN: ["Bank deposit", "Cash pickup"],
+        PHP: ["Bank deposit", "Cash pickup", "Mobile wallet"]
+      },
+      speed: {
+        NPR: "Bank deposits typically arrive within minutes to 1 business day.",
+        INR: "Bank deposits and UPI often arrive in minutes."
+      }
+    },
+    {
       name: "Taptap Send",
       alias: "taptap-send",
       type: "moneyTransferProvider",
       url: "https://www.taptapsend.com/",
-      detailsUrl: "https://support.taptapsend.com/en/receiving-countries/how-can-i-send-money-to-nepal",
-      // TapTap Send supports sending from select Western markets to Nepal (not Thailand->India or Nepal->India).
-      supportedSendCountries: ["US", "GB", "CA", "AU", "DE", "FR", "ES", "IT", "NL", "IE", "PT", "AT", "BE", "SE", "NO", "DK"],
-      supportedReceiveCountries: ["NP"],
+      detailsUrl: "https://support.taptapsend.com/en/receiving-countries",
+      // Verified against support.taptapsend.com (Dec 2026): sends from US, UK, CA, AU, UAE, Europe, etc.
+      // Does NOT send from Thailand, Nepal, or India.
+      supportedSendCountries: ["US", "GB", "CA", "AU", "AE", "BH", "BR", "DE", "FR", "ES", "IT", "NL", "IE", "PT", "AT", "BE"],
+      supportedReceiveCountries: ["NP", "IN", "PH", "MX", "NG", "GH", "KE", "PK", "BD", "VN", "CO", "BR", "LK", "ID", "TH", "MY", "KR", "JP", "SG", "CN", "ZA", "TR", "UA", "AR", "CL", "PE", "MA", "ET", "UG", "TZ"],
       destinations: ["NPR"],
       payouts: {
-        NPR: ["Bank transfer", "Mobile wallet (IME Pay, Khalti, Prabhu Pay)", "Cash pickup"]
+        NPR: ["Bank transfer", "Mobile wallet (IME Pay, Khalti, Prabhu Pay)", "Cash pickup"],
+        INR: ["Bank transfer (IMPS / NEFT)"],
+        PHP: ["Bank deposit", "Mobile wallet (GCash, Maya)", "Cash pickup"],
+        MXN: ["Bank transfer (CLABE)", "Cash pickup"],
+        NGN: ["Bank transfer"],
+        PKR: ["Bank transfer", "Mobile wallet (JazzCash, Easypaisa)"],
+        BDT: ["Bank transfer", "Mobile wallet (bKash, Nagad)"],
+        VND: ["Bank transfer"]
       },
       speed: {
-        NPR: "TapTap Send Nepal support (checked Dec 2026): 95% of transfers arrive in under 5 minutes. Bank transfers are processed on weekdays; weekend transfers process Monday and may take up to 2 working days to appear."
-      }
+        NPR: "Taptap Send official support (checked Dec 2026): 95% of transfers arrive in under 5 minutes. Bank transfers process on weekdays."
+      },
+      note: "Direct public quote API unavailable (requires mobile app auth; no browser CORS feed). Supports this corridor — check live exchange rate and fee directly on Taptap Send."
     }
   ],
 
@@ -318,7 +367,52 @@ window.SENDRATE_CONFIG = {
     "nabil-bank": "https://www.nabilbank.com/individual/remittance",
     "global-ime-bank": "https://www.globalimebank.com/remittance",
     "bangkok-bank": "https://www.bangkokbank.com/en/Personal/Other-Services/Transfers/Transferring-Out-of-Thailand",
-    "kasikornbank": "https://www.kasikornbank.com/en/personal/services/payment/pages/international-transfer.aspx"
+    "kasikornbank": "https://www.kasikornbank.com/en/personal/services/payment/pages/international-transfer.aspx",
+    "rbc": "https://www.rbcroyalbank.com/banking-services/international-money-transfer.html",
+    "td-bank": "https://www.td.com/ca/en/personal-banking/solutions/global-transfer",
+    "westpac": "https://www.westpac.com.au/personal-banking/services/international-money-transfers/",
+    "hsbc-australia": "https://www.hsbc.com.au/international/send-money-overseas/",
+    "anz": "https://www.anz.com.au/personal/travel-international/international-money-transfers/",
+    "commonwealth-bank-of-australia": "https://www.commbank.com.au/international/international-money-transfers.html",
+    "national-australia-bank": "https://www.nab.com.au/personal/international-banking/transfer-money-overseas",
+    "deutsche-bank": "https://www.deutsche-bank.de/pk/konto-und-karte/geld-senden/auslandsueberweisung.html",
+    "sparkasse": "https://www.sparkasse.de/pk/produkte/konten-und-karten/finanzen-verwalten/online-banking/auslandsueberweisung.html"
+  },
+
+  // CSP-safe brand monogram tokens for provider and bank badges (no external image dependency).
+  providerBrands: {
+    "wise": { initials: "W", bg: "#9fe870", fg: "#163300" },
+    "remitly": { initials: "RM", bg: "#1b4d89", fg: "#ffffff" },
+    "world-remit": { initials: "WR", bg: "#5b21b6", fg: "#ffffff" },
+    "western-union": { initials: "WU", bg: "#facc15", fg: "#111827" },
+    "xoom": { initials: "XM", bg: "#0070ba", fg: "#ffffff" },
+    "ofx": { initials: "OX", bg: "#0e7490", fg: "#ffffff" },
+    "taptap-send": { initials: "TT", bg: "#059669", fg: "#ffffff" },
+    "moneygram": { initials: "MG", bg: "#dc2626", fg: "#ffffff" },
+    "ria": { initials: "RI", bg: "#ea580c", fg: "#ffffff" },
+    "xe": { initials: "XE", bg: "#003087", fg: "#ffffff" },
+    "skrill": { initials: "SK", bg: "#7e22ce", fg: "#ffffff" },
+    "paypal": { initials: "PP", bg: "#003087", fg: "#ffffff" },
+    "chase": { initials: "CH", bg: "#1d4ed8", fg: "#ffffff" },
+    "wells-fargo": { initials: "WF", bg: "#b91c1c", fg: "#ffffff" },
+    "bank-of-america": { initials: "BA", bg: "#be123c", fg: "#ffffff" },
+    "barclays": { initials: "BC", bg: "#0284c7", fg: "#ffffff" },
+    "hsbc": { initials: "HS", bg: "#dc2626", fg: "#ffffff" },
+    "hsbc-australia": { initials: "HS", bg: "#dc2626", fg: "#ffffff" },
+    "rbc": { initials: "RB", bg: "#1e40af", fg: "#ffffff" },
+    "td-bank": { initials: "TD", bg: "#15803d", fg: "#ffffff" },
+    "westpac": { initials: "WP", bg: "#b91c1c", fg: "#ffffff" },
+    "anz": { initials: "AZ", bg: "#0369a1", fg: "#ffffff" },
+    "commonwealth-bank-of-australia": { initials: "CB", bg: "#eab308", fg: "#111827" },
+    "national-australia-bank": { initials: "NB", bg: "#18181b", fg: "#ffffff" },
+    "deutsche-bank": { initials: "DB", bg: "#1e3a8a", fg: "#ffffff" },
+    "sparkasse": { initials: "SP", bg: "#dc2626", fg: "#ffffff" },
+    "sbi": { initials: "SB", bg: "#1d4ed8", fg: "#ffffff" },
+    "hdfc-bank": { initials: "HD", bg: "#1e3a8a", fg: "#ffffff" },
+    "nabil-bank": { initials: "NL", bg: "#15803d", fg: "#ffffff" },
+    "global-ime-bank": { initials: "GI", bg: "#b91c1c", fg: "#ffffff" },
+    "bangkok-bank": { initials: "BB", bg: "#1e40af", fg: "#ffffff" },
+    "kasikornbank": { initials: "KB", bg: "#15803d", fg: "#ffffff" }
   },
 
   // Never shown (Instarem is closing individual remittances on 31 Jan 2027).

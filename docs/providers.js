@@ -5,7 +5,7 @@
   var box = document.getElementById("provider-list");
   var pick = document.getElementById("dest-pick");
   var typePick = document.getElementById("type-pick");
-  var LIVE_FEED_ALIASES = ["wise", "remitly", "world-remit", "western-union", "chase", "wells-fargo"];
+  var LIVE_FEED_ALIASES = ["wise", "remitly", "world-remit", "western-union", "xoom", "ofx", "chase", "wells-fargo"];
 
   function el(t, text, parent, cls) {
     var e = document.createElement(t);
