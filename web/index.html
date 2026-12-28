@@ -5,14 +5,15 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#0d7c75">
   <meta name="referrer" content="strict-origin-when-cross-origin">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://dq8dwmysp7hk1.cloudfront.net https://wise.com; connect-src 'self' https://api.frankfurter.dev https://api.wise.com https://www.bankofcanada.ca; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self';">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://dq8dwmysp7hk1.cloudfront.net https://wise.com; connect-src 'self' https://api.frankfurter.dev https://api.wise.com https://www.bankofcanada.ca https://open.er-api.com; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self';">
   <title>Compare. Save. Send. | SendRate Global</title>
-  <meta name="description" content="Get the best money transfer rates worldwide with real-time comparisons across transfer services and banks.">
+  <meta name="description" content="Convert any supported currency to any other with live universal exchange rates, and compare money transfer providers worldwide.">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230d7c75'/%3E%3Cpath d='M24 8L8 14.5l5.5 2.2L15.7 22 24 8z' fill='%235eead4'/%3E%3C/svg%3E">
   <link rel="preload" href="fonts/inter-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/manrope-700.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="styles.css">
   <link rel="preconnect" href="https://api.frankfurter.dev" crossorigin>
+  <link rel="preconnect" href="https://open.er-api.com" crossorigin>
   <link rel="preconnect" href="https://api.wise.com" crossorigin>
   <link rel="preconnect" href="https://www.bankofcanada.ca" crossorigin>
   <link rel="canonical" href="https://anysskc-commits.github.io/sendrate-global/">
@@ -20,14 +21,15 @@
   <meta property="og:title" content="Compare. Save. Send. | SendRate Global">
   <meta property="og:description" content="Get the best money transfer rates worldwide with real-time comparisons across transfer services and banks.">
   <meta property="og:url" content="https://anysskc-commits.github.io/sendrate-global/">
-  <script src="config.js?v=20261228i" defer></script>
+  <script src="config.js?v=20261228j" defer></script>
   <script src="data.js" defer></script>
-  <script src="world-map.js?v=20261228i" defer></script>
-  <script src="quote-engine.js?v=20261228i" defer></script>
-  <script src="home.js?v=20261228i" defer></script>
-  <link rel="stylesheet" href="theme.css?v=20261228i">
+  <script src="world-map.js?v=20261228j" defer></script>
+  <script src="fx-engine.js?v=20261228j" defer></script>
+  <script src="quote-engine.js?v=20261228j" defer></script>
+  <script src="home.js?v=20261228j" defer></script>
+  <link rel="stylesheet" href="theme.css?v=20261228j">
   <script src="theme.js"></script>
-  <script src="snapshot.js?v=20261228i" defer></script>
+  <script src="snapshot.js?v=20261228j" defer></script>
 </head>
 <body data-page="home">
   <a class="sr-only" href="#main-content">Skip to main content</a>
@@ -104,6 +106,33 @@
           <button type="button" class="preset-chip active" data-amount="1000">$1,000</button>
           <button type="button" class="preset-chip" data-amount="5000">$5,000</button>
         </div>
+      </div>
+
+
+      <div class="fx-strip" id="fx-strip" aria-live="polite" aria-label="Universal currency conversion">
+        <div class="fx-strip-head">
+          <span class="fx-strip-eyebrow">Universal conversion</span>
+          <span class="fx-strip-pair" id="fx-pair">USD → NPR</span>
+        </div>
+        <div class="fx-strip-grid">
+          <div class="fx-cell">
+            <span class="fx-cell-label">Exchange rate</span>
+            <strong class="fx-cell-value" id="fx-rate">Loading live rate…</strong>
+          </div>
+          <div class="fx-cell">
+            <span class="fx-cell-label">Converted amount</span>
+            <strong class="fx-cell-value fx-cell-converted" id="fx-converted">…</strong>
+          </div>
+          <div class="fx-cell">
+            <span class="fx-cell-label">Rate source</span>
+            <span class="fx-badge" id="fx-source">—</span>
+          </div>
+          <div class="fx-cell">
+            <span class="fx-cell-label">Rate date</span>
+            <span class="fx-cell-value fx-cell-date" id="fx-date">—</span>
+          </div>
+        </div>
+        <p class="fx-note" id="fx-note" hidden></p>
       </div>
 
       <div id="best-offer" hidden></div>

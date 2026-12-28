@@ -94,6 +94,9 @@ def visit(browser, url, hostile=False):
         external.append(host)
         if host == "api.frankfurter.dev":
             return r.fulfill(json=rates(u, hostile), headers=headers)
+        if host == "open.er-api.com":
+            return r.fulfill(json={"result": "success", "base_code": "USD", "time_last_update_unix": 1798416151,
+                                  "rates": {"USD": 1, "EUR": 0.92, "GBP": 0.78, "NPR": 148.88, "INR": 93.0, "JPY": 150.0}}, headers=headers)
         if host == "api.wise.com":
             return r.fulfill(json=quotes(hostile), headers=headers)
         if host == "www.bankofcanada.ca":
@@ -125,7 +128,7 @@ def main():
         for name in pages:
             ctx, page, errors, external = visit(browser, base + name)
             check(f"{name}: no script/CSP errors", not errors, "; ".join(errors)[:300])
-            bad = set(external) - {"api.frankfurter.dev", "api.wise.com", "wise.com", "www.bankofcanada.ca"}
+            bad = set(external) - {"api.frankfurter.dev", "api.wise.com", "wise.com", "www.bankofcanada.ca", "open.er-api.com"}
             check(f"{name}: no unexpected network hosts", not bad, str(bad))
             ctx.close()
 

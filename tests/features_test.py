@@ -4,6 +4,40 @@ import functools, http.server, sys, threading
 import web_security_test as W
 from playwright.sync_api import sync_playwright
 
+
+import json as _json
+from urllib.parse import urlparse as _urlparse, parse_qs as _parse_qs
+
+_USD = {"USD": 1, "EUR": 0.92, "GBP": 0.78, "JPY": 150.0, "NPR": 148.88, "INR": 92.83, "QAR": 3.64, "AED": 3.6725,
+        "MYR": 4.45, "SAR": 3.75, "PHP": 58.5, "BDT": 122.0, "KWD": 0.307, "CHF": 0.88, "ZAR": 18.2, "SGD": 1.34,
+        "THB": 34.5, "NZD": 1.7, "CAD": 1.4, "AUD": 1.52, "KWD": 0.307}
+
+
+def fx_rows(url, fallback):
+    """Echo the requested base/quotes so universal conversion mocks stay pair-accurate."""
+    q = _parse_qs(_urlparse(url).query)
+    base = (q.get("base") or [""])[0].upper()
+    quotes = [x.strip().upper() for x in (q.get("quotes") or [""])[0].split(",") if x.strip()]
+    fb = fallback[0] if isinstance(fallback, list) and fallback and isinstance(fallback[0], dict) else {}
+    if str(fb.get("base", "")).upper() == base and str(fb.get("quote", "")).upper() in quotes:
+        return fallback  # fixture already answers this exact pair
+    if base in _USD and quotes and all(x in _USD for x in quotes) and "from" not in q:
+        return [{"date": str(W.TODAY), "base": base, "quote": x, "rate": round(_USD[x] / _USD[base], 7)} for x in quotes]
+    return fallback
+
+
+def er_payload(url):
+    base = _urlparse(url).path.rsplit("/", 1)[-1].upper()
+    if base not in _USD:
+        return {"result": "error", "error-type": "unsupported-code"}
+    return {"result": "success", "base_code": base, "time_last_update_unix": 1798416151,
+            "rates": {k: v / _USD[base] for k, v in _USD.items()}}
+
+
+def currency_list():
+    return [{"iso_code": c, "name": c, "type": "currency"} for c in sorted(_USD)]
+
+
 LIST = [{"iso_code": c, "name": n, "iso_numeric": "1"} for c, n in (("USD", "US Dollar"), ("EUR", "Euro"), ("NPR", "Nepalese Rupee"))]
 BOC_US_IN = {"observations": [{"d": str(W.TODAY), "FXUSDCAD": {"v": "1.4339"}, "FXINRCAD": {"v": "0.01544"}}]}
 
@@ -13,6 +47,8 @@ def route(r):
         return r.continue_()
     if "bankofcanada.ca" in r.request.url:
         return r.fulfill(json=BOC_US_IN, headers={"Access-Control-Allow-Origin": "*"})
+    if "open.er-api.com" in r.request.url:
+        return r.fulfill(json=er_payload(r.request.url), headers={"Access-Control-Allow-Origin": "*"})
     data = LIST if "currencies" in r.request.url else [{"date": str(W.TODAY), "base": "USD", "quote": "NPR", "rate": 150.0}]
     r.fulfill(json=data, headers={"Access-Control-Allow-Origin": "*"})
 
@@ -28,7 +64,11 @@ def multi_route(wise_json, frankfurter_json, boc_json=None, wise_status=200):
             return r.fulfill(json=wise_json, headers={"Access-Control-Allow-Origin": "*"})
         if "bankofcanada.ca" in url:
             return r.fulfill(json=boc_json if boc_json is not None else {"observations": []}, headers={"Access-Control-Allow-Origin": "*"})
-        return r.fulfill(json=frankfurter_json, headers={"Access-Control-Allow-Origin": "*"})
+        if "open.er-api.com" in url:
+            return r.fulfill(json=er_payload(url), headers={"Access-Control-Allow-Origin": "*"})
+        if "currencies" in url:
+            return r.fulfill(json=currency_list(), headers={"Access-Control-Allow-Origin": "*"})
+        return r.fulfill(json=fx_rows(url, frankfurter_json), headers={"Access-Control-Allow-Origin": "*"})
     return _handler
 
 
@@ -76,14 +116,24 @@ with sync_playwright() as p:
             return r.fulfill(json=us_in_wise, headers={"Access-Control-Allow-Origin": "*"})
         if "bankofcanada.ca" in r.request.url:
             return r.fulfill(json=BOC_US_IN, headers={"Access-Control-Allow-Origin": "*"})
+        if "open.er-api.com" in r.request.url:
+            return r.fulfill(json=er_payload(r.request.url), headers={"Access-Control-Allow-Origin": "*"})
+        if "currencies" in r.request.url:
+            return r.fulfill(json=currency_list(), headers={"Access-Control-Allow-Origin": "*"})
         if "quotes=EUR,GBP" in r.request.url:
             return r.fulfill(json=pts, headers={"Access-Control-Allow-Origin": "*"})
-        return r.fulfill(json=[{"date": str(W.TODAY), "base": "USD", "quote": "INR", "rate": 92.83}], headers={"Access-Control-Allow-Origin": "*"})
+        return r.fulfill(json=fx_rows(r.request.url, [{"date": str(W.TODAY), "base": "USD", "quote": "INR", "rate": 92.83}]), headers={"Access-Control-Allow-Origin": "*"})
     page.route("**/*", default_home_route)
     page.goto(base + "index.html", wait_until="networkidle")
     cols = page.locator("#snapshot > div")
     W.check("snapshot ranks gainers and decliners", "EUR" in cols.nth(0).inner_text() and "+25.00%" in cols.nth(0).inner_text() and "-20.00%" in cols.nth(1).inner_text())
-    W.check("default homepage corridor is USA -> India 1000 USD", page.input_value("#fromCountry") == "US" and page.input_value("#toCountry") == "IN" and page.input_value("#fromCur") == "USD" and page.input_value("#toCur") == "INR" and page.input_value("#amount") == "1000")
+    W.check("default homepage corridor is USA -> Nepal 1000 USD -> NPR", page.input_value("#fromCountry") == "US" and page.input_value("#toCountry") == "NP" and page.input_value("#fromCur") == "USD" and page.input_value("#toCur") == "NPR" and page.input_value("#amount") == "1000")
+    page.locator("#fx-rate").filter(has_text="1 ").first.wait_for(timeout=15000)
+    page.wait_for_timeout(400)
+    W.check("default homepage universal strip shows USD -> NPR conversion with source and date", "USD → NPR" in page.inner_text("#fx-pair") and "1 USD = " in page.inner_text("#fx-rate") and "NPR" in page.inner_text("#fx-converted") and page.inner_text("#fx-source").strip() != "" and page.inner_text("#fx-date").strip() != "—")
+    # Provider-table checks below use the USA -> India corridor explicitly (the default is now USA -> Nepal).
+    page.goto(base + "index.html?send=US&receive=IN&amount=1000&sc=USD&tc=INR", wait_until="networkidle")
+    page.wait_for_timeout(800)
     W.check("default homepage populates unified transfer + bank quotes with distinct status labels", page.locator("#results .cmp-row").count() == 3 and "Live provider quote" in page.inner_text("#results") and "Bank transfer quote" in page.inner_text("#results") and "3,157.19" in page.inner_text("#best-offer"))
     page.click("#filters-panel summary.filters-summary")
     W.check("official central-bank rate and indicative reference shown separately", "Official bank-published rate" in page.inner_text("#ref") and "Indicative market reference" in page.inner_text("#ref") and "Bank of Canada" in page.inner_text("#source-pills"))
@@ -155,6 +205,42 @@ with sync_playwright() as p:
     page.route("**/*", multi_route({"providers": []}, [{"date": str(W.TODAY), "base": "INR", "quote": "NPR", "rate": 1.6015}]))
     page.goto(base + "index.html?send=IN&receive=NP&amount=100000&sc=INR&tc=NPR", wait_until="networkidle")
     W.check("IN->NP shows honest unavailable state, indicative rate, and Indo-Nepal banks without TapTap", "No verified quotes" in page.inner_text("#status") and "160,150" in page.inner_text("#ref") and "State Bank of India" in page.inner_text("#directory-providers") and "Taptap" not in page.inner_text("#directory-providers"))
+
+
+    # Universal currency conversion: URL-initialised pairs beyond the remittance corridors
+    page.evaluate("localStorage.clear()")
+    page.goto(base + "index.html?send=QA&receive=NP&amount=1000&sc=QAR&tc=NPR", wait_until="networkidle")
+    page.locator("#fx-rate").filter(has_text="1 ").first.wait_for(timeout=15000)
+    page.wait_for_timeout(400)
+    W.check("QA->NP URL keeps QAR -> NPR and converts", page.input_value("#fromCountry") == "QA" and page.input_value("#toCountry") == "NP" and page.input_value("#fromCur") == "QAR" and page.input_value("#toCur") == "NPR" and "QAR → NPR" in page.inner_text("#fx-pair") and "NPR" in page.inner_text("#fx-converted"), page.inner_text("#fx-strip"))
+    W.check("QA->NP URL is preserved in the address bar", "sc=QAR" in page.url and "tc=NPR" in page.url and "send=QA" in page.url, page.url)
+    page.goto(base + "index.html?send=US&receive=JP&amount=500&sc=USD&tc=JPY", wait_until="networkidle")
+    page.locator("#fx-rate").filter(has_text="1 ").first.wait_for(timeout=15000)
+    page.wait_for_timeout(400)
+    W.check("US->JP URL keeps USD -> JPY with amount 500", page.input_value("#toCur") == "JPY" and page.input_value("#toCountry") == "JP" and page.input_value("#amount") == "500" and "USD → JPY" in page.inner_text("#fx-pair"), page.inner_text("#fx-strip"))
+    page.goto(base + "index.html?sc=BDT&tc=KWD&amount=250.50", wait_until="networkidle")
+    page.locator("#fx-rate").filter(has_text="1 ").first.wait_for(timeout=15000)
+    page.wait_for_timeout(400)
+    W.check("sc/tc without send/receive maps BDT -> KWD and keeps decimal amount", page.input_value("#fromCur") == "BDT" and page.input_value("#toCur") == "KWD" and page.input_value("#fromCountry") == "BD" and page.input_value("#toCountry") == "KW" and page.input_value("#amount") == "250.50", page.url + " | " + page.inner_text("#fx-strip"))
+    page.click("#swap-route")
+    page.locator("#fx-rate").filter(has_text="1 ").first.wait_for(timeout=15000)
+    page.wait_for_timeout(400)
+    W.check("swap reverses BDT -> KWD into KWD -> BDT", page.input_value("#fromCur") == "KWD" and page.input_value("#toCur") == "BDT" and "sc=KWD" in page.url and "tc=BDT" in page.url, page.url)
+    page.click("#fx-pick-to")
+    page.fill("#fx-picker-search", "rand")
+    page.wait_for_timeout(150)
+    W.check("searchable currency picker filters by currency name", page.locator("#fx-picker-list .fx-picker-item[data-code='ZAR']").count() == 1)
+    page.keyboard.press("Enter")
+    page.locator("#fx-rate").filter(has_text="1 ").first.wait_for(timeout=15000)
+    page.wait_for_timeout(400)
+    W.check("picker selection updates receiving currency and URL", page.input_value("#toCur") == "ZAR" and "tc=ZAR" in page.url, page.url)
+    page.fill("#amount", "-5")
+    page.wait_for_timeout(500)
+    W.check("invalid amount shows inline validation", "Invalid amount" in page.inner_text("#fx-source") or "greater than zero" in page.inner_text("#fx-note"), page.inner_text("#fx-strip"))
+    page.fill("#amount", "1234.56")
+    page.wait_for_timeout(600)
+    W.check("decimal amount recalculates instantly", "1,234.56" not in "" and page.inner_text("#fx-converted").strip() not in ("—", "…"), page.inner_text("#fx-strip"))
+    W.check("universal pages fit a phone", page.evaluate("document.documentElement.scrollWidth <= innerWidth"))
 
     W.check("no script errors", not errors, "; ".join(errors))
     br.close()

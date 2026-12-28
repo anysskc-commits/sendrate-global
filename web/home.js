@@ -3,6 +3,7 @@
   var $ = function (i) { return document.getElementById(i); };
   var CFG = window.SENDRATE_CONFIG || {};
   var ENGINE = window.SENDRATE_ENGINE;
+  var FX = window.SendRateFX || null;
   var seq = 0;
   var ALLOWED_LOGO_HOSTS = ["dq8dwmysp7hk1.cloudfront.net", "wise.com"];
   var C = {
@@ -31,6 +32,16 @@
     var code = C[cc];
     if (!CUR_TO_COUNTRY[code]) CUR_TO_COUNTRY[code] = cc;
   });
+  // Universal catalog: every currency known to the FX engine gets a country, so any
+  // supported currency can be chosen on either side (not only the 53 remittance countries).
+  var CUR_META = {};
+  var fxCatalog = [];
+  if (FX && typeof FX.getBuiltinCurrencies === "function") {
+    FX.getBuiltinCurrencies().forEach(function (m) {
+      CUR_META[m.code] = m;
+      if (m.country && !C[m.country]) C[m.country] = m.code;
+    });
+  }
   var names = new Intl.DisplayNames(["en"], { type: "region" });
   var cur = new Intl.DisplayNames(["en"], { type: "currency" });
 
@@ -44,7 +55,59 @@
   var autoRefreshTimer = null;
   var MAX_AMOUNT = 1000000000;
 
-  function flag(c) { return String.fromCodePoint(127397 + c.charCodeAt(0), 127397 + c.charCodeAt(1)); }
+  function flag(c) {
+    if (!c || !/^[A-Z]{2}$/.test(c)) return "🌐";
+    return String.fromCodePoint(127397 + c.charCodeAt(0), 127397 + c.charCodeAt(1));
+  }
+  function regionName(c) {
+    if (!c) return "";
+    try { var n = names.of(c); return n && n !== c ? n : c; } catch (e) { return c; }
+  }
+  function currencyName(code) {
+    if (CUR_META[code] && CUR_META[code].name) return CUR_META[code].name;
+    try { var n = cur.of(code); return n && n !== code ? n : code; } catch (e) { return code; }
+  }
+  function countryForCurrency(code) {
+    if (CUR_TO_COUNTRY[code]) return CUR_TO_COUNTRY[code];
+    if (CUR_META[code] && CUR_META[code].country) return CUR_META[code].country;
+    return "";
+  }
+  function ensureOption(sel, value, text) {
+    if (!sel || !value) return;
+    for (var i = 0; i < sel.options.length; i++) if (sel.options[i].value === value) return;
+    opt(sel, value, text);
+  }
+  function ensureCountry(cc) {
+    if (!cc) return;
+    if (!C[cc]) {
+      var found = Object.keys(CUR_META).filter(function (k) { return CUR_META[k].country === cc; })[0];
+      if (found) C[cc] = found;
+    }
+    var label = flag(cc) + " " + regionName(cc);
+    ensureOption($("fromCountry"), cc, label);
+    ensureOption($("toCountry"), cc, label);
+  }
+  function ensureCurrency(code) {
+    if (!code) return;
+    ensureOption($("fromCur"), code, code);
+    ensureOption($("toCur"), code, code);
+    if (!CUR_TO_COUNTRY[code]) {
+      var cc = countryForCurrency(code);
+      if (cc) CUR_TO_COUNTRY[code] = cc;
+    }
+  }
+  function fmtRate(n) {
+    var v = Number(n);
+    if (!isFinite(v)) return "—";
+    var digits = v >= 1000 ? 2 : v >= 1 ? 4 : 6;
+    return v.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: digits });
+  }
+  function fmtConverted(n, code) {
+    var v = Number(n);
+    if (!isFinite(v)) return "—";
+    var digits = Math.abs(v) < 1 ? 6 : 2;
+    return v.toLocaleString("en-US", { minimumFractionDigits: Math.abs(v) < 1 ? 2 : 2, maximumFractionDigits: digits }) + " " + code;
+  }
   function num(n) { return Number(n).toLocaleString("en-US", { maximumFractionDigits: Number(n) < 1 ? 6 : 2 }); }
   function parseAmt(v) {
     var clean = String(v || "").replace(/[\u0966-\u096F]/g, function (d) { return String(d.charCodeAt(0) - 0x0966); }).replace(/[,\s]/g, "");
@@ -175,25 +238,65 @@
     opt($("toCountry"), code, label);
   });
 
-  var curCodes = Array.from(new Set(Object.values(C))).sort();
+  var curCodes = Array.from(new Set(Object.values(C).concat(Object.keys(CUR_META)))).sort();
   curCodes.forEach(function (code) {
     opt($("fromCur"), code, code);
     opt($("toCur"), code, code);
   });
 
-  // Read URL params or default to USA -> India, $1,000 USD -> INR
+  // Read URL params or default to USA -> Nepal, 1,000 USD -> NPR.
+  // Explicit sc/tc currencies are honoured for ANY supported currency and never silently
+  // reverted; send/receive countries are used when currencies are not supplied.
   var q = new URLSearchParams(location.search);
-  var defaultSend = "US", defaultReceive = "IN";
-  var sendInit = (q.get("send") || defaultSend).toUpperCase();
-  var recvInit = (q.get("receive") || defaultReceive).toUpperCase();
-  $("fromCountry").value = C[sendInit] ? sendInit : defaultSend;
-  $("toCountry").value = C[recvInit] ? recvInit : defaultReceive;
-  var scInit = (q.get("sc") || C[$("fromCountry").value]).toUpperCase();
-  var tcInit = (q.get("tc") || C[$("toCountry").value]).toUpperCase();
-  $("fromCur").value = curCodes.indexOf(scInit) !== -1 ? scInit : C[$("fromCountry").value];
-  $("toCur").value = curCodes.indexOf(tcInit) !== -1 ? tcInit : C[$("toCountry").value];
-  var aInit = parseAmt(q.get("amount"));
-  $("amount").value = (aInit > 0 && aInit <= MAX_AMOUNT) ? String(aInit) : "1000";
+  var defaultSend = "US", defaultReceive = "NP";
+  function urlCode(key, re) {
+    var v = q.get(key);
+    if (v === null) return null;
+    v = String(v).trim().toUpperCase();
+    return re.test(v) ? v : "";
+  }
+  var sendParam = urlCode("send", /^[A-Z]{2}$/);
+  var recvParam = urlCode("receive", /^[A-Z]{2}$/);
+  var scParam = urlCode("sc", /^[A-Z]{3}$/);
+  var tcParam = urlCode("tc", /^[A-Z]{3}$/);
+
+  function resolveSide(countryParam, curParam, defCountry) {
+    var country = countryParam && /^[A-Z]{2}$/.test(countryParam) ? countryParam : "";
+    var currency = curParam || "";
+    if (!currency) {
+      if (country) {
+        ensureCountry(country);
+        currency = C[country] || "";
+      }
+      if (!currency) {
+        country = defCountry;
+        currency = C[defCountry];
+      }
+    }
+    if (!country) country = countryForCurrency(currency) || defCountry;
+    // If the URL country does not use the URL currency, follow the currency.
+    if (C[country] && C[country] !== currency && countryForCurrency(currency)) country = countryForCurrency(currency);
+    return { country: country, currency: currency };
+  }
+  var fromSide = resolveSide(sendParam, scParam, defaultSend);
+  var toSide = resolveSide(recvParam, tcParam, defaultReceive);
+  ensureCountry(fromSide.country);
+  ensureCountry(toSide.country);
+  ensureCurrency(fromSide.currency);
+  ensureCurrency(toSide.currency);
+  $("fromCountry").value = fromSide.country;
+  $("toCountry").value = toSide.country;
+  $("fromCur").value = fromSide.currency;
+  $("toCur").value = toSide.currency;
+  if (!$("fromCountry").value) { ensureCountry(defaultSend); $("fromCountry").value = defaultSend; }
+  if (!$("toCountry").value) { ensureCountry(defaultReceive); $("toCountry").value = defaultReceive; }
+  var amountParam = q.get("amount");
+  if (amountParam === null) {
+    $("amount").value = "1000";
+  } else {
+    var aInit = parseAmt(amountParam);
+    $("amount").value = (aInit > 0 && isFinite(aInit)) ? String(amountParam).trim().replace(/,/g, "") : String(amountParam);
+  }
 
   // Popular corridor cards
   var popBox = $("popular-corridors");
@@ -235,7 +338,7 @@
     seq++;
     $("results").textContent = "";
     $("ref").textContent = "";
-    if ($("receive-preview")) {
+    if ($("receive-preview") && !$("fx-strip")) {
       $("receive-preview").textContent = "…";
       $("receive-preview").title = "";
     }
@@ -787,17 +890,353 @@
     window.SENDRATE_MAP.render(box, sc, tc, names.of(sc), names.of(tc));
   }
 
+  function noteNoProviderQuotes(s, t) {
+    var box = $("results");
+    if (!box || box.querySelector(".fx-no-providers")) return;
+    var skel = box.querySelector(".skeleton-wrap");
+    if (skel) box.textContent = "";
+    var p = el("p", "No live transfer-provider quotes available for this pair (" + s + " → " + t + ") — universal FX rate shown above.", box, "fine fx-no-providers");
+    p.setAttribute("role", "note");
+  }
+
+  /* ===================== Universal conversion strip ===================== */
+  var fxSeq = 0;
+  var lastFx = null;
+
+  function methodBadge(res) {
+    if (res.isStale) return { text: "Cached (Stale) · Rate from " + (res.date || "unknown date"), cls: "fx-badge fx-badge-stale" };
+    if (res.method === "same-currency") return { text: "Same currency (1:1)", cls: "fx-badge fx-badge-same" };
+    if (res.isCrossRate || res.method === "cross-rate") return { text: "Calculated cross-rate via USD", cls: "fx-badge fx-badge-cross" };
+    if (res.method === "direct-secondary") return { text: "ExchangeRate-API Open · Secondary", cls: "fx-badge fx-badge-secondary" };
+    return { text: (res.source || "Frankfurter API v2") + " · Direct", cls: "fx-badge fx-badge-direct" };
+  }
+
+  function setFxNote(text, kind) {
+    var note = $("fx-note");
+    if (!note) return;
+    if (!text) { note.hidden = true; note.textContent = ""; note.className = "fx-note"; return; }
+    note.hidden = false;
+    note.textContent = text;
+    note.className = "fx-note" + (kind ? " fx-note-" + kind : "");
+  }
+
+  function renderFxResult(res, s, t, amt) {
+    var strip = $("fx-strip");
+    if (!strip) return;
+    lastFx = res;
+    if ($("fx-pair")) $("fx-pair").textContent = s + " → " + t;
+    strip.classList.toggle("fx-strip-error", !res.ok);
+    strip.classList.toggle("fx-strip-stale", !!(res.ok && res.isStale));
+    if (!res.ok) {
+      if ($("fx-rate")) $("fx-rate").textContent = res.errorCode === "INVALID_AMOUNT" ? "—" : "Rate unavailable";
+      if ($("fx-converted")) $("fx-converted").textContent = "—";
+      if ($("fx-source")) { $("fx-source").textContent = res.errorCode === "INVALID_AMOUNT" ? "Invalid amount" : (res.errorCode === "PROVIDER_UNAVAILABLE" ? "Providers unavailable" : "Unsupported pair"); $("fx-source").className = "fx-badge fx-badge-error"; }
+      if ($("fx-date")) $("fx-date").textContent = "—";
+      setFxNote(res.message, "error");
+      if ($("receive-preview") && res.errorCode === "INVALID_AMOUNT") $("receive-preview").textContent = "—";
+      return;
+    }
+    if ($("fx-rate")) $("fx-rate").textContent = "1 " + s + " = " + fmtRate(res.rate) + " " + t;
+    if ($("fx-converted")) $("fx-converted").textContent = fmtConverted(res.convertedAmount, t);
+    var badge = methodBadge(res);
+    if ($("fx-source")) { $("fx-source").textContent = badge.text; $("fx-source").className = badge.cls; }
+    if ($("fx-date")) {
+      var dateText = res.date ? res.date : "—";
+      if (res.isStale) dateText = "Original rate date " + (res.date || "unknown");
+      $("fx-date").textContent = dateText;
+      $("fx-date").title = res.fetchedAt ? "Retrieved " + formatFullTimestamp(res.fetchedAt) : "";
+    }
+    if (res.isStale) {
+      setFxNote("Cached (Stale) — original rate date " + res.date + ". Live providers could not be reached, so the last saved rate is shown and is not live.", "stale");
+    } else if (res.isCrossRate) {
+      setFxNote("Calculated cross-rate via USD (not a direct provider quote): USD → " + t + " ÷ USD → " + s + ", using rates dated within one day of each other.", "cross");
+    } else {
+      setFxNote("", "");
+    }
+    if ($("receive-preview")) {
+      $("receive-preview").textContent = fmtConverted(res.convertedAmount, t);
+      $("receive-preview").title = "Universal conversion at " + (res.source || "market") + " rate" + (res.isStale ? " (cached, stale)" : "");
+    }
+  }
+
+  function runUniversalConversion(bypass) {
+    if (!FX || typeof FX.convert !== "function" || !$("fx-strip")) return Promise.resolve(null);
+    var s = $("fromCur").value, t = $("toCur").value;
+    var amt = parseAmt($("amount").value);
+    var id = ++fxSeq;
+    if (bypass && typeof FX.clearMemo === "function") FX.clearMemo();
+    if ($("fx-pair")) $("fx-pair").textContent = s + " → " + t;
+    return FX.convert(isFinite(amt) ? amt : $("amount").value, s, t).then(function (res) {
+      if (id !== fxSeq) return res;
+      renderFxResult(res, s, t, amt);
+      return res;
+    }).catch(function () {
+      if (id !== fxSeq) return null;
+      renderFxResult({ ok: false, errorCode: "PROVIDER_UNAVAILABLE", message: "Exchange-rate providers could not be reached. No rate is shown rather than an estimate." }, s, t, amt);
+      return null;
+    });
+  }
+
+  /* ===================== Searchable currency picker ===================== */
+  var pickerState = { side: null, active: -1, items: [] };
+
+  function catalogList() {
+    var map = {};
+    Object.keys(CUR_META).forEach(function (c) { map[c] = { code: c, name: CUR_META[c].name, country: CUR_META[c].country }; });
+    fxCatalog.forEach(function (c) {
+      if (!map[c.code]) map[c.code] = { code: c.code, name: c.name || currencyName(c.code), country: c.country || countryForCurrency(c.code) };
+      else if (c.name && !CUR_META[c.code]) map[c.code].name = c.name;
+    });
+    Array.prototype.forEach.call($("fromCur").options, function (o) {
+      if (!map[o.value]) map[o.value] = { code: o.value, name: currencyName(o.value), country: countryForCurrency(o.value) };
+    });
+    return Object.keys(map).sort().map(function (k) { return map[k]; });
+  }
+
+  function pickerButtonLabel(side) {
+    var code = $(side === "from" ? "fromCur" : "toCur").value;
+    var cc = countryForCurrency(code);
+    return { flag: flag(cc), code: code || "—", name: currencyName(code) };
+  }
+
+  function refreshPickerButtons() {
+    ["from", "to"].forEach(function (side) {
+      var btn = $("fx-pick-" + side);
+      if (!btn) return;
+      var info = pickerButtonLabel(side);
+      btn.textContent = "";
+      el("span", info.flag, btn, "fx-pick-flag");
+      var txt = el("span", "", btn, "fx-pick-text");
+      el("span", info.code, txt, "fx-pick-code");
+      el("span", info.name, txt, "fx-pick-name");
+      el("span", "▾", btn, "fx-pick-caret");
+      btn.setAttribute("aria-label", (side === "from" ? "Sending" : "Receiving") + " currency: " + info.code + " " + info.name + ". Open searchable currency list");
+    });
+  }
+
+  function closePicker(focusBack) {
+    var pop = $("fx-picker");
+    if (!pop || pop.hidden) return;
+    pop.hidden = true;
+    var side = pickerState.side;
+    pickerState.side = null;
+    ["from", "to"].forEach(function (sd) { var b = $("fx-pick-" + sd); if (b) b.setAttribute("aria-expanded", "false"); });
+    if (focusBack && side && $("fx-pick-" + side)) $("fx-pick-" + side).focus();
+  }
+
+  function renderPickerList(query) {
+    var list = $("fx-picker-list");
+    if (!list) return;
+    var qn = String(query || "").trim().toLowerCase();
+    var current = pickerState.side === "from" ? $("fromCur").value : $("toCur").value;
+    var items = catalogList().filter(function (c) {
+      if (!qn) return true;
+      var hay = (c.code + " " + (c.name || "") + " " + regionName(c.country) + " " + (c.country || "")).toLowerCase();
+      return hay.indexOf(qn) !== -1;
+    });
+    if (qn) {
+      items.sort(function (a, b) {
+        var ax = a.code.toLowerCase() === qn ? 0 : a.code.toLowerCase().indexOf(qn) === 0 ? 1 : 2;
+        var bx = b.code.toLowerCase() === qn ? 0 : b.code.toLowerCase().indexOf(qn) === 0 ? 1 : 2;
+        return ax - bx || a.code.localeCompare(b.code);
+      });
+    }
+    pickerState.items = items;
+    pickerState.active = items.length ? Math.max(0, items.findIndex(function (c) { return c.code === current; })) : -1;
+    if (qn && items.length) pickerState.active = 0;
+    list.textContent = "";
+    if (!items.length) {
+      el("li", "No currency matches “" + query + "”.", list, "fx-picker-empty");
+      return;
+    }
+    items.forEach(function (c, i) {
+      var li = el("li", "", list, "fx-picker-item" + (c.code === current ? " selected" : "") + (i === pickerState.active ? " active" : ""));
+      li.setAttribute("role", "option");
+      li.setAttribute("data-code", c.code);
+      li.setAttribute("aria-selected", c.code === current ? "true" : "false");
+      li.id = "fx-opt-" + c.code;
+      el("span", flag(c.country), li, "fx-picker-flag");
+      el("span", c.code, li, "fx-picker-code");
+      var nm = el("span", "", li, "fx-picker-names");
+      el("span", c.name || c.code, nm, "fx-picker-name");
+      if (c.country) el("span", regionName(c.country), nm, "fx-picker-country");
+      li.addEventListener("mousedown", function (e) { e.preventDefault(); });
+      li.addEventListener("click", function () { chooseCurrency(c.code); });
+    });
+    highlightActive();
+  }
+
+  function highlightActive() {
+    var list = $("fx-picker-list");
+    if (!list) return;
+    var lis = list.querySelectorAll(".fx-picker-item");
+    Array.prototype.forEach.call(lis, function (li, i) { li.classList.toggle("active", i === pickerState.active); });
+    var act = lis[pickerState.active];
+    if (act && act.scrollIntoView) act.scrollIntoView({ block: "nearest" });
+    var input = $("fx-picker-search");
+    if (input) input.setAttribute("aria-activedescendant", act ? act.id : "");
+  }
+
+  function positionPicker(btn) {
+    var pop = $("fx-picker");
+    if (!pop || !btn) return;
+    var r = btn.getBoundingClientRect();
+    var vw = document.documentElement.clientWidth;
+    var width = Math.min(340, vw - 16);
+    pop.style.width = width + "px";
+    var left = Math.min(Math.max(8, r.right - width), vw - width - 8);
+    if (vw <= 520) left = 8;
+    pop.style.left = left + "px";
+    var below = window.innerHeight - r.bottom;
+    if (below < 260 && r.top > below) {
+      pop.style.top = "";
+      pop.style.bottom = (window.innerHeight - r.top + 6) + "px";
+      pop.style.maxHeight = Math.max(200, r.top - 16) + "px";
+    } else {
+      pop.style.bottom = "";
+      pop.style.top = (r.bottom + 6) + "px";
+      pop.style.maxHeight = Math.max(200, below - 16) + "px";
+    }
+  }
+
+  function openPicker(side) {
+    var pop = $("fx-picker");
+    var btn = $("fx-pick-" + side);
+    if (!pop || !btn) return;
+    if (pickerState.side === side && !pop.hidden) { closePicker(true); return; }
+    pickerState.side = side;
+    pop.hidden = false;
+    btn.setAttribute("aria-expanded", "true");
+    var other = side === "from" ? "to" : "from";
+    if ($("fx-pick-" + other)) $("fx-pick-" + other).setAttribute("aria-expanded", "false");
+    var title = $("fx-picker-title");
+    if (title) title.textContent = side === "from" ? "Sending currency" : "Receiving currency";
+    var input = $("fx-picker-search");
+    input.value = "";
+    renderPickerList("");
+    positionPicker(btn);
+    setTimeout(function () { input.focus(); }, 0);
+  }
+
+  function chooseCurrency(code) {
+    var side = pickerState.side;
+    if (!side) return;
+    var curSel = $(side === "from" ? "fromCur" : "toCur");
+    var ctrySel = $(side === "from" ? "fromCountry" : "toCountry");
+    ensureCurrency(code);
+    curSel.value = code;
+    var cc = countryForCurrency(code);
+    if (cc) {
+      ensureCountry(cc);
+      if (C[ctrySel.value] !== code) ctrySel.value = cc;
+    }
+    closePicker(true);
+    refreshPickerButtons();
+    if (side === "from") updatePresetChips(code, parseAmt($("amount").value));
+    compare(false);
+  }
+
+  function buildPicker() {
+    if (!$("fromCur") || !$("toCur") || $("fx-picker")) return;
+    ["from", "to"].forEach(function (side) {
+      var sel = $(side === "from" ? "fromCur" : "toCur");
+      sel.classList.add("fx-native-cur");
+      sel.setAttribute("tabindex", "-1");
+      sel.setAttribute("aria-hidden", "true");
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.id = "fx-pick-" + side;
+      btn.className = "fx-pick-btn";
+      btn.setAttribute("aria-haspopup", "listbox");
+      btn.setAttribute("aria-expanded", "false");
+      btn.addEventListener("click", function () { openPicker(side); });
+      btn.addEventListener("keydown", function (e) {
+        if (e.key === "ArrowDown" || e.key === "Enter" || e.key === " ") { e.preventDefault(); openPicker(side); }
+      });
+      sel.parentNode.insertBefore(btn, sel.nextSibling);
+    });
+    var pop = document.createElement("div");
+    pop.id = "fx-picker";
+    pop.className = "fx-picker";
+    pop.hidden = true;
+    var head = el("div", "", pop, "fx-picker-head");
+    var title = el("span", "Currency", head, "fx-picker-title");
+    title.id = "fx-picker-title";
+    var close = el("button", "✕", head, "fx-picker-close");
+    close.type = "button";
+    close.setAttribute("aria-label", "Close currency list");
+    close.addEventListener("click", function () { closePicker(true); });
+    var input = document.createElement("input");
+    input.type = "search";
+    input.id = "fx-picker-search";
+    input.className = "fx-picker-search";
+    input.placeholder = "Search code, currency or country";
+    input.setAttribute("aria-label", "Search currencies by code, currency name or country");
+    input.setAttribute("autocomplete", "off");
+    input.setAttribute("role", "combobox");
+    input.setAttribute("aria-controls", "fx-picker-list");
+    input.setAttribute("aria-expanded", "true");
+    pop.appendChild(input);
+    var list = document.createElement("ul");
+    list.id = "fx-picker-list";
+    list.className = "fx-picker-list";
+    list.setAttribute("role", "listbox");
+    pop.appendChild(list);
+    document.body.appendChild(pop);
+
+    input.addEventListener("input", function () { renderPickerList(input.value); });
+    input.addEventListener("keydown", function (e) {
+      var n = pickerState.items.length;
+      if (e.key === "ArrowDown") { e.preventDefault(); if (n) { pickerState.active = (pickerState.active + 1) % n; highlightActive(); } }
+      else if (e.key === "ArrowUp") { e.preventDefault(); if (n) { pickerState.active = (pickerState.active - 1 + n) % n; highlightActive(); } }
+      else if (e.key === "Enter") { e.preventDefault(); if (n && pickerState.active >= 0) chooseCurrency(pickerState.items[pickerState.active].code); }
+      else if (e.key === "Escape") { e.preventDefault(); closePicker(true); }
+      else if (e.key === "Tab") { closePicker(false); }
+    });
+    document.addEventListener("mousedown", function (e) {
+      if (pop.hidden) return;
+      if (pop.contains(e.target)) return;
+      if (e.target.closest && e.target.closest(".fx-pick-btn")) return;
+      closePicker(false);
+    });
+    window.addEventListener("resize", function () { if (!pop.hidden) positionPicker($("fx-pick-" + pickerState.side)); });
+    window.addEventListener("scroll", function () { if (!pop.hidden) positionPicker($("fx-pick-" + pickerState.side)); }, true);
+    refreshPickerButtons();
+  }
+
+  function loadDynamicCatalog() {
+    if (!FX || typeof FX.loadSupportedCurrencies !== "function") return;
+    FX.loadSupportedCurrencies().then(function (cat) {
+      if (!cat || !Array.isArray(cat.currencies)) return;
+      fxCatalog = cat.currencies;
+      cat.currencies.forEach(function (c) {
+        if (!CUR_META[c.code]) CUR_META[c.code] = { code: c.code, name: c.name, country: c.country || "" };
+        ensureCurrency(c.code);
+      });
+      refreshPickerButtons();
+      if (pickerState.side && $("fx-picker") && !$("fx-picker").hidden) renderPickerList($("fx-picker-search").value);
+    }).catch(function () {});
+  }
+
+  function syncUrl(sc, tc, amt, s, t) {
+    var amountText = isFinite(amt) && amt > 0 ? String(amt) : String($("amount").value || "").trim();
+    try { history.replaceState(null, "", "?send=" + encodeURIComponent(sc) + "&receive=" + encodeURIComponent(tc) + "&amount=" + encodeURIComponent(amountText) + "&sc=" + encodeURIComponent(s) + "&tc=" + encodeURIComponent(t)); } catch (e) {}
+  }
+
   function compare(bypassCache) {
     reset();
+    refreshPickerButtons();
     var s = $("fromCur").value, t = $("toCur").value;
     var sc = $("fromCountry").value, tc = $("toCountry").value;
     updateHeroMap(sc, tc);
     var amt = parseAmt($("amount").value), id = seq;
-    if (!(amt > 0 && amt <= MAX_AMOUNT)) {
+    syncUrl(sc, tc, amt, s, t);
+    runUniversalConversion(bypassCache);
+    if (!(amt > 0 && isFinite(amt) && amt <= MAX_AMOUNT)) {
       $("status").textContent = "Enter an amount above zero and no more than 1,000,000,000.";
+      if ($("receive-preview") && !$("fx-strip")) $("receive-preview").textContent = "—";
       return;
     }
-    try { history.replaceState(null, "", "?send=" + sc + "&receive=" + tc + "&amount=" + amt + "&sc=" + s + "&tc=" + t); } catch (e) {}
     $("status").textContent = "Checking live provider and bank rates…";
 
     var req = {
@@ -815,7 +1254,7 @@
       currentMeta = { s: s, t: t, sc: sc, tc: tc, amt: amt, generatedAt: instant.generatedAt };
       renderReferenceRates(instant.referenceRates, amt, s, t);
       renderStatusChips(instant.quotes, sc, tc, s, t, instant.generatedAt, instant.quotes.length);
-      if ($("receive-preview")) $("receive-preview").textContent = formatCurAmount(instant.quotes[0].recipientGets, t);
+      if ($("receive-preview") && !$("fx-strip")) $("receive-preview").textContent = formatCurAmount(instant.quotes[0].recipientGets, t);
       renderBestOffer(sortItems(instant.quotes, "payout"), currentMeta);
       if ($("calc-toolbar")) $("calc-toolbar").hidden = false;
       renderTable();
@@ -847,7 +1286,7 @@
       if (list.length) {
         renderStatusChips(list, sc, tc, s, t, payload.generatedAt, cachedCount);
         var byPayout = sortItems(list, "payout");
-        if ($("receive-preview")) {
+        if ($("receive-preview") && !$("fx-strip")) {
           $("receive-preview").textContent = formatCurAmount(byPayout[0].recipientGets, t);
           $("receive-preview").title = "Best verified payout (" + byPayout[0].name + ")";
         }
@@ -855,7 +1294,7 @@
         if ($("calc-toolbar")) $("calc-toolbar").hidden = false;
         renderTable();
       } else {
-        if ($("receive-preview")) {
+        if ($("receive-preview") && !$("fx-strip")) {
           if (refs.length && typeof refs[0].recipientGets === "number") {
             $("receive-preview").textContent = "≈ " + formatCurAmount(refs[0].recipientGets, t);
             $("receive-preview").title = "Indicative market reference (not a provider quote)";
@@ -873,7 +1312,9 @@
       }
 
       renderDirectoryFallback(liveAliases, sc, tc, t, list.length > 0);
+      if (!list.length) noteNoProviderQuotes(s, t);
       scheduleAutoRefresh();
+
     }).catch(function () {
       if (id === seq) {
         $("status").textContent = "Live quote service could not be reached right now. Please try again shortly.";
@@ -956,8 +1397,10 @@
     var code = $(curSelectId).value;
     var curCountry = $(countrySelectId).value;
     if (C[curCountry] === code) return;
-    if (CUR_TO_COUNTRY[code]) {
-      $(countrySelectId).value = CUR_TO_COUNTRY[code];
+    var cc = countryForCurrency(code);
+    if (cc) {
+      ensureCountry(cc);
+      $(countrySelectId).value = cc;
     }
   }
 
@@ -989,11 +1432,16 @@
       });
     });
   }
+  var amountDebounce = null;
   $("amount").addEventListener("input", function () {
     updatePresetChips($("fromCur").value, parseAmt($("amount").value));
+    if (amountDebounce) clearTimeout(amountDebounce);
+    amountDebounce = setTimeout(function () { compare(false); }, 220);
   });
   $("amount").onkeydown = function (e) { if (e.key === "Enter") compare(false); };
   $("go").onclick = function () { compare(false); };
+  buildPicker();
+  loadDynamicCatalog();
   updatePresetChips($("fromCur").value, parseAmt($("amount").value));
   compare(false);
 })();
