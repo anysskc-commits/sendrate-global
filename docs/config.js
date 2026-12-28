@@ -205,7 +205,7 @@ window.SENDRATE_CONFIG = {
       // Does NOT send from Thailand, Nepal, or India.
       supportedSendCountries: ["US", "GB", "CA", "AU", "AE", "BH", "BR", "DE", "FR", "ES", "IT", "NL", "IE", "PT", "AT", "BE"],
       supportedReceiveCountries: ["NP", "IN", "PH", "MX", "NG", "GH", "KE", "PK", "BD", "VN", "CO", "BR", "LK", "ID", "TH", "MY", "KR", "JP", "SG", "CN", "ZA", "TR", "UA", "AR", "CL", "PE", "MA", "ET", "UG", "TZ"],
-      destinations: ["NPR"],
+      destinations: ["NPR", "INR", "PHP", "BDT", "PKR", "VND", "MXN", "NGN", "KES", "GHS", "UGX", "ETB", "XOF", "MAD", "EGP", "COP", "BRL", "LKR"],
       payouts: {
         NPR: ["Bank transfer", "Mobile wallet (IME Pay, Khalti, Prabhu Pay)", "Cash pickup"],
         INR: ["Bank transfer (IMPS / NEFT)"],
@@ -376,7 +376,25 @@ window.SENDRATE_CONFIG = {
     "commonwealth-bank-of-australia": "https://www.commbank.com.au/international/international-money-transfers.html",
     "national-australia-bank": "https://www.nab.com.au/personal/international-banking/transfer-money-overseas",
     "deutsche-bank": "https://www.deutsche-bank.de/pk/konto-und-karte/geld-senden/auslandsueberweisung.html",
-    "sparkasse": "https://www.sparkasse.de/pk/produkte/konten-und-karten/finanzen-verwalten/online-banking/auslandsueberweisung.html"
+    "sparkasse": "https://www.sparkasse.de/pk/produkte/konten-und-karten/finanzen-verwalten/online-banking/auslandsueberweisung.html",
+    "santander-uk": "https://www.santander.co.uk/personal/support/ways-to-bank/international-payments",
+    "nationwide": "https://www.nationwide.co.uk/help/payments/international-payments/",
+    "halifax": "https://www.halifax.co.uk/bankaccounts/help-guidance/international-payments.html",
+    "monese": "https://monese.com/",
+    "revolut": "https://www.revolut.com/",
+    "n26": "https://n26.com/",
+    "ing": "https://www.ing.com/",
+    "unicredit": "https://www.unicredit.it/",
+    "intesa-sanpaolo": "https://www.intesasanpaolo.com/",
+    "bnp": "https://mabanque.bnpparibas/",
+    "abn-amro-bank": "https://www.abnamro.nl/",
+    "bbva": "https://www.bbva.es/",
+    "dbs": "https://www.dbs.com.sg/personal/deposits/pay-with-ease/international-transfers",
+    "ocbc": "https://www.ocbc.com/personal-banking/digital-banking/overseas-transfer",
+    "uob": "https://www.uob.com.sg/personal/pay/overseas-fund-transfer.page",
+    "cibc": "https://www.cibc.com/en/personal-banking/ways-to-bank/sending-receiving-wire-transfers.html",
+    "bmo": "https://www.bmo.com/main/personal/bank-accounts/global-money-transfer/",
+    "scotiabank": "https://www.scotiabank.com/ca/en/personal/bank-accounts/international-money-transfer.html"
   },
 
   // CSP-safe brand monogram tokens for provider and bank badges (no external image dependency).

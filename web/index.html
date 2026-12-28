@@ -9,6 +9,8 @@
   <title>Compare. Save. Send. | SendRate Global</title>
   <meta name="description" content="Get the best money transfer rates worldwide with real-time comparisons across transfer services and banks.">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230d7c75'/%3E%3Cpath d='M24 8L8 14.5l5.5 2.2L15.7 22 24 8z' fill='%235eead4'/%3E%3C/svg%3E">
+  <link rel="preload" href="fonts/inter-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/manrope-700.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="styles.css">
   <link rel="preconnect" href="https://api.frankfurter.dev" crossorigin>
   <link rel="preconnect" href="https://api.wise.com" crossorigin>
@@ -18,14 +20,14 @@
   <meta property="og:title" content="Compare. Save. Send. | SendRate Global">
   <meta property="og:description" content="Get the best money transfer rates worldwide with real-time comparisons across transfer services and banks.">
   <meta property="og:url" content="https://anysskc-commits.github.io/sendrate-global/">
-  <script src="config.js" defer></script>
+  <script src="config.js?v=20261228h" defer></script>
   <script src="data.js" defer></script>
-  <script src="world-map.js?v=20261228g" defer></script>
-  <script src="quote-engine.js" defer></script>
-  <script src="home.js?v=20261228g" defer></script>
-  <link rel="stylesheet" href="theme.css?v=20261228g">
+  <script src="world-map.js?v=20261228h" defer></script>
+  <script src="quote-engine.js?v=20261228h" defer></script>
+  <script src="home.js?v=20261228h" defer></script>
+  <link rel="stylesheet" href="theme.css?v=20261228h">
   <script src="theme.js"></script>
-  <script src="snapshot.js?v=20261228g" defer></script>
+  <script src="snapshot.js?v=20261228h" defer></script>
 </head>
 <body data-page="home">
   <a class="sr-only" href="#main-content">Skip to main content</a>
@@ -112,8 +114,10 @@
           <a href="providers.html" class="view-all-link">View all →</a>
         </div>
 
-        <p id="status" class="status-line" aria-live="polite"></p>
-        <div id="ref" class="ref-line"></div>
+        <div class="cmp-meta-strip">
+          <div id="status" class="status-chips" aria-live="polite"></div>
+          <div id="ref" class="ref-chips"></div>
+        </div>
 
         <details class="filters-disclosure" id="filters-panel">
           <summary class="filters-summary">Filters &amp; Sort</summary>
