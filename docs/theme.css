@@ -1598,9 +1598,9 @@ a {
   gap: 3px;
 }
 .breakdown-label {
-  font-size: 0.72rem;
+  font-size: 0.76rem;
   font-weight: 700;
-  text-transform: uppercase;
+  text-transform: none;
   letter-spacing: 0.05em;
   color: #a7f3d0 !important;
 }
