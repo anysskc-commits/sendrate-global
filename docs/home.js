@@ -105,7 +105,7 @@
       img.alt = "";
       img.width = 24;
       img.height = 24;
-      img.loading = "lazy";
+      img.loading = "eager";
       box.classList.add("provider-avatar-logo");
       box.style.background = "#ffffff";
       box.style.color = "#0f3d3e";
@@ -174,9 +174,8 @@
 
   var curCodes = Array.from(new Set(Object.values(C))).sort();
   curCodes.forEach(function (code) {
-    var label = code + " — " + cur.of(code);
-    opt($("fromCur"), code, label);
-    opt($("toCur"), code, label);
+    opt($("fromCur"), code, code);
+    opt($("toCur"), code, code);
   });
 
   // Read URL params or default to USA -> India, $1,000 USD -> INR

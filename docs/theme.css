@@ -1187,6 +1187,8 @@ a {
   background: var(--brand-blue-dark);
   color: #ffffff !important;
   font-size: 0.8rem;
+}
+
 /* Multi-source quote engine status bar, badges, and collapsible directory */
 .engine-bar {
   display: flex;
@@ -2511,4 +2513,215 @@ a {
   .trust-grid {
     grid-template-columns: 1fr;
   }
+}
+
+/* ==========================================================================
+   Option 2 Visual Polish (Brand Wordmark, Provider Cells, Corridors, Nav)
+   ========================================================================== */
+.brand {
+  gap: 9px;
+}
+.brand-word {
+  display: inline-flex;
+  align-items: baseline;
+  letter-spacing: -0.025em;
+  color: var(--ink);
+}
+.brand-accent {
+  color: var(--brand-blue);
+}
+[data-theme="dark"] .brand-accent {
+  color: #5eead4;
+}
+
+/* Single-row crisp header navigation across desktop & tablet */
+.site-header .header-inner {
+  gap: 12px;
+}
+.site-header .nav {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 2px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.site-header .nav::-webkit-scrollbar {
+  display: none;
+}
+.site-header .nav a {
+  white-space: nowrap;
+  font-size: 0.88rem;
+  padding: 6px 10px;
+}
+
+/* Compact hero & quick-amount row so Hero + Pill Calc + BEST RATE all sit cleanly above the fold */
+.hero-home {
+  padding: 26px 0 56px;
+}
+.hero-calc-anchor {
+  margin-top: -38px;
+}
+.calc-pair-selects select#fromCountry,
+.calc-pair-selects select#toCountry {
+  max-width: 152px;
+}
+.calc-pair-selects select#fromCur,
+.calc-pair-selects select#toCur {
+  max-width: 72px;
+  padding-left: 8px;
+  padding-right: 8px;
+  text-align: center;
+}
+.calc-subbar {
+  justify-content: flex-start;
+  padding: 0 6px;
+}
+.preset-label {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--muted);
+  margin-right: 2px;
+  align-self: center;
+}
+.compare-more-card .engine-bar {
+  margin: 0 0 10px;
+  padding: 10px 12px;
+  border-radius: 14px;
+  background: var(--elevated);
+  border: 1px solid var(--line);
+}
+
+/* Crisp provider cell + type pill + side-by-side Send & Details buttons */
+.provider-cell {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  min-width: 0;
+}
+.provider-meta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 3px;
+  min-width: 0;
+}
+.provider-name {
+  font-weight: 800;
+  font-size: 0.95rem;
+  color: var(--ink);
+  line-height: 1.25;
+}
+.type-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: 0.01em;
+}
+.type-transfer {
+  background: var(--emerald-soft);
+  color: var(--brand-blue-dark);
+  border: 1px solid var(--emerald-line);
+}
+.type-bank {
+  background: var(--brand-cyan-soft);
+  color: var(--brand-cyan-ink);
+  border: 1px solid #99e2f2;
+}
+[data-theme="dark"] .type-transfer {
+  background: rgba(20, 184, 166, 0.16);
+  color: #5eead4;
+  border-color: rgba(94, 234, 212, 0.3);
+}
+[data-theme="dark"] .type-bank {
+  background: rgba(34, 211, 238, 0.16);
+  color: #67e8f9;
+  border-color: rgba(103, 232, 249, 0.32);
+}
+.provider-avatar-logo img {
+  width: 26px;
+  height: 26px;
+  object-fit: contain;
+  display: block;
+}
+.best-rate-featured .provider-avatar-logo img {
+  width: 32px;
+  height: 32px;
+}
+.row-actions {
+  display: inline-flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 6px;
+}
+
+/* Polished Popular Transfer Corridors Grid */
+.corridor-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 10px;
+}
+.corridor-chip {
+  appearance: none;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  padding: 12px 14px;
+  border-radius: 14px;
+  border: 1px solid var(--line);
+  background: var(--elevated);
+  color: var(--ink);
+  text-align: left;
+  cursor: pointer;
+  font: inherit;
+  transition: border-color 0.15s ease, transform 0.15s ease, background-color 0.15s ease;
+}
+.corridor-chip:hover {
+  border-color: var(--brand-blue);
+  background: var(--card);
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-sm);
+}
+.corridor-title {
+  font-size: 0.9rem;
+  font-weight: 800;
+  color: var(--ink);
+}
+.corridor-sub {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+/* Micro-polish: full They Receive payout (no ellipsis) + clean tablet header nav */
+.site-header .nav {
+  min-width: 0;
+  justify-content: flex-start;
+}
+.calc-pill-bar {
+  gap: 10px;
+  padding: 15px 18px;
+}
+.calc-amount-wrap input#amount {
+  font-size: 1.34rem;
+}
+.calc-recv-value {
+  font-size: 1.34rem;
+  flex: 1 0 auto;
+  overflow: visible;
+  text-overflow: clip;
+}
+.calc-pair-selects select#fromCountry,
+.calc-pair-selects select#toCountry {
+  max-width: 132px;
+  padding: 7px 8px;
+}
+.calc-pair-selects select#fromCur,
+.calc-pair-selects select#toCur {
+  max-width: 68px;
 }
