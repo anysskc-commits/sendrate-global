@@ -96,6 +96,8 @@ def visit(browser, url, hostile=False):
             return r.fulfill(json=rates(u, hostile), headers=headers)
         if host == "api.wise.com":
             return r.fulfill(json=quotes(hostile), headers=headers)
+        if host == "www.bankofcanada.ca":
+            return r.fulfill(json={"observations": [{"d": TODAY.isoformat(), "FXUSDCAD": {"v": "1.4339"}, "FXINRCAD": {"v": "0.01544"}, "FXGBPCAD": {"v": "1.8346"}}]}, headers=headers)
         if host == "wise.com":
             return r.fulfill(body='<svg xmlns="http://www.w3.org/2000/svg" width="1" height="1"/>',
                              content_type="image/svg+xml")
@@ -123,7 +125,7 @@ def main():
         for name in pages:
             ctx, page, errors, external = visit(browser, base + name)
             check(f"{name}: no script/CSP errors", not errors, "; ".join(errors)[:300])
-            bad = set(external) - {"api.frankfurter.dev", "api.wise.com", "wise.com"}
+            bad = set(external) - {"api.frankfurter.dev", "api.wise.com", "wise.com", "www.bankofcanada.ca"}
             check(f"{name}: no unexpected network hosts", not bad, str(bad))
             ctx.close()
 
