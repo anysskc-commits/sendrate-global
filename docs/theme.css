@@ -3551,10 +3551,8 @@ h1, h2, h3, h4,
   background: var(--emerald-soft);
 }
 .detail-tile-label {
-  font-size: 0.71rem;
+  font-size: 0.74rem;
   font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.03em;
   color: var(--muted);
 }
 .detail-tile-val {
