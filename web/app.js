@@ -754,30 +754,13 @@
 
   /* ---------- Comparison list ---------- */
   /* ---------- Delivery method & estimated delivery (live quote cards) ---------- */
-  /* Show only recipient payout methods explicitly reported with this quote. */
-  function deliveryMethod(p, q) {
-    var aliases = {
-      bank_deposit: "Bank deposit", bank_transfer: "Bank deposit", bank_account: "Bank deposit",
-      bank_wire: "Bank deposit", wire_transfer: "Bank deposit", account_deposit: "Bank deposit",
-      cash_pickup: "Cash pickup", cash_collection: "Cash pickup", will_call: "Cash pickup",
-      mobile_wallet: "Mobile wallet", mobile_money: "Mobile wallet", e_wallet: "Mobile wallet",
-      ewallet: "Mobile wallet", digital_wallet: "Mobile wallet", wallet: "Mobile wallet",
-      home_delivery: "Home delivery", door_delivery: "Home delivery", cash_delivery: "Home delivery",
-      card: "Card", debit_card: "Card", credit_card: "Card", card_deposit: "Card", card_payout: "Card",
-      other: "Other disclosed method"
-    };
-    var labels = [];
-    if (q && typeof q === "object") {
-      ["payOutMethod", "payoutMethod", "payOutMethods", "payoutMethods", "deliveryMethod", "deliveryMethods"].forEach(function (field) {
-        var values = Array.isArray(q[field]) ? q[field] : [q[field]];
-        values.forEach(function (v) {
-          if (typeof v !== "string") return;
-          var key = v.trim().replace(/([a-z])([A-Z])/g, "$1_$2").toLowerCase().replace(/[\s-]+/g, "_");
-          if (Object.prototype.hasOwnProperty.call(aliases, key) && labels.indexOf(aliases[key]) === -1) labels.push(aliases[key]);
-        });
-      });
-    }
-    return labels.length ? labels.join(", ") : "Not disclosed";
+  /* Wise Comparison v4 quotes are bank-transfer estimates and carry no payout-method
+     field, so they do not say whether the same rate applies to cash pickup, a mobile
+     wallet or UPI. Every live quote card is therefore labelled "Bank transfer".
+     Each provider's full list of supported payout methods stays in the separate
+     "Other popular providers" directory (config.js payouts), which is not a quote. */
+  function deliveryMethod() {
+    return "Bank transfer";
   }
   /* ISO-8601 duration (PT30M, PT1H, PT48H, P1D, P2D ...) -> seconds, or null. */
   function isoDurationSeconds(v) {
@@ -938,7 +921,7 @@
         (opts.rateMode ? "" : '<div><dt>Total paid</dt><dd class="total-paid">You pay ' + esc(fmtSrcMoney(state.amount, state.source)) + "</dd></div>") +
         "<div><dt>Exchange rate</dt><dd>1 " + state.source + " = " + fmtRate(q.rate) + " " + state.dest + "</dd></div>" +
         "<div><dt>" + feeLabel + "</dt><dd>" + esc(fmtSrcMoney(q.fee, state.source)) + "</dd></div>" +
-        (opts.rateMode ? "" : '<div><dt>Delivery method</dt><dd>' + esc(deliveryMethod(p, q)) + "</dd></div>" +
+        (opts.rateMode ? "" : '<div><dt>Delivery method</dt><dd>' + esc(deliveryMethod(p)) + "</dd></div>" +
           '<div><dt>Estimated delivery</dt><dd>' + esc(estimatedDelivery(p, q)) + "</dd></div>") +
         '<div><dt>' + (opts.rateMode ? "Quote time" : "Quote timestamp") + '</dt><dd>' + esc(fmtCollected(q.dateCollected)) + "</dd></div>" +
       "</dl>" + countryNote +
