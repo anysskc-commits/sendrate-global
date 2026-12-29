@@ -26,7 +26,15 @@
     { sc: "DE", tc: "IN", from: "EUR", to: "INR", amount: 1000, label: "Germany → India" },
     { sc: "AU", tc: "IN", from: "AUD", to: "INR", amount: 1000, label: "Australia → India" }
   ];
-  var CUR_SYMBOLS = { USD: "$", GBP: "£", EUR: "€", CAD: "CA$", AUD: "A$", INR: "₹", NPR: "Rs ", JPY: "¥", MXN: "MX$", PHP: "₱", NGN: "₦", SGD: "S$", AED: "AED " };
+  var CUR_SYMBOLS = {
+    USD: "$", GBP: "£", EUR: "€", CAD: "CA$", AUD: "A$", NZD: "NZ$",
+    INR: "₹", NPR: "Rs ", PKR: "PKR ", BDT: "৳", LKR: "LKR ",
+    JPY: "¥", CNY: "¥", KRW: "₩", HKD: "HK$", SGD: "S$", MYR: "RM ", THB: "฿", IDR: "Rp ", PHP: "₱", VND: "₫",
+    AED: "AED ", QAR: "QAR ", SAR: "SAR ", KWD: "KWD ", OMR: "OMR ", BHD: "BHD ",
+    CHF: "CHF ", SEK: "SEK ", NOK: "NOK ", DKK: "DKK ", PLN: "zł", TRY: "₺",
+    ZAR: "R ", NGN: "₦", KES: "KSh ", GHS: "GH₵", EGP: "E£", MAD: "MAD ",
+    BRL: "R$", MXN: "MX$", COP: "COP ", PEN: "S/ ", ARS: "ARS ", CLP: "CLP "
+  };
   var CUR_TO_COUNTRY = {};
   Object.keys(C).forEach(function (cc) {
     var code = C[cc];
@@ -210,6 +218,12 @@
   }
 
   function dataStatusMeta(item) {
+    if (item.freshness === "stale" || item.isStale) {
+      return {
+        label: item.institutionType === "bank" ? "Stale cached bank quote" : "Stale cached quote",
+        cls: "qbadge qbadge-cached"
+      };
+    }
     if (item.freshness === "cached") {
       return {
         label: item.institutionType === "bank" ? "Cached bank quote" : "Cached quote",
@@ -345,6 +359,7 @@
     if ($("best-offer")) { $("best-offer").hidden = true; $("best-offer").textContent = ""; }
     if ($("calc-toolbar")) $("calc-toolbar").hidden = true;
     if ($("directory-providers")) { $("directory-providers").hidden = true; $("directory-providers").textContent = ""; }
+    if ($("provider-coverage")) { $("provider-coverage").hidden = true; $("provider-coverage").textContent = ""; }
     currentList = [];
     currentMeta = null;
   }
@@ -378,15 +393,57 @@
     var box = $("source-pills");
     if (!box) return;
     box.textContent = "";
-    (statuses || []).forEach(function (st) {
-      var pill = el("span", "", box, "source-pill source-pill-" + st.status);
-      var tag = st.status === "ok" ? "Live"
+    (statuses || []).filter(function (st) {
+      return st.category !== "partner_only";
+    }).forEach(function (st) {
+      var normCls = (st.status === "live" || st.status === "ok") ? "ok"
+        : st.status === "cached" ? "cached"
+        : (st.status === "unsupported-corridor" || st.status === "empty") ? "empty"
+        : st.status === "rate_limited" ? "rate_limited"
+        : "error";
+      var pill = el("span", "", box, "source-pill source-pill-" + normCls);
+      var tag = (st.status === "ok" || st.status === "live") ? "Live"
         : st.status === "cached" ? "Cached"
-        : st.status === "empty" ? "No pair data"
-        : st.status === "rate_limited" ? "Rate limited"
+        : st.status === "stale" ? "Cached (Stale)"
+        : (st.status === "empty" || st.status === "unsupported-corridor") ? "No pair data"
+        : st.status === "rate_limited" ? "Unavailable"
         : "Unavailable";
       pill.textContent = st.label + " · " + tag + (st.quoteCount > 0 ? " (" + st.quoteCount + ")" : "");
       pill.title = (st.detail || "") + " · Checked " + formatFullTimestamp(st.retrievedAt);
+    });
+  }
+
+  function renderProviderCoverage(providerStatuses, sc, tc, s, t) {
+    var box = $("provider-coverage");
+    if (!box) return;
+    box.textContent = "";
+    var list = Array.isArray(providerStatuses) ? providerStatuses : [];
+    if (!list.length) { box.hidden = true; return; }
+    box.hidden = false;
+
+    var head = el("div", "", box, "coverage-head");
+    var titleWrap = el("div", "", head, "coverage-title-wrap");
+    el("h3", "Provider coverage for " + s + " → " + t, titleWrap, "coverage-title");
+    var liveN = list.filter(function (x) { return x.status === "ok"; }).length;
+    el("span", liveN + " of " + list.length + " checked providers returned live quotes", titleWrap, "coverage-sub");
+
+    var grid = el("div", "", box, "coverage-grid");
+    list.forEach(function (item) {
+      var row = el("div", "", grid, "coverage-item coverage-item-" + item.status);
+      var left = el("div", "", row, "coverage-item-left");
+      el("span", item.provider || item.providerId, left, "coverage-name");
+
+      var badgeText = item.status === "ok" ? "Live quote"
+        : item.status === "unsupported-corridor" ? "Doesn't serve this route"
+        : item.status === "temporarily-unavailable" ? "Couldn't reach right now"
+        : item.status === "api-error" ? "Quote check failed"
+        : "Partner-only";
+      var badgeCls = item.status === "ok" ? "cov-badge cov-badge-ok"
+        : item.status === "unsupported-corridor" ? "cov-badge cov-badge-unsupported"
+        : (item.status === "temporarily-unavailable" || item.status === "api-error") ? "cov-badge cov-badge-warn"
+        : "cov-badge cov-badge-partner";
+      var b = el("span", badgeText, row, badgeCls);
+      if (item.status === "requires-partnership") b.title = "Partner-only — requires commercial API integration";
     });
   }
 
@@ -953,9 +1010,15 @@
     } else {
       setFxNote("", "");
     }
-    if ($("receive-preview")) {
+    if ($("receive-preview") && (!currentList || !currentList.length)) {
       $("receive-preview").textContent = fmtConverted(res.convertedAmount, t);
-      $("receive-preview").title = "Universal conversion at " + (res.source || "market") + " rate" + (res.isStale ? " (cached, stale)" : "");
+      $("receive-preview").title = "Indicative market reference at " + (res.source || "market") + " rate" + (res.isStale ? " (cached, stale)" : "") + " — not a guaranteed remittance quote";
+      if ($("receive-kind")) {
+        $("receive-kind").textContent = res.isStale
+          ? "Indicative reference (cached, stale)"
+          : "Indicative market reference";
+        $("receive-kind").className = "calc-recv-kind calc-recv-kind-ref";
+      }
     }
   }
 
@@ -1267,6 +1330,7 @@
       var list = payload.quotes || [];
       var refs = payload.referenceRates || [];
       var statuses = payload.sourceStatuses || [];
+      var provStatuses = payload.providerStatuses || [];
       var liveAliases = list.map(function (q) { return q.alias; });
 
       renderSourceStatuses(statuses);
@@ -1275,25 +1339,31 @@
       currentList = list;
       currentMeta = { s: s, t: t, sc: sc, tc: tc, amt: amt, generatedAt: payload.generatedAt };
 
-      var bankCount = list.filter(isBankItem).length;
-      var trCount = list.length - bankCount;
-      var cachedCount = list.filter(function (x) { return x.freshness === "cached"; }).length;
+      var cachedCount = list.filter(function (x) { return x.freshness === "cached" || x.freshness === "stale"; }).length;
       var failedQuoteSources = statuses.filter(function (st) {
         return (st.category === "provider_aggregator" || st.category === "direct_provider")
-          && (st.status === "error" || st.status === "rate_limited");
+          && (st.status === "error" || st.status === "rate_limited" || st.status === "temporarily-unavailable" || st.status === "api-error");
       });
 
       if (list.length) {
         renderStatusChips(list, sc, tc, s, t, payload.generatedAt, cachedCount);
         var byPayout = sortItems(list, "payout");
-        if ($("receive-preview") && !$("fx-strip")) {
+        if ($("receive-preview")) {
           $("receive-preview").textContent = formatCurAmount(byPayout[0].recipientGets, t);
-          $("receive-preview").title = "Best verified payout (" + byPayout[0].name + ")";
+          $("receive-preview").title = "Best live provider quote (" + byPayout[0].name + ")";
+        }
+        if ($("receive-kind")) {
+          $("receive-kind").textContent = "Best live quote · " + byPayout[0].name;
+          $("receive-kind").className = "calc-recv-kind calc-recv-kind-live";
         }
         renderBestOffer(byPayout, currentMeta);
         if ($("calc-toolbar")) $("calc-toolbar").hidden = false;
         renderTable();
       } else {
+        if ($("receive-kind")) {
+          $("receive-kind").textContent = "Indicative market reference";
+          $("receive-kind").className = "calc-recv-kind calc-recv-kind-ref";
+        }
         if ($("receive-preview") && !$("fx-strip")) {
           if (refs.length && typeof refs[0].recipientGets === "number") {
             $("receive-preview").textContent = "≈ " + formatCurAmount(refs[0].recipientGets, t);
@@ -1303,16 +1373,25 @@
           }
         }
         if (failedQuoteSources.length) {
-          $("status").textContent = "Live quote service could not be reached right now ("
-            + failedQuoteSources.map(function (f) { return f.label + ": " + f.detail; }).join("; ")
-            + "). See official reference rates above and check providers directly below.";
+          $("status").textContent = "Live transfer quote service could not be reached right now. The indicative market reference rate is shown above — try refreshing in a moment or check providers below.";
         } else {
-          $("status").textContent = "No verified quotes available for " + names.of(sc) + " (" + s + ") → " + names.of(tc) + " (" + t + ") from configured live feeds. See reference rates above and eligible corridor providers/banks below.";
+          $("status").textContent = "No verified quotes available for " + regionName(sc) + " (" + s + ") → " + regionName(tc) + " (" + t + ") from currently connected live feeds. See the indicative market reference above and provider coverage below.";
+        }
+        var emptyBox = $("results");
+        if (emptyBox) {
+          emptyBox.textContent = "";
+          var emptyCard = el("div", "", emptyBox, "empty-quotes-card");
+          el("strong", failedQuoteSources.length
+            ? "Live provider quotes couldn't be loaded right now"
+            : "No live transfer quotes available for " + s + " → " + t, emptyCard, "empty-quotes-title");
+          el("p", failedQuoteSources.length
+            ? "Our live quote feed is temporarily unreachable. Your indicative market reference conversion is still shown above — you can retry in a moment."
+            : "None of SendRate's connected live quote providers currently return quotes for " + regionName(sc) + " (" + s + ") → " + regionName(tc) + " (" + t + "). Use the market reference rate above as an indicative benchmark and check provider coverage below.", emptyCard, "empty-quotes-body");
         }
       }
 
+      renderProviderCoverage(provStatuses, sc, tc, s, t);
       renderDirectoryFallback(liveAliases, sc, tc, t, list.length > 0);
-      if (!list.length) noteNoProviderQuotes(s, t);
       scheduleAutoRefresh();
 
     }).catch(function () {

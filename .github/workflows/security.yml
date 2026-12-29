@@ -26,6 +26,7 @@ jobs:
       - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
         with: { node-version: "22" }
       - run: node tests/test_universal_fx.mjs
+      - run: node tests/test_provider_registry.mjs
       - run: python verify_security.py
 
   browser:

@@ -1,16 +1,28 @@
 /*
- * SendRate Global — Browser Multi-Source Live Quote Engine.
- * Supports:
- *   1. Secure server-side API (SENDRATE_CONFIG.quoteApi + "/api/v1/quotes") when configured.
- *   2. Direct CORS-safe live browser adapters in parallel (Wise Comparison API v4,
- *      Bank of Canada Official Daily FX, Frankfurter API v2) with source-specific TTL
- *      caching, retry with backoff, and strict data-type labeling.
+ * SendRate Global — Modular Multi-Provider Quote Engine & Adapter Registry.
+ *
+ * Architecture:
+ *   - Adapter Registry: modular per-provider / aggregator adapters, each declaring
+ *     id, name, kind, supports(corridor), fetchQuotes(corridor, amount, opts).
+ *   - Parallel execution via Promise.allSettled — one failing provider never breaks comparison.
+ *   - Per-request AbortController timeout (8s), bounded retry (max 1 retry with backoff on
+ *     network/5xx only), strict currency-code & numeric payload validation, TTL caching with
+ *     explicit stale labeling, and lightweight in-memory monitoring log.
+ *   - Strict separation: actual provider quotes (kind: "live-quote") are never mixed with
+ *     indicative market reference rates (referenceRates).
+ *   - Honest status taxonomy per provider:
+ *       "ok" | "unsupported-corridor" | "temporarily-unavailable" | "api-error" | "requires-partnership"
  */
-(function () {
+(function (root) {
   "use strict";
-  var CFG = window.SENDRATE_CONFIG || {};
-  var CACHE_PREFIX = "sr:qe:v1:";
+
+  var CFG = (root && root.SENDRATE_CONFIG) || {};
+  var CACHE_PREFIX = "sr:qe:v2:";
+  var DEFAULT_TIMEOUT_MS = 8000;
+  var MAX_RETRIES = 1;
+  var MAX_LOG_ENTRIES = 50;
   var memCache = {};
+  var runLog = [];
 
   var BOC_SUPPORTED = {
     AUD: 1, BRL: 1, CAD: 1, CHF: 1, CNY: 1, EUR: 1, GBP: 1, HKD: 1,
@@ -18,8 +30,70 @@
     SAR: 1, SEK: 1, SGD: 1, TRY: 1, TWD: 1, USD: 1, ZAR: 1
   };
 
+  // Providers tracked via Wise Comparison API v4 (live quotes returned wherever Wise tracks the corridor).
+  var WISE_TRACKED_PROVIDERS = [
+    { id: "wise", name: "Wise" },
+    { id: "remitly", name: "Remitly" },
+    { id: "western-union", name: "Western Union" },
+    { id: "world-remit", name: "WorldRemit" },
+    { id: "xoom", name: "Xoom" },
+    { id: "skrill", name: "Skrill" },
+    { id: "ofx", name: "OFX" },
+    { id: "paypal", name: "PayPal" }
+  ];
+
+  // Providers that require commercial partnerships / API credentials (no open keyless CORS API).
+  var PARTNER_ONLY_PROVIDERS = [
+    {
+      id: "taptap-send",
+      name: "Taptap Send",
+      reason: "Partner-only — public endpoint requires app credentials (no open quote API).",
+      userMessage: "Partner-only — not yet integrated"
+    },
+    {
+      id: "moneygram",
+      name: "MoneyGram",
+      reason: "Partner-only — requires MoneyGram commercial Partner API credentials.",
+      userMessage: "Partner-only — not yet integrated"
+    },
+    {
+      id: "ria",
+      name: "Ria Money Transfer",
+      reason: "Partner-only — requires Ria commercial Partner API credentials.",
+      userMessage: "Partner-only — not yet integrated"
+    },
+    {
+      id: "xe",
+      name: "Xe",
+      reason: "Partner-only — Xe API requires commercial Authorization credentials.",
+      userMessage: "Partner-only — not yet integrated"
+    }
+  ];
+
   function nowIso() {
     return new Date().toISOString();
+  }
+
+  function validateCurrencyCode(code) {
+    return typeof code === "string" && /^[A-Z]{3}$/.test(code.trim().toUpperCase());
+  }
+
+  function normCur(code) {
+    return typeof code === "string" ? code.trim().toUpperCase() : "";
+  }
+
+  function normCountry(code) {
+    return typeof code === "string" && /^[A-Za-z]{2}$/.test(code.trim()) ? code.trim().toUpperCase() : "";
+  }
+
+  function isFinitePositive(n) {
+    var v = Number(n);
+    return typeof v === "number" && isFinite(v) && v > 0;
+  }
+
+  function isFiniteNonNeg(n) {
+    var v = Number(n);
+    return typeof v === "number" && isFinite(v) && v >= 0;
   }
 
   function safeUrl(u) {
@@ -33,7 +107,7 @@
   }
 
   function providerUrl(alias) {
-    var links = CFG.providerLinks || {};
+    var links = ((root && root.SENDRATE_CONFIG) || CFG).providerLinks || {};
     return safeUrl(links[String(alias || "").toLowerCase()] || "");
   }
 
@@ -58,9 +132,31 @@
     return Math.round(net * Number(rate) * 100) / 100;
   }
 
+  function recordLog(entry) {
+    runLog.push(entry);
+    if (runLog.length > MAX_LOG_ENTRIES) runLog.shift();
+    if (typeof console !== "undefined" && typeof console.debug === "function") {
+      try {
+        console.debug("[SendRateEngine]", entry.corridor, entry.adapterId, entry.status, "quotes=" + entry.quoteCount, entry.latencyMs + "ms");
+      } catch (e) {}
+    }
+  }
+
+  function getLog() {
+    return runLog.slice();
+  }
+
+  function hasLocalStorage() {
+    try {
+      return typeof localStorage !== "undefined" && localStorage !== null;
+    } catch (e) {
+      return false;
+    }
+  }
+
   function cacheGet(key, allowStale) {
     var entry = memCache[key];
-    if (!entry) {
+    if (!entry && hasLocalStorage()) {
       try {
         var raw = localStorage.getItem(CACHE_PREFIX + key);
         if (raw) entry = JSON.parse(raw);
@@ -76,31 +172,76 @@
   function cacheSet(key, value, ttlMs) {
     var rec = { value: value, at: Date.now(), ttl: ttlMs };
     memCache[key] = rec;
-    try {
-      localStorage.setItem(CACHE_PREFIX + key, JSON.stringify(rec));
-    } catch (e) {}
+    if (hasLocalStorage()) {
+      try {
+        localStorage.setItem(CACHE_PREFIX + key, JSON.stringify(rec));
+      } catch (e) {}
+    }
   }
 
-  function fetchJsonWithRetry(url, retries, timeoutMs) {
-    var maxRetries = typeof retries === "number" ? retries : 1;
-    var timeout = timeoutMs || 9000;
+  function clearCache() {
+    memCache = {};
+    if (hasLocalStorage()) {
+      try {
+        Object.keys(localStorage).forEach(function (k) {
+          if (k.indexOf(CACHE_PREFIX) === 0) localStorage.removeItem(k);
+        });
+      } catch (e) {}
+    }
+  }
+
+  function getFetchFn(opts) {
+    if (opts && typeof opts.fetchFn === "function") return opts.fetchFn;
+    if (typeof fetch === "function") return fetch;
+    return null;
+  }
+
+  function fetchJsonWithRetry(url, opts) {
+    var o = opts || {};
+    var maxRetries = typeof o.retries === "number" ? o.retries : MAX_RETRIES;
+    var timeout = typeof o.timeoutMs === "number" ? o.timeoutMs : DEFAULT_TIMEOUT_MS;
+    var backoffMs = typeof o.backoffMs === "number" ? o.backoffMs : 350;
+    var f = getFetchFn(o);
+    if (!f) return Promise.reject(new Error("Fetch API unavailable"));
+
     function attempt(n) {
       var ctrl = typeof AbortController !== "undefined" ? new AbortController() : null;
-      var timer = ctrl ? setTimeout(function () { ctrl.abort(); }, timeout) : null;
-      return fetch(url, ctrl ? { signal: ctrl.signal } : undefined).then(function (r) {
+      var abortedByTimeout = false;
+      var timer = ctrl ? setTimeout(function () {
+        abortedByTimeout = true;
+        ctrl.abort();
+      }, timeout) : null;
+
+      var p;
+      try {
+        p = f(url, ctrl ? { signal: ctrl.signal } : undefined);
+      } catch (syncErr) {
         if (timer) clearTimeout(timer);
-        if (!r.ok) {
-          var err = new Error("HTTP " + r.status);
-          err.status = r.status;
+        return Promise.reject(syncErr);
+      }
+
+      return Promise.resolve(p).then(function (r) {
+        if (timer) clearTimeout(timer);
+        if (!r || !r.ok) {
+          var status = r && typeof r.status === "number" ? r.status : 0;
+          var err = new Error("HTTP " + (status || "error"));
+          err.status = status;
           throw err;
         }
         return r.json();
       }).catch(function (err) {
         if (timer) clearTimeout(timer);
+        if (abortedByTimeout || (err && err.name === "AbortError")) {
+          var tErr = new Error("Request timed out after " + timeout + "ms");
+          tErr.code = "TIMEOUT";
+          err = tErr;
+        }
         var st = err && err.status;
-        if (n < maxRetries && st !== 400 && st !== 401 && st !== 403 && st !== 404 && st !== 429) {
+        // Retry only on network errors, timeouts, or 5xx — never on 4xx or 429.
+        var retryable = !st || st >= 500;
+        if (n < maxRetries && retryable) {
           return new Promise(function (resolve) {
-            setTimeout(resolve, 350 * Math.pow(2, n));
+            setTimeout(resolve, backoffMs * Math.pow(2, n));
           }).then(function () { return attempt(n + 1); });
         }
         throw err;
@@ -109,130 +250,161 @@
     return attempt(0);
   }
 
-  function markCached(items, cachedAtIso, ttlSec) {
-    return (items || []).map(function (q) {
-      var copy = Object.assign({}, q);
-      if (copy.dataType === "live_provider_quote" || copy.dataType === "bank_transfer_quote") {
-        copy.freshness = "cached";
-        copy.notes = (copy.notes ? copy.notes + " " : "") + "Served from " + Math.round(ttlSec / 60) + "-min cache (collected " + cachedAtIso + ").";
-      }
+  function classifyErrorStatus(err) {
+    if (!err) return "temporarily-unavailable";
+    if (err.code === "TIMEOUT" || err.status === 429 || (err.status >= 500 && err.status < 600) || !err.status) {
+      return "temporarily-unavailable";
+    }
+    return "api-error";
+  }
+
+  function markCached(items, cachedAtIso, ttlSec, isStale) {
+    return (items || []).map(function (item) {
+      var copy = Object.assign({}, item);
+      copy.freshness = isStale ? "stale" : "cached";
+      copy.isStale = !!isStale;
+      copy.cachedAt = cachedAtIso;
+      copy.cacheTtlSeconds = ttlSec;
       return copy;
     });
   }
 
-  function runCachedAdapter(adapter, req, bypassCache) {
-    var started = Date.now();
-    var key = adapter.cacheKey(req);
-    var ttlMs = adapter.cacheTtlSeconds * 1000;
-
-    if (!bypassCache) {
-      var hit = cacheGet(key, false);
-      if (hit) {
-        var atIso = new Date(hit.at).toISOString();
-        var cq = markCached(hit.value.quotes, atIso, adapter.cacheTtlSeconds);
-        var cr = markCached(hit.value.referenceRates, atIso, adapter.cacheTtlSeconds);
-        return Promise.resolve({
-          quotes: cq,
-          referenceRates: cr,
-          status: {
-            adapterId: adapter.id,
-            label: adapter.label,
-            category: adapter.category,
-            status: "cached",
-            quoteCount: cq.length + cr.length,
-            retrievedAt: atIso,
-            cacheTtlSeconds: adapter.cacheTtlSeconds,
-            latencyMs: Date.now() - started,
-            detail: "Served from browser cache (" + hit.value.detail + ")",
-            sourceUrl: adapter.sourceUrl
-          }
-        });
-      }
+  function normalizeQuote(raw) {
+    if (!raw || typeof raw !== "object") return null;
+    if (!isFinitePositive(raw.rate) || !isFinitePositive(raw.recipientGets) || !isFiniteNonNeg(raw.fee)) {
+      return null;
     }
+    if (!validateCurrencyCode(raw.sourceCurrency) || !validateCurrencyCode(raw.targetCurrency)) {
+      return null;
+    }
+    var sendAmt = Number(raw.totalPaid);
+    if (!isFinitePositive(sendAmt)) return null;
+    var rate = Number(raw.rate);
+    var fee = Number(raw.fee);
+    var recv = Math.round(Number(raw.recipientGets) * 100) / 100;
+    var recalc = recalculatePayout(sendAmt, fee, rate);
+    var isBank = raw.institutionType === "bank";
+    var alias = String(raw.providerId || "").toLowerCase();
+    var name = String(raw.provider || alias).trim() || alias;
+    var delEst = raw.deliveryEstimate || { label: "Not disclosed", minMinutes: null, maxMinutes: null, isoDuration: null };
+    var quotedAt = raw.quotedAt || nowIso();
+    var retrievedAt = raw.retrievedAt || nowIso();
 
-    return adapter.fetchLive(req).then(function (res) {
-      cacheSet(key, res, ttlMs);
-      var count = res.quotes.length + res.referenceRates.length;
-      return {
-        quotes: res.quotes,
-        referenceRates: res.referenceRates,
-        status: {
-          adapterId: adapter.id,
-          label: adapter.label,
-          category: adapter.category,
-          status: count > 0 ? "ok" : "empty",
-          quoteCount: count,
-          retrievedAt: nowIso(),
-          cacheTtlSeconds: adapter.cacheTtlSeconds,
-          latencyMs: Date.now() - started,
-          detail: res.detail,
-          sourceUrl: adapter.sourceUrl
-        }
-      };
-    }).catch(function (err) {
-      var stale = cacheGet(key, true);
-      if (stale) {
-        var staleIso = new Date(stale.at).toISOString();
-        var sq = markCached(stale.value.quotes, staleIso, adapter.cacheTtlSeconds);
-        var sr = markCached(stale.value.referenceRates, staleIso, adapter.cacheTtlSeconds);
-        return {
-          quotes: sq,
-          referenceRates: sr,
-          status: {
-            adapterId: adapter.id,
-            label: adapter.label,
-            category: adapter.category,
-            status: "cached",
-            quoteCount: sq.length + sr.length,
-            retrievedAt: staleIso,
-            cacheTtlSeconds: adapter.cacheTtlSeconds,
-            latencyMs: Date.now() - started,
-            detail: "Live request failed (" + (err && err.message || "error") + "); using cached copy.",
-            sourceUrl: adapter.sourceUrl
-          }
-        };
-      }
-      var isRl = err && err.status === 429;
-      return {
-        quotes: [],
-        referenceRates: [],
-        status: {
-          adapterId: adapter.id,
-          label: adapter.label,
-          category: adapter.category,
-          status: isRl ? "rate_limited" : "error",
-          quoteCount: 0,
-          retrievedAt: nowIso(),
-          cacheTtlSeconds: adapter.cacheTtlSeconds,
-          latencyMs: Date.now() - started,
-          detail: (err && err.message) ? String(err.message) : "Upstream request failed",
-          sourceUrl: adapter.sourceUrl
-        }
-      };
-    });
+    return {
+      // Canonical normalized fields
+      provider: name,
+      providerId: alias,
+      rate: rate,
+      fee: fee,
+      feeCurrency: normCur(raw.feeCurrency || raw.sourceCurrency),
+      totalPaid: sendAmt,
+      recipientGets: recv,
+      deliveryMethod: raw.deliveryMethod || (isBank ? "Bank wire transfer" : "Bank deposit / transfer"),
+      deliveryEstimate: delEst,
+      quotedAt: quotedAt,
+      source: raw.source || "Live provider feed",
+      kind: "live-quote",
+
+      // Legacy-compatible fields for existing SendRate UI & tests
+      id: raw.id || ((raw.adapterId || "live") + ":" + alias),
+      alias: alias,
+      name: name,
+      institutionType: isBank ? "bank" : "money_transfer",
+      corridor: {
+        sendCountry: normCountry(raw.sendCountry),
+        receiveCountry: normCountry(raw.receiveCountry),
+        sourceCurrency: normCur(raw.sourceCurrency),
+        targetCurrency: normCur(raw.targetCurrency)
+      },
+      sendAmount: sendAmt,
+      exchangeRate: rate,
+      transferFee: fee,
+      totalCost: sendAmt,
+      amountConverted: Math.max(0, Math.round((sendAmt - fee) * 100) / 100),
+      feeMode: "included_in_send",
+      recalculatedRecipientGets: recalc,
+      payoutMethod: "provider_quoted",
+      paymentMethod: raw.paymentMethod || "bank",
+      dataType: isBank ? "bank_transfer_quote" : "live_provider_quote",
+      freshness: raw.freshness || "live",
+      isStale: !!raw.isStale,
+      sourceUrl: raw.sourceUrl || "",
+      officialUrl: raw.officialUrl || providerUrl(alias),
+      retrievedAt: retrievedAt,
+      quoteTimestamp: quotedAt,
+      notes: raw.notes || "",
+      logos: raw.logos || null
+    };
   }
 
-  // Adapter 1: Wise Comparison API v4 (transfer services + customer bank wire quotes)
+  /* ===================== Adapter Registry ===================== */
+  var adapters = [];
+
+  function registerAdapter(adapter) {
+    if (!adapter || !adapter.id) throw new Error("Adapter requires an id");
+    adapters = adapters.filter(function (a) { return a.id !== adapter.id; });
+    adapters.push(adapter);
+  }
+
+  function getAdapters() {
+    return adapters.slice();
+  }
+
+  // Adapter 1: Wise Comparison API v4 (live multi-provider & bank transfer quotes)
   var wiseAdapter = {
     id: "wise_comparison_v4",
+    name: "Wise Comparison API v4",
     label: "Wise Comparison API v4",
+    kind: "live-aggregator",
     category: "provider_aggregator",
     cacheTtlSeconds: 300,
-    sourceUrl: CFG.comparisonApi || "https://api.wise.com/v4/comparisons",
-    cacheKey: function (req) {
-      return "wise:" + req.sendCountry + ":" + req.receiveCountry + ":" + req.sourceCurrency + ":" + req.targetCurrency + ":" + req.sendAmount;
+    sourceUrl: function () {
+      var c = (root && root.SENDRATE_CONFIG) || CFG;
+      return c.comparisonApi || "https://api.wise.com/v4/comparisons";
     },
-    fetchLive: function (req) {
-      var url = this.sourceUrl + "?sourceCurrency=" + encodeURIComponent(req.sourceCurrency)
-        + "&targetCurrency=" + encodeURIComponent(req.targetCurrency)
-        + "&sendAmount=" + encodeURIComponent(req.sendAmount)
-        + "&sourceCountry=" + encodeURIComponent(req.sendCountry)
-        + "&targetCountry=" + encodeURIComponent(req.receiveCountry);
-      var excluded = (CFG.excludedAliases || ["instarem"]).map(function (x) { return String(x).toLowerCase(); });
-      return fetchJsonWithRetry(url, 1, 9000).then(function (data) {
+    cacheKey: function (corridor, amount) {
+      return "wise:" + corridor.sendCountry + ":" + corridor.receiveCountry + ":" + corridor.sourceCurrency + ":" + corridor.targetCurrency + ":" + amount;
+    },
+    supports: function (corridor) {
+      return !!(corridor
+        && validateCurrencyCode(corridor.sourceCurrency)
+        && validateCurrencyCode(corridor.targetCurrency)
+        && corridor.sourceCurrency !== corridor.targetCurrency);
+    },
+    fetchQuotes: function (corridor, amount, opts) {
+      var baseUrl = this.sourceUrl();
+      var url = baseUrl + "?sourceCurrency=" + encodeURIComponent(corridor.sourceCurrency)
+        + "&targetCurrency=" + encodeURIComponent(corridor.targetCurrency)
+        + "&sendAmount=" + encodeURIComponent(amount)
+        + (corridor.sendCountry ? "&sourceCountry=" + encodeURIComponent(corridor.sendCountry) : "")
+        + (corridor.receiveCountry ? "&targetCountry=" + encodeURIComponent(corridor.receiveCountry) : "");
+      var c = (root && root.SENDRATE_CONFIG) || CFG;
+      var excluded = (c.excludedAliases || ["instarem"]).map(function (x) { return String(x).toLowerCase(); });
+
+      return fetchJsonWithRetry(url, opts).then(function (data) {
+        if (!data || typeof data !== "object") {
+          var bad = new Error("Invalid Wise Comparison API response");
+          bad.status = 502;
+          throw bad;
+        }
+        // Validate currency alignment if present in payload
+        if (data.sourceCurrency && normCur(data.sourceCurrency) !== corridor.sourceCurrency) {
+          var scErr = new Error("Source currency mismatch in response");
+          scErr.status = 422;
+          throw scErr;
+        }
+        if (data.targetCurrency && normCur(data.targetCurrency) !== corridor.targetCurrency) {
+          var tcErr = new Error("Target currency mismatch in response");
+          tcErr.status = 422;
+          throw tcErr;
+        }
+
         var quotes = [];
         var retrieved = nowIso();
-        var providers = (data && Array.isArray(data.providers)) ? data.providers : [];
+        var providers = Array.isArray(data.providers) ? data.providers : [];
+        var XOOM_SEND = ["US", "CA", "GB", "DE", "FR", "ES", "IT", "NL", "IE", "BE", "AT", "PT"];
+        var OFX_SEND = ["US", "GB", "CA", "AU", "NZ", "SG", "HK", "DE", "FR", "ES", "IT", "NL", "IE"];
+
         providers.forEach(function (p) {
           if (!p || typeof p !== "object") return;
           var alias = typeof p.alias === "string" ? p.alias.toLowerCase() : "";
@@ -240,145 +412,206 @@
           var name = typeof p.name === "string" && p.name.trim() ? p.name.trim() : alias;
           var rawQuotes = Array.isArray(p.quotes) ? p.quotes : [];
           var isBankProv = String(p.type || "").toLowerCase() === "bank";
-          var XOOM_SEND = ["US", "CA", "GB", "DE", "FR", "ES", "IT", "NL", "IE", "BE", "AT", "PT"];
-          var OFX_SEND = ["US", "GB", "CA", "AU", "NZ", "SG", "HK", "DE", "FR", "ES", "IT", "NL", "IE"];
+
           var ok = rawQuotes.filter(function (x) {
             if (!x || typeof x !== "object"
-              || !(Number(x.receivedAmount) > 0)
-              || !(Number(x.rate) > 0)
-              || !(Number(x.fee) >= 0)) {
+              || !isFinitePositive(x.receivedAmount)
+              || !isFinitePositive(x.rate)
+              || !isFiniteNonNeg(x.fee)) {
               return false;
             }
             if (x.sourceCountry != null && typeof x.sourceCountry !== "string") return false;
             if (x.targetCountry != null && typeof x.targetCountry !== "string") return false;
             var scVal = typeof x.sourceCountry === "string" && x.sourceCountry.trim() ? x.sourceCountry.trim().toUpperCase() : null;
             var tcVal = typeof x.targetCountry === "string" && x.targetCountry.trim() ? x.targetCountry.trim().toUpperCase() : null;
-            if (scVal === req.sendCountry && tcVal === req.receiveCountry) return true;
-            if (isBankProv && scVal === req.sendCountry && tcVal === null) return true;
-            if (alias === "xoom" && scVal === null && tcVal === req.receiveCountry && XOOM_SEND.indexOf(req.sendCountry) !== -1) return true;
-            if (alias === "ofx" && scVal === null && tcVal === null && OFX_SEND.indexOf(req.sendCountry) !== -1) return true;
+            if (scVal === corridor.sendCountry && tcVal === corridor.receiveCountry) return true;
+            if (isBankProv && scVal === corridor.sendCountry && tcVal === null) return true;
+            if (alias === "xoom" && scVal === null && tcVal === corridor.receiveCountry && XOOM_SEND.indexOf(corridor.sendCountry) !== -1) return true;
+            if (alias === "ofx" && scVal === null && tcVal === null && OFX_SEND.indexOf(corridor.sendCountry) !== -1) return true;
             if (!isBankProv && scVal === null && tcVal === null && ["monese", "revolut", "paypal", "skrill"].indexOf(alias) !== -1) return true;
             return false;
           }).sort(function (a, b) { return Number(b.receivedAmount) - Number(a.receivedAmount); });
+
           if (!ok.length) return;
           var best = ok[0];
-          var isBank = p.type === "bank";
-          var rate = Number(best.rate);
-          var fee = Number(best.fee);
-          var recv = Math.round(Number(best.receivedAmount) * 100) / 100;
-          var recalc = recalculatePayout(req.sendAmount, fee, rate);
           var dur = best.deliveryEstimation && best.deliveryEstimation.duration;
           var isoMin = dur && typeof dur.min === "string" ? dur.min : null;
           var minM = parseIsoDurationMinutes(isoMin);
           var maxM = parseIsoDurationMinutes(dur && typeof dur.max === "string" ? dur.max : null);
           var collected = (typeof best.dateCollected === "string" && best.dateCollected) ? best.dateCollected : retrieved;
-          quotes.push({
-            id: "wise_v4:" + alias,
-            alias: alias,
-            name: name,
-            institutionType: isBank ? "bank" : "money_transfer",
-            corridor: {
-              sendCountry: req.sendCountry,
-              receiveCountry: req.receiveCountry,
-              sourceCurrency: req.sourceCurrency,
-              targetCurrency: req.targetCurrency
-            },
-            sendAmount: req.sendAmount,
-            exchangeRate: rate,
-            transferFee: fee,
-            feeCurrency: req.sourceCurrency,
-            totalCost: req.sendAmount,
-            amountConverted: Math.max(0, Math.round((req.sendAmount - fee) * 100) / 100),
-            feeMode: "included_in_send",
-            recipientGets: recv,
-            recalculatedRecipientGets: recalc,
-            payoutMethod: "provider_quoted",
+
+          var normalized = normalizeQuote({
+            adapterId: "wise_v4",
+            providerId: alias,
+            provider: name,
+            institutionType: isBankProv ? "bank" : "money_transfer",
+            sendCountry: corridor.sendCountry,
+            receiveCountry: corridor.receiveCountry,
+            sourceCurrency: corridor.sourceCurrency,
+            targetCurrency: corridor.targetCurrency,
+            totalPaid: amount,
+            rate: Number(best.rate),
+            fee: Number(best.fee),
+            feeCurrency: corridor.sourceCurrency,
+            recipientGets: Number(best.receivedAmount),
+            deliveryMethod: isBankProv ? "Bank wire transfer" : "Bank deposit / transfer",
             deliveryEstimate: {
               label: formatDelivery(minM),
               minMinutes: minM,
               maxMinutes: maxM,
               isoDuration: isoMin
             },
-            paymentMethod: req.paymentMethod || "bank",
-            dataType: isBank ? "bank_transfer_quote" : "live_provider_quote",
-            freshness: "live",
-            source: "Wise Comparison API v4",
-            sourceUrl: wiseAdapter.sourceUrl,
-            officialUrl: providerUrl(alias),
+            paymentMethod: corridor.paymentMethod || "bank",
+            quotedAt: collected,
             retrievedAt: retrieved,
-            quoteTimestamp: collected,
-            notes: isBank
+            source: "Wise Comparison API v4",
+            sourceUrl: baseUrl,
+            officialUrl: providerUrl(alias),
+            notes: isBankProv
               ? "Customer bank wire quote collected via Wise Comparison API v4. Intermediary fees may vary by account tier."
               : "Country-verified transfer quote collected via Wise Comparison API v4.",
             logos: (p.logos && typeof p.logos === "object") ? p.logos : null
           });
+          if (normalized) quotes.push(normalized);
         });
+
+        var liveAliases = {};
+        quotes.forEach(function (q) { liveAliases[q.providerId] = q; });
+        var providerOutcomes = WISE_TRACKED_PROVIDERS.map(function (tp) {
+          var q = liveAliases[tp.id];
+          return {
+            providerId: tp.id,
+            provider: tp.name,
+            status: q ? "ok" : "unsupported-corridor",
+            quoteCount: q ? 1 : 0,
+            source: "Wise Comparison API v4",
+            officialUrl: providerUrl(tp.id),
+            userMessage: q ? "Live quote loaded" : "Doesn't serve this route"
+          };
+        });
+        // Include any extra live providers/banks returned by Wise v4 not in WISE_TRACKED_PROVIDERS
+        quotes.forEach(function (q) {
+          if (!providerOutcomes.some(function (o) { return o.providerId === q.providerId; })) {
+            providerOutcomes.push({
+              providerId: q.providerId,
+              provider: q.provider,
+              status: "ok",
+              quoteCount: 1,
+              source: "Wise Comparison API v4",
+              officialUrl: q.officialUrl,
+              userMessage: q.institutionType === "bank" ? "Live bank quote" : "Live quote loaded"
+            });
+          }
+        });
+
         var bankN = quotes.filter(function (q) { return q.institutionType === "bank"; }).length;
         var trN = quotes.length - bankN;
         return {
           quotes: quotes,
           referenceRates: [],
+          providerOutcomes: providerOutcomes,
+          adapterStatus: quotes.length ? "ok" : "unsupported-corridor",
           detail: quotes.length
             ? "Returned " + quotes.length + " verified quote(s) (" + trN + " transfer, " + bankN + " bank)."
-            : "No country-verified quotes for " + req.sendCountry + " → " + req.receiveCountry + "."
+            : "No country-verified quotes for " + corridor.sendCountry + " → " + corridor.receiveCountry + " (" + corridor.sourceCurrency + " → " + corridor.targetCurrency + ")."
         };
       });
     }
   };
 
-  // Adapter 2: Bank of Canada Valet API (Official Central Bank Published Daily FX)
-  var bocAdapter = {
-    id: "bank_of_canada_valet",
-    label: "Bank of Canada (Official Daily FX)",
-    category: "official_central_bank",
-    cacheTtlSeconds: 3600,
-    sourceUrl: CFG.bankOfCanadaApi || "https://www.bankofcanada.ca/valet/observations",
-    cacheKey: function (req) {
-      return "boc:" + req.sourceCurrency + ":" + req.targetCurrency;
-    },
-    fetchLive: function (req) {
-      var sc = req.sourceCurrency, tc = req.targetCurrency;
-      if (sc === tc || !BOC_SUPPORTED[sc] || !BOC_SUPPORTED[tc]) {
+  // Partner-only provider adapters (honest status, zero fabricated quotes)
+  function makePartnerOnlyAdapter(def) {
+    return {
+      id: "partner_" + def.id,
+      providerId: def.id,
+      name: def.name,
+      label: def.name,
+      kind: "partner-only",
+      category: "partner_only",
+      cacheTtlSeconds: 0,
+      sourceUrl: function () { return providerUrl(def.id); },
+      cacheKey: function () { return ""; },
+      supports: function () { return false; },
+      fetchQuotes: function () {
         return Promise.resolve({
           quotes: [],
           referenceRates: [],
-          detail: "Pair " + sc + "/" + tc + " not published in Bank of Canada daily series."
+          adapterStatus: "requires-partnership",
+          providerOutcomes: [{
+            providerId: def.id,
+            provider: def.name,
+            status: "requires-partnership",
+            quoteCount: 0,
+            source: "Partner API required",
+            officialUrl: providerUrl(def.id),
+            userMessage: def.userMessage,
+            detail: def.reason
+          }],
+          detail: def.reason
         });
       }
+    };
+  }
+
+  // Adapter: Bank of Canada Valet API (Official Central Bank Published Daily FX — reference only)
+  var bocAdapter = {
+    id: "bank_of_canada_valet",
+    name: "Bank of Canada (Official Daily FX)",
+    label: "Bank of Canada (Official Daily FX)",
+    kind: "official-central-bank",
+    category: "official_central_bank",
+    cacheTtlSeconds: 3600,
+    sourceUrl: function () {
+      var c = (root && root.SENDRATE_CONFIG) || CFG;
+      return c.bankOfCanadaApi || "https://www.bankofcanada.ca/valet/observations";
+    },
+    cacheKey: function (corridor) {
+      return "boc:" + corridor.sourceCurrency + ":" + corridor.targetCurrency;
+    },
+    supports: function (corridor) {
+      return !!(corridor
+        && corridor.sourceCurrency !== corridor.targetCurrency
+        && BOC_SUPPORTED[corridor.sourceCurrency]
+        && BOC_SUPPORTED[corridor.targetCurrency]);
+    },
+    fetchQuotes: function (corridor, amount, opts) {
+      var sc = corridor.sourceCurrency, tc = corridor.targetCurrency;
       var series = [];
       if (sc !== "CAD") series.push("FX" + sc + "CAD");
       if (tc !== "CAD") series.push("FX" + tc + "CAD");
-      var url = this.sourceUrl + "/" + series.join(",") + "/json?recent=1";
-      return fetchJsonWithRetry(url, 1, 7000).then(function (data) {
+      var url = this.sourceUrl() + "/" + series.join(",") + "/json?recent=1";
+      return fetchJsonWithRetry(url, Object.assign({ timeoutMs: 7000 }, opts)).then(function (data) {
         var obsList = (data && Array.isArray(data.observations)) ? data.observations : [];
         var obs = obsList.length ? obsList[obsList.length - 1] : null;
         if (!obs || typeof obs !== "object") {
-          return { quotes: [], referenceRates: [], detail: "No Bank of Canada observation returned." };
+          return { quotes: [], referenceRates: [], providerOutcomes: [], adapterStatus: "unsupported-corridor", detail: "No Bank of Canada observation returned." };
         }
         var pubDate = typeof obs.d === "string" ? obs.d : "";
         var srcCad = sc === "CAD" ? 1 : Number(obs["FX" + sc + "CAD"] && obs["FX" + sc + "CAD"].v);
         var dstCad = tc === "CAD" ? 1 : Number(obs["FX" + tc + "CAD"] && obs["FX" + tc + "CAD"].v);
-        if (!(srcCad > 0 && dstCad > 0)) {
-          return { quotes: [], referenceRates: [], detail: "Missing Bank of Canada observation for " + sc + "/" + tc + "." };
+        if (!(isFinitePositive(srcCad) && isFinitePositive(dstCad))) {
+          return { quotes: [], referenceRates: [], providerOutcomes: [], adapterStatus: "unsupported-corridor", detail: "Missing Bank of Canada observation for " + sc + "/" + tc + "." };
         }
         var rate = Math.round((srcCad / dstCad) * 1000000) / 1000000;
-        var payout = recalculatePayout(req.sendAmount, 0, rate);
+        var payout = recalculatePayout(amount, 0, rate);
         var retrieved = nowIso();
         var isCross = sc !== "CAD" && tc !== "CAD";
         return {
           quotes: [],
+          providerOutcomes: [],
+          adapterStatus: "ok",
           referenceRates: [{
             id: "boc:" + sc + "_" + tc,
             alias: "bank-of-canada",
             name: "Bank of Canada (Official Published Rate)",
             institutionType: "central_bank",
             corridor: {
-              sendCountry: req.sendCountry,
-              receiveCountry: req.receiveCountry,
+              sendCountry: corridor.sendCountry,
+              receiveCountry: corridor.receiveCountry,
               sourceCurrency: sc,
               targetCurrency: tc
             },
-            sendAmount: req.sendAmount,
+            sendAmount: amount,
             exchangeRate: rate,
             transferFee: 0,
             feeCurrency: sc,
@@ -404,47 +637,58 @@
     }
   };
 
-  // Adapter 3: Frankfurter API v2 (Indicative Market Reference)
+  // Adapter: Frankfurter API v2 (Indicative Market Reference — reference only)
   var frankfurterAdapter = {
     id: "frankfurter_v2",
+    name: "Frankfurter API v2 (Indicative Reference)",
     label: "Frankfurter API v2 (Indicative Reference)",
+    kind: "market-reference",
     category: "market_reference",
     cacheTtlSeconds: 3600,
-    sourceUrl: CFG.ratesApi || "https://api.frankfurter.dev/v2/rates",
-    cacheKey: function (req) {
-      return "frankfurter:" + req.sourceCurrency + ":" + req.targetCurrency;
+    sourceUrl: function () {
+      var c = (root && root.SENDRATE_CONFIG) || CFG;
+      return c.ratesApi || "https://api.frankfurter.dev/v2/rates";
     },
-    fetchLive: function (req) {
-      if (req.sourceCurrency === req.targetCurrency) {
-        return Promise.resolve({ quotes: [], referenceRates: [], detail: "Same currency pair." });
-      }
-      var url = this.sourceUrl + "?base=" + encodeURIComponent(req.sourceCurrency) + "&quotes=" + encodeURIComponent(req.targetCurrency);
-      return fetchJsonWithRetry(url, 1, 8000).then(function (data) {
+    cacheKey: function (corridor) {
+      return "frankfurter:" + corridor.sourceCurrency + ":" + corridor.targetCurrency;
+    },
+    supports: function (corridor) {
+      return !!(corridor
+        && validateCurrencyCode(corridor.sourceCurrency)
+        && validateCurrencyCode(corridor.targetCurrency)
+        && corridor.sourceCurrency !== corridor.targetCurrency);
+    },
+    fetchQuotes: function (corridor, amount, opts) {
+      var url = this.sourceUrl() + "?base=" + encodeURIComponent(corridor.sourceCurrency)
+        + "&quotes=" + encodeURIComponent(corridor.targetCurrency);
+      return fetchJsonWithRetry(url, opts).then(function (data) {
         var row = Array.isArray(data) && data[0];
         var rate = row ? Number(row.rate) : 0;
-        if (!(rate > 0)) {
-          return { quotes: [], referenceRates: [], detail: "No reference rate returned." };
+        if (!isFinitePositive(rate)) {
+          return { quotes: [], referenceRates: [], providerOutcomes: [], adapterStatus: "unsupported-corridor", detail: "No reference rate returned." };
         }
         var pubDate = typeof row.date === "string" ? row.date : "";
-        var payout = recalculatePayout(req.sendAmount, 0, rate);
+        var payout = recalculatePayout(amount, 0, rate);
         var retrieved = nowIso();
         return {
           quotes: [],
+          providerOutcomes: [],
+          adapterStatus: "ok",
           referenceRates: [{
-            id: "frankfurter:" + req.sourceCurrency + "_" + req.targetCurrency,
+            id: "frankfurter:" + corridor.sourceCurrency + "_" + corridor.targetCurrency,
             alias: "frankfurter",
             name: "Frankfurter Central-Bank Blend",
             institutionType: "central_bank",
             corridor: {
-              sendCountry: req.sendCountry,
-              receiveCountry: req.receiveCountry,
-              sourceCurrency: req.sourceCurrency,
-              targetCurrency: req.targetCurrency
+              sendCountry: corridor.sendCountry,
+              receiveCountry: corridor.receiveCountry,
+              sourceCurrency: corridor.sourceCurrency,
+              targetCurrency: corridor.targetCurrency
             },
-            sendAmount: req.sendAmount,
+            sendAmount: amount,
             exchangeRate: rate,
             transferFee: 0,
-            feeCurrency: req.sourceCurrency,
+            feeCurrency: corridor.sourceCurrency,
             recipientGets: payout,
             recalculatedRecipientGets: payout,
             payoutMethod: "official_rate_reference",
@@ -453,77 +697,326 @@
             dataType: "indicative_market_reference",
             freshness: "indicative",
             source: "Frankfurter API v2",
-            sourceUrl: frankfurterAdapter.sourceUrl,
+            sourceUrl: frankfurterAdapter.sourceUrl(),
             officialUrl: "https://frankfurter.dev/",
             retrievedAt: retrieved,
             quoteTimestamp: pubDate || retrieved,
-            notes: "Indicative central-bank blend reference rate (" + pubDate + "). Not a customer transfer quote."
+            notes: "Indicative market reference rate (" + pubDate + ") — not a guaranteed remittance provider quote."
           }],
-          detail: "Indicative reference rate (" + pubDate + ")."
+          detail: "Indicative market reference (" + pubDate + ")."
         };
       });
     }
   };
 
-  function runBrowserAdapters(req, bypassCache, backendFallbackNote) {
-    var adapters = [wiseAdapter, bocAdapter, frankfurterAdapter];
-    return Promise.all(adapters.map(function (a) { return runCachedAdapter(a, req, bypassCache); })).then(function (results) {
-      var quotes = [];
-      var refs = [];
-      var statuses = [];
-      if (backendFallbackNote) {
-        statuses.push(backendFallbackNote);
-      }
-      results.forEach(function (r) {
-        statuses.push(r.status);
-        quotes = quotes.concat(r.quotes);
-        refs = refs.concat(r.referenceRates);
+  // Register built-in adapters
+  registerAdapter(wiseAdapter);
+  PARTNER_ONLY_PROVIDERS.forEach(function (p) { registerAdapter(makePartnerOnlyAdapter(p)); });
+  registerAdapter(bocAdapter);
+  registerAdapter(frankfurterAdapter);
+
+  /* ===================== Parallel Adapter Execution ===================== */
+  function runSingleAdapter(adapter, corridor, amount, opts) {
+    var started = Date.now();
+    var corridorLabel = (corridor.sendCountry || "?") + "→" + (corridor.receiveCountry || "?") + " (" + corridor.sourceCurrency + "→" + corridor.targetCurrency + ")";
+    var srcUrl = typeof adapter.sourceUrl === "function" ? adapter.sourceUrl() : (adapter.sourceUrl || "");
+
+    // Partner-only adapters return honest status immediately without network calls
+    if (adapter.kind === "partner-only") {
+      return adapter.fetchQuotes(corridor, amount, opts).then(function (res) {
+        return {
+          quotes: [],
+          referenceRates: [],
+          providerOutcomes: res.providerOutcomes || [],
+          status: {
+            adapterId: adapter.id,
+            label: adapter.label || adapter.name,
+            category: adapter.category || "partner_only",
+            status: "requires-partnership",
+            quoteCount: 0,
+            retrievedAt: nowIso(),
+            cacheTtlSeconds: 0,
+            latencyMs: 0,
+            detail: res.detail || "Partner API required.",
+            sourceUrl: srcUrl
+          }
+        };
       });
-      quotes.sort(function (a, b) { return b.recipientGets - a.recipientGets; });
-      var bankCount = quotes.filter(function (q) { return q.institutionType === "bank"; }).length;
-      var best = quotes[0] || null;
-      var worst = quotes.length >= 2 ? quotes[quotes.length - 1] : null;
+    }
+
+    // Check adapter corridor support before hitting network
+    if (typeof adapter.supports === "function" && !adapter.supports(corridor)) {
+      var outcomes = [];
+      if (adapter.id === "wise_comparison_v4") {
+        outcomes = WISE_TRACKED_PROVIDERS.map(function (tp) {
+          return {
+            providerId: tp.id,
+            provider: tp.name,
+            status: "unsupported-corridor",
+            quoteCount: 0,
+            source: adapter.name,
+            officialUrl: providerUrl(tp.id),
+            userMessage: corridor.sourceCurrency === corridor.targetCurrency
+              ? "Same currency — no transfer quote needed"
+              : "Doesn't serve this route"
+          };
+        });
+      }
+      return Promise.resolve({
+        quotes: [],
+        referenceRates: [],
+        providerOutcomes: outcomes,
+        status: {
+          adapterId: adapter.id,
+          label: adapter.label || adapter.name,
+          category: adapter.category || "provider_aggregator",
+          status: "unsupported-corridor",
+          quoteCount: 0,
+          retrievedAt: nowIso(),
+          cacheTtlSeconds: adapter.cacheTtlSeconds || 0,
+          latencyMs: 0,
+          detail: corridor.sourceCurrency === corridor.targetCurrency
+            ? "Same currency — no transfer quote needed."
+            : "Pair " + corridor.sourceCurrency + "/" + corridor.targetCurrency + " not supported by " + adapter.name + ".",
+          sourceUrl: srcUrl
+        }
+      });
+    }
+
+    var bypass = !!(opts && opts.bypassCache);
+    var key = typeof adapter.cacheKey === "function" ? adapter.cacheKey(corridor, amount) : "";
+    if (!bypass && key && adapter.cacheTtlSeconds > 0) {
+      var hit = cacheGet(key, false);
+      if (hit) {
+        var atIso = new Date(hit.at).toISOString();
+        var cachedQuotes = markCached(hit.value.quotes, atIso, adapter.cacheTtlSeconds, false);
+        var cachedRefs = markCached(hit.value.referenceRates, atIso, adapter.cacheTtlSeconds, false);
+        var latency = Date.now() - started;
+        recordLog({ corridor: corridorLabel, adapterId: adapter.id, status: "cached", quoteCount: cachedQuotes.length, latencyMs: latency, at: nowIso() });
+        return Promise.resolve({
+          quotes: cachedQuotes,
+          referenceRates: cachedRefs,
+          providerOutcomes: hit.value.providerOutcomes || [],
+          status: {
+            adapterId: adapter.id,
+            label: adapter.label || adapter.name,
+            category: adapter.category || "provider_aggregator",
+            status: "cached",
+            quoteCount: cachedQuotes.length + cachedRefs.length,
+            retrievedAt: atIso,
+            cacheTtlSeconds: adapter.cacheTtlSeconds,
+            latencyMs: latency,
+            detail: "Served from cache (" + cachedQuotes.length + " quotes).",
+            sourceUrl: srcUrl
+          }
+        });
+      }
+    }
+
+    return Promise.resolve().then(function () {
+      return adapter.fetchQuotes(corridor, amount, opts);
+    }).then(function (res) {
+      var latency = Date.now() - started;
+      var quotes = Array.isArray(res && res.quotes) ? res.quotes : [];
+      var refs = Array.isArray(res && res.referenceRates) ? res.referenceRates : [];
+      var outcomes = Array.isArray(res && res.providerOutcomes) ? res.providerOutcomes : [];
+      if (key && adapter.cacheTtlSeconds > 0 && (quotes.length || refs.length)) {
+        cacheSet(key, { quotes: quotes, referenceRates: refs, providerOutcomes: outcomes }, adapter.cacheTtlSeconds * 1000);
+      }
+      var st = (res && res.adapterStatus) || ((quotes.length || refs.length) ? "ok" : "unsupported-corridor");
+      recordLog({ corridor: corridorLabel, adapterId: adapter.id, status: st, quoteCount: quotes.length, latencyMs: latency, at: nowIso() });
       return {
-        corridor: req,
-        generatedAt: nowIso(),
-        mode: "browser_multi_source",
-        summary: {
-          totalQuotes: quotes.length,
-          transferServiceCount: quotes.length - bankCount,
-          bankCount: bankCount,
-          bestQuote: best,
-          payoutGapVsLowest: (best && worst) ? Math.round((best.recipientGets - worst.recipientGets) * 100) / 100 : null
-        },
         quotes: quotes,
         referenceRates: refs,
-        sourceStatuses: statuses
+        providerOutcomes: outcomes,
+        status: {
+          adapterId: adapter.id,
+          label: adapter.label || adapter.name,
+          category: adapter.category || "provider_aggregator",
+          status: st === "ok" ? "live" : st,
+          quoteCount: quotes.length + refs.length,
+          retrievedAt: nowIso(),
+          cacheTtlSeconds: adapter.cacheTtlSeconds || 0,
+          latencyMs: latency,
+          detail: (res && res.detail) || "Completed.",
+          sourceUrl: srcUrl
+        }
+      };
+    }).catch(function (err) {
+      var latency = Date.now() - started;
+      var errStatus = classifyErrorStatus(err);
+      // Stale cache fallback — always labeled stale, never presented as live
+      if (key) {
+        var staleHit = cacheGet(key, true);
+        if (staleHit && staleHit.value && (staleHit.value.quotes.length || staleHit.value.referenceRates.length)) {
+          var staleIso = new Date(staleHit.at).toISOString();
+          var staleQuotes = markCached(staleHit.value.quotes, staleIso, adapter.cacheTtlSeconds, true);
+          var staleRefs = markCached(staleHit.value.referenceRates, staleIso, adapter.cacheTtlSeconds, true);
+          var staleOutcomes = (staleHit.value.providerOutcomes || []).map(function (o) {
+            return Object.assign({}, o, o.status === "ok" ? { userMessage: "Cached quote (live feed unreachable)" } : {});
+          });
+          recordLog({ corridor: corridorLabel, adapterId: adapter.id, status: "stale-cache", quoteCount: staleQuotes.length, latencyMs: latency, at: nowIso() });
+          return {
+            quotes: staleQuotes,
+            referenceRates: staleRefs,
+            providerOutcomes: staleOutcomes,
+            status: {
+              adapterId: adapter.id,
+              label: adapter.label || adapter.name,
+              category: adapter.category || "provider_aggregator",
+              status: "stale",
+              quoteCount: staleQuotes.length + staleRefs.length,
+              retrievedAt: staleIso,
+              cacheTtlSeconds: adapter.cacheTtlSeconds,
+              latencyMs: latency,
+              detail: "Live feed temporarily unreachable; showing cached quotes from " + staleIso + ".",
+              sourceUrl: srcUrl
+            }
+          };
+        }
+      }
+
+      var failOutcomes = [];
+      if (adapter.id === "wise_comparison_v4") {
+        failOutcomes = WISE_TRACKED_PROVIDERS.map(function (tp) {
+          return {
+            providerId: tp.id,
+            provider: tp.name,
+            status: errStatus,
+            quoteCount: 0,
+            source: adapter.name,
+            officialUrl: providerUrl(tp.id),
+            userMessage: errStatus === "temporarily-unavailable" ? "Couldn't reach right now" : "Quote check failed"
+          };
+        });
+      }
+      recordLog({ corridor: corridorLabel, adapterId: adapter.id, status: errStatus, quoteCount: 0, latencyMs: latency, at: nowIso(), error: err && err.message });
+      return {
+        quotes: [],
+        referenceRates: [],
+        providerOutcomes: failOutcomes,
+        status: {
+          adapterId: adapter.id,
+          label: adapter.label || adapter.name,
+          category: adapter.category || "provider_aggregator",
+          status: err && err.status === 429 ? "rate_limited" : errStatus,
+          quoteCount: 0,
+          retrievedAt: nowIso(),
+          cacheTtlSeconds: adapter.cacheTtlSeconds || 0,
+          latencyMs: latency,
+          detail: (err && err.message) ? String(err.message) : "Upstream request failed",
+          sourceUrl: srcUrl
+        }
       };
     });
   }
 
-  function compare(req, opts) {
-    var bypass = !!(opts && opts.bypassCache);
-    var apiBase = typeof CFG.quoteApi === "string" ? CFG.quoteApi.trim().replace(/\/+$/, "") : "";
-    if (apiBase) {
-      var url = apiBase + "/api/v1/quotes?send=" + encodeURIComponent(req.sendCountry)
-        + "&receive=" + encodeURIComponent(req.receiveCountry)
-        + "&amount=" + encodeURIComponent(req.sendAmount)
-        + "&sc=" + encodeURIComponent(req.sourceCurrency)
-        + "&tc=" + encodeURIComponent(req.targetCurrency)
+  function runBrowserAdapters(req, opts, extraStatus) {
+    var corridor = {
+      sendCountry: normCountry(req.sendCountry),
+      receiveCountry: normCountry(req.receiveCountry),
+      sourceCurrency: normCur(req.sourceCurrency),
+      targetCurrency: normCur(req.targetCurrency),
+      paymentMethod: req.paymentMethod || "bank"
+    };
+    var amount = Number(req.sendAmount);
+
+    // Strict input validation
+    if (!validateCurrencyCode(corridor.sourceCurrency) || !validateCurrencyCode(corridor.targetCurrency) || !isFinitePositive(amount)) {
+      return Promise.resolve({
+        corridor: corridor,
+        generatedAt: nowIso(),
+        mode: "browser_direct",
+        quotes: [],
+        referenceRates: [],
+        sourceStatuses: [],
+        providerStatuses: [],
+        error: "Invalid currency code or transfer amount."
+      });
+    }
+
+    var activeAdapters = (opts && Array.isArray(opts.adapters)) ? opts.adapters : adapters;
+    var tasks = activeAdapters.map(function (a) {
+      return runSingleAdapter(a, corridor, amount, opts);
+    });
+
+    return Promise.allSettled(tasks).then(function (settled) {
+      var allQuotes = [];
+      var allRefs = [];
+      var statuses = extraStatus ? [extraStatus] : [];
+      var outcomeMap = {};
+      var outcomeOrder = [];
+
+      settled.forEach(function (item) {
+        if (item.status !== "fulfilled" || !item.value) return;
+        var r = item.value;
+        allQuotes = allQuotes.concat(r.quotes || []);
+        allRefs = allRefs.concat(r.referenceRates || []);
+        if (r.status) statuses.push(r.status);
+        (r.providerOutcomes || []).forEach(function (o) {
+          if (!o || !o.providerId) return;
+          if (!outcomeMap[o.providerId]) {
+            outcomeOrder.push(o.providerId);
+            outcomeMap[o.providerId] = o;
+          } else if (o.status === "ok" && outcomeMap[o.providerId].status !== "ok") {
+            outcomeMap[o.providerId] = o;
+          }
+        });
+      });
+
+      // Deduplicate live quotes by providerId, keeping highest recipientGets
+      var byProvider = {};
+      allQuotes.forEach(function (q) {
+        if (!q || !isFinitePositive(q.recipientGets)) return;
+        var k = q.providerId || q.alias;
+        if (!byProvider[k] || q.recipientGets > byProvider[k].recipientGets) {
+          byProvider[k] = q;
+        }
+      });
+
+      var quotes = Object.keys(byProvider).map(function (k) { return byProvider[k]; })
+        .sort(function (a, b) { return b.recipientGets - a.recipientGets; });
+
+      var providerStatuses = outcomeOrder.map(function (id) { return outcomeMap[id]; });
+
+      return {
+        corridor: Object.assign({ sendAmount: amount }, corridor),
+        generatedAt: nowIso(),
+        mode: "browser_direct",
+        quotes: quotes,
+        referenceRates: allRefs,
+        sourceStatuses: statuses,
+        providerStatuses: providerStatuses
+      };
+    });
+  }
+
+  function compare(req, options) {
+    var opts = options || {};
+    var bypass = !!opts.bypassCache;
+    var c = (root && root.SENDRATE_CONFIG) || CFG;
+    var apiBase = safeUrl(c.quoteApi || "");
+    if (apiBase && !opts.forceBrowser) {
+      var url = apiBase.replace(/\/+$/, "") + "/api/v1/quotes"
+        + "?sendCountry=" + encodeURIComponent(req.sendCountry)
+        + "&receiveCountry=" + encodeURIComponent(req.receiveCountry)
+        + "&sourceCurrency=" + encodeURIComponent(req.sourceCurrency)
+        + "&targetCurrency=" + encodeURIComponent(req.targetCurrency)
+        + "&sendAmount=" + encodeURIComponent(req.sendAmount)
         + "&paymentMethod=" + encodeURIComponent(req.paymentMethod || "bank")
         + (bypass ? "&refresh=1" : "");
-      return fetchJsonWithRetry(url, 0, 9000).then(function (data) {
+      return fetchJsonWithRetry(url, Object.assign({ retries: 0, timeoutMs: 9000 }, opts)).then(function (data) {
         if (data && Array.isArray(data.quotes) && Array.isArray(data.sourceStatuses)) {
           data.mode = "server_api";
           return data;
         }
         throw new Error("Unexpected server API response");
       }).catch(function (err) {
-        return runBrowserAdapters(req, bypass, {
+        return runBrowserAdapters(req, opts, {
           adapterId: "server_api",
           label: "SendRate Server API",
           category: "backend",
-          status: "error",
+          status: "temporarily-unavailable",
           quoteCount: 0,
           retrievedAt: nowIso(),
           cacheTtlSeconds: 0,
@@ -533,26 +1026,51 @@
         });
       });
     }
-    return runBrowserAdapters(req, bypass, null);
+    return runBrowserAdapters(req, opts, null);
   }
 
   function getCached(req) {
-    var w = cacheGet(wiseAdapter.cacheKey(req), false);
+    var corridor = {
+      sendCountry: normCountry(req.sendCountry),
+      receiveCountry: normCountry(req.receiveCountry),
+      sourceCurrency: normCur(req.sourceCurrency),
+      targetCurrency: normCur(req.targetCurrency)
+    };
+    var w = cacheGet(wiseAdapter.cacheKey(corridor, req.sendAmount), false);
     if (!w || !w.value || !Array.isArray(w.value.quotes) || !w.value.quotes.length) return null;
     var atIso = new Date(w.at).toISOString();
-    var quotes = markCached(w.value.quotes, atIso, wiseAdapter.cacheTtlSeconds)
+    var quotes = markCached(w.value.quotes, atIso, wiseAdapter.cacheTtlSeconds, false)
       .sort(function (a, b) { return b.recipientGets - a.recipientGets; });
     var refs = [];
-    var boc = cacheGet(bocAdapter.cacheKey(req), false);
+    var boc = cacheGet(bocAdapter.cacheKey(corridor), false);
     if (boc && boc.value && boc.value.referenceRates) refs = refs.concat(boc.value.referenceRates);
-    var fr = cacheGet(frankfurterAdapter.cacheKey(req), false);
+    var fr = cacheGet(frankfurterAdapter.cacheKey(corridor), false);
     if (fr && fr.value && fr.value.referenceRates) refs = refs.concat(fr.value.referenceRates);
-    return { corridor: req, generatedAt: atIso, mode: "cached_instant", quotes: quotes, referenceRates: refs, sourceStatuses: [] };
+    return {
+      corridor: req,
+      generatedAt: atIso,
+      mode: "cached_instant",
+      quotes: quotes,
+      referenceRates: refs,
+      sourceStatuses: [],
+      providerStatuses: w.value.providerOutcomes || []
+    };
   }
 
-  window.SENDRATE_ENGINE = {
+  var api = {
     compare: compare,
     getCached: getCached,
-    recalculatePayout: recalculatePayout
+    recalculatePayout: recalculatePayout,
+    validateCurrencyCode: validateCurrencyCode,
+    normalizeQuote: normalizeQuote,
+    registerAdapter: registerAdapter,
+    getAdapters: getAdapters,
+    getLog: getLog,
+    clearCache: clearCache,
+    WISE_TRACKED_PROVIDERS: WISE_TRACKED_PROVIDERS,
+    PARTNER_ONLY_PROVIDERS: PARTNER_ONLY_PROVIDERS
   };
-})();
+
+  if (root) root.SENDRATE_ENGINE = api;
+  if (typeof module !== "undefined" && module.exports) module.exports = api;
+})(typeof window !== "undefined" ? window : globalThis);
