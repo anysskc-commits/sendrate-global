@@ -59,6 +59,61 @@ def recalculate_payout(send_amount: float, transfer_fee: float, exchange_rate: f
     return round(net * float(exchange_rate), 2)
 
 
+
+def _method_key(value: Any) -> str:
+    if not isinstance(value, str):
+        return ""
+    value = re.sub(r"([a-z])([A-Z])", r"\1_\2", value.strip())
+    return re.sub(r"[\s-]+", "_", value.lower())
+
+
+_PAYOUTS = {
+    "bank_deposit": "bank_deposit", "bank_transfer": "bank_deposit", "bank_account": "bank_deposit",
+    "bank_wire": "bank_deposit", "wire_transfer": "bank_deposit", "account_deposit": "bank_deposit",
+    "cash_pickup": "cash_pickup", "cash_collection": "cash_pickup", "will_call": "cash_pickup",
+    "mobile_wallet": "mobile_wallet", "mobile_money": "mobile_wallet", "e_wallet": "mobile_wallet",
+    "ewallet": "mobile_wallet", "digital_wallet": "mobile_wallet", "wallet": "mobile_wallet",
+    "home_delivery": "home_delivery", "door_delivery": "home_delivery", "cash_delivery": "home_delivery",
+    "card": "card", "debit_card": "card", "credit_card": "card", "card_deposit": "card",
+    "card_payout": "card", "other": "other",
+}
+
+def extract_quote_methods(quote: Dict[str, Any]) -> Dict[str, Any]:
+    """Preserve only payout and payment metadata actually supplied with a quote."""
+    upstream = {}
+    methods = []
+    for key in ("payOutMethod", "payoutMethod", "payOutMethods", "payoutMethods", "deliveryMethod", "deliveryMethods"):
+        if key in quote:
+            value = quote[key]
+            if isinstance(value, str) and len(value) <= 80:
+                upstream[key] = value
+            elif isinstance(value, list):
+                upstream[key] = [v for v in value if isinstance(v, str) and len(v) <= 80][:10]
+            else:
+                upstream[key] = None
+            val = upstream[key]
+            for item in (val if isinstance(val, list) else [val]):
+                method = _PAYOUTS.get(_method_key(item))
+                if method and method not in methods:
+                    methods.append(method)
+    payment = None
+    allowed = {"bank", "bank_transfer", "bank_account", "debit_card", "credit_card", "card", "balance",
+               "cash", "mobile_wallet", "apple_pay", "google_pay"}
+    for key in ("payInMethod", "paymentMethod"):
+        if key in quote:
+            value = quote[key]
+            upstream[key] = value if isinstance(value, str) and len(value) <= 80 else None
+            normalized = _method_key(value)
+            if payment is None and normalized in allowed:
+                payment = "bank" if normalized in ("bank_transfer", "bank_account") else normalized
+    return {
+        "payoutMethod": methods[0] if methods else None,
+        "payoutMethods": methods,
+        "paymentMethod": payment,
+        "upstreamMethodFields": upstream,
+    }
+
+
 @dataclass
 class CorridorRequest:
     send_country: str
@@ -110,18 +165,20 @@ class NormalizedQuote:
     feeCurrency: str
     recipientGets: float
     recalculatedRecipientGets: float
-    payoutMethod: str  # provider_quoted | recalculated_net_send | official_rate_reference
+    payoutMethod: Optional[str]  # canonical recipient payout method, or None if undisclosed
     deliveryEstimate: DeliveryEstimate
-    paymentMethod: str
+    paymentMethod: Optional[str]
     dataType: str
     freshness: str
     source: str
     sourceUrl: str
     officialUrl: str
     retrievedAt: str
-    quoteTimestamp: str
+    quoteTimestamp: Optional[str]
     notes: str = ""
     logos: Optional[Dict[str, Any]] = None
+    payoutMethods: List[str] = field(default_factory=list)
+    upstreamMethodFields: Dict[str, Any] = field(default_factory=dict)
 
     def to_dict(self) -> Dict[str, Any]:
         d = asdict(self)
