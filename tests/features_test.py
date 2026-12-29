@@ -137,9 +137,9 @@ with sync_playwright() as p:
     W.check("default homepage populates unified transfer + bank quotes with distinct status labels", page.locator("#results .cmp-row").count() == 3 and "Live provider quote" in page.inner_text("#results") and "Bank transfer quote" in page.inner_text("#results") and "3,157.19" in page.inner_text("#best-offer"))
     page.click("#filters-panel summary.filters-summary")
     W.check("official central-bank rate and indicative reference shown separately", "Official bank-published rate" in page.inner_text("#ref") and "Indicative market reference" in page.inner_text("#ref") and "Bank of Canada" in page.inner_text("#source-pills"))
-    W.check("no scary Live quotes unavailable banner when valid quotes exist", "live quote unavailable" not in page.inner_text("#directory-providers").lower() and page.locator("#directory-providers details.dir-details").count() == 1)
+    W.check("only verified live providers appear (no unverified directory cards)", page.locator("#directory-providers .dir-card").count() == 0 and page.locator("#route-empty-disclosure").is_hidden())
     W.check("US->IN calculator breakdown displays You send, Transfer fee, Total cost, and Exchange rate", "Total cost" in page.inner_text("#best-offer") and "Transfer fee" in page.inner_text("#best-offer") and "1,000 USD" in page.inner_text("#best-offer"))
-    W.check("US->IN corridor includes TapTap Send in info-only directory with official link", "Taptap Send" in page.inner_text("#directory-providers"))
+    W.check("US->IN never renders unverified provider cards alongside live quotes", "Taptap Send" not in page.inner_text("#results") and page.locator("#directory-providers").is_hidden())
     page.click('#amount-presets [data-amount="500"]')
     page.wait_for_timeout(150)
     W.check("preset amount chip updates send amount and recalculates", page.input_value("#amount") == "500")
@@ -183,7 +183,7 @@ with sync_playwright() as p:
     page.unroute("**/*")
     page.route("**/*", multi_route({"providers": []}, [{"date": str(W.TODAY), "base": "NPR", "quote": "INR", "rate": 0.62442}]))
     page.goto(base + "index.html?send=NP&receive=IN&amount=100000&sc=NPR&tc=INR", wait_until="networkidle")
-    W.check("NP->IN shows honest unavailable state, indicative rate, and corridor banks without TapTap", "No verified quotes" in page.inner_text("#status") and "62,442" in page.inner_text("#ref") and "Nabil Bank" in page.inner_text("#directory-providers") and "Taptap" not in page.inner_text("#directory-providers"))
+    W.check("NP->IN shows exact empty-state message, indicative rate, collapsed disclosure, and zero provider cards", "No verified remittance providers are currently available for this route." in page.inner_text("#results") and "62,442" in page.inner_text("#ref") and page.locator("#directory-providers .dir-card").count() == 0 and page.locator("#route-empty-disclosure details[open]").count() == 0)
 
     # UK -> Nepal, 1,000 GBP
     page.unroute("**/*")
@@ -193,8 +193,7 @@ with sync_playwright() as p:
     ]}
     page.route("**/*", multi_route(gb_np_wise, [{"date": str(W.TODAY), "base": "GBP", "quote": "NPR", "rate": 190.07}]))
     page.goto(base + "index.html?send=GB&receive=NP&amount=1000&sc=GBP&tc=NPR", wait_until="networkidle")
-    page.click("#directory-providers summary.dir-summary")
-    W.check("GB->NP renders live quotes and includes TapTap Send in info-only directory", page.locator("#results .cmp-row").count() == 2 and "188,680.65" in page.inner_text("#best-offer") and "Taptap Send" in page.inner_text("#directory-providers"))
+    W.check("GB->NP renders only verified live quotes with no unverified directory cards", page.locator("#results .cmp-row").count() == 2 and "188,680.65" in page.inner_text("#best-offer") and page.locator("#directory-providers .dir-card").count() == 0)
 
     # USA -> Nepal Natural Earth map highlight & route arc check
     page.goto(base + "index.html?send=US&receive=NP&amount=1000&sc=USD&tc=NPR", wait_until="networkidle")
@@ -204,7 +203,7 @@ with sync_playwright() as p:
     page.unroute("**/*")
     page.route("**/*", multi_route({"providers": []}, [{"date": str(W.TODAY), "base": "INR", "quote": "NPR", "rate": 1.6015}]))
     page.goto(base + "index.html?send=IN&receive=NP&amount=100000&sc=INR&tc=NPR", wait_until="networkidle")
-    W.check("IN->NP shows honest unavailable state, indicative rate, and Indo-Nepal banks without TapTap", "No verified quotes" in page.inner_text("#status") and "160,150" in page.inner_text("#ref") and "State Bank of India" in page.inner_text("#directory-providers") and "Taptap" not in page.inner_text("#directory-providers"))
+    W.check("IN->NP shows exact empty-state message, indicative rate, and zero irrelevant provider cards", "No verified remittance providers are currently available for this route." in page.inner_text("#results") and "160,150" in page.inner_text("#ref") and page.locator("#directory-providers .dir-card").count() == 0)
 
 
     # Universal currency conversion: URL-initialised pairs beyond the remittance corridors
@@ -241,6 +240,38 @@ with sync_playwright() as p:
     page.wait_for_timeout(600)
     W.check("decimal amount recalculates instantly", "1,234.56" not in "" and page.inner_text("#fx-converted").strip() not in ("—", "…"), page.inner_text("#fx-strip"))
     W.check("universal pages fit a phone", page.evaluate("document.documentElement.scrollWidth <= innerWidth"))
+
+
+    # Saved-state override prevention + auto local currency + manual override + popstate
+    page.evaluate("localStorage.setItem('sr:lastRoute', JSON.stringify({send:'US',receive:'NP',sc:'USD',tc:'NPR'}))")
+    page.goto(base + "index.html?send=QA&receive=NP&amount=1000&sc=QAR&tc=NPR", wait_until="networkidle")
+    page.wait_for_timeout(300)
+    W.check("URL params override stale saved localStorage state", page.input_value("#fromCountry") == "QA" and page.input_value("#fromCur") == "QAR" and "$" not in page.inner_text("#from-symbol"))
+
+    # Picking a country automatically switches currency to that country's local currency (no USD fallback)
+    page.select_option("#fromCountry", "JP")
+    page.wait_for_timeout(300)
+    W.check("selecting Japan automatically sets sending currency to JPY and symbol to ¥", page.input_value("#fromCur") == "JPY" and "¥" in page.inner_text("#from-symbol") and "sc=JPY" in page.url, page.url)
+
+    page.select_option("#toCountry", "SA")
+    page.wait_for_timeout(300)
+    W.check("selecting Saudi Arabia as receiving country sets currency to SAR", page.input_value("#toCur") == "SAR" and "tc=SAR" in page.url, page.url)
+
+    # Browser Back restores previous route via popstate (pushState worked)
+    page.go_back(wait_until="domcontentloaded")
+    page.wait_for_timeout(400)
+    W.check("browser Back restores previous route via popstate", page.input_value("#fromCountry") == "JP" and page.input_value("#toCountry") == "NP" and page.input_value("#toCur") == "NPR", page.url)
+
+    # Manual currency pick stays until country changes again
+    page.click("#fx-pick-from")
+    page.fill("#fx-picker-search", "EUR")
+    page.wait_for_timeout(150)
+    page.keyboard.press("Enter")
+    page.wait_for_timeout(300)
+    W.check("manual currency pick keeps EUR with Japan until country changes", page.input_value("#fromCur") == "EUR" and page.input_value("#fromCountry") == "JP", page.url)
+    page.select_option("#fromCountry", "AE")
+    page.wait_for_timeout(300)
+    W.check("changing country to UAE resets currency to AED", page.input_value("#fromCur") == "AED" and "AED" in page.inner_text("#from-symbol"), page.url)
 
     W.check("no script errors", not errors, "; ".join(errors))
     br.close()

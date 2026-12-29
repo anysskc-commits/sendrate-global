@@ -197,5 +197,49 @@ await test("in-memory monitoring log records adapter runs", async () => {
   assert.ok(log.some(e => e.adapterId === "wise_comparison_v4"));
 });
 
+
+// 11. Strict no cross-country quote reuse
+await test("never reuses a quote from another sending or receiving country", async () => {
+  const wiseJson = {
+    sourceCurrency: "EUR",
+    targetCurrency: "NPR",
+    providers: [
+      { alias: "bnp", name: "BNP Paribas", type: "bank", quotes: [{ rate: 155.4, fee: 0, receivedAmount: 155400, sourceCountry: "FR", targetCountry: null }] },
+      { alias: "wise", name: "Wise", type: "moneyTransferProvider", quotes: [{ rate: 159.7, fee: 13.66, receivedAmount: 157531, sourceCountry: "DE", targetCountry: "NP" }] },
+    ],
+  };
+  const fetchFn = async (url) => url.includes("api.wise.com") ? mockResp(wiseJson) : mockResp([]);
+  const res = await Engine.compare({ sendCountry: "DE", receiveCountry: "NP", sourceCurrency: "EUR", targetCurrency: "NPR", sendAmount: 1000 }, { forceBrowser: true, fetchFn, bypassCache: true });
+  assert.equal(res.quotes.length, 1);
+  assert.equal(res.quotes[0].providerId, "wise", "FR bank quote must not leak into DE->NP");
+  assert.equal(res.availabilityReason, "ok");
+});
+
+// 12. Provider capability database loaded and structured accurately
+await test("provider capability database exposes verified providers and honest partner-only entries", async () => {
+  const db = Engine.getProviderDb();
+  assert.ok(db && Array.isArray(db.providers) && db.providers.length >= 10);
+  const wise = db.providers.find(p => p.id === "wise");
+  assert.equal(wise.verificationStatus, "verified-live");
+  assert.ok(wise.verifiedCorridors.length > 0);
+  const taptap = db.providers.find(p => p.id === "taptap-send");
+  assert.equal(taptap.apiIntegrationStatus, "requires-partnership");
+  assert.equal(taptap.sendingCountries, "unknown");
+});
+
+// 13. Availability reason classification
+await test("distinguishes route-not-supported vs provider-api-unavailable vs invalid-currency-combination", async () => {
+  const emptyFn = async (url) => url.includes("api.wise.com") ? mockResp({ sourceCurrency: "QAR", targetCurrency: "NPR", providers: [] }) : mockResp([]);
+  const r1 = await Engine.compare({ sendCountry: "QA", receiveCountry: "NP", sourceCurrency: "QAR", targetCurrency: "NPR", sendAmount: 1000 }, { forceBrowser: true, fetchFn: emptyFn, bypassCache: true });
+  assert.equal(r1.availabilityReason, "route-not-supported");
+
+  const failFn = async (url) => url.includes("api.wise.com") ? mockResp({}, 503) : mockResp([]);
+  const r2 = await Engine.compare({ sendCountry: "US", receiveCountry: "NP", sourceCurrency: "USD", targetCurrency: "NPR", sendAmount: 1000 }, { forceBrowser: true, fetchFn: failFn, bypassCache: true, backoffMs: 5 });
+  assert.equal(r2.availabilityReason, "provider-api-unavailable");
+
+  const r3 = await Engine.compare({ sendCountry: "US", receiveCountry: "US", sourceCurrency: "USD", targetCurrency: "USD", sendAmount: 1000 }, { forceBrowser: true, fetchFn: emptyFn, bypassCache: true });
+  assert.equal(r3.availabilityReason, "invalid-currency-combination");
+});
+
 console.log("\nSummary: " + passed + " passed, " + failed + " failed");
 if (failed > 0) process.exit(1);
