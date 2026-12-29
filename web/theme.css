@@ -4107,3 +4107,103 @@ h1, h2, h3, h4,
 [data-theme="dark"] .why-no-providers-body {
   color: #cbd5e1;
 }
+
+/* ==========================================================================
+   Priority 1 homepage hero — palette adaptation of the owner's hero block.
+   theme.css loads after styles.css, so these rules settle the cascade.
+   Layout, sizes and spacing stay as the owner wrote them; only colours that
+   fail contrast on the light mint hero are swapped for palette colours.
+   ========================================================================== */
+.hero-home .hero-layout {
+  grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr);
+  gap: clamp(28px, 5vw, 64px);
+}
+.hero-home .hero-copy {
+  max-width: 610px;
+}
+.hero-home .hero-display {
+  margin-bottom: 0;
+}
+.hero-home .lede {
+  max-width: 540px;
+  margin: 20px 0 0;
+  font-size: clamp(1rem, 1.6vw, 1.18rem);
+  line-height: 1.65;
+}
+
+/* Light mode: readable palette colours */
+.hero-home .hero-eyebrow {
+  color: #0a6560;
+}
+.hero-home .hero-accent {
+  color: #0d7c75;
+}
+.hero-home .lede {
+  color: #3f5c63;
+}
+.hero-home .hero-trust-list {
+  color: #112226;
+}
+.hero-home .hero-trust-list li::before {
+  color: #0a6560;
+  background: rgba(13, 124, 117, 0.12);
+}
+.hero-home .hero-microcopy {
+  color: #3f5c63;
+}
+
+/* Dark mode: the owner's original pale colours, all AA on the deep-teal hero */
+[data-theme="dark"] .hero-home .hero-eyebrow {
+  color: #6ee7c1;
+}
+[data-theme="dark"] .hero-home .hero-accent {
+  color: #5eead4;
+}
+[data-theme="dark"] .hero-home .lede {
+  color: #d2deec;
+}
+[data-theme="dark"] .hero-home .hero-trust-list {
+  color: #e2eaf3;
+}
+[data-theme="dark"] .hero-home .hero-trust-list li::before {
+  color: #6ee7b7;
+  background: rgba(52, 211, 153, 0.15);
+}
+[data-theme="dark"] .hero-home .hero-microcopy {
+  color: #a8b8ca;
+}
+
+.hero-home .hero-primary-cta:focus-visible {
+  outline: 3px solid #0d7c75;
+  outline-offset: 3px;
+}
+[data-theme="dark"] .hero-home .hero-primary-cta:focus-visible {
+  outline-color: #5eead4;
+}
+
+@media (max-width: 780px) {
+  .hero-home .hero-layout {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 640px) {
+  .hero-home .hero-layout {
+    gap: 16px;
+  }
+  .hero-home .hero-copy {
+    width: 100%;
+  }
+  .hero-home .lede {
+    margin-top: 13px;
+    font-size: .96rem;
+  }
+}
+/* Keep the calculator clear of the sticky header when "Compare transfer rates" jumps to #compare */
+#compare {
+  scroll-margin-top: 80px;
+}
+@media (max-width: 780px) {
+  #compare {
+    scroll-margin-top: 112px;
+  }
+}

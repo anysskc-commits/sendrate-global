@@ -11,7 +11,7 @@
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230d7c75'/%3E%3Cpath d='M24 8L8 14.5l5.5 2.2L15.7 22 24 8z' fill='%235eead4'/%3E%3C/svg%3E">
   <link rel="preload" href="fonts/inter-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/manrope-700.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="styles.css?v=20261229c">
   <link rel="preconnect" href="https://api.frankfurter.dev" crossorigin>
   <link rel="preconnect" href="https://open.er-api.com" crossorigin>
   <link rel="preconnect" href="https://api.wise.com" crossorigin>
@@ -28,7 +28,7 @@
   <script src="providers-db.js?v=20261229b" defer></script>
   <script src="quote-engine.js?v=20261229b" defer></script>
   <script src="home.js?v=20261229b" defer></script>
-  <link rel="stylesheet" href="theme.css?v=20261229b">
+  <link rel="stylesheet" href="theme.css?v=20261229c">
   <script src="theme.js"></script>
   <script src="snapshot.js?v=20261229b" defer></script>
 </head>
@@ -55,8 +55,33 @@
   <section class="hero hero-home">
     <div class="container hero-layout">
       <div class="hero-copy">
-        <h1 class="hero-display">Compare.<br><span class="hero-accent">Save.</span> Send.</h1>
-        <p class="lede">Get the best money transfer rates worldwide with real-time comparisons.</p>
+        <span class="hero-eyebrow">GLOBAL MONEY TRANSFER COMPARISON</span>
+
+        <h1 class="hero-display">
+          Your money.<br>
+          <span class="hero-accent">More value.</span><br>
+          Everywhere.
+        </h1>
+
+        <p class="lede">
+          Compare verified international transfer quotes and see how much
+          your recipient could receive across supported routes worldwide.
+        </p>
+
+        <ul class="hero-trust-list" aria-label="SendRate benefits">
+          <li>Compare actual recipient payouts</li>
+          <li>See fees, rates and delivery estimates</li>
+          <li>Only verified live quotes are ranked</li>
+        </ul>
+
+        <a class="hero-primary-cta" href="#compare">
+          Compare transfer rates
+          <span aria-hidden="true">→</span>
+        </a>
+
+        <p class="hero-microcopy">
+          Free to compare · No account required
+        </p>
       </div>
       <div class="hero-map" id="hero-world-map"></div>
     </div>

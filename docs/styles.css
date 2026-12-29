@@ -660,3 +660,145 @@ a:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible,su
 .alert-item{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin:0;padding:12px 14px;border:1px solid var(--line-strong);border-radius:12px;background:var(--bg)}
 .alert-remove{padding:6px 12px;font:inherit;font-size:.85rem;font-weight:600;border:1px solid var(--line-strong);border-radius:10px;background:var(--card);color:var(--ink);cursor:pointer}
 .alert-remove:hover{border-color:#b91c1c;color:#b91c1c}
+
+/* SENDRATE GLOBAL — PRIORITY 1 PREMIUM HOMEPAGE */
+
+.hero-home .hero-layout {
+  align-items: center;
+  gap: clamp(28px, 5vw, 64px);
+}
+
+.hero-home .hero-copy {
+  max-width: 610px;
+}
+
+.hero-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 14px;
+  color: #6ee7c1;
+  font-size: .72rem;
+  font-weight: 800;
+  letter-spacing: .16em;
+}
+
+.hero-eyebrow::before {
+  content: "";
+  width: 24px;
+  height: 2px;
+  background: #34d399;
+  border-radius: 2px;
+}
+
+.hero-home .hero-display {
+  font-size: clamp(2.8rem, 6.2vw, 5rem);
+  line-height: .99;
+  letter-spacing: -.055em;
+}
+
+.hero-home .hero-accent {
+  color: #5eead4;
+}
+
+.hero-home .lede {
+  max-width: 540px;
+  margin: 20px 0 0;
+  color: #d2deec;
+  font-size: clamp(1rem, 1.6vw, 1.18rem);
+  line-height: 1.65;
+}
+
+.hero-trust-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px 18px;
+  margin: 22px 0 24px;
+  padding: 0;
+  list-style: none;
+  color: #e2eaf3;
+  font-size: .83rem;
+}
+
+.hero-trust-list li {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.hero-trust-list li::before {
+  content: "✓";
+  display: grid;
+  place-items: center;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: rgba(52, 211, 153, .15);
+  color: #6ee7b7;
+  font-weight: 800;
+}
+
+.hero-primary-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 18px;
+  min-height: 50px;
+  padding: 0 20px;
+  border: 1px solid #34d399;
+  border-radius: 12px;
+  background: #10b981;
+  color: #062b2b;
+  text-decoration: none;
+  font-weight: 800;
+  box-shadow: 0 10px 28px rgba(16, 185, 129, .2);
+  transition: transform .18s ease, background .18s ease;
+}
+
+.hero-primary-cta:hover {
+  transform: translateY(-2px);
+  background: #34d399;
+}
+
+.hero-primary-cta span {
+  font-size: 1.2rem;
+}
+
+.hero-microcopy {
+  margin: 10px 0 0;
+  color: #a8b8ca;
+  font-size: .76rem;
+}
+
+@media (max-width: 640px) {
+  .hero-home .hero-layout {
+    gap: 16px;
+  }
+
+  .hero-home .hero-copy {
+    width: 100%;
+  }
+
+  .hero-home .hero-display {
+    font-size: clamp(2.55rem, 12vw, 3.65rem);
+  }
+
+  .hero-home .lede {
+    margin-top: 13px;
+    font-size: .96rem;
+  }
+
+  .hero-trust-list {
+    display: grid;
+    gap: 8px;
+    margin: 17px 0;
+  }
+
+  .hero-primary-cta {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .hero-microcopy {
+    text-align: center;
+  }
+}
