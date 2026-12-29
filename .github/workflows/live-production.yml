@@ -1,0 +1,48 @@
+name: Live production verification
+
+# Separate from normal CI so public rate-feed outages do not block pull requests.
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "41 2 * * *"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: live-production-verification
+  cancel-in-progress: false
+
+jobs:
+  live:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with: { persist-credentials: false }
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6.3.0
+        with: { python-version: "3.12" }
+      - run: pip install playwright==1.63.0 && playwright install --with-deps chromium
+      - name: Verify deployed site with live rate feeds
+        run: python tests/live_production_test.py --base-url https://anysskc-commits.github.io/sendrate-global/ --output /tmp/sendrate-live-results.json
+      - name: Publish verification summary
+        if: always()
+        run: |
+          python - <<'PY'
+          import json, os
+          from pathlib import Path
+          p = Path("/tmp/sendrate-live-results.json")
+          lines = ["# Live production verification", ""]
+          if p.exists():
+              data = json.loads(p.read_text())
+              lines += [f"Site: {data['baseUrl']}", f"Started (UTC): {data['startedUtc']}", "",
+                        "| Area | Check | Result |", "|---|---|---|"]
+              for r in data["results"]:
+                  name = r["name"].replace("|", "/")
+                  lines.append(f"| {r['area']} | {name} | {'PASS' if r['ok'] else 'FAIL'} |")
+          else:
+              lines.append("The verification run did not produce a report.")
+          with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as f:
+              f.write("\n".join(lines) + "\n")
+          PY

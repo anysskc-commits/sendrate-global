@@ -115,16 +115,47 @@
   function fmtRate(n) {
     var v = Number(n);
     if (!isFinite(v)) return "—";
+    if (v !== 0 && Math.abs(v) < 0.0001) {
+      return v.toLocaleString("en-US", { maximumSignificantDigits: 6 });
+    }
     var digits = v >= 1000 ? 2 : v >= 1 ? 4 : 6;
     return v.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: digits });
+  }
+  /* ISO 4217 minor units. Currencies not listed here use two decimal places.
+     Some locale conventions display fewer decimals, but ISO precision avoids
+     dropping fractional amounts from currencies such as PKR and IDR. */
+  var MINOR_UNITS = {};
+  [["BIF CLP DJF GNF ISK JPY KMF KRW PYG RWF UGX UYI VND VUV XAF XOF XPF", 0],
+   ["BHD IQD JOD KWD LYD OMR TND", 3],
+   ["CLF UYW", 4]].forEach(function (group) {
+    group[0].split(" ").forEach(function (c) { MINOR_UNITS[c] = group[1]; });
+  });
+  function currencyDigits(code) {
+    return Object.prototype.hasOwnProperty.call(MINOR_UNITS, code) ? MINOR_UNITS[code] : 2;
   }
   function fmtConverted(n, code) {
     var v = Number(n);
     if (!isFinite(v)) return "—";
-    var digits = Math.abs(v) < 1 ? 6 : 2;
-    return v.toLocaleString("en-US", { minimumFractionDigits: Math.abs(v) < 1 ? 2 : 2, maximumFractionDigits: digits }) + " " + code;
+    var digits = currencyDigits(code);
+    if (v !== 0 && Math.abs(v) < 1) {
+      if (Math.abs(v) < 0.000001) {
+        return v.toLocaleString("en-US", { maximumSignificantDigits: 6 }) + " " + code;
+      }
+      return v.toLocaleString("en-US", { minimumFractionDigits: Math.min(2, digits), maximumFractionDigits: 6 }) + " " + code;
+    }
+    return v.toLocaleString("en-US", { minimumFractionDigits: digits, maximumFractionDigits: digits }) + " " + code;
   }
-  function num(n) { return Number(n).toLocaleString("en-US", { maximumFractionDigits: Number(n) < 1 ? 6 : 2 }); }
+  function num(n) {
+    var v = Number(n);
+    if (v !== 0 && Math.abs(v) < 0.000001) return v.toLocaleString("en-US", { maximumSignificantDigits: 6 });
+    return v.toLocaleString("en-US", { maximumFractionDigits: v < 1 ? 6 : 2 });
+  }
+  function money(n, code) {
+    var v = Number(n);
+    var digits = currencyDigits(code);
+    if (digits === 2 || (v !== 0 && Math.abs(v) < 1 && digits === 0)) return num(n);
+    return v.toLocaleString("en-US", { maximumFractionDigits: digits });
+  }
   function parseAmt(v) {
     var clean = String(v == null ? "" : v).trim().replace(/[\u0966-\u096F]/g, function (d) { return String(d.charCodeAt(0) - 0x0966); });
     if (clean.indexOf(",") !== -1) {
@@ -210,8 +241,8 @@
 
   function formatCurAmount(amount, currencyCode) {
     var sym = CUR_SYMBOLS[currencyCode];
-    if (sym) return sym + num(amount);
-    return num(amount) + " " + currencyCode;
+    if (sym) return sym + money(amount, currencyCode);
+    return money(amount, currencyCode) + " " + currencyCode;
   }
 
   function updatePresetChips(currencyCode, activeAmt) {
@@ -616,7 +647,7 @@
       var badge = dataStatusMeta(r);
       el("span", badge.label, chip, badge.cls);
       el("span", "1 " + s + " = " + num(r.exchangeRate) + " " + t, chip, "ref-rate");
-      el("span", "≈ " + num(r.recipientGets) + " " + t + " · " + r.source, chip, "ref-meta");
+      el("span", "≈ " + money(r.recipientGets, t) + " " + t + " · " + r.source, chip, "ref-meta");
       chip.title = "Source: " + r.source + " (" + r.quoteTimestamp + "). Reference benchmark — not a customer transfer quote.";
     });
   }
@@ -724,9 +755,9 @@
     // 2. Large recipient payout (center)
     var payoutCol = el("div", "", bodyRow, "best-payout-col");
     el("div", "Recipient receives", payoutCol, "summary-payout-label");
-    el("div", num(top.recipientGets) + " " + meta.t, payoutCol, "summary-payout");
+    el("div", money(top.recipientGets, meta.t) + " " + meta.t, payoutCol, "summary-payout");
     if (nextBest && diff > 0.01) {
-      el("div", "Saves " + num(diff) + " " + meta.t + " vs next-best offer (" + nextBest.name + ")", payoutCol, "summary-diff");
+      el("div", "Saves " + money(diff, meta.t) + " " + meta.t + " vs next-best offer (" + nextBest.name + ")", payoutCol, "summary-diff");
     }
 
     // 3. Exchange rate, fee & delivery time (mid-right)
@@ -887,12 +918,12 @@
       // 4. Recipient payout + savings delta vs best
       var tdGets = el("td", "", tr, "cmp-cell-payout");
       tdGets.setAttribute("data-label", "Recipient payout");
-      el("strong", num(item.recipientGets) + " " + meta.t, tdGets, "payout-amount");
+      el("strong", money(item.recipientGets, meta.t) + " " + meta.t, tdGets, "payout-amount");
       if (isBest) {
         el("span", "★ Highest payout", tdGets, "best-tag");
       } else if (bestOverall && bestOverall.recipientGets > item.recipientGets + 0.01) {
         var gap = bestOverall.recipientGets - item.recipientGets;
-        el("span", "−" + num(gap) + " " + meta.t + " vs best", tdGets, "payout-delta-diff");
+        el("span", "−" + money(gap, meta.t) + " " + meta.t + " vs best", tdGets, "payout-delta-diff");
       }
 
       // 5. Delivery Time
@@ -1195,6 +1226,7 @@
   var lastFx = null;
 
   function methodBadge(res) {
+    if (res.isStale && res.staleReason === "old-observation") return { text: "Stale · " + (res.source || "Market rate") + " · " + (res.date || "unknown date"), cls: "fx-badge fx-badge-stale" };
     if (res.isStale) return { text: "Cached (Stale) · Rate from " + (res.date || "unknown date"), cls: "fx-badge fx-badge-stale" };
     if (res.method === "same-currency") return { text: "Same currency (1:1)", cls: "fx-badge fx-badge-same" };
     if (res.isCrossRate || res.method === "cross-rate") return { text: "Calculated cross-rate via USD", cls: "fx-badge fx-badge-cross" };
@@ -1224,7 +1256,7 @@
       if ($("fx-source")) { $("fx-source").textContent = res.errorCode === "INVALID_AMOUNT" ? "Invalid amount" : (res.errorCode === "PROVIDER_UNAVAILABLE" ? "Providers unavailable" : "Unsupported pair"); $("fx-source").className = "fx-badge fx-badge-error"; }
       if ($("fx-date")) $("fx-date").textContent = "—";
       setFxNote(res.message, "error");
-      if ($("receive-preview") && res.errorCode === "INVALID_AMOUNT") $("receive-preview").textContent = "—";
+      if ($("receive-preview") && (!currentList || !currentList.length)) $("receive-preview").textContent = "—";
       return;
     }
     if ($("fx-rate")) $("fx-rate").textContent = "1 " + s + " = " + fmtRate(res.rate) + " " + t;
@@ -1237,7 +1269,11 @@
       $("fx-date").textContent = dateText;
       $("fx-date").title = res.fetchedAt ? "Retrieved " + formatFullTimestamp(res.fetchedAt) : "";
     }
-    if (res.isStale) {
+    if (res.isStale && res.staleReason === "old-observation") {
+      setFxNote(res.date
+        ? "Stale — original rate date " + res.date + ". " + res.source + " returned a rate more than 14 days old. This rate is not current."
+        : "Stale — " + res.source + " did not provide a valid rate date. The freshness of this rate is unknown.", "stale");
+    } else if (res.isStale) {
       setFxNote("Cached (Stale) — original rate date " + res.date + ". Live providers could not be reached, so the last saved rate is shown and is not live.", "stale");
     } else if (res.isCrossRate) {
       setFxNote("Calculated cross-rate via USD (not a direct provider quote): USD → " + t + " ÷ USD → " + s + ", using rates dated within one day of each other.", "cross");
@@ -1246,10 +1282,10 @@
     }
     if ($("receive-preview") && (!currentList || !currentList.length)) {
       $("receive-preview").textContent = fmtConverted(res.convertedAmount, t);
-      $("receive-preview").title = "Indicative market reference at " + (res.source || "market") + " rate" + (res.isStale ? " (cached, stale)" : "") + " — not a guaranteed remittance quote";
+      $("receive-preview").title = "Indicative market reference at " + (res.source || "market") + " rate" + (res.isStale ? (res.staleReason === "old-observation" ? " (stale)" : " (cached, stale)") : "") + " — not a guaranteed remittance quote";
       if ($("receive-kind")) {
         $("receive-kind").textContent = res.isStale
-          ? "Indicative reference (cached, stale)"
+          ? (res.staleReason === "old-observation" ? "Indicative reference (stale)" : "Indicative reference (cached, stale)")
           : "Indicative market reference";
         $("receive-kind").className = "calc-recv-kind calc-recv-kind-ref";
       }
@@ -1263,6 +1299,11 @@
     var id = ++fxSeq;
     if (bypass && typeof FX.clearMemo === "function") FX.clearMemo();
     if ($("fx-pair")) $("fx-pair").textContent = s + " → " + t;
+    if (amt > MAX_AMOUNT) {
+      var invalid = { ok: false, errorCode: "INVALID_AMOUNT", message: "Enter an amount above zero and no more than 1,000,000,000." };
+      renderFxResult(invalid, s, t, amt);
+      return Promise.resolve(invalid);
+    }
     return FX.convert(isFinite(amt) ? amt : $("amount").value, s, t).then(function (res) {
       if (id !== fxSeq) return res;
       renderFxResult(res, s, t, amt);
