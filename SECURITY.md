@@ -33,7 +33,9 @@ Cloudflare Pages. Both files stay out of `docs/`, so the live GitHub Pages site 
 become necessary, deploy `web/` to the free tier of Vercel or Cloudflare Pages.
 
 ## Remaining risks
-- Framing protection is script-based and covers only pages that load `app.js`; the four information pages are not covered.
+- Framing protection is script-based (`theme.js`, loaded by every page), so it does nothing if scripts are blocked in the frame.
+- The quote API's request limit is per client address and in memory. Behind a reverse proxy all callers share one
+  address, so rate limit at the proxy before exposing it publicly.
 - CSP keeps `style-src 'unsafe-inline'` because the pages use inline styles.
 - Provider quotes come from a Wise endpoint that is not a guaranteed public API (see `config.js`). Anything moved to a
   server-side key must never be put in this front-end.

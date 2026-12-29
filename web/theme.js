@@ -7,7 +7,17 @@
   function apply() { root.setAttribute("data-theme", dark ? "dark" : "light"); }
   apply();
   document.addEventListener("DOMContentLoaded", function () {
-    if (window.top !== window.self) return; /* framed pages show only the open-in-new-tab link */
+    if (window.top !== window.self) {
+      /* Every page loads this file, so the framing guard here covers pages without app.js. */
+      var a = document.createElement("a");
+      a.href = window.location.href;
+      a.target = "_blank";
+      a.rel = "noopener noreferrer";
+      a.textContent = "Open SendRate in its own tab";
+      document.body.textContent = "";
+      document.body.appendChild(a);
+      return;
+    }
     var btn = document.createElement("button");
     btn.type = "button";
     btn.className = "theme-toggle";

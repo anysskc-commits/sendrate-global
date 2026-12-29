@@ -72,7 +72,7 @@ class QuoteEngine:
                                 retrievedAt=utc_now_iso(),
                                 cacheTtlSeconds=adapter.cache_ttl_seconds,
                                 latencyMs=0,
-                                detail=f"Adapter execution failed: {exc}",
+                                detail="Adapter execution failed.",
                                 sourceUrl=adapter.source_url,
                             ),
                         )

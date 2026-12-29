@@ -348,7 +348,7 @@
       freshness: raw.freshness || "live",
       isStale: !!raw.isStale,
       sourceUrl: raw.sourceUrl || "",
-      officialUrl: raw.officialUrl || providerUrl(alias),
+      officialUrl: /^https:\/\//i.test(raw.officialUrl || "") ? raw.officialUrl : providerUrl(alias),
       retrievedAt: retrievedAt,
       quoteTimestamp: quotedAt,
       notes: raw.notes || "",
