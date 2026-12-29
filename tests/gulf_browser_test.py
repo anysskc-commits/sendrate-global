@@ -6,9 +6,11 @@ import web_security_test as W
 from playwright.sync_api import sync_playwright
 
 CORS = {"Access-Control-Allow-Origin": "*"}
-LABEL = "Published exchange rates · fees not included · not a live executable quote"
+LABEL = "Published exchange rates · fees shown where the provider publishes them · not a live executable quote"
 NOTE = "Payout options appear when verified quotes are available for this route."
-BASE_DATA = json.loads((W.SITE / "data" / "gulf-rates.json").read_text(encoding="utf-8"))
+BASE_DATA = json.loads((W.SITE / "data" / "published-rates.json").read_text(encoding="utf-8"))
+# This file covers the Gulf -> Nepal behaviour; fees and other corridors are in published_browser_test.py.
+BASE_DATA["providers"] = [e for e in BASE_DATA["providers"] if e["toCurrency"] == "NPR" and e["currency"] in BASE_DATA["reference"]["rates"]]
 state = {"data": None, "fail": False}
 
 
@@ -23,7 +25,7 @@ def fresh_data():
     for i, e in enumerate(d["providers"]):
         if not e.get("rate"):
             e["rate"] = ref[e["currency"]]["rate"]
-        e.update(status="ok", fetchedAt=stamp(1), publishedAt=None, rankable=True)
+        e.update(status="ok", fetchedAt=stamp(1), publishedAt=None, rankable=True, fee=None)
     return d
 
 
@@ -31,7 +33,7 @@ def handler(r):
     url = r.request.url
     u = urlparse(url)
     if u.hostname == "127.0.0.1":
-        if u.path.endswith("/data/gulf-rates.json"):
+        if u.path.endswith("/data/published-rates.json"):
             if state["fail"]:
                 return r.fulfill(status=503, body="down")
             return r.fulfill(json=state["data"])
@@ -166,7 +168,7 @@ with sync_playwright() as pw:
     ctx.close()
 
     ctx, p = open_page(route("QA", "QAR", "IN", "INR"))
-    check("Gulf to other destination hides board", p.locator("#gulf-board").is_hidden())
+    check("route without published data hides board", p.locator("#gulf-board").is_hidden())
     check("any no-quote route explains payout filter", p.inner_text("#payout-filter-note") == NOTE and p.locator(".gulf-pointer").count() == 0)
     p.click("#go")
     wait(p)

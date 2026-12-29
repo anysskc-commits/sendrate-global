@@ -1,0 +1,87 @@
+<html><body><!-- Inicio Script MoneyCalc -->
+<script src=https://speedfast.co.uk/wp-content/themes/speed-fast/vue.min.js></script>
+<script>
+	$( document ).ready(function() {
+		calcInput_2.calculate(e, rate);
+	});
+
+	var app = new Vue({
+	el: "#app",
+	data: {
+		base: "GBP",
+		selected: "BRL",
+		countryRate: 7.05,
+		calc1: 7050.00,
+		calc2: 1000,
+		imageSrc: "https://speedfast.co.uk/wp-content/themes/speed-fast/flags/",
+		firstInputSelected: true,
+		input: document.getElementById("currencyInput"),
+		countries: [
+			{
+				money: "BRL",
+				rate: 7.05,
+				image: "flag-brazil.png"
+			},
+			{
+				money: "BRLxp",
+				rate: 6.95,
+				image: "flag-brazil-xp.png"
+			},
+			{
+				money: "EUR",
+				rate: 1.14,
+				image: "flag-european-union.png"
+			},
+			{
+				money: "PNL",
+				rate: 5.14,
+				image: "flag-poland.png"
+			}
+		]
+	},
+	methods: {
+		calcInput_1: function(e, rate){
+			this.firstInputSelected = true;
+			this.calculate(e, rate);
+		},
+		calcInput_2: function(e, rate){
+			this.firstInputSelected = false;
+			this.calculate(e, rate);
+		},
+		updateInputs: function(){
+			var selected;
+			for(i = 0; i < this.countries.length; i++){
+				if(this.selected == this.countries[i].money){
+					selected = this.countries[i];
+				}
+			}
+			this.countryRate = selected.rate;
+			
+			var input2 = parseFloat(document.getElementById("currencyInput").value);
+			if(isNaN(input2)){
+				this.calc2 = "";
+				this.calc1 = "";
+				return;
+			}
+			this.calc1 = (input2 * this.countryRate).toFixed(2);
+		},
+		calculate: function(e, value){
+			var value = parseFloat(e.target.value);
+			if(isNaN(value)){
+				this.calc2 = "";
+				this.calc1 = "";
+				return;
+			}
+			
+			if(this.firstInputSelected){
+				this.calc2 = value;
+				this.calc1 = (value * this.countryRate).toFixed(2);
+			} else {
+				this.calc1 = value;
+				this.calc2 = (value / this.countryRate).toFixed(2);
+			}
+		}
+	}
+});
+</script>
+</body></html>

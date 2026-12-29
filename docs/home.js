@@ -1634,17 +1634,23 @@
     box.textContent = notes.join(" ") + (notes.length && s !== t ? " Your selected currency is kept; only quotes for this exact combination are shown." : "");
   }
 
-  /* ---------- Gulf -> Nepal published provider rates (separate from live quotes) ---------- */
+  /* ---------- Published provider rates by corridor (separate from live quotes) ---------- */
   var GULF = { QA: "QAR", AE: "AED", SA: "SAR", KW: "KWD", OM: "OMR", BH: "BHD" };
+  var PUBLISHED_FROM = { QA: "QAR", AE: "AED", SA: "SAR", KW: "KWD", OM: "OMR", BH: "BHD",
+    JP: "JPY", KR: "KRW", GB: "GBP", AU: "AUD", US: "USD" };
   var GULF_HOSTS = [
     "www.globalexchange.com.qa", "nationalexchangeqatar.com", "cityexchange.qa", "alzamanexchange.com.qa",
     "imeremit.com.np", "federalexchange.ae", "www.sharafexchange.ae", "www.multinettrust.com",
     "www.progotiexchange.com", "hadiexchange.ae", "onyx-exchange.com", "www.orientexchange.com",
     "www.universalexchange.net", "kbe.com.kw", "www.pkexchange.com.om", "aljadeedexchange.com.om",
-    "www.nrb.org.np"
+    "www.nrb.org.np",
+    "sendmoney.co.jp", "www.smtj.co.jp", "www.crossenf.com", "www.expresslinksintl.com", "speedfast.co.uk",
+    "unitylink.com", "www.sydneyforex.com.au", "www.kangaroo-service.com", "www.felixpago.com",
+    "www.exchangerate-api.com", "frankfurter.dev", "www.bankofcanada.ca"
   ];
-  var GULF_LABEL = "Published exchange rates · fees not included · not a live executable quote";
-  var gulfData = null, gulfLoading = null, gulfFailed = false, gulfRoute = null;
+  var GULF_LABEL = "Published exchange rates · fees shown where the provider publishes them · not a live executable quote";
+  var NO_FEE = "Fee not published, confirm with provider";
+  var gulfData = null, gulfLoading = null, gulfFailed = false, gulfRoute = null, gulfJumpCard = null;
 
   function scrollToSection(node, focusNode) {
     if (!node || !node.scrollIntoView) return;
@@ -1690,17 +1696,18 @@
   }
   function hideGulfBoard() {
     gulfRoute = null;
+    gulfJumpCard = null;
     var box = $("gulf-board");
     if (box) { box.hidden = true; box.textContent = ""; }
   }
   function loadGulfData() {
     if (gulfData) return Promise.resolve(gulfData);
     if (gulfLoading) return gulfLoading;
-    gulfLoading = fetch("data/gulf-rates.json", { cache: "no-cache" }).then(function (r) {
-      if (!r.ok) throw new Error("gulf data unavailable");
+    gulfLoading = fetch("data/published-rates.json", { cache: "no-cache" }).then(function (r) {
+      if (!r.ok) throw new Error("published rates unavailable");
       return r.json();
     }).then(function (d) {
-      if (!d || !Array.isArray(d.providers)) throw new Error("invalid gulf data");
+      if (!d || !Array.isArray(d.providers)) throw new Error("invalid published rates");
       gulfData = d;
       gulfFailed = false;
       return d;
@@ -1713,11 +1720,26 @@
     });
     return gulfLoading;
   }
+  function gulfMatches(e, route) {
+    if (!e || e.country !== route.sc || e.currency !== route.cur || e.toCurrency !== route.to) return false;
+    if (e.toCountry) return e.toCountry === route.tc;
+    if (C[route.tc] !== route.to) return false;
+    return route.to !== "USD" || route.tc === "US";
+  }
+  function gulfEntries(route) {
+    return gulfData ? gulfData.providers.filter(function (e) { return gulfMatches(e, route); }) : [];
+  }
   function updateGulfBoard(sc, tc, s, t, amt) {
-    if (!own(GULF, sc) || tc !== "NP" || s !== GULF[sc] || t !== "NPR") { hideGulfBoard(); return; }
-    gulfRoute = { sc: sc, cur: s, amt: amt };
+    if (!own(PUBLISHED_FROM, sc) || s !== PUBLISHED_FROM[sc] || s === t) { hideGulfBoard(); return; }
+    var legacy = own(GULF, sc) && tc === "NP" && t === "NPR";
+    gulfRoute = { sc: sc, tc: tc, cur: s, to: t, amt: amt, legacy: legacy };
+    gulfJumpCard = null;
     renderGulfBoard();
-    if (!gulfData) loadGulfData().then(function () { if (gulfRoute) renderGulfBoard(); });
+    if (!gulfData) loadGulfData().then(function () {
+      if (!gulfRoute) return;
+      renderGulfBoard();
+      if (gulfJumpCard && gulfJumpCard.isConnected && !$("gulf-board").hidden && !gulfJumpCard.querySelector(".gulf-pointer")) addGulfJump(gulfJumpCard);
+    });
   }
   function placeGulfBoard(inline) {
     var box = $("gulf-board"), card = $("compare-results"), results = $("results");
@@ -1731,69 +1753,157 @@
   }
   function addGulfJump(card) {
     if (!gulfRoute || !card) return;
+    var box = $("gulf-board");
+    if (!gulfRoute.legacy && (!box || box.hidden)) { gulfJumpCard = card; return; }
     placeGulfBoard(true);
     el("p", "Published provider rates for this route are listed separately below.", card, "empty-quotes-body gulf-pointer");
+  }
+  function feeNumber(v) { return typeof v === "number" && isFinite(v) && v >= 0; }
+  /* Verified fee for this send amount, or null when the provider has not published one for it. */
+  function publishedFee(fee, amt, now) {
+    if (!fee || typeof fee !== "object" || !gulfUrl(fee.sourceUrl)) return null;
+    var at = gulfTime(fee.fetchedAt);
+    if (!isFinite(at) || (now - at) / 3600000 > 48) return null;
+    if (fee.kind === "bands" && Array.isArray(fee.bands)) {
+      for (var i = 0; i < fee.bands.length; i++) {
+        var b = fee.bands[i];
+        if (!b || !feeNumber(b.min) || !feeNumber(b.fixed) || (b.max !== null && !feeNumber(b.max))) continue;
+        if (amt >= b.min && (b.max === null || amt <= b.max)) {
+          var v = b.fixed + amt * (feeNumber(b.percent) ? b.percent : 0) / 100;
+          if (feeNumber(fee.vatPercent) && fee.vatPercent > 0) v *= 1 + fee.vatPercent / 100;
+          return Math.round(v * 100) / 100;
+        }
+      }
+      return null;
+    }
+    if (fee.kind === "samples" && Array.isArray(fee.samples)) {
+      for (var j = 0; j < fee.samples.length; j++) {
+        var s = fee.samples[j];
+        if (s && feeNumber(s.amount) && feeNumber(s.fee) && Math.abs(s.amount - amt) < 1e-9) return s.fee;
+      }
+    }
+    return null;
+  }
+  function feeHint(fee, cur, now) {
+    if (!fee || typeof fee !== "object" || !gulfUrl(fee.sourceUrl)) return "";
+    var at = gulfTime(fee.fetchedAt);
+    if (!isFinite(at) || (now - at) / 3600000 > 48) return "";
+    if (fee.kind === "info" && typeof fee.text === "string") return fee.text.slice(0, 160);
+    if (fee.kind === "samples" && Array.isArray(fee.samples)) {
+      var parts = fee.samples.filter(function (s) { return s && feeNumber(s.amount) && feeNumber(s.fee); }).slice(0, 3)
+        .map(function (s) { return fmtConverted(s.fee, cur) + " at " + fmtConverted(s.amount, cur); });
+      return parts.length ? "Calculator fee: " + parts.join(", ") : "";
+    }
+    if (fee.kind === "bands") return "No published fee covers this amount";
+    return "";
+  }
+  function gulfReference(route, all) {
+    if (route.to === "NPR") {
+      var nrb = gulfData.reference && gulfData.reference.rates ? gulfData.reference.rates[route.cur] : null;
+      if (!nrb && gulfData.nrbRates) nrb = gulfData.nrbRates[route.cur];
+      if (route.legacy || (nrb && nrb.rate > 0)) {
+        return { title: "Nepal Rastra Bank official rate", label: "Official buy rate", rate: nrb && nrb.rate, date: nrb && nrb.date,
+          stale: gulfData.reference && gulfData.reference.status === "stale", url: "https://www.nrb.org.np/forex/", id: "gulf-nrb" };
+      }
+    }
+    var m = gulfData.marketReference || {};
+    var r = m.rates || {};
+    var rate = r[route.cur] > 0 && r[route.to] > 0 ? r[route.to] / r[route.cur] : null;
+    return { title: String(m.name || "Market") + " reference rate", label: "Market reference", rate: rate, date: m.date,
+      stale: m.status === "stale", url: m.sourceUrl, id: "gulf-ref" };
+  }
+  function renderGulfRow(list, r, route, now) {
+    var e = r.e, cur = route.cur, to = route.to;
+    var li = el("li", "", list, "gulf-row" + (r.stale ? " gulf-row-stale" : "") + (r.fee !== null ? " gulf-row-fee" : ""));
+    li.setAttribute("data-gulf-provider", String(e.id || ""));
+    var who = el("div", "", li, "gulf-who");
+    el("strong", String(e.provider || ""), who, "gulf-name");
+    el("span", String(e.rateType || "Published exchange rate"), who, "gulf-kind");
+    var rate = el("div", "", li, "gulf-cell");
+    el("span", "Rate", rate, "gulf-k");
+    el("strong", "1 " + cur + " = " + fmtRate(e.rate) + " " + to, rate, "gulf-v gulf-rate");
+    var got = el("div", "", li, "gulf-cell");
+    var feeBox = el("div", "", got, "gulf-fee");
+    if (r.fee !== null) {
+      el("span", "Fee: " + (e.fee.maximum ? "up to " : "") + fmtConverted(r.fee, cur), feeBox, "gulf-fee-v");
+      el("span", "Recipient amount after fees", got, "gulf-k");
+      el("strong", fmtConverted(r.payout, to), got, "gulf-v gulf-amount");
+      if (typeof e.fee.note === "string" && e.fee.note) el("span", e.fee.note.slice(0, 120), got, "gulf-k gulf-fee-note");
+    } else {
+      var hint = feeHint(e.fee, cur, now);
+      el("span", hint ? hint + " · confirm with provider" : NO_FEE, feeBox, "gulf-fee-none");
+      el("span", "Recipient amount before fees", got, "gulf-k");
+      el("strong", fmtConverted(route.amt * e.rate, to), got, "gulf-v gulf-amount");
+    }
+    if (r.fee !== null || feeHint(e.fee, cur, now)) {
+      var src = el("span", "", got, "gulf-k gulf-fee-src");
+      gulfLink(src, e.fee.sourceUrl, "Fee source", "gulf-fee-link");
+      src.appendChild(document.createTextNode(" · fetched " + formatTimestamp(e.fee.fetchedAt)));
+    }
+    var when = el("div", "", li, "gulf-cell gulf-when");
+    var hasPub = typeof e.publishedAt === "string" && isFinite(gulfTime(e.publishedAt));
+    el("span", hasPub ? "Published" : "Fetched", when, "gulf-k");
+    var tm = el("time", formatTimestamp(hasPub ? e.publishedAt : e.fetchedAt), when, "gulf-v");
+    tm.setAttribute("datetime", hasPub ? e.publishedAt : e.fetchedAt);
+    if (r.stale) el("span", "Stale · last fetched " + formatTimestamp(e.fetchedAt), when, "gulf-stale");
+    var act = el("div", "", li, "gulf-act");
+    var a = gulfLink(act, e.sourceUrl, "Visit provider", "gulf-visit");
+    if (a) a.setAttribute("aria-label", "Visit provider: " + e.provider);
   }
   function renderGulfBoard() {
     var box = $("gulf-board");
     if (!box || !gulfRoute) return;
-    var route = gulfRoute, cur = route.cur;
+    var route = gulfRoute, cur = route.cur, to = route.to;
+    var all = gulfEntries(route);
+    if (!route.legacy && !all.length) { box.hidden = true; box.textContent = ""; return; }
     box.textContent = "";
     box.hidden = false;
     var head = el("div", "", box, "gulf-head");
-    el("span", regionName(route.sc) + " → Nepal · " + cur + " → NPR", head, "gulf-eyebrow");
-    var h = el("h2", "Gulf → Nepal provider rates", head, "gulf-title");
+    el("span", regionName(route.sc) + " → " + regionName(route.tc) + " · " + cur + " → " + to, head, "gulf-eyebrow");
+    var h = el("h2", route.legacy ? "Gulf → Nepal provider rates" : "Published provider rates", head, "gulf-title");
     h.id = "gulf-board-title";
     el("p", GULF_LABEL, box, "gulf-label");
-    el("p", "Rates refresh about every 4 hours. Amounts show " + fmtConverted(route.amt, cur) +
-      " converted at each published rate, before any transfer fee.", box, "gulf-meta");
+    el("p", "Rates refresh about every 4 hours. Where a fee is published, it is deducted from your " + fmtConverted(route.amt, cur) +
+      " and the rest is converted at the published rate.", box, "gulf-meta");
 
     if (!gulfData) {
       el("p", gulfFailed ? "Provider rates could not be loaded right now. Please try again later." : "Loading provider rates…", box, "gulf-empty");
       return;
     }
     var now = Date.now();
-    var ref = gulfData.reference && gulfData.reference.rates ? gulfData.reference.rates[cur] : null;
-    var all = gulfData.providers.filter(function (e) { return e && e.country === route.sc && e.currency === cur; });
-    var rows = [];
+    var ref = gulfReference(route, all);
+    var withFee = [], noFee = [];
     all.forEach(function (e) {
       var f = gulfFreshness(e, now);
       if (!f || f.hidden) return;
-      if (ref && ref.rate > 0 && Math.abs(e.rate - ref.rate) / ref.rate > 0.05) return;
-      rows.push({ e: e, stale: f.stale });
+      var check = ref.rate > 0 ? ref.rate : e.referenceRate;
+      if (check > 0 && Math.abs(e.rate - check) / check > 0.05) return;
+      var fee = publishedFee(e.fee, route.amt, now);
+      if (fee !== null && fee < route.amt) withFee.push({ e: e, stale: f.stale, fee: fee, payout: (route.amt - fee) * e.rate });
+      else noFee.push({ e: e, stale: f.stale, fee: null });
     });
-    rows.sort(function (a, b) { return b.e.rate - a.e.rate || String(a.e.provider).localeCompare(String(b.e.provider)); });
+    var byName = function (a, b) { return String(a.e.provider).localeCompare(String(b.e.provider)); };
+    withFee.sort(function (a, b) { return b.payout - a.payout || byName(a, b); });
+    noFee.sort(function (a, b) { return b.e.rate - a.e.rate || byName(a, b); });
+    var shown = withFee.length + noFee.length;
 
     if (!all.length) {
       el("p", "No public provider rates available for this route yet.", box, "gulf-empty");
-    } else if (!rows.length) {
+    } else if (!shown) {
       el("p", "No recent provider rates are available for this route right now. Please check again later.", box, "gulf-empty");
     } else {
-      var list = el("ol", "", box, "gulf-list");
-      rows.forEach(function (r) {
-        var e = r.e;
-        var li = el("li", "", list, "gulf-row" + (r.stale ? " gulf-row-stale" : ""));
-        li.setAttribute("data-gulf-provider", String(e.id || ""));
-        var who = el("div", "", li, "gulf-who");
-        el("strong", String(e.provider || ""), who, "gulf-name");
-        el("span", String(e.rateType || "Published exchange rate"), who, "gulf-kind");
-        var rate = el("div", "", li, "gulf-cell");
-        el("span", "Rate", rate, "gulf-k");
-        el("strong", "1 " + cur + " = " + fmtRate(e.rate) + " NPR", rate, "gulf-v gulf-rate");
-        var got = el("div", "", li, "gulf-cell");
-        el("span", "Recipient amount before fees", got, "gulf-k");
-        el("strong", fmtConverted(route.amt * e.rate, "NPR"), got, "gulf-v gulf-amount");
-        var when = el("div", "", li, "gulf-cell gulf-when");
-        var hasPub = typeof e.publishedAt === "string" && isFinite(gulfTime(e.publishedAt));
-        el("span", hasPub ? "Published" : "Fetched", when, "gulf-k");
-        var tm = el("time", formatTimestamp(hasPub ? e.publishedAt : e.fetchedAt), when, "gulf-v");
-        tm.setAttribute("datetime", hasPub ? e.publishedAt : e.fetchedAt);
-        if (r.stale) el("span", "Stale · last fetched " + formatTimestamp(e.fetchedAt), when, "gulf-stale");
-        var act = el("div", "", li, "gulf-act");
-        var a = gulfLink(act, e.sourceUrl, "Visit provider", "gulf-visit");
-        if (a) a.setAttribute("aria-label", "Visit provider: " + e.provider);
-      });
-      var hiddenCount = all.length - rows.length;
+      if (withFee.length) {
+        el("h3", "With published fees · ranked by amount received after fees", box, "gulf-group");
+        var listA = el("ol", "", box, "gulf-list gulf-list-fee");
+        withFee.forEach(function (r) { renderGulfRow(listA, r, route, now); });
+      }
+      if (noFee.length) {
+        el("h3", "Without a verified fee · listed separately by exchange rate, not comparable with the rows above", box, "gulf-group gulf-group-nofee");
+        if (!withFee.length) box.lastChild.textContent = "Without a verified fee · listed by exchange rate before fees";
+        var listB = el("ol", "", box, "gulf-list gulf-list-nofee");
+        noFee.forEach(function (r) { renderGulfRow(listB, r, route, now); });
+      }
+      var hiddenCount = all.length - shown;
       if (hiddenCount > 0) {
         el("p", hiddenCount + " provider rate" + (hiddenCount === 1 ? " is" : "s are") + " hidden because " +
           (hiddenCount === 1 ? "it is" : "they are") + " unavailable or more than 48 hours old.", box, "gulf-meta");
@@ -1801,25 +1911,25 @@
     }
 
     var refRow = el("div", "", box, "gulf-ref");
-    refRow.id = "gulf-nrb";
+    refRow.id = ref.id;
     var refWho = el("div", "", refRow, "gulf-who");
-    el("strong", "Nepal Rastra Bank official rate", refWho, "gulf-name");
+    el("strong", ref.title, refWho, "gulf-name");
     el("span", "Reference only · not a provider quote", refWho, "gulf-kind");
-    if (ref && ref.rate > 0) {
+    if (ref.rate > 0) {
       var rr = el("div", "", refRow, "gulf-cell");
-      el("span", "Official buy rate", rr, "gulf-k");
-      el("strong", "1 " + cur + " = " + fmtRate(ref.rate) + " NPR", rr, "gulf-v");
+      el("span", ref.label, rr, "gulf-k");
+      el("strong", "1 " + cur + " = " + fmtRate(ref.rate) + " " + to, rr, "gulf-v");
       var ra = el("div", "", refRow, "gulf-cell");
       el("span", "Reference amount", ra, "gulf-k");
-      el("strong", fmtConverted(route.amt * ref.rate, "NPR"), ra, "gulf-v");
+      el("strong", fmtConverted(route.amt * ref.rate, to), ra, "gulf-v");
       var rd = el("div", "", refRow, "gulf-cell");
       el("span", "Rate date", rd, "gulf-k");
-      el("span", String(ref.date || "—") + (gulfData.reference.status === "stale" ? " · stale" : ""), rd, "gulf-v");
+      el("span", String(ref.date || "—") + (ref.stale ? " · stale" : ""), rd, "gulf-v");
     } else {
-      el("span", "Official reference rate is unavailable right now.", refRow, "gulf-kind");
+      el("span", route.legacy ? "Official reference rate is unavailable right now." : "Reference rate is unavailable right now.", refRow, "gulf-kind");
     }
     var ract = el("div", "", refRow, "gulf-act");
-    gulfLink(ract, "https://www.nrb.org.np/forex/", "View source", "gulf-visit");
+    gulfLink(ract, ref.url, "View source", "gulf-visit");
   }
 
   function compare(bypassCache, opts) {
