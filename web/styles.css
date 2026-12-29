@@ -926,7 +926,7 @@ html body[data-page='home'] main #compare .premium-calculator .calc-pair-selects
   flex: 0 0 auto; max-width: 45%; min-height: 46px; padding: 8px 12px;
   border: 1px solid var(--line-strong); border-radius: 12px; background: var(--card); color: var(--ink);
 }
-html body[data-page='home'] main #compare .premium-calculator .calc-pill-bar .swap-col { align-self: center; position: relative; z-index: 3; height: 12px; padding: 0; margin: 0; overflow: visible; }
+html body[data-page='home'] main #compare .premium-calculator .calc-pill-bar .swap-col { align-self: center; position: relative; z-index: 3; height: 56px; padding: 0; margin: 0; overflow: visible; }
 html body[data-page='home'] main #compare .premium-calculator .calc-pill-bar button.btn-swap {
   position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%);
   width: 44px; height: 44px; min-width: 44px; min-height: 44px; padding: 0;
