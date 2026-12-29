@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generatedAt": "2026-12-29T15:22:59Z",
+  "generatedAt": "2026-12-29T22:14:59Z",
   "refreshHours": 4,
   "staleAfterHours": 12,
   "hideAfterHours": 48,
@@ -10,49 +10,49 @@
     "basis": "Official buy rate",
     "sourceUrl": "https://www.nrb.org.np/forex/",
     "status": "ok",
-    "fetchedAt": "2026-12-29T15:22:59Z",
+    "fetchedAt": "2026-12-29T22:14:59Z",
     "rates": {
       "SAR": {
-        "rate": 39.78,
-        "buy": 39.78,
-        "sell": 39.94,
-        "date": "2026-12-29",
-        "publishedOn": "2026-12-29 00:00:02"
+        "rate": 39.81,
+        "buy": 39.81,
+        "sell": 39.97,
+        "date": "2026-12-30",
+        "publishedOn": "2026-12-30 00:00:47"
       },
       "QAR": {
-        "rate": 40.95,
-        "buy": 40.95,
-        "sell": 41.12,
-        "date": "2026-12-29",
-        "publishedOn": "2026-12-29 00:00:02"
+        "rate": 40.99,
+        "buy": 40.99,
+        "sell": 41.15,
+        "date": "2026-12-30",
+        "publishedOn": "2026-12-30 00:00:47"
       },
       "AED": {
-        "rate": 40.65,
-        "buy": 40.65,
-        "sell": 40.81,
-        "date": "2026-12-29",
-        "publishedOn": "2026-12-29 00:00:02"
+        "rate": 40.68,
+        "buy": 40.68,
+        "sell": 40.84,
+        "date": "2026-12-30",
+        "publishedOn": "2026-12-30 00:00:47"
       },
       "KWD": {
-        "rate": 481.46,
-        "buy": 481.46,
-        "sell": 483.39,
-        "date": "2026-12-29",
-        "publishedOn": "2026-12-29 00:00:02"
+        "rate": 481.69,
+        "buy": 481.69,
+        "sell": 483.62,
+        "date": "2026-12-30",
+        "publishedOn": "2026-12-30 00:00:47"
       },
       "BHD": {
-        "rate": 395.97,
-        "buy": 395.97,
-        "sell": 397.56,
-        "date": "2026-12-29",
-        "publishedOn": "2026-12-29 00:00:02"
+        "rate": 396.29,
+        "buy": 396.29,
+        "sell": 397.88,
+        "date": "2026-12-30",
+        "publishedOn": "2026-12-30 00:00:47"
       },
       "OMR": {
-        "rate": 387.79,
-        "buy": 387.79,
-        "sell": 389.35,
-        "date": "2026-12-29",
-        "publishedOn": "2026-12-29 00:00:02"
+        "rate": 388.1,
+        "buy": 388.1,
+        "sell": 389.66,
+        "date": "2026-12-30",
+        "publishedOn": "2026-12-30 00:00:47"
       }
     }
   },
@@ -99,7 +99,7 @@
       "fee": null,
       "rate": 40.93,
       "publishedAt": "2026-12-29T05:00:00Z",
-      "fetchedAt": "2026-12-29T15:22:59Z",
+      "fetchedAt": "2026-12-29T22:14:59Z",
       "status": "ok",
       "rankable": true
     },
@@ -141,8 +141,8 @@
       "fee": null,
       "rate": 40.61,
       "publishedAt": null,
-      "fetchedAt": "2026-12-29T15:06:49Z",
-      "status": "stale",
+      "fetchedAt": "2026-12-29T22:14:59Z",
+      "status": "ok",
       "rankable": true
     },
     {
@@ -155,7 +155,7 @@
       "fee": null,
       "rate": 41.0,
       "publishedAt": null,
-      "fetchedAt": "2026-12-29T15:22:59Z",
+      "fetchedAt": "2026-12-29T22:14:59Z",
       "status": "ok",
       "rankable": true
     },
@@ -169,7 +169,7 @@
       "fee": null,
       "rate": 40.67,
       "publishedAt": null,
-      "fetchedAt": "2026-12-29T15:22:59Z",
+      "fetchedAt": "2026-12-29T22:14:59Z",
       "status": "ok",
       "rankable": true
     },
@@ -183,7 +183,7 @@
       "fee": null,
       "rate": 488.68,
       "publishedAt": null,
-      "fetchedAt": "2026-12-29T15:22:59Z",
+      "fetchedAt": "2026-12-29T22:14:59Z",
       "status": "ok",
       "rankable": true
     },
@@ -197,7 +197,7 @@
       "fee": null,
       "rate": 396.23,
       "publishedAt": null,
-      "fetchedAt": "2026-12-29T15:22:59Z",
+      "fetchedAt": "2026-12-29T22:14:59Z",
       "status": "ok",
       "rankable": true
     },
@@ -225,7 +225,7 @@
       "fee": null,
       "rate": 40.65,
       "publishedAt": null,
-      "fetchedAt": "2026-12-29T15:22:59Z",
+      "fetchedAt": "2026-12-29T22:14:59Z",
       "status": "ok",
       "rankable": true
     },
@@ -239,8 +239,8 @@
       "fee": null,
       "rate": 40.77,
       "publishedAt": null,
-      "fetchedAt": "2026-12-29T15:06:49Z",
-      "status": "stale",
+      "fetchedAt": "2026-12-29T22:14:59Z",
+      "status": "ok",
       "rankable": true
     },
     {
@@ -253,7 +253,7 @@
       "fee": null,
       "rate": 40.48,
       "publishedAt": null,
-      "fetchedAt": "2026-12-29T15:22:59Z",
+      "fetchedAt": "2026-12-29T22:14:59Z",
       "status": "ok",
       "rankable": true
     },
@@ -267,8 +267,8 @@
       "fee": null,
       "rate": 40.35,
       "publishedAt": null,
-      "fetchedAt": "2026-12-29T15:06:49Z",
-      "status": "stale",
+      "fetchedAt": "2026-12-29T22:14:59Z",
+      "status": "ok",
       "rankable": true
     },
     {
@@ -281,7 +281,7 @@
       "fee": null,
       "rate": 40.5,
       "publishedAt": null,
-      "fetchedAt": "2026-12-29T15:22:59Z",
+      "fetchedAt": "2026-12-29T22:14:59Z",
       "status": "ok",
       "rankable": true
     },
@@ -295,7 +295,7 @@
       "fee": null,
       "rate": 40.67,
       "publishedAt": "2026-12-29T10:33:00Z",
-      "fetchedAt": "2026-12-29T15:22:59Z",
+      "fetchedAt": "2026-12-29T22:14:59Z",
       "status": "ok",
       "rankable": true
     },
@@ -309,7 +309,7 @@
       "fee": null,
       "rate": 40.65,
       "publishedAt": "2026-12-29T14:49:40Z",
-      "fetchedAt": "2026-12-29T15:22:59Z",
+      "fetchedAt": "2026-12-29T22:14:59Z",
       "status": "ok",
       "rankable": true
     },
@@ -322,8 +322,8 @@
       "sourceUrl": "https://kbe.com.kw/currencyrate.php",
       "fee": null,
       "rate": 472.0098,
-      "publishedAt": "2026-12-29T15:20:00Z",
-      "fetchedAt": "2026-12-29T15:22:59Z",
+      "publishedAt": "2026-12-29T18:00:00Z",
+      "fetchedAt": "2026-12-29T22:14:59Z",
       "status": "ok",
       "rankable": true
     },
@@ -337,8 +337,8 @@
       "fee": null,
       "rate": 387.0,
       "publishedAt": "2026-12-29",
-      "fetchedAt": "2026-12-29T15:06:49Z",
-      "status": "stale",
+      "fetchedAt": "2026-12-29T22:14:59Z",
+      "status": "ok",
       "rankable": true
     },
     {
@@ -351,8 +351,8 @@
       "fee": null,
       "rate": 387.0,
       "publishedAt": "2026-12-29T11:06:23Z",
-      "fetchedAt": "2026-12-29T15:06:49Z",
-      "status": "stale",
+      "fetchedAt": "2026-12-29T22:14:59Z",
+      "status": "ok",
       "rankable": true
     }
   ]
