@@ -28,6 +28,7 @@ jobs:
         with: { node-version: "22" }
       - run: node tests/test_universal_fx.mjs
       - run: node tests/test_provider_registry.mjs
+      - run: node tests/test_priority1.mjs
       - run: python verify_security.py
 
   browser:
@@ -42,6 +43,7 @@ jobs:
       - run: python tests/web_security_test.py
       - run: python tests/theme_test.py
       - run: python tests/features_test.py
+      - run: python tests/priority1_browser_test.py
 
   dependency-audit:
     runs-on: ubuntu-latest

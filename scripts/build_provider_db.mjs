@@ -9,6 +9,10 @@
  */
 import fs from "node:fs";
 import path from "node:path";
+import { createRequire } from "node:module";
+
+const require = createRequire(import.meta.url);
+const engine = require("../web/quote-engine.js");
 
 const CORRIDORS = [
   // Required 10 + SA->PK + reverses
@@ -76,13 +80,14 @@ async function probeCorridor(c) {
     const matched = [];
     for (const p of providers) {
       const alias = String(p?.alias || "").toLowerCase();
-      if (!alias || EXCLUDED.has(alias)) continue;
+      if (!alias || EXCLUDED.has(alias) || alias === "taptap-send" || alias === "taptapsend") continue;
       const validQuotes = (Array.isArray(p.quotes) ? p.quotes : []).filter(q => quoteMatchesCorridor(p, q, c));
       if (!validQuotes.length) continue;
       matched.push({
         id: alias,
         name: String(p.name || alias).trim(),
         institutionType: String(p.type || "").toLowerCase() === "bank" ? "bank" : "money_transfer",
+        payoutMethods: [...new Set(validQuotes.flatMap(q => engine.extractQuoteMethods(q).payoutMethods))],
       });
     }
     return { corridor: c, ok: true, status: res.status, providers: matched };
@@ -113,14 +118,18 @@ for (let i = 0; i < CORRIDORS.length; i += 6) {
           sendingCurrencies: new Set(),
           receivingCurrencies: new Set(),
           verifiedCorridors: new Set(),
-          payoutMethods: p.institutionType === "bank" ? ["bank_wire"] : ["bank_deposit"],
-          deliveryMethods: p.institutionType === "bank" ? ["international_wire"] : ["provider_quoted"],
+          payoutMethods: [],
+          deliveryMethods: [],
           apiIntegrationStatus: "live-via-wise-comparison",
           verificationStatus: "verified-live",
           lastVerifiedAt: verifiedAt,
         });
       }
       const entry = provMap.get(p.id);
+      for (const method of p.payoutMethods) {
+        if (!entry.payoutMethods.includes(method)) entry.payoutMethods.push(method);
+        if (!entry.deliveryMethods.includes(method)) entry.deliveryMethods.push(method);
+      }
       entry.sendingCountries.add(c.from);
       entry.receivingCountries.add(c.to);
       entry.sendingCurrencies.add(c.sc);

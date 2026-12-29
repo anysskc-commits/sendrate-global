@@ -36,7 +36,7 @@
         && p.verifiedCorridors.indexOf(key) !== -1;
     });
   }
-  var CACHE_PREFIX = "sr:qe:v2:";
+  var CACHE_PREFIX = "sr:qe:v3:";
   var DEFAULT_TIMEOUT_MS = 8000;
   var MAX_RETRIES = 1;
   var MAX_LOG_ENTRIES = 50;
@@ -105,12 +105,18 @@
     return typeof code === "string" && /^[A-Za-z]{2}$/.test(code.trim()) ? code.trim().toUpperCase() : "";
   }
 
+  function numericValue(n) {
+    return typeof n === "number" || (typeof n === "string" && /^\d+(?:\.\d+)?(?:e[+-]?\d+)?$/i.test(n.trim()));
+  }
+
   function isFinitePositive(n) {
+    if (!numericValue(n)) return false;
     var v = Number(n);
     return typeof v === "number" && isFinite(v) && v > 0;
   }
 
   function isFiniteNonNeg(n) {
+    if (!numericValue(n)) return false;
     var v = Number(n);
     return typeof v === "number" && isFinite(v) && v >= 0;
   }
@@ -288,6 +294,161 @@
     });
   }
 
+  var PAYOUT_LABELS = {
+    bank_deposit: "Bank deposit",
+    cash_pickup: "Cash pickup",
+    mobile_wallet: "Mobile wallet",
+    home_delivery: "Home delivery",
+    card: "Card",
+    other: "Other disclosed method"
+  };
+  var PAYOUT_ALIASES = {
+    bank_deposit: "bank_deposit", bank_transfer: "bank_deposit", bank_account: "bank_deposit",
+    bank_wire: "bank_deposit", wire_transfer: "bank_deposit", account_deposit: "bank_deposit",
+    cash_pickup: "cash_pickup", cash_collection: "cash_pickup", will_call: "cash_pickup",
+    mobile_wallet: "mobile_wallet", mobile_money: "mobile_wallet", e_wallet: "mobile_wallet",
+    ewallet: "mobile_wallet", digital_wallet: "mobile_wallet", wallet: "mobile_wallet",
+    home_delivery: "home_delivery", door_delivery: "home_delivery", cash_delivery: "home_delivery",
+    card: "card", debit_card: "card", credit_card: "card", card_deposit: "card", card_payout: "card", other: "other"
+  };
+  var PAYMENT_LABELS = {
+    bank: "Bank transfer", bank_transfer: "Bank transfer", bank_account: "Bank transfer",
+    debit_card: "Debit card", credit_card: "Credit card", card: "Card",
+    balance: "Account balance", cash: "Cash", mobile_wallet: "Mobile wallet", apple_pay: "Apple Pay", google_pay: "Google Pay"
+  };
+
+  function methodKey(v) {
+    if (typeof v !== "string") return "";
+    return v.trim().replace(/([a-z])([A-Z])/g, "$1_$2").toLowerCase().replace(/[\s-]+/g, "_");
+  }
+  function hasOwn(o, k) { return Object.prototype.hasOwnProperty.call(o, k); }
+  function normalizePayoutMethod(v) {
+    var k = methodKey(v);
+    return k && hasOwn(PAYOUT_ALIASES, k) ? PAYOUT_ALIASES[k] : null;
+  }
+  function payoutList(v) {
+    var out = [];
+    (Array.isArray(v) ? v : [v]).forEach(function (x) {
+      var n = normalizePayoutMethod(x);
+      if (n && out.indexOf(n) === -1) out.push(n);
+    });
+    return out;
+  }
+  function payoutLabel(v) {
+    var list = payoutList(v);
+    return list.length ? list.map(function (x) { return PAYOUT_LABELS[x]; }).join(", ") : "Not disclosed";
+  }
+  function normalizePaymentMethod(v) {
+    var k = methodKey(v);
+    if (!k || !hasOwn(PAYMENT_LABELS, k)) return null;
+    return k === "bank_transfer" || k === "bank_account" ? "bank" : k;
+  }
+  function paymentLabel(v) {
+    var k = normalizePaymentMethod(v);
+    return k ? PAYMENT_LABELS[k] : "Not disclosed";
+  }
+  var UPSTREAM_PAYOUT_FIELDS = ["payOutMethod", "payoutMethod", "payOutMethods", "payoutMethods", "deliveryMethod", "deliveryMethods"];
+  var UPSTREAM_PAYMENT_FIELDS = ["payInMethod", "paymentMethod"];
+
+  function copyMethodValue(v) {
+    if (typeof v === "string") return v.length <= 80 ? v : null;
+    if (Array.isArray(v)) return v.filter(function (x) { return typeof x === "string" && x.length <= 80; }).slice(0, 10);
+    return null;
+  }
+  // Only quote-level metadata describes this particular quote. Never infer from provider or bank type.
+  function extractQuoteMethods(x) {
+    var upstream = {}, payouts = [], payment = null;
+    UPSTREAM_PAYOUT_FIELDS.forEach(function (f) {
+      if (x && hasOwn(x, f)) {
+        var v = copyMethodValue(x[f]);
+        upstream[f] = v;
+        payoutList(v).forEach(function (m) { if (payouts.indexOf(m) === -1) payouts.push(m); });
+      }
+    });
+    UPSTREAM_PAYMENT_FIELDS.forEach(function (f) {
+      if (x && hasOwn(x, f)) {
+        var v = copyMethodValue(x[f]);
+        upstream[f] = v;
+        if (!payment) payment = normalizePaymentMethod(v);
+      }
+    });
+    return { payoutMethods: payouts, paymentMethod: payment, upstreamMethodFields: upstream };
+  }
+
+  function verifiedProviderUrl(alias, candidate) {
+    var links = ((root && root.SENDRATE_CONFIG) || CFG).providerLinks || {};
+    var key = String(alias || "").toLowerCase();
+    var base = hasOwn(links, key) ? safeUrl(links[key]) : "";
+    if (!base) return "";
+    try {
+      var trusted = new URL(base);
+      var p = new URL(candidate || base);
+      if (trusted.username || trusted.password || p.username || p.password) return "";
+      if (p.protocol !== "https:" || p.port !== trusted.port) return "";
+      var strip = function (h) { return h.toLowerCase().replace(/^www\./, ""); };
+      if (strip(p.hostname) !== strip(trusted.hostname)) return "";
+      return p.href;
+    } catch (e) { return ""; }
+  }
+
+  function quotePayouts(q) {
+    if (!q) return [];
+    var list = payoutList(q.payoutMethods);
+    if (!list.length) list = payoutList(q.payoutMethod);
+    return list;
+  }
+  function filterPayouts(list, method) {
+    if (!method || method === "all") return (list || []).slice();
+    var m = normalizePayoutMethod(method);
+    if (!m) return [];
+    return (list || []).filter(function (q) { return quotePayouts(q).indexOf(m) !== -1; });
+  }
+  function availablePayouts(list) {
+    var present = {};
+    (list || []).forEach(function (q) { quotePayouts(q).forEach(function (m) { present[m] = 1; }); });
+    return Object.keys(PAYOUT_LABELS).filter(function (k) { return present[k]; });
+  }
+
+  // Final gate shared by live, cached and optional server responses.
+  function isVerifiedQuote(q, req) {
+    if (!q || typeof q !== "object" || !req) return false;
+    var alias = String(q.providerId || q.alias || "").toLowerCase();
+    if (!alias || !(q.provider || q.name)) return false;
+    if (q.kind && q.kind !== "live-quote") return false;
+    if (["indicative_market_reference", "official_bank_published_rate"].indexOf(q.dataType) !== -1) return false;
+    if (q.institutionType === "central_bank") return false;
+    if (["requires-partnership", "unavailable", "api-error"].indexOf(q.status) !== -1) return false;
+    if (q.freshness && ["live", "cached", "stale"].indexOf(q.freshness) === -1) return false;
+    // TapTap Send has no authorized feed connected to SendRate.
+    if (alias === "taptap-send" || alias === "taptapsend") return false;
+    var c = q.corridor;
+    if (!c || normCountry(c.sendCountry) !== normCountry(req.sendCountry)
+      || normCountry(c.receiveCountry) !== normCountry(req.receiveCountry)
+      || normCur(c.sourceCurrency) !== normCur(req.sourceCurrency)
+      || normCur(c.targetCurrency) !== normCur(req.targetCurrency)) return false;
+    if (!isFinitePositive(q.rate != null ? q.rate : q.exchangeRate)
+      || !isFiniteNonNeg(q.fee != null ? q.fee : q.transferFee)
+      || !isFinitePositive(q.recipientGets)) return false;
+    if (q.feeCurrency && normCur(q.feeCurrency) !== normCur(req.sourceCurrency)) return false;
+    if (q.sendAmount != null && Number(q.sendAmount) !== Number(req.sendAmount)) return false;
+    var rate = Number(q.rate != null ? q.rate : q.exchangeRate);
+    var fee = Number(q.fee != null ? q.fee : q.transferFee);
+    var amount = Number(req.sendAmount);
+    if (!(amount > 0) || fee >= amount) return false;
+    var expected = (amount - fee) * rate;
+    // Allow provider rounding, but reject payouts inconsistent with the stated fee and rate.
+    var tolerance = Math.max(1, rate, expected * 0.01);
+    return Math.abs(Number(q.recipientGets) - expected) <= tolerance;
+  }
+
+  function rankQuotes(list) {
+    return (list || []).slice().sort(function (a, b) {
+      var as = a.freshness === "stale" || a.isStale ? 1 : 0;
+      var bs = b.freshness === "stale" || b.isStale ? 1 : 0;
+      return as - bs || b.recipientGets - a.recipientGets;
+    });
+  }
+
   function normalizeQuote(raw) {
     if (!raw || typeof raw !== "object") return null;
     if (!isFinitePositive(raw.rate) || !isFinitePositive(raw.recipientGets) || !isFiniteNonNeg(raw.fee)) {
@@ -306,7 +467,11 @@
     var alias = String(raw.providerId || "").toLowerCase();
     var name = String(raw.provider || alias).trim() || alias;
     var delEst = raw.deliveryEstimate || { label: "Not disclosed", minMinutes: null, maxMinutes: null, isoDuration: null };
-    var quotedAt = raw.quotedAt || nowIso();
+    var quoteTime = raw.quotedAt || raw.quoteTimestamp;
+    var quotedAt = typeof quoteTime === "string" && !isNaN(Date.parse(quoteTime)) ? quoteTime : null;
+    var methods = payoutList(raw.payoutMethods);
+    if (!methods.length) methods = payoutList(raw.payoutMethod);
+    if (!alias) return null;
     var retrievedAt = raw.retrievedAt || nowIso();
 
     return {
@@ -318,7 +483,9 @@
       feeCurrency: normCur(raw.feeCurrency || raw.sourceCurrency),
       totalPaid: sendAmt,
       recipientGets: recv,
-      deliveryMethod: raw.deliveryMethod || (isBank ? "Bank wire transfer" : "Bank deposit / transfer"),
+      deliveryMethod: payoutLabel(methods),
+      payoutMethods: methods,
+      upstreamMethodFields: raw.upstreamMethodFields && typeof raw.upstreamMethodFields === "object" ? raw.upstreamMethodFields : {},
       deliveryEstimate: delEst,
       quotedAt: quotedAt,
       source: raw.source || "Live provider feed",
@@ -342,13 +509,13 @@
       amountConverted: Math.max(0, Math.round((sendAmt - fee) * 100) / 100),
       feeMode: "included_in_send",
       recalculatedRecipientGets: recalc,
-      payoutMethod: "provider_quoted",
-      paymentMethod: raw.paymentMethod || "bank",
+      payoutMethod: methods.length ? methods[0] : null,
+      paymentMethod: normalizePaymentMethod(raw.paymentMethod),
       dataType: isBank ? "bank_transfer_quote" : "live_provider_quote",
       freshness: raw.freshness || "live",
       isStale: !!raw.isStale,
       sourceUrl: raw.sourceUrl || "",
-      officialUrl: /^https:\/\//i.test(raw.officialUrl || "") ? raw.officialUrl : providerUrl(alias),
+      officialUrl: verifiedProviderUrl(alias, raw.officialUrl || ""),
       retrievedAt: retrievedAt,
       quoteTimestamp: quotedAt,
       notes: raw.notes || "",
@@ -418,6 +585,19 @@
           throw tcErr;
         }
 
+        function mismatch(message) {
+          var e = new Error(message);
+          e.status = 422;
+          throw e;
+        }
+        ["sourceCountry", "targetCountry"].forEach(function (field, i) {
+          var wanted = i === 0 ? corridor.sendCountry : corridor.receiveCountry;
+          if (data[field] != null && (typeof data[field] !== "string" || normCountry(data[field]) !== wanted)) mismatch("Country mismatch in response");
+        });
+        if (data.amount != null && (!isFinitePositive(data.amount) || Math.abs(Number(data.amount) - amount) > 0.000001)) mismatch("Amount mismatch in response");
+        if (data.amountType != null && data.amountType !== "SEND") mismatch("Unexpected amount type in response");
+        if (!Array.isArray(data.providers)) mismatch("Invalid provider list in response");
+
         var quotes = [];
         var retrieved = nowIso();
         var providers = Array.isArray(data.providers) ? data.providers : [];
@@ -439,6 +619,12 @@
               || !isFiniteNonNeg(x.fee)) {
               return false;
             }
+            if (Number(x.fee) >= amount) return false;
+            if (x.sendAmount != null && (!isFinitePositive(x.sendAmount) || Math.abs(Number(x.sendAmount) - amount) > 0.000001)) return false;
+            if (x.sourceCurrency != null && normCur(x.sourceCurrency) !== corridor.sourceCurrency) return false;
+            if (x.targetCurrency != null && normCur(x.targetCurrency) !== corridor.targetCurrency) return false;
+            var expectedPayout = (amount - Number(x.fee)) * Number(x.rate);
+            if (Math.abs(Number(x.receivedAmount) - expectedPayout) > Math.max(1, Number(x.rate), expectedPayout * 0.01)) return false;
             if (x.sourceCountry != null && typeof x.sourceCountry !== "string") return false;
             if (x.targetCountry != null && typeof x.targetCountry !== "string") return false;
             var scVal = typeof x.sourceCountry === "string" && x.sourceCountry.trim() ? x.sourceCountry.trim().toUpperCase() : null;
@@ -452,15 +638,25 @@
           }).sort(function (a, b) { return Number(b.receivedAmount) - Number(a.receivedAmount); });
 
           if (!ok.length) return;
-          var best = ok[0];
-          var dur = best.deliveryEstimation && best.deliveryEstimation.duration;
+          // Keep the best quote for each distinctly disclosed payout method.
+          var selected = [];
+          var seenMethods = {};
+          ok.forEach(function (x) {
+            var key = extractQuoteMethods(x).payoutMethods.join(",");
+            if (!hasOwn(seenMethods, key)) { seenMethods[key] = 1; selected.push(x); }
+          });
+          selected.forEach(function (best, index) {
+          var upstreamMethods = extractQuoteMethods(best);
+          var delivery = best.deliveryEstimation && typeof best.deliveryEstimation === "object" ? best.deliveryEstimation : null;
+          var dur = delivery && delivery.providerGivesEstimate !== false ? delivery.duration : null;
           var isoMin = dur && typeof dur.min === "string" ? dur.min : null;
           var minM = parseIsoDurationMinutes(isoMin);
           var maxM = parseIsoDurationMinutes(dur && typeof dur.max === "string" ? dur.max : null);
-          var collected = (typeof best.dateCollected === "string" && best.dateCollected) ? best.dateCollected : retrieved;
+          var collected = (typeof best.dateCollected === "string" && !isNaN(Date.parse(best.dateCollected))) ? best.dateCollected : null;
 
           var normalized = normalizeQuote({
             adapterId: "wise_v4",
+            id: "wise_v4:" + alias + (index ? ":" + (upstreamMethods.payoutMethods.join("-") || "undisclosed") : ""),
             providerId: alias,
             provider: name,
             institutionType: isBankProv ? "bank" : "money_transfer",
@@ -473,25 +669,32 @@
             fee: Number(best.fee),
             feeCurrency: corridor.sourceCurrency,
             recipientGets: Number(best.receivedAmount),
-            deliveryMethod: isBankProv ? "Bank wire transfer" : "Bank deposit / transfer",
+            payoutMethod: upstreamMethods.payoutMethods[0] || null,
+            payoutMethods: upstreamMethods.payoutMethods,
+            upstreamMethodFields: upstreamMethods.upstreamMethodFields,
             deliveryEstimate: {
-              label: formatDelivery(minM),
+              label: formatDelivery(minM != null ? minM : maxM),
               minMinutes: minM,
               maxMinutes: maxM,
               isoDuration: isoMin
             },
-            paymentMethod: corridor.paymentMethod || "bank",
+            paymentMethod: upstreamMethods.paymentMethod,
             quotedAt: collected,
             retrievedAt: retrieved,
             source: "Wise Comparison API v4",
             sourceUrl: baseUrl,
             officialUrl: providerUrl(alias),
             notes: isBankProv
-              ? "Customer bank wire quote collected via Wise Comparison API v4. Intermediary fees may vary by account tier."
+              ? "Bank quote collected via Wise Comparison API v4. Intermediary fees may vary by account tier."
               : "Country-verified transfer quote collected via Wise Comparison API v4.",
             logos: (p.logos && typeof p.logos === "object") ? p.logos : null
           });
-          if (normalized) quotes.push(normalized);
+          if (normalized) {
+            normalized.providerMarkup = typeof best.markup === "number" && isFinite(best.markup) ? best.markup : null;
+            normalized.isConsideredMidMarketRate = typeof best.isConsideredMidMarketRate === "boolean" ? best.isConsideredMidMarketRate : null;
+            quotes.push(normalized);
+          }
+          });
         });
 
         var liveAliases = {};
@@ -923,7 +1126,7 @@
           retrievedAt: nowIso(),
           cacheTtlSeconds: adapter.cacheTtlSeconds || 0,
           latencyMs: latency,
-          detail: (err && err.message) ? String(err.message) : "Upstream request failed",
+            detail: "The quote source is temporarily unavailable or returned an invalid response.",
           sourceUrl: srcUrl
         }
       };
@@ -936,12 +1139,14 @@
       receiveCountry: normCountry(req.receiveCountry),
       sourceCurrency: normCur(req.sourceCurrency),
       targetCurrency: normCur(req.targetCurrency),
-      paymentMethod: req.paymentMethod || "bank"
+      paymentMethod: normalizePaymentMethod(req.paymentMethod)
     };
     var amount = Number(req.sendAmount);
 
     // Strict input validation
-    if (!validateCurrencyCode(corridor.sourceCurrency) || !validateCurrencyCode(corridor.targetCurrency) || !isFinitePositive(amount)) {
+    if (!validateCurrencyCode(corridor.sourceCurrency) || !validateCurrencyCode(corridor.targetCurrency)
+      || !isFinitePositive(req.sendAmount)
+      || (req.sendCountry && !corridor.sendCountry) || (req.receiveCountry && !corridor.receiveCountry)) {
       return Promise.resolve({
         corridor: corridor,
         generatedAt: nowIso(),
@@ -984,18 +1189,8 @@
         });
       });
 
-      // Deduplicate live quotes by providerId, keeping highest recipientGets
-      var byProvider = {};
-      allQuotes.forEach(function (q) {
-        if (!q || !isFinitePositive(q.recipientGets)) return;
-        var k = q.providerId || q.alias;
-        if (!byProvider[k] || q.recipientGets > byProvider[k].recipientGets) {
-          byProvider[k] = q;
-        }
-      });
-
-      var quotes = Object.keys(byProvider).map(function (k) { return byProvider[k]; })
-        .sort(function (a, b) { return b.recipientGets - a.recipientGets; });
+      // Keep one quote per provider and disclosed payout method; fresh quotes take precedence over stale ones.
+      var quotes = sanitizeQuotes(allQuotes, Object.assign({ sendAmount: amount }, corridor));
 
       var providerStatuses = outcomeOrder.map(function (id) { return outcomeMap[id]; });
 
@@ -1030,6 +1225,39 @@
     });
   }
 
+  function sanitizeQuotes(list, req) {
+    var byProvider = Object.create(null);
+    (Array.isArray(list) ? list : []).forEach(function (q) {
+      if (!isVerifiedQuote(q, req)) return;
+      var copy = Object.assign({}, q);
+      var id = String(q.providerId || q.alias).toLowerCase();
+      var cfg = (root && root.SENDRATE_CONFIG) || CFG;
+      var excluded = (cfg.excludedAliases || ["instarem"]).map(function (x) { return String(x).toLowerCase(); });
+      if (excluded.indexOf(id) !== -1) return;
+      var methods = quotePayouts(q);
+      copy.providerId = id;
+      copy.payoutMethods = methods;
+      copy.payoutMethod = methods.length ? methods[0] : null;
+      copy.deliveryMethod = payoutLabel(methods);
+      copy.paymentMethod = normalizePaymentMethod(q.paymentMethod);
+      copy.officialUrl = verifiedProviderUrl(id, q.officialUrl || "");
+      copy.fee = Number(q.fee != null ? q.fee : q.transferFee);
+      copy.rate = Number(q.rate != null ? q.rate : q.exchangeRate);
+      copy.recipientGets = Number(q.recipientGets);
+      if (q.isStale || q.freshness === "stale") {
+        copy.freshness = "stale";
+        copy.isStale = true;
+      } else if (q.freshness !== "cached" && q.freshness !== "live") {
+        copy.freshness = "unavailable";
+        return;
+      }
+      var k = id + "|" + methods.join(",");
+      var prev = byProvider[k];
+      if (!prev || rankQuotes([prev, copy])[0] !== prev) byProvider[k] = copy;
+    });
+    return rankQuotes(Object.keys(byProvider).map(function (k) { return byProvider[k]; }));
+  }
+
   function compare(req, options) {
     var opts = options || {};
     var bypass = !!opts.bypassCache;
@@ -1047,6 +1275,7 @@
       return fetchJsonWithRetry(url, Object.assign({ retries: 0, timeoutMs: 9000 }, opts)).then(function (data) {
         if (data && Array.isArray(data.quotes) && Array.isArray(data.sourceStatuses)) {
           data.mode = "server_api";
+          data.quotes = sanitizeQuotes(data.quotes, req);
           return data;
         }
         throw new Error("Unexpected server API response");
@@ -1060,7 +1289,7 @@
           retrievedAt: nowIso(),
           cacheTtlSeconds: 0,
           latencyMs: 0,
-          detail: "Server API unreachable (" + (err && err.message || "error") + "); fell back to direct browser adapters.",
+          detail: "Server API unreachable; fell back to direct browser adapters.",
           sourceUrl: apiBase
         });
       });
@@ -1078,8 +1307,8 @@
     var w = cacheGet(wiseAdapter.cacheKey(corridor, req.sendAmount), false);
     if (!w || !w.value || !Array.isArray(w.value.quotes) || !w.value.quotes.length) return null;
     var atIso = new Date(w.at).toISOString();
-    var quotes = markCached(w.value.quotes, atIso, wiseAdapter.cacheTtlSeconds, false)
-      .sort(function (a, b) { return b.recipientGets - a.recipientGets; });
+    var quotes = sanitizeQuotes(markCached(w.value.quotes, atIso, wiseAdapter.cacheTtlSeconds, false), req);
+    if (!quotes.length) return null;
     var refs = [];
     var boc = cacheGet(bocAdapter.cacheKey(corridor), false);
     if (boc && boc.value && boc.value.referenceRates) refs = refs.concat(boc.value.referenceRates);
@@ -1099,6 +1328,18 @@
   var api = {
     compare: compare,
     getCached: getCached,
+    normalizePayoutMethod: normalizePayoutMethod,
+    normalizePaymentMethod: normalizePaymentMethod,
+    extractQuoteMethods: extractQuoteMethods,
+    payoutLabel: payoutLabel,
+    paymentLabel: paymentLabel,
+    quotePayouts: quotePayouts,
+    filterPayouts: filterPayouts,
+    availablePayouts: availablePayouts,
+    isVerifiedQuote: isVerifiedQuote,
+    sanitizeQuotes: sanitizeQuotes,
+    rankQuotes: rankQuotes,
+    verifiedProviderUrl: verifiedProviderUrl,
     recalculatePayout: recalculatePayout,
     validateCurrencyCode: validateCurrencyCode,
     normalizeQuote: normalizeQuote,
