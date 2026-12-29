@@ -1199,15 +1199,15 @@ def build(previous, now, get=G.http_get, post=http_post, sources=SOURCES, gulf_s
 
 def coverage(data):
     """{(country, toCurrency): (providers, providers with a verified fee)}"""
-    out = {}
+    seen, paid = {}, {}
     for e in data["providers"]:
         if not e.get("rankable"):
             continue
         k = (e["country"], e["toCurrency"])
-        n, f = out.get(k, (0, 0))
-        verified = isinstance(e.get("fee"), dict) and e["fee"].get("kind") in ("bands", "samples")
-        out[k] = (n + 1, f + (1 if verified else 0))
-    return out
+        seen.setdefault(k, set()).add(e["sourceId"])
+        if isinstance(e.get("fee"), dict) and e["fee"].get("kind") in ("bands", "samples"):
+            paid.setdefault(k, set()).add(e["sourceId"])
+    return {k: (len(v), len(paid.get(k, ()))) for k, v in seen.items()}
 
 
 def write(data, out=OUT, mirror=MIRROR):
