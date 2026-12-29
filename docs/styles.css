@@ -1295,3 +1295,58 @@ html body[data-page="home"] main #compare .best-rate-featured a.btn-gold-cta spa
 @media (min-width: 1001px) and (max-width: 1150px) {
   html body[data-page='home'] main #compare .premium-stage { --stage-pad: 30px; }
 }
+
+/* ---------- Gulf -> Nepal provider rate board ---------- */
+html body[data-page='home'] main #compare .premium-calculator #payout-filter:disabled {
+  opacity: .62; cursor: not-allowed; border-style: dashed; background-color: var(--elevated); color: var(--muted);
+  -webkit-appearance: none; appearance: none; background-image: none;
+}
+html body[data-page='home'] main #compare .premium-calculator #payout-filter:disabled + .payout-filter-note {
+  color: var(--slate); font-size: .78rem;
+}
+html body[data-page='home'] main #compare #compare-results:focus,
+html body[data-page='home'] main #compare #gulf-board:focus { outline: none; }
+html body[data-page='home'] main #compare #compare-results, html body[data-page='home'] main #compare #results { scroll-margin-top: 96px; }
+html body[data-page='home'] main #compare #gulf-board.gulf-inline { margin: 16px 0; padding: 20px; border-radius: 20px; box-shadow: none; background: var(--p-soft); }
+html body[data-page='home'] main #compare #gulf-board {
+  display: block; padding: 30px; border-radius: 28px; background: var(--card); color: var(--ink);
+  border: 1px solid var(--line); box-shadow: var(--p-shadow); margin-top: 0; scroll-margin-top: 100px; min-width: 0;
+}
+html body[data-page='home'] main #compare #gulf-board[hidden] { display: none !important; }
+#gulf-board .gulf-eyebrow { display: block; font-size: .76rem; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: var(--p-teal); }
+#gulf-board .gulf-title { margin: 4px 0 12px; font-family: Manrope, Inter, sans-serif; font-size: 1.45rem; line-height: 1.25; color: var(--ink); }
+#gulf-board .gulf-label { margin: 0 0 10px; padding: 10px 14px; border-radius: 12px; background: var(--amber-bg); border: 1px solid var(--amber-line); color: var(--amber-ink); font-size: .86rem; font-weight: 600; line-height: 1.45; }
+#gulf-board .gulf-meta { margin: 0 0 14px; font-size: .84rem; color: var(--muted); line-height: 1.5; }
+#gulf-board .gulf-empty { margin: 0 0 14px; padding: 16px; border-radius: 14px; background: var(--p-soft); border: 1px dashed var(--line-strong); color: var(--ink); font-weight: 600; }
+#gulf-board .gulf-list { list-style: none; margin: 0 0 14px; padding: 0; display: grid; gap: 10px; }
+#gulf-board .gulf-row, #gulf-board .gulf-ref {
+  display: grid; grid-template-columns: minmax(0,1.3fr) minmax(0,1.2fr) minmax(0,1.3fr) minmax(0,1fr) 140px;
+  gap: 12px 16px; align-items: center; padding: 14px 16px; border-radius: 16px; border: 1px solid var(--line); background: var(--card);
+}
+#gulf-board .gulf-ref { background: var(--brand-cyan-soft); border-color: var(--line-strong); }
+#gulf-board .gulf-who, #gulf-board .gulf-cell { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+#gulf-board .gulf-name { font-size: .98rem; color: var(--ink); overflow-wrap: anywhere; }
+#gulf-board .gulf-kind, #gulf-board .gulf-k { font-size: .74rem; color: var(--muted); }
+#gulf-board .gulf-ref .gulf-kind, #gulf-board .gulf-ref .gulf-k { color: var(--brand-cyan-ink); }
+#gulf-board .gulf-v { font-size: .92rem; color: var(--ink); font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+#gulf-board .gulf-amount { color: var(--p-teal); font-size: 1.02rem; }
+#gulf-board .gulf-stale { align-self: flex-start; margin-top: 4px; padding: 2px 8px; border-radius: 8px; background: var(--amber-bg); color: var(--amber-ink); font-size: .72rem; font-weight: 600; }
+#gulf-board .gulf-visit {
+  display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 8px 14px; border-radius: 12px;
+  border: 1px solid var(--line-strong); background: var(--card); color: var(--p-teal); font-size: .84rem; font-weight: 700; text-decoration: none; white-space: nowrap;
+}
+#gulf-board .gulf-act .gulf-visit { width: 100%; }
+#gulf-board .gulf-visit:hover { border-color: var(--p-teal); }
+@media (max-width: 900px) {
+  #gulf-board .gulf-row, #gulf-board .gulf-ref { grid-template-columns: minmax(0,1fr) minmax(0,1fr); }
+  #gulf-board .gulf-who { grid-column: 1 / -1; }
+  #gulf-board .gulf-act { align-self: end; justify-self: end; }
+  #gulf-board .gulf-act .gulf-visit { width: auto; }
+}
+@media (max-width: 640px) {
+  html body[data-page='home'] main #compare #gulf-board { padding: 18px 12px; border-radius: 22px; scroll-margin-top: 124px; }
+  html body[data-page='home'] main #compare #gulf-board.gulf-inline { padding: 12px 8px; border-radius: 16px; }
+  html body[data-page='home'] main #compare #compare-results, html body[data-page='home'] main #compare #results { scroll-margin-top: 124px; }
+  #gulf-board .gulf-title { font-size: 1.2rem; }
+  #gulf-board .gulf-row, #gulf-board .gulf-ref { padding: 12px; gap: 10px; }
+}

@@ -93,7 +93,7 @@ def check_sync():
     check("docs/vercel.json does not exist", not os.path.exists(os.path.join(DOCS, "vercel.json")))
     check("docs/_headers does not exist", not os.path.exists(os.path.join(DOCS, "_headers")))
     check("docs/ has 67 top-level files (66 site files + .nojekyll)", len(docs_files) == 67, f"found {len(docs_files)}")
-    check("web/ has 69 top-level entries (66 site files + fonts/ + vercel.json + _headers)", len(os.listdir(WEB)) == 69, f"found {len(os.listdir(WEB))}")
+    check("web/ has 70 top-level entries (66 site files + fonts/ + data/ + vercel.json + _headers)", len(os.listdir(WEB)) == 70, f"found {len(os.listdir(WEB))}")
     expected_docs = sorted(web_files + [".nojekyll"])
     check("docs/ file list equals web/ minus vercel.json and _headers plus .nojekyll", docs_files == expected_docs,
           f"docs-only {sorted(set(docs_files) - set(expected_docs))}, web-only {sorted(set(expected_docs) - set(docs_files))}")
@@ -107,6 +107,10 @@ def check_sync():
     df = sorted(os.listdir(os.path.join(DOCS, "fonts"))) if os.path.isdir(os.path.join(DOCS, "fonts")) else []
     font_bad = [f for f in wf if f not in df or open(os.path.join(WEB, "fonts", f), "rb").read() != open(os.path.join(DOCS, "fonts", f), "rb").read()]
     check(f"web/fonts/ and docs/fonts/ match byte-for-byte ({len(wf)} files)", wf == df and not font_bad and len(wf) >= 7, ", ".join(font_bad))
+    wd = sorted(os.listdir(os.path.join(WEB, "data"))) if os.path.isdir(os.path.join(WEB, "data")) else []
+    dd = sorted(os.listdir(os.path.join(DOCS, "data"))) if os.path.isdir(os.path.join(DOCS, "data")) else []
+    data_bad = [f for f in wd if f not in dd or open(os.path.join(WEB, "data", f), "rb").read() != open(os.path.join(DOCS, "data", f), "rb").read()]
+    check(f"web/data/ and docs/data/ match byte-for-byte ({len(wd)} files)", wd == dd and not data_bad and "gulf-rates.json" in wd, ", ".join(data_bad))
 
 
 def check_logo_allowlist():
