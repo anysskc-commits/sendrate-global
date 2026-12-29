@@ -407,7 +407,7 @@ def robots_allows(text, path):
 
 class Robots:
     def __init__(self, get=http_get):
-        self.get, self.cache = get, {}
+        self.get, self.cache, self.errors = get, {}, {}
 
     def allowed(self, url):
         u = urlparse.urlsplit(url)
@@ -418,14 +418,23 @@ class Robots:
             except urlerror.HTTPError as e:
                 # 4xx: no robots file. 5xx: treat as disallowed (RFC 9309).
                 self.cache[host] = "" if 400 <= e.code < 500 and e.code != 429 else None
-            except Exception:
+                self.errors[host] = f"HTTP {e.code}"
+            except Exception as e:
                 self.cache[host] = None
+                self.errors[host] = f"{type(e).__name__}: {e}"[:80]
         text = self.cache[host]
         if text is None:
             return False
         if "<html" in text[:2000].lower() or "<!doctype" in text[:2000].lower():
             return True
         return robots_allows(text, (u.path or "/") + ("?" + u.query if u.query else ""))
+
+    def reason(self, url):
+        u = urlparse.urlsplit(url)
+        host = f"{u.scheme}://{u.netloc}"
+        if self.cache.get(host, "") is None:
+            return f"robots.txt unavailable ({self.errors.get(host, 'unknown')})"
+        return "blocked by robots.txt"
 
 
 # ---------------------------------------------------------------- NRB
@@ -525,8 +534,9 @@ def build(previous, now, get=http_get, sources=SOURCES, delay=0.0, log=print):
             time.sleep(delay)
         parsed, err = {}, None
         try:
-            if not robots.allowed(src["url"]) or not robots.allowed(src["fetch"]):
-                raise PermissionError("blocked by robots.txt")
+            for target in (src["url"], src["fetch"]):
+                if not robots.allowed(target):
+                    raise PermissionError(robots.reason(target))
             parsed = src["parser"](get(src["fetch"]))
         except Exception as e:
             err = f"{type(e).__name__}: {e}"[:160]
