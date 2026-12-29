@@ -195,7 +195,7 @@ class BaseQuoteAdapter(ABC):
                     retrievedAt=now_iso,
                     cacheTtlSeconds=self.cache_ttl_seconds,
                     latencyMs=int((time.monotonic() - started) * 1000),
-                    detail=str(exc),
+                    detail=f"Upstream HTTP {exc.status}.",
                     sourceUrl=self.source_url,
                 ),
             )
@@ -211,7 +211,7 @@ class BaseQuoteAdapter(ABC):
                     retrievedAt=now_iso,
                     cacheTtlSeconds=self.cache_ttl_seconds,
                     latencyMs=int((time.monotonic() - started) * 1000),
-                    detail=f"Upstream fetch failed: {exc}",
+                    detail="Upstream fetch failed.",
                     sourceUrl=self.source_url,
                 ),
             )

@@ -5,6 +5,8 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 import json
 import os
 import re
+import threading
+import time
 from typing import Optional
 import urllib.parse
 
@@ -14,6 +16,32 @@ from api.models import CorridorRequest, utc_now_iso
 MAX_AMOUNT = 1_000_000_000.0
 ISO2_RE = re.compile(r"^[A-Z]{2}$")
 ISO3_RE = re.compile(r"^[A-Z]{3}$")
+# Closed list: free text here would let a caller create unlimited cache entries.
+PAYMENT_METHODS = {"bank", "debit", "debit_card", "credit", "credit_card", "cash", "wallet"}
+RATE_LIMIT = 30          # quote requests per client address per window
+RATE_WINDOW = 60.0       # seconds
+MAX_CLIENTS = 10_000
+MAX_CONCURRENT = 8       # quote requests being processed at once
+
+
+class ClientLimiter:
+    """Fixed-window request limit per client address (in memory)."""
+
+    def __init__(self, limit: int = RATE_LIMIT, window: float = RATE_WINDOW) -> None:
+        self.limit, self.window = limit, window
+        self._lock = threading.Lock()
+        self._start = time.monotonic()
+        self._hits: dict = {}
+
+    def allow(self, client: str) -> bool:
+        with self._lock:
+            now = time.monotonic()
+            if now - self._start >= self.window:
+                self._start, self._hits = now, {}
+            if client not in self._hits and len(self._hits) >= MAX_CLIENTS:
+                return False
+            self._hits[client] = self._hits.get(client, 0) + 1
+            return self._hits[client] <= self.limit
 
 
 def _allowed_origin(req_origin: str) -> Optional[str]:
@@ -25,13 +53,18 @@ def _allowed_origin(req_origin: str) -> Optional[str]:
     if "*" in allowed:
         return "*"
     for prefix in allowed:
-        if req_origin == prefix or req_origin.startswith(prefix + ":"):
+        if req_origin == prefix or re.fullmatch(re.escape(prefix) + r":[0-9]{1,5}", req_origin):
             return req_origin
     return None
 
 
 def make_handler(engine: QuoteEngine):
+    limiter = ClientLimiter()
+    slots = threading.BoundedSemaphore(MAX_CONCURRENT)
+
     class QuoteAPIHandler(BaseHTTPRequestHandler):
+        timeout = 15  # drop clients that stall while sending a request
+
         def log_message(self, format: str, *args) -> None:  # noqa: A002
             if os.environ.get("SENDRATE_API_QUIET") != "1":
                 super().log_message(format, *args)
@@ -80,7 +113,11 @@ def make_handler(engine: QuoteEngine):
                 s_cur = (qs.get("sc", ["USD"])[0] or "USD").upper()
                 t_cur = (qs.get("tc", ["INR"])[0] or "INR").upper()
                 pay = (qs.get("paymentMethod", ["bank"])[0] or "bank").lower()
-                bypass = qs.get("refresh", ["0"])[0] in ("1", "true")
+                # Skipping the cache costs upstream calls, so it is off unless the operator enables it.
+                bypass = (
+                    os.environ.get("SENDRATE_API_ALLOW_REFRESH") == "1"
+                    and qs.get("refresh", ["0"])[0] in ("1", "true")
+                )
                 try:
                     amt = float(qs.get("amount", ["1000"])[0])
                 except (TypeError, ValueError):
@@ -97,6 +134,10 @@ def make_handler(engine: QuoteEngine):
                     self._send_json(400, {"error": "amount must be > 0 and <= 1,000,000,000."})
                     return
 
+                if pay not in PAYMENT_METHODS:
+                    self._send_json(400, {"error": "Unsupported paymentMethod."})
+                    return
+
                 req = CorridorRequest(
                     send_country=sc,
                     receive_country=tc,
@@ -105,7 +146,16 @@ def make_handler(engine: QuoteEngine):
                     send_amount=amt,
                     payment_method=pay,
                 )
-                result = engine.compare(req, bypass_cache=bypass)
+                if not limiter.allow(self.client_address[0]):
+                    self._send_json(429, {"error": "Too many requests. Try again in a minute."})
+                    return
+                if not slots.acquire(blocking=False):
+                    self._send_json(503, {"error": "Server busy. Try again shortly."})
+                    return
+                try:
+                    result = engine.compare(req, bypass_cache=bypass)
+                finally:
+                    slots.release()
                 self._send_json(200, result)
                 return
 
