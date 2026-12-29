@@ -12,6 +12,7 @@ from api.models import (
     CorridorRequest,
     DeliveryEstimate,
     NormalizedQuote,
+    extract_quote_methods,
     format_delivery_label,
     parse_iso_duration_minutes,
     recalculate_payout,
@@ -124,9 +125,9 @@ class WiseComparisonAdapter(BaseQuoteAdapter):
                 isoDuration=iso_min,
             )
 
-            collected = str(best.get("dateCollected") or now_iso)
+            collected = best.get("dateCollected") if isinstance(best.get("dateCollected"), str) and best.get("dateCollected") else None
             notes = (
-                "Customer bank wire quote collected via Wise Comparison API v4. "
+                "Bank quote collected via Wise Comparison API v4. "
                 "Intermediary/correspondent bank fees may vary by account tier."
                 if is_bank
                 else "Country-verified transfer quote collected via Wise Comparison API v4."
@@ -150,9 +151,11 @@ class WiseComparisonAdapter(BaseQuoteAdapter):
                     feeCurrency=req.source_currency,
                     recipientGets=recv,
                     recalculatedRecipientGets=recalc,
-                    payoutMethod="provider_quoted",
+                    payoutMethod=extract_quote_methods(best)["payoutMethod"],
+                    payoutMethods=extract_quote_methods(best)["payoutMethods"],
+                    upstreamMethodFields=extract_quote_methods(best)["upstreamMethodFields"],
                     deliveryEstimate=delivery,
-                    paymentMethod=req.payment_method,
+                    paymentMethod=extract_quote_methods(best)["paymentMethod"],
                     dataType=data_type,
                     freshness="live",
                     source=self.label,

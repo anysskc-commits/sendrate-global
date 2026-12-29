@@ -25,10 +25,10 @@
   <script src="data.js" defer></script>
   <script src="world-map.js?v=20261229b" defer></script>
   <script src="fx-engine.js?v=20261229b" defer></script>
-  <script src="providers-db.js?v=20261229b" defer></script>
-  <script src="quote-engine.js?v=20261229b" defer></script>
-  <script src="home.js?v=20261229b" defer></script>
-  <link rel="stylesheet" href="theme.css?v=20261229c">
+  <script src="providers-db.js?v=20261229p1" defer></script>
+  <script src="quote-engine.js?v=20261229p1" defer></script>
+  <script src="home.js?v=20261229p1" defer></script>
+  <link rel="stylesheet" href="theme.css?v=20261229p1">
   <script src="theme.js"></script>
   <script src="snapshot.js?v=20261229b" defer></script>
 </head>
@@ -95,7 +95,7 @@
           <div class="calc-pill-row">
             <div class="calc-amount-wrap">
               <span id="from-symbol" class="calc-symbol" aria-hidden="true"></span>
-              <input id="amount" type="text" inputmode="decimal" autocomplete="off" value="1000" aria-label="Amount to send">
+              <input id="amount" type="text" inputmode="decimal" autocomplete="off" value="1000" aria-label="Amount to send" aria-describedby="amount-error" aria-invalid="false">
             </div>
             <div class="calc-pair-selects">
               <select id="fromCountry" aria-label="Sending country"></select>
@@ -127,7 +127,9 @@
         </div>
       </div>
 
+      <div id="amount-error" class="amount-error" role="alert" hidden></div>
       <div id="url-notice" class="url-notice" role="status" hidden></div>
+      <div id="currency-notice" class="currency-notice" role="status" hidden></div>
       <div class="calc-subbar">
         <div class="amount-presets" id="amount-presets" role="group" aria-label="Quick send amounts">
           <span class="preset-label">Quick amount:</span>
@@ -185,6 +187,13 @@
           <summary class="filters-summary">Filters &amp; Sort</summary>
           <div class="filters-body">
             <div class="calc-toolbar" id="calc-toolbar" hidden>
+              <div class="payout-filter" id="payout-filter-wrap">
+                <label for="payout-filter">Recipient payout method</label>
+                <select id="payout-filter" class="sort-select" disabled aria-describedby="payout-filter-note">
+                  <option value="all">All payout methods</option>
+                </select>
+                <span id="payout-filter-note" class="payout-filter-note"></span>
+              </div>
               <div class="filter-bar" id="filter-bar" role="group" aria-label="Filter providers and banks">
                 <button type="button" class="filter-btn active" data-filter="all">All</button>
                 <button type="button" class="filter-btn" data-filter="transfer">Transfer services</button>
@@ -210,8 +219,12 @@
           </div>
         </details>
 
-        <div id="results" class="cmp-wrap"></div>
+        <div id="results" class="cmp-wrap" aria-busy="false"></div>
         <div id="route-empty-disclosure" class="route-disclosure-wrap" hidden></div>
+        <details id="checked-sources" class="why-no-providers checked-sources" hidden>
+          <summary class="why-no-providers-summary">Checked sources</summary>
+          <div id="checked-sources-body" class="why-no-providers-body"></div>
+        </details>
         <div id="directory-providers" class="dir-section" hidden></div>
 
         <p class="disclaimer-line"><small>Live provider and bank quotes come from configured feeds (Wise Comparison API v4) and are separated from official central-bank published rates (Bank of Canada) and Frankfurter indicative market references. Confirm final checkout terms with the provider. SendRate never holds or sends money.</small></p>
