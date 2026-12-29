@@ -22,7 +22,7 @@ def get(url):
 
 
 def site():
-    assert 'id="compare-card"' in get(SITE), "comparison section missing"
+    assert 'id="compare"' in get(SITE), "comparison section missing"
     assert "taptap-send" in get(SITE + "config.js"), "TapTap Send listing missing"
 
 
