@@ -24,6 +24,7 @@ jobs:
         env: { SENDRATE_OFFLINE: "1" }
       - run: python -m unittest tests/test_quote_engine.py -v
       - run: python -m unittest tests/test_api_security.py -v
+      - run: python -m unittest tests/test_gulf_rates.py -v
       - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
         with: { node-version: "22" }
       - run: node tests/test_universal_fx.mjs
@@ -45,6 +46,7 @@ jobs:
       - run: python tests/features_test.py
       - run: python tests/priority1_browser_test.py
       - run: python tests/premium_corridors_test.py
+      - run: python tests/gulf_browser_test.py
 
   dependency-audit:
     runs-on: ubuntu-latest

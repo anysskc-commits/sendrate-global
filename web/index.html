@@ -11,7 +11,7 @@
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230d7c75'/%3E%3Cpath d='M24 8L8 14.5l5.5 2.2L15.7 22 24 8z' fill='%235eead4'/%3E%3C/svg%3E">
   <link rel="preload" href="fonts/inter-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/manrope-700.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="styles.css?v=20261229swapfix">
+  <link rel="stylesheet" href="styles.css?v=20261229gulf">
   <link rel="preconnect" href="https://api.frankfurter.dev" crossorigin>
   <link rel="preconnect" href="https://open.er-api.com" crossorigin>
   <link rel="preconnect" href="https://api.wise.com" crossorigin>
@@ -27,7 +27,7 @@
   <script src="fx-engine.js?v=20261229p1live" defer></script>
   <script src="providers-db.js?v=20261229p1v2" defer></script>
   <script src="quote-engine.js?v=20261229p1v2" defer></script>
-  <script src="home.js?v=20261229p1live" defer></script>
+  <script src="home.js?v=20261229gulf" defer></script>
   <link rel="stylesheet" href="theme.css?v=20261229p1v2">
   <script src="theme.js?v=20261229p1live"></script>
   <script src="snapshot.js?v=20261229p1live" defer></script>
@@ -163,9 +163,9 @@
               <div class="payout-filter" id="payout-filter-wrap">
                 <label for="payout-filter">Recipient payout method</label>
                 <select id="payout-filter" class="sort-select" disabled aria-describedby="payout-filter-note">
-                  <option value="all">All payout methods</option>
+                  <option value="all">Payout options unavailable</option>
                 </select>
-                <span id="payout-filter-note" class="payout-filter-note"></span>
+                <span id="payout-filter-note" class="payout-filter-note">Payout options appear when verified quotes are available for this route.</span>
               </div>
         <div class="calc-cta-col">
           <button type="button" id="go" class="btn-compare">Compare transfer providers →</button>
@@ -208,7 +208,7 @@
         <p class="fx-note" id="fx-note" hidden></p>
       </div>
 
-      <div class="card compare-more-card">
+      <div class="card compare-more-card" id="compare-results" tabindex="-1">
         <div class="compare-more-head">
           <div><h2>Compare transfer providers</h2><p class="premium-section-sub">Verified quotes for your route, ranked by what your recipient receives.</p></div>
           <a href="providers.html" class="view-all-link">View all →</a>
@@ -259,6 +259,8 @@
         <p class="disclaimer-line"><small>Live provider and bank quotes come from configured feeds (Wise Comparison API v4) and are separated from official central-bank published rates (Bank of Canada) and Frankfurter indicative market references. Confirm final checkout terms with the provider. SendRate never holds or sends money.</small></p>
         <div class="source-footer-note" id="source-status-bar"><span class="source-footer-label">Data feeds:</span> <div class="engine-pills engine-pills-subtle" id="source-pills" aria-label="Configured quote data sources"></div></div>
       </div>
+
+      <section id="gulf-board" class="card gulf-board" aria-labelledby="gulf-board-title" tabindex="-1" hidden></section>
     </section>
 
     <section class="premium-how" id="how-it-works" aria-labelledby="how-title">
