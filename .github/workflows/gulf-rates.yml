@@ -4,6 +4,9 @@ on:
   schedule:
     - cron: "15 */4 * * *"
   workflow_dispatch:
+  push:
+    branches: [feature/gulf-nepal-rate-board]
+    paths: [.github/workflows/gulf-rates.yml]
 
 permissions:
   contents: write
