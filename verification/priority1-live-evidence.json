@@ -1,0 +1,2233 @@
+{
+  "productionBeforeFixes": [
+    {
+      "area": "A",
+      "name": "Live currency catalogue loaded",
+      "ok": true,
+      "detail": {
+        "currencies": 169
+      }
+    },
+    {
+      "area": "A",
+      "name": "Every catalogue currency converted in both directions by the deployed FX engine",
+      "ok": true,
+      "detail": {
+        "currencies": 169,
+        "conversions": 338,
+        "methods": {
+          "direct": 322,
+          "direct-secondary": 16
+        },
+        "failures": []
+      }
+    },
+    {
+      "area": "B",
+      "name": "Engine rates and dates match independent live Frankfurter and ExchangeRate-API responses",
+      "ok": true,
+      "detail": {
+        "compared": 338,
+        "mismatches": [],
+        "mismatchCount": 0
+      }
+    },
+    {
+      "area": "A",
+      "name": "Forward and inverse rates are reciprocal within 2%",
+      "ok": true,
+      "detail": {
+        "pairs": 169,
+        "outliers": []
+      }
+    },
+    {
+      "area": "B",
+      "name": "Homepage displays live rate, converted amount, source and date for USD→NPR",
+      "ok": true,
+      "detail": {
+        "displayed": {
+          "pair": "USD → NPR",
+          "rate": "1 USD = 149.58 NPR",
+          "converted": "184,656.51 NPR",
+          "source": "Frankfurter API v2 · Direct",
+          "date": "2026-12-29",
+          "note": "",
+          "preview": "Rs 183,434.36",
+          "kind": "Best live quote · Remitly"
+        },
+        "api": {
+          "date": "2026-12-29",
+          "base": "USD",
+          "quote": "NPR",
+          "rate": 149.58
+        }
+      }
+    },
+    {
+      "area": "B",
+      "name": "Homepage displays live rate, converted amount, source and date for GBP→INR",
+      "ok": true,
+      "detail": {
+        "displayed": {
+          "pair": "GBP → INR",
+          "rate": "1 GBP = 119.39 INR",
+          "converted": "147,386.96 INR",
+          "source": "Frankfurter API v2 · Direct",
+          "date": "2026-12-29",
+          "note": "",
+          "preview": "₹147,357.37",
+          "kind": "Best live quote · Remitly"
+        },
+        "api": {
+          "date": "2026-12-29",
+          "base": "GBP",
+          "quote": "INR",
+          "rate": 119.39
+        }
+      }
+    },
+    {
+      "area": "B",
+      "name": "Homepage displays live rate, converted amount, source and date for EUR→JPY",
+      "ok": true,
+      "detail": {
+        "displayed": {
+          "pair": "EUR → JPY",
+          "rate": "1 EUR = 173.67 JPY",
+          "converted": "214,395.62 JPY",
+          "source": "Frankfurter API v2 · Direct",
+          "date": "2026-12-29",
+          "note": "",
+          "preview": "¥212,806",
+          "kind": "Best live quote · Wise"
+        },
+        "api": {
+          "date": "2026-12-29",
+          "base": "EUR",
+          "quote": "JPY",
+          "rate": 173.67
+        }
+      }
+    },
+    {
+      "area": "B",
+      "name": "Homepage displays live rate, converted amount, source and date for AED→KWD",
+      "ok": true,
+      "detail": {
+        "displayed": {
+          "pair": "AED → KWD",
+          "rate": "1 AED = 0.084631 KWD",
+          "converted": "104.48 KWD",
+          "source": "Frankfurter API v2 · Direct",
+          "date": "2026-12-29",
+          "note": "",
+          "preview": "KWD 100.24",
+          "kind": "Best live quote · Wise"
+        },
+        "api": {
+          "date": "2026-12-29",
+          "base": "AED",
+          "quote": "KWD",
+          "rate": 0.084631
+        }
+      }
+    },
+    {
+      "area": "B",
+      "name": "Homepage displays live rate, converted amount, source and date for AUD→BHD",
+      "ok": true,
+      "detail": {
+        "displayed": {
+          "pair": "AUD → BHD",
+          "rate": "1 AUD = 0.24458 BHD",
+          "converted": "301.93 BHD",
+          "source": "Frankfurter API v2 · Direct",
+          "date": "2026-12-29",
+          "note": "",
+          "preview": "BHD 299.74",
+          "kind": "Best live quote · Western Union"
+        },
+        "api": {
+          "date": "2026-12-29",
+          "base": "AUD",
+          "quote": "BHD",
+          "rate": 0.24458
+        }
+      }
+    },
+    {
+      "area": "B",
+      "name": "Homepage displays live rate, converted amount, source and date for CAD→OMR",
+      "ok": true,
+      "detail": {
+        "displayed": {
+          "pair": "CAD → OMR",
+          "rate": "1 CAD = 0.26782 OMR",
+          "converted": "330.62 OMR",
+          "source": "Frankfurter API v2 · Direct",
+          "date": "2026-12-29",
+          "note": "",
+          "preview": "OMR 323.77",
+          "kind": "Best live quote · Wise"
+        },
+        "api": {
+          "date": "2026-12-29",
+          "base": "CAD",
+          "quote": "OMR",
+          "rate": 0.26782
+        }
+      }
+    },
+    {
+      "area": "B",
+      "name": "Homepage displays live rate, converted amount, source and date for SGD→CHF",
+      "ok": true,
+      "detail": {
+        "displayed": {
+          "pair": "SGD → CHF",
+          "rate": "1 SGD = 0.66482 CHF",
+          "converted": "820.72 CHF",
+          "source": "Frankfurter API v2 · Direct",
+          "date": "2026-12-29",
+          "note": "",
+          "preview": "CHF 819.85",
+          "kind": "Best live quote · Wise"
+        },
+        "api": {
+          "date": "2026-12-29",
+          "base": "SGD",
+          "quote": "CHF",
+          "rate": 0.66482
+        }
+      }
+    },
+    {
+      "area": "B",
+      "name": "Homepage displays live rate, converted amount, source and date for JPY→BRL",
+      "ok": true,
+      "detail": {
+        "displayed": {
+          "pair": "JPY → BRL",
+          "rate": "1 JPY = 0.034874 BRL",
+          "converted": "43.05 BRL",
+          "source": "Frankfurter API v2 · Direct",
+          "date": "2026-12-29",
+          "note": "",
+          "preview": "R$36.66",
+          "kind": "Best live quote · Wise"
+        },
+        "api": {
+          "date": "2026-12-29",
+          "base": "JPY",
+          "quote": "BRL",
+          "rate": 0.034874
+        }
+      }
+    },
+    {
+      "area": "B",
+      "name": "Homepage displays live rate, converted amount, source and date for QAR→PKR",
+      "ok": true,
+      "detail": {
+        "displayed": {
+          "pair": "QAR → PKR",
+          "rate": "1 QAR = 76.036 PKR",
+          "converted": "93,866.44 PKR",
+          "source": "Frankfurter API v2 · Direct",
+          "date": "2026-12-29",
+          "note": "",
+          "preview": "93,866.44 PKR",
+          "kind": "Indicative market reference"
+        },
+        "api": {
+          "date": "2026-12-29",
+          "base": "QAR",
+          "quote": "PKR",
+          "rate": 76.036
+        }
+      }
+    },
+    {
+      "area": "B",
+      "name": "Homepage displays live rate, converted amount, source and date for USD→AED",
+      "ok": true,
+      "detail": {
+        "displayed": {
+          "pair": "USD → AED",
+          "rate": "1 USD = 3.6725 AED",
+          "converted": "4,533.70 AED",
+          "source": "Frankfurter API v2 · Direct",
+          "date": "2026-12-29",
+          "note": "",
+          "preview": "AED 4,502.73",
+          "kind": "Best live quote · Western Union"
+        },
+        "api": {
+          "date": "2026-12-29",
+          "base": "USD",
+          "quote": "AED",
+          "rate": 3.6725
+        }
+      }
+    },
+    {
+      "area": "A",
+      "name": "Cross-rate via USD uses real legs and is labelled calculated (intercepted direct pair)",
+      "ok": true,
+      "detail": {
+        "displayed": {
+          "pair": "NPR → JPY",
+          "rate": "1 NPR = 1.0874 JPY",
+          "converted": "1,087.38 JPY",
+          "source": "Calculated cross-rate via USD",
+          "date": "2026-12-29",
+          "note": "Calculated cross-rate via USD (not a direct provider quote): USD → JPY ÷ USD → NPR, using rates dated within one day of each other.",
+          "preview": "1,087.38 JPY",
+          "kind": "Indicative market reference"
+        },
+        "expected": 1.0873779917101216,
+        "legs": [
+          {
+            "date": "2026-12-29",
+            "base": "USD",
+            "quote": "JPY",
+            "rate": 162.65
+          },
+          {
+            "date": "2026-12-29",
+            "base": "USD",
+            "quote": "NPR",
+            "rate": 149.58
+          }
+        ]
+      }
+    },
+    {
+      "area": "A",
+      "name": "Cross-rate rejects legs dated 10 days apart (intercepted)",
+      "ok": true,
+      "detail": {
+        "pair": "NPR → JPY",
+        "rate": "Rate unavailable",
+        "converted": "—",
+        "source": "Providers unavailable",
+        "date": "—",
+        "note": "Exchange-rate providers could not be reached and no cached rate is stored for NPR → JPY. No rate is shown rather than an estimate.",
+        "preview": "…",
+        "kind": "Indicative market reference"
+      }
+    },
+    {
+      "area": "A",
+      "name": "JPY converted amount uses 0 decimal places",
+      "ok": false,
+      "detail": {
+        "displayed": "20,079.14 JPY",
+        "expected": 20079.1425
+      }
+    },
+    {
+      "area": "A",
+      "name": "KRW converted amount uses 0 decimal places",
+      "ok": false,
+      "detail": {
+        "displayed": "165,025.49 KRW",
+        "expected": 165025.491
+      }
+    },
+    {
+      "area": "A",
+      "name": "KWD converted amount uses 3 decimal places",
+      "ok": false,
+      "detail": {
+        "displayed": "38.37 KWD",
+        "expected": 38.369494499999995
+      }
+    },
+    {
+      "area": "A",
+      "name": "BHD converted amount uses 3 decimal places",
+      "ok": false,
+      "detail": {
+        "displayed": "46.42 BHD",
+        "expected": 46.4172
+      }
+    },
+    {
+      "area": "A",
+      "name": "OMR converted amount uses 3 decimal places",
+      "ok": false,
+      "detail": {
+        "displayed": "47.47 OMR",
+        "expected": 47.466525000000004
+      }
+    },
+    {
+      "area": "A",
+      "name": "INR converted amount uses 2 decimal places",
+      "ok": true,
+      "detail": {
+        "displayed": "11,529.00 INR",
+        "expected": 11528.9955
+      }
+    },
+    {
+      "area": "A",
+      "name": "Boundary amount 1000000000 USD→NPR is displayed without losing value",
+      "ok": true,
+      "detail": {
+        "displayed": {
+          "pair": "USD → NPR",
+          "rate": "1 USD = 149.58 NPR",
+          "converted": "149,580,000,000.00 NPR",
+          "source": "Frankfurter API v2 · Direct",
+          "date": "2026-12-29",
+          "note": "",
+          "preview": "149,580,000,000.00 NPR",
+          "kind": "Indicative market reference"
+        },
+        "expected": 149580000000.0
+      }
+    },
+    {
+      "area": "A",
+      "name": "Boundary amount 1000000000 USD→IRR is displayed without losing value",
+      "ok": true,
+      "detail": {
+        "displayed": {
+          "pair": "USD → IRR",
+          "rate": "1 USD = 2,019,949.00 IRR",
+          "converted": "2,019,949,000,000,000.00 IRR",
+          "source": "Frankfurter API v2 · Direct",
+          "date": "2026-12-29",
+          "note": "",
+          "preview": "2,019,949,000,000,000.00 IRR",
+          "kind": "Indicative market reference"
+        },
+        "expected": 2019949000000000.0
+      }
+    },
+    {
+      "area": "A",
+      "name": "Boundary amount 0.000001 IRR→USD is displayed without losing value",
+      "ok": false,
+      "detail": {
+        "displayed": {
+          "pair": "IRR → USD",
+          "rate": "1 IRR = 0.00 USD",
+          "converted": "0.00 USD",
+          "source": "Frankfurter API v2 · Direct",
+          "date": "2026-12-29",
+          "note": "",
+          "preview": "0.00 USD",
+          "kind": "Indicative market reference"
+        },
+        "expected": 4.9506e-13
+      }
+    },
+    {
+      "area": "A",
+      "name": "Boundary amount 0.01 USD→KWD is displayed without losing value",
+      "ok": true,
+      "detail": {
+        "displayed": {
+          "pair": "USD → KWD",
+          "rate": "1 USD = 0.31081 KWD",
+          "converted": "0.003108 KWD",
+          "source": "Frankfurter API v2 · Direct",
+          "date": "2026-12-29",
+          "note": "",
+          "preview": "0.003108 KWD",
+          "kind": "Indicative market reference"
+        },
+        "expected": 0.0031081
+      }
+    },
+    {
+      "area": "A",
+      "name": "Homepage rejects amount above 1,000,000,000",
+      "ok": false,
+      "detail": {
+        "error": "Enter an amount above zero and no more than 1,000,000,000.",
+        "fx": {
+          "pair": "USD → NPR",
+          "rate": "1 USD = 149.58 NPR",
+          "converted": "149,580,000,149.58 NPR",
+          "source": "Frankfurter API v2 · Direct",
+          "date": "2026-12-29",
+          "note": "",
+          "preview": "149,580,000,149.58 NPR",
+          "kind": "Indicative market reference"
+        }
+      }
+    },
+    {
+      "area": "A",
+      "name": "Changing sending or receiving country updates currency, including shared EUR and USD",
+      "ok": true,
+      "detail": {
+        "changes": 18,
+        "failures": []
+      }
+    },
+    {
+      "area": "A",
+      "name": "URL restores country, currency and amount",
+      "ok": true,
+      "detail": [
+        "FR",
+        "EC",
+        "EUR",
+        "USD",
+        "250"
+      ]
+    },
+    {
+      "area": "A",
+      "name": "Swap exchanges countries and currencies and preserves unrelated URL parameters",
+      "ok": true,
+      "detail": {
+        "state": [
+          "EC",
+          "FR",
+          "USD",
+          "EUR",
+          "250"
+        ],
+        "url": "https://anysskc-commits.github.io/sendrate-global/index.html?send=EC&receive=FR&amount=250&sc=USD&tc=EUR&utm_source=verification&tag=a&tag=b"
+      }
+    },
+    {
+      "area": "A",
+      "name": "Browser Back and Forward restore the selected route",
+      "ok": true,
+      "detail": {
+        "back": [
+          "EC",
+          "FR",
+          "USD",
+          "EUR",
+          "250"
+        ],
+        "forward": [
+          "EC",
+          "JP",
+          "USD",
+          "JPY",
+          "250"
+        ],
+        "changed": [
+          "EC",
+          "JP",
+          "USD",
+          "JPY",
+          "250"
+        ]
+      }
+    },
+    {
+      "area": "A",
+      "name": "Reload restores the shared route",
+      "ok": true,
+      "detail": [
+        "EC",
+        "JP",
+        "USD",
+        "JPY",
+        "250"
+      ]
+    },
+    {
+      "area": "B",
+      "name": "Frankfurter outage falls back to live ExchangeRate-API (intercepted primary)",
+      "ok": true,
+      "detail": {
+        "displayed": {
+          "pair": "USD → NPR",
+          "rate": "1 USD = 149.6544 NPR",
+          "converted": "149,654.44 NPR",
+          "source": "ExchangeRate-API Open · Secondary",
+          "date": "2026-12-29",
+          "note": "",
+          "preview": "Rs 148,590",
+          "kind": "Best live quote · Remitly"
+        },
+        "expected": 149.654439,
+        "date": "2026-12-29"
+      }
+    },
+    {
+      "area": "B",
+      "name": "Both feeds down: cached rate is labelled stale with original date (intercepted)",
+      "ok": true,
+      "detail": {
+        "original": {
+          "pair": "USD → NPR",
+          "rate": "1 USD = 149.58 NPR",
+          "converted": "149,580.00 NPR",
+          "source": "Frankfurter API v2 · Direct",
+          "date": "2026-12-29",
+          "note": "",
+          "preview": "Rs 148,590",
+          "kind": "Best live quote · Remitly"
+        },
+        "after": {
+          "pair": "USD → NPR",
+          "rate": "1 USD = 149.58 NPR",
+          "converted": "149,580.00 NPR",
+          "source": "Cached (Stale) · Rate from 2026-12-29",
+          "date": "Original rate date 2026-12-29",
+          "note": "Cached (Stale) — original rate date 2026-12-29. Live providers could not be reached, so the last saved rate is shown and is not live.",
+          "preview": "Rs 148,590",
+          "kind": "Best cached quote · Remitly"
+        },
+        "cached": {
+          "rate": 149.58,
+          "date": "2026-12-29",
+          "source": "Frankfurter API v2",
+          "method": "direct",
+          "isCrossRate": false,
+          "pivot": null,
+          "fetchedAt": "2026-12-29T12:58:42.136Z"
+        }
+      }
+    },
+    {
+      "area": "B",
+      "name": "Both feeds down without cache: no invented rate (intercepted)",
+      "ok": true,
+      "detail": {
+        "pair": "USD → NPR",
+        "rate": "Rate unavailable",
+        "converted": "—",
+        "source": "Providers unavailable",
+        "date": "—",
+        "note": "Exchange-rate providers could not be reached and no cached rate is stored for USD → NPR. No rate is shown rather than an estimate.",
+        "preview": "…",
+        "kind": "Indicative market reference"
+      }
+    },
+    {
+      "area": "B",
+      "name": "A 40-day-old upstream observation is not presented as a current rate (intercepted)",
+      "ok": false,
+      "detail": {
+        "pair": "USD → NPR",
+        "rate": "1 USD = 149.58 NPR",
+        "converted": "149,580.00 NPR",
+        "source": "Frankfurter API v2 · Direct",
+        "date": "2026-11-19",
+        "note": "",
+        "preview": "Rs 148,590",
+        "kind": "Best live quote · Remitly"
+      }
+    },
+    {
+      "area": "B",
+      "name": "Nepal/India independence: NPR failure does not affect INR (intercepted)",
+      "ok": true,
+      "detail": {
+        "displayed": {
+          "NPR": "Live rate temporarily unavailable — indicative market rate",
+          "INR": "Market rate (not a transfer quote)\nMid-market: 1 USD = 93.39 INR\nFrankfurter v2 · 29 Dec 2026\n≈ ₹ 93,390.00 at mid-market (before fees)"
+        },
+        "healthyApi": [
+          {
+            "date": "2026-12-29",
+            "base": "USD",
+            "quote": "INR",
+            "rate": 93.39
+          }
+        ]
+      }
+    },
+    {
+      "area": "B",
+      "name": "Nepal/India independence: INR failure does not affect NPR (intercepted)",
+      "ok": true,
+      "detail": {
+        "displayed": {
+          "INR": "Live rate temporarily unavailable — indicative market rate",
+          "NPR": "Market rate (not a transfer quote)\nMid-market: 1 USD = 149.58 NPR\nFrankfurter v2 · 29 Dec 2026\n≈ Rs 149,580.00 at mid-market (before fees)"
+        },
+        "healthyApi": [
+          {
+            "date": "2026-12-29",
+            "base": "USD",
+            "quote": "NPR",
+            "rate": 149.58
+          }
+        ]
+      }
+    },
+    {
+      "area": "C",
+      "name": "Converter 7-day history: dates, table, change, chart and source match live API",
+      "ok": true,
+      "detail": {
+        "observations": 8,
+        "tableRows": 8,
+        "change": "+1.08% from 2026-12-22 to 2026-12-29 (low 147.98, high 149.58)",
+        "meta": "1 USD = 149.58 NPR. Reference rate from Frankfurter, dated 2026-12-29, retrieved 12/29/2026, 6:43:58 PM. Not a transfer quote.",
+        "result": "100 USD = 14,958 NPR"
+      }
+    },
+    {
+      "area": "C",
+      "name": "Converter 30-day history: dates, table, change, chart and source match live API",
+      "ok": true,
+      "detail": {
+        "observations": 31,
+        "tableRows": 31,
+        "change": "+0.76% from 2026-11-29 to 2026-12-29 (low 147.29, high 149.58)",
+        "meta": "1 USD = 149.58 NPR. Reference rate from Frankfurter, dated 2026-12-29, retrieved 12/29/2026, 6:43:57 PM. Not a transfer quote.",
+        "result": "100 USD = 14,958 NPR"
+      }
+    },
+    {
+      "area": "C",
+      "name": "Converter 90-day history: dates, table, change, chart and source match live API",
+      "ok": true,
+      "detail": {
+        "observations": 91,
+        "tableRows": 91,
+        "change": "-2.51% from 2026-09-30 to 2026-12-29 (low 147.29, high 154.83)",
+        "meta": "1 USD = 149.58 NPR. Reference rate from Frankfurter, dated 2026-12-29, retrieved 12/29/2026, 6:43:59 PM. Not a transfer quote.",
+        "result": "100 USD = 14,958 NPR"
+      }
+    },
+    {
+      "area": "C",
+      "name": "Converter sorts reversed history and does not invent missing dates (intercepted)",
+      "ok": true,
+      "detail": {
+        "original": 31,
+        "supplied": 21,
+        "displayed": 21,
+        "chartPoints": 21
+      }
+    },
+    {
+      "area": "C",
+      "name": "Unavailable converter history clears previous result and chart data (intercepted)",
+      "ok": false,
+      "detail": {
+        "result": "No rate is available for USD to NPR.",
+        "change": "",
+        "chart": 0,
+        "rows": 31
+      }
+    },
+    {
+      "area": "C",
+      "name": "Analytics 7-day statistics and source match live response",
+      "ok": true,
+      "detail": {
+        "status": "Showing 2 currency series against USD (2026-12-22 to 2026-12-29). Source: Frankfurter API v2.",
+        "series": 2,
+        "problems": []
+      }
+    },
+    {
+      "area": "C",
+      "name": "Analytics 7-day browser response matches independent API request",
+      "ok": true,
+      "detail": {
+        "observations": 16,
+        "from": [
+          "2026-12-22"
+        ],
+        "to": [
+          "2026-12-29"
+        ]
+      }
+    },
+    {
+      "area": "C",
+      "name": "Analytics 30-day statistics and source match live response",
+      "ok": true,
+      "detail": {
+        "status": "Showing 2 currency series against USD (2026-11-29 to 2026-12-29). Source: Frankfurter API v2.",
+        "series": 2,
+        "problems": []
+      }
+    },
+    {
+      "area": "C",
+      "name": "Analytics 30-day browser response matches independent API request",
+      "ok": true,
+      "detail": {
+        "observations": 62,
+        "from": [
+          "2026-11-29"
+        ],
+        "to": [
+          "2026-12-29"
+        ]
+      }
+    },
+    {
+      "area": "C",
+      "name": "Analytics 90-day statistics and source match live response",
+      "ok": true,
+      "detail": {
+        "status": "Showing 2 currency series against USD (2026-09-30 to 2026-12-29). Source: Frankfurter API v2.",
+        "series": 2,
+        "problems": []
+      }
+    },
+    {
+      "area": "C",
+      "name": "Analytics 90-day browser response matches independent API request",
+      "ok": true,
+      "detail": {
+        "observations": 182,
+        "from": [
+          "2026-09-30"
+        ],
+        "to": [
+          "2026-12-29"
+        ]
+      }
+    },
+    {
+      "area": "C",
+      "name": "Converter historical limits: live USD→IRR history is available",
+      "ok": true,
+      "detail": {
+        "analyticsIncludesHighValueCurrency": null,
+        "analyticsBaseCount": 12
+      }
+    },
+    {
+      "area": "C",
+      "name": "Analytics unavailable history shows an error and clears old chart (intercepted)",
+      "ok": true,
+      "detail": "Historical data is unavailable right now. Please try again later."
+    },
+    {
+      "area": "D",
+      "name": "1440px: whole currency catalogue renders converted amounts and symbols",
+      "ok": false,
+      "detail": {
+        "catalogue": 169,
+        "checked": 169,
+        "missingFromSelector": [],
+        "failureCount": 10,
+        "failures": [
+          {
+            "currency": "BHD",
+            "converted": "376.00 BHD",
+            "preview": "376.00 BHD",
+            "expected": 376,
+            "overflow": 0
+          },
+          {
+            "currency": "EUR",
+            "converted": "936.54 EUR",
+            "preview": "936.54 EUR",
+            "expected": 936.5400000000001,
+            "overflow": 0
+          },
+          {
+            "currency": "GBP",
+            "converted": "782.25 GBP",
+            "preview": "782.25 GBP",
+            "expected": 782.25,
+            "overflow": 0
+          },
+          {
+            "currency": "INR",
+            "converted": "93,390.00 INR",
+            "preview": "93,390.00 INR",
+            "expected": 93390,
+            "overflow": 0
+          },
+          {
+            "currency": "JPY",
+            "converted": "162,650.00 JPY",
+            "preview": "162,650.00 JPY",
+            "expected": 162650,
+            "overflow": 0
+          },
+          {
+            "currency": "KRW",
+            "converted": "1,336,780.00 KRW",
+            "preview": "1,336,780.00 KRW",
+            "expected": 1336780,
+            "overflow": 0
+          },
+          {
+            "currency": "KWD",
+            "converted": "310.81 KWD",
+            "preview": "310.81 KWD",
+            "expected": 310.81,
+            "overflow": 0
+          },
+          {
+            "currency": "NPR",
+            "converted": "149,580.00 NPR",
+            "preview": "149,580.00 NPR",
+            "expected": 149580,
+            "overflow": 0
+          },
+          {
+            "currency": "OMR",
+            "converted": "384.50 OMR",
+            "preview": "384.50 OMR",
+            "expected": 384.5,
+            "overflow": 0
+          },
+          {
+            "currency": "USD",
+            "converted": "1,000.00 USD",
+            "preview": "1,000.00 USD",
+            "expected": 1000,
+            "overflow": 0
+          }
+        ]
+      }
+    },
+    {
+      "area": "D",
+      "name": "390px: whole currency catalogue renders converted amounts and symbols",
+      "ok": false,
+      "detail": {
+        "catalogue": 169,
+        "checked": 169,
+        "missingFromSelector": [],
+        "failureCount": 10,
+        "failures": [
+          {
+            "currency": "BHD",
+            "converted": "376.00 BHD",
+            "preview": "376.00 BHD",
+            "expected": 376,
+            "overflow": 0
+          },
+          {
+            "currency": "EUR",
+            "converted": "936.54 EUR",
+            "preview": "936.54 EUR",
+            "expected": 936.5400000000001,
+            "overflow": 0
+          },
+          {
+            "currency": "GBP",
+            "converted": "782.25 GBP",
+            "preview": "782.25 GBP",
+            "expected": 782.25,
+            "overflow": 0
+          },
+          {
+            "currency": "INR",
+            "converted": "93,390.00 INR",
+            "preview": "93,390.00 INR",
+            "expected": 93390,
+            "overflow": 0
+          },
+          {
+            "currency": "JPY",
+            "converted": "162,650.00 JPY",
+            "preview": "162,650.00 JPY",
+            "expected": 162650,
+            "overflow": 0
+          },
+          {
+            "currency": "KRW",
+            "converted": "1,336,780.00 KRW",
+            "preview": "1,336,780.00 KRW",
+            "expected": 1336780,
+            "overflow": 0
+          },
+          {
+            "currency": "KWD",
+            "converted": "310.81 KWD",
+            "preview": "310.81 KWD",
+            "expected": 310.81,
+            "overflow": 0
+          },
+          {
+            "currency": "NPR",
+            "converted": "149,580.00 NPR",
+            "preview": "149,580.00 NPR",
+            "expected": 149580,
+            "overflow": 0
+          },
+          {
+            "currency": "OMR",
+            "converted": "384.50 OMR",
+            "preview": "384.50 OMR",
+            "expected": 384.5,
+            "overflow": 0
+          },
+          {
+            "currency": "USD",
+            "converted": "1,000.00 USD",
+            "preview": "1,000.00 USD",
+            "expected": 1000,
+            "overflow": 0
+          }
+        ]
+      }
+    },
+    {
+      "area": "E",
+      "name": "1440px: all pages return 200, have no console errors and no horizontal overflow",
+      "ok": true,
+      "detail": {
+        "pages": 44,
+        "failures": []
+      }
+    },
+    {
+      "area": "E",
+      "name": "1440px: page language, single main heading and labelled visible controls",
+      "ok": true,
+      "detail": {
+        "pages": 44,
+        "failures": []
+      }
+    },
+    {
+      "area": "E",
+      "name": "390px: all pages return 200, have no console errors and no horizontal overflow",
+      "ok": true,
+      "detail": {
+        "pages": 44,
+        "failures": []
+      }
+    },
+    {
+      "area": "E",
+      "name": "390px: page language, single main heading and labelled visible controls",
+      "ok": true,
+      "detail": {
+        "pages": 44,
+        "failures": []
+      }
+    },
+    {
+      "area": "E",
+      "name": "All internal links and referenced scripts/styles return HTTP 200",
+      "ok": true,
+      "detail": {
+        "uniqueUrls": 262,
+        "failures": []
+      }
+    },
+    {
+      "area": "E",
+      "name": "Internal fragment links point to existing elements",
+      "ok": false,
+      "detail": {
+        "fragments": 42,
+        "missing": [
+          "aud-to-usd.html#main-content",
+          "countries.html#main-content",
+          "currencies.html#main-content",
+          "eur-to-usd.html#main-content",
+          "gbp-to-eur.html#main-content",
+          "gbp-to-usd.html#main-content",
+          "usd-to-cad.html#main-content",
+          "usd-to-chf.html#main-content",
+          "usd-to-cny.html#main-content",
+          "usd-to-eur.html#main-content",
+          "usd-to-gbp.html#main-content",
+          "usd-to-jpy.html#main-content",
+          "usd-to-mxn.html#main-content",
+          "usd-to-php.html#main-content"
+        ]
+      }
+    },
+    {
+      "area": "E",
+      "name": "Homepage light mode text contrast spot-check",
+      "ok": true,
+      "detail": {
+        "checked": 77,
+        "failures": [],
+        "failureCount": 0
+      }
+    },
+    {
+      "area": "E",
+      "name": "Homepage dark mode text contrast spot-check",
+      "ok": false,
+      "detail": {
+        "checked": 77,
+        "failures": [
+          {
+            "text": "Skip to main content",
+            "ratio": 3.6,
+            "color": "rgb(13, 148, 136)",
+            "id": "",
+            "cls": "sr-only"
+          },
+          {
+            "text": "A clearer way to send money abroad",
+            "ratio": 1.04,
+            "color": "rgb(235, 249, 246)",
+            "id": "how-title",
+            "cls": ""
+          },
+          {
+            "text": "Compare the whole transfer, not just an exchange rate. SendRate is a f",
+            "ratio": 1.86,
+            "color": "rgb(147, 196, 189)",
+            "id": "",
+            "cls": ""
+          }
+        ],
+        "failureCount": 3
+      }
+    },
+    {
+      "area": "E",
+      "name": "Dark and light theme choices persist across pages and reloads",
+      "ok": true,
+      "detail": {
+        "initial": "light",
+        "otherPage": "dark",
+        "reload": "dark",
+        "light": "light",
+        "lightReload": "light"
+      }
+    },
+    {
+      "area": "E",
+      "name": "Keyboard navigation: skip link, logical calculator order and visible focus",
+      "ok": true,
+      "detail": {
+        "first": {
+          "text": "Skip to main content",
+          "href": "#main-content"
+        },
+        "focused": [
+          "amount",
+          "fromCountry",
+          "fx-pick-from",
+          "swap-route"
+        ],
+        "outline": "solid"
+      }
+    },
+    {
+      "area": "E",
+      "name": "Local web/ source and docs/ deployment files are byte-identical",
+      "ok": true,
+      "detail": {
+        "files": 73,
+        "differences": []
+      }
+    },
+    {
+      "area": "E",
+      "name": "Every local JavaScript and CSS reference has one consistent cache-busting version",
+      "ok": false,
+      "detail": {
+        "assets": 20,
+        "inconsistent": {
+          "styles.css": [
+            "",
+            "20261229p1v2"
+          ],
+          "config.js": [
+            "",
+            "20261229b"
+          ],
+          "snapshot.js": [
+            "",
+            "20261229b"
+          ]
+        },
+        "unversioned": [
+          "alerts.js",
+          "analytics.js",
+          "app.js",
+          "config.js",
+          "convert.js",
+          "currencies.js",
+          "dashboard.js",
+          "data.js",
+          "markets.js",
+          "pair.js",
+          "providers.js",
+          "snapshot.js",
+          "styles.css",
+          "theme.js"
+        ]
+      }
+    },
+    {
+      "area": "E",
+      "name": "Deployed HTML, JavaScript and CSS match the checked-out docs/ files",
+      "ok": true,
+      "detail": {
+        "files": 64,
+        "mismatches": [],
+        "mismatchCount": 0
+      }
+    },
+    {
+      "area": "A",
+      "name": "Converter does not silently replace an unsupported requested currency",
+      "ok": false,
+      "detail": {
+        "from": "🇺🇸 USD United States Dollar",
+        "to": "🇪🇺 EUR Euro",
+        "result": "100 USD = 93.654 EUR",
+        "rows": 31,
+        "url": "https://anysskc-commits.github.io/sendrate-global/convert.html?from=USD&to=EUR"
+      }
+    },
+    {
+      "area": "A",
+      "name": "Converter rejects partially numeric input and clears previous data",
+      "ok": false,
+      "detail": {
+        "result": "12 USD = 1,794.96 NPR",
+        "rows": 31,
+        "chart": 1
+      }
+    },
+    {
+      "area": "A",
+      "name": "Converter accepts a valid amount after invalid input",
+      "ok": true,
+      "detail": "1,250.5 USD = 187,049.79 NPR"
+    },
+    {
+      "area": "C",
+      "name": "Currency-pair page latest rate, date and 30-day data match live API",
+      "ok": true,
+      "detail": {
+        "rate": "1 USD = 1.4357 CAD (dated 2026-12-29)",
+        "range": "Last 30 days: 1.424 to 1.4448 CAD.",
+        "last": {
+          "date": "2026-12-29",
+          "base": "USD",
+          "quote": "CAD",
+          "rate": 1.4357
+        }
+      }
+    }
+  ],
+  "proposedFixesLocalWithLiveFeeds": [
+    {
+      "area": "A",
+      "name": "Live currency catalogue loaded",
+      "ok": true,
+      "detail": {
+        "currencies": 169
+      }
+    },
+    {
+      "area": "A",
+      "name": "Every catalogue currency converted in both directions by the deployed FX engine",
+      "ok": true,
+      "detail": {
+        "currencies": 169,
+        "conversions": 338,
+        "methods": {
+          "direct": 322,
+          "direct-secondary": 16
+        },
+        "failures": []
+      }
+    },
+    {
+      "area": "B",
+      "name": "Engine rates and dates match independent live Frankfurter and ExchangeRate-API responses",
+      "ok": true,
+      "detail": {
+        "compared": 338,
+        "mismatches": [],
+        "mismatchCount": 0
+      }
+    },
+    {
+      "area": "A",
+      "name": "Forward and inverse rates are reciprocal within 2%",
+      "ok": true,
+      "detail": {
+        "pairs": 169,
+        "outliers": []
+      }
+    },
+    {
+      "area": "B",
+      "name": "Homepage displays live rate, converted amount, source and date for USD→NPR",
+      "ok": true,
+      "detail": {
+        "displayed": {
+          "pair": "USD → NPR",
+          "rate": "1 USD = 149.58 NPR",
+          "converted": "184,656.51 NPR",
+          "source": "Frankfurter API v2 · Direct",
+          "date": "2026-12-29",
+          "note": "",
+          "preview": "Rs 183,434.36",
+          "kind": "Best live quote · Remitly"
+        },
+        "api": {
+          "date": "2026-12-29",
+          "base": "USD",
+          "quote": "NPR",
+          "rate": 149.58
+        }
+      }
+    },
+    {
+      "area": "B",
+      "name": "Homepage displays live rate, converted amount, source and date for GBP→INR",
+      "ok": true,
+      "detail": {
+        "displayed": {
+          "pair": "GBP → INR",
+          "rate": "1 GBP = 119.39 INR",
+          "converted": "147,386.96 INR",
+          "source": "Frankfurter API v2 · Direct",
+          "date": "2026-12-29",
+          "note": "",
+          "preview": "₹147,357.37",
+          "kind": "Best live quote · Remitly"
+        },
+        "api": {
+          "date": "2026-12-29",
+          "base": "GBP",
+          "quote": "INR",
+          "rate": 119.39
+        }
+      }
+    },
+    {
+      "area": "B",
+      "name": "Homepage displays live rate, converted amount, source and date for EUR→JPY",
+      "ok": true,
+      "detail": {
+        "displayed": {
+          "pair": "EUR → JPY",
+          "rate": "1 EUR = 173.67 JPY",
+          "converted": "214,396 JPY",
+          "source": "Frankfurter API v2 · Direct",
+          "date": "2026-12-29",
+          "note": "",
+          "preview": "¥212,831",
+          "kind": "Best live quote · Wise"
+        },
+        "api": {
+          "date": "2026-12-29",
+          "base": "EUR",
+          "quote": "JPY",
+          "rate": 173.67
+        }
+      }
+    },
+    {
+      "area": "B",
+      "name": "Homepage displays live rate, converted amount, source and date for AED→KWD",
+      "ok": true,
+      "detail": {
+        "displayed": {
+          "pair": "AED → KWD",
+          "rate": "1 AED = 0.084631 KWD",
+          "converted": "104.477 KWD",
+          "source": "Frankfurter API v2 · Direct",
+          "date": "2026-12-29",
+          "note": "",
+          "preview": "KWD 100.24",
+          "kind": "Best live quote · Wise"
+        },
+        "api": {
+          "date": "2026-12-29",
+          "base": "AED",
+          "quote": "KWD",
+          "rate": 0.084631
+        }
+      }
+    },
+    {
+      "area": "B",
+      "name": "Homepage displays live rate, converted amount, source and date for AUD→BHD",
+      "ok": true,
+      "detail": {
+        "displayed": {
+          "pair": "AUD → BHD",
+          "rate": "1 AUD = 0.24458 BHD",
+          "converted": "301.934 BHD",
+          "source": "Frankfurter API v2 · Direct",
+          "date": "2026-12-29",
+          "note": "",
+          "preview": "BHD 299.74",
+          "kind": "Best live quote · Western Union"
+        },
+        "api": {
+          "date": "2026-12-29",
+          "base": "AUD",
+          "quote": "BHD",
+          "rate": 0.24458
+        }
+      }
+    },
+    {
+      "area": "B",
+      "name": "Homepage displays live rate, converted amount, source and date for CAD→OMR",
+      "ok": true,
+      "detail": {
+        "displayed": {
+          "pair": "CAD → OMR",
+          "rate": "1 CAD = 0.26782 OMR",
+          "converted": "330.624 OMR",
+          "source": "Frankfurter API v2 · Direct",
+          "date": "2026-12-29",
+          "note": "",
+          "preview": "OMR 323.82",
+          "kind": "Best live quote · Wise"
+        },
+        "api": {
+          "date": "2026-12-29",
+          "base": "CAD",
+          "quote": "OMR",
+          "rate": 0.26782
+        }
+      }
+    },
+    {
+      "area": "B",
+      "name": "Homepage displays live rate, converted amount, source and date for SGD→CHF",
+      "ok": true,
+      "detail": {
+        "displayed": {
+          "pair": "SGD → CHF",
+          "rate": "1 SGD = 0.66482 CHF",
+          "converted": "820.72 CHF",
+          "source": "Frankfurter API v2 · Direct",
+          "date": "2026-12-29",
+          "note": "",
+          "preview": "CHF 819.81",
+          "kind": "Best live quote · Wise"
+        },
+        "api": {
+          "date": "2026-12-29",
+          "base": "SGD",
+          "quote": "CHF",
+          "rate": 0.66482
+        }
+      }
+    },
+    {
+      "area": "B",
+      "name": "Homepage displays live rate, converted amount, source and date for JPY→BRL",
+      "ok": true,
+      "detail": {
+        "displayed": {
+          "pair": "JPY → BRL",
+          "rate": "1 JPY = 0.034874 BRL",
+          "converted": "43.05 BRL",
+          "source": "Frankfurter API v2 · Direct",
+          "date": "2026-12-29",
+          "note": "",
+          "preview": "R$36.62",
+          "kind": "Best live quote · Wise"
+        },
+        "api": {
+          "date": "2026-12-29",
+          "base": "JPY",
+          "quote": "BRL",
+          "rate": 0.034874
+        }
+      }
+    },
+    {
+      "area": "B",
+      "name": "Homepage displays live rate, converted amount, source and date for QAR→PKR",
+      "ok": true,
+      "detail": {
+        "displayed": {
+          "pair": "QAR → PKR",
+          "rate": "1 QAR = 76.036 PKR",
+          "converted": "93,866.44 PKR",
+          "source": "Frankfurter API v2 · Direct",
+          "date": "2026-12-29",
+          "note": "",
+          "preview": "93,866.44 PKR",
+          "kind": "Indicative market reference"
+        },
+        "api": {
+          "date": "2026-12-29",
+          "base": "QAR",
+          "quote": "PKR",
+          "rate": 76.036
+        }
+      }
+    },
+    {
+      "area": "B",
+      "name": "Homepage displays live rate, converted amount, source and date for USD→AED",
+      "ok": true,
+      "detail": {
+        "displayed": {
+          "pair": "USD → AED",
+          "rate": "1 USD = 3.6725 AED",
+          "converted": "4,533.70 AED",
+          "source": "Frankfurter API v2 · Direct",
+          "date": "2026-12-29",
+          "note": "",
+          "preview": "AED 4,502.73",
+          "kind": "Best live quote · Western Union"
+        },
+        "api": {
+          "date": "2026-12-29",
+          "base": "USD",
+          "quote": "AED",
+          "rate": 3.6725
+        }
+      }
+    },
+    {
+      "area": "A",
+      "name": "Cross-rate via USD uses real legs and is labelled calculated (intercepted direct pair)",
+      "ok": true,
+      "detail": {
+        "displayed": {
+          "pair": "NPR → JPY",
+          "rate": "1 NPR = 1.0874 JPY",
+          "converted": "1,087 JPY",
+          "source": "Calculated cross-rate via USD",
+          "date": "2026-12-29",
+          "note": "Calculated cross-rate via USD (not a direct provider quote): USD → JPY ÷ USD → NPR, using rates dated within one day of each other.",
+          "preview": "1,087 JPY",
+          "kind": "Indicative market reference"
+        },
+        "expected": 1.0873779917101216,
+        "legs": [
+          {
+            "date": "2026-12-29",
+            "base": "USD",
+            "quote": "JPY",
+            "rate": 162.65
+          },
+          {
+            "date": "2026-12-29",
+            "base": "USD",
+            "quote": "NPR",
+            "rate": 149.58
+          }
+        ]
+      }
+    },
+    {
+      "area": "A",
+      "name": "Cross-rate rejects legs dated 10 days apart (intercepted)",
+      "ok": true,
+      "detail": {
+        "pair": "NPR → JPY",
+        "rate": "Rate unavailable",
+        "converted": "—",
+        "source": "Providers unavailable",
+        "date": "—",
+        "note": "Exchange-rate providers could not be reached and no cached rate is stored for NPR → JPY. No rate is shown rather than an estimate.",
+        "preview": "—",
+        "kind": "Indicative market reference"
+      }
+    },
+    {
+      "area": "A",
+      "name": "JPY converted amount uses 0 decimal places",
+      "ok": true,
+      "detail": {
+        "displayed": "20,079 JPY",
+        "expected": 20079.1425
+      }
+    },
+    {
+      "area": "A",
+      "name": "KRW converted amount uses 0 decimal places",
+      "ok": true,
+      "detail": {
+        "displayed": "165,025 KRW",
+        "expected": 165025.491
+      }
+    },
+    {
+      "area": "A",
+      "name": "KWD converted amount uses 3 decimal places",
+      "ok": true,
+      "detail": {
+        "displayed": "38.369 KWD",
+        "expected": 38.369494499999995
+      }
+    },
+    {
+      "area": "A",
+      "name": "BHD converted amount uses 3 decimal places",
+      "ok": true,
+      "detail": {
+        "displayed": "46.417 BHD",
+        "expected": 46.4172
+      }
+    },
+    {
+      "area": "A",
+      "name": "OMR converted amount uses 3 decimal places",
+      "ok": true,
+      "detail": {
+        "displayed": "47.467 OMR",
+        "expected": 47.466525000000004
+      }
+    },
+    {
+      "area": "A",
+      "name": "INR converted amount uses 2 decimal places",
+      "ok": true,
+      "detail": {
+        "displayed": "11,529.00 INR",
+        "expected": 11528.9955
+      }
+    },
+    {
+      "area": "A",
+      "name": "Boundary amount 1000000000 USD→NPR is displayed without losing value",
+      "ok": true,
+      "detail": {
+        "displayed": {
+          "pair": "USD → NPR",
+          "rate": "1 USD = 149.58 NPR",
+          "converted": "149,580,000,000.00 NPR",
+          "source": "Frankfurter API v2 · Direct",
+          "date": "2026-12-29",
+          "note": "",
+          "preview": "149,580,000,000.00 NPR",
+          "kind": "Indicative market reference"
+        },
+        "expected": 149580000000.0
+      }
+    },
+    {
+      "area": "A",
+      "name": "Boundary amount 1000000000 USD→IRR is displayed without losing value",
+      "ok": true,
+      "detail": {
+        "displayed": {
+          "pair": "USD → IRR",
+          "rate": "1 USD = 2,019,949.00 IRR",
+          "converted": "2,019,949,000,000,000.00 IRR",
+          "source": "Frankfurter API v2 · Direct",
+          "date": "2026-12-29",
+          "note": "",
+          "preview": "2,019,949,000,000,000.00 IRR",
+          "kind": "Indicative market reference"
+        },
+        "expected": 2019949000000000.0
+      }
+    },
+    {
+      "area": "A",
+      "name": "Boundary amount 0.000001 IRR→USD is displayed without losing value",
+      "ok": true,
+      "detail": {
+        "displayed": {
+          "pair": "IRR → USD",
+          "rate": "1 IRR = 0.00000049506 USD",
+          "converted": "0.00000000000049506 USD",
+          "source": "Frankfurter API v2 · Direct",
+          "date": "2026-12-29",
+          "note": "",
+          "preview": "0.00000000000049506 USD",
+          "kind": "Indicative market reference"
+        },
+        "expected": 4.9506e-13
+      }
+    },
+    {
+      "area": "A",
+      "name": "Boundary amount 0.01 USD→KWD is displayed without losing value",
+      "ok": true,
+      "detail": {
+        "displayed": {
+          "pair": "USD → KWD",
+          "rate": "1 USD = 0.31081 KWD",
+          "converted": "0.003108 KWD",
+          "source": "Frankfurter API v2 · Direct",
+          "date": "2026-12-29",
+          "note": "",
+          "preview": "0.003108 KWD",
+          "kind": "Indicative market reference"
+        },
+        "expected": 0.0031081
+      }
+    },
+    {
+      "area": "A",
+      "name": "Homepage rejects amount above 1,000,000,000",
+      "ok": true,
+      "detail": {
+        "error": "Enter an amount above zero and no more than 1,000,000,000.",
+        "fx": {
+          "pair": "USD → NPR",
+          "rate": "—",
+          "converted": "—",
+          "source": "Invalid amount",
+          "date": "—",
+          "note": "Enter an amount above zero and no more than 1,000,000,000.",
+          "preview": "—",
+          "kind": "Best live quote · Remitly"
+        }
+      }
+    },
+    {
+      "area": "A",
+      "name": "Changing sending or receiving country updates currency, including shared EUR and USD",
+      "ok": true,
+      "detail": {
+        "changes": 18,
+        "failures": []
+      }
+    },
+    {
+      "area": "A",
+      "name": "URL restores country, currency and amount",
+      "ok": true,
+      "detail": [
+        "FR",
+        "EC",
+        "EUR",
+        "USD",
+        "250"
+      ]
+    },
+    {
+      "area": "A",
+      "name": "Swap exchanges countries and currencies and preserves unrelated URL parameters",
+      "ok": true,
+      "detail": {
+        "state": [
+          "EC",
+          "FR",
+          "USD",
+          "EUR",
+          "250"
+        ],
+        "url": "http://127.0.0.1:38907/index.html?send=EC&receive=FR&amount=250&sc=USD&tc=EUR&utm_source=verification&tag=a&tag=b"
+      }
+    },
+    {
+      "area": "A",
+      "name": "Browser Back and Forward restore the selected route",
+      "ok": true,
+      "detail": {
+        "back": [
+          "EC",
+          "FR",
+          "USD",
+          "EUR",
+          "250"
+        ],
+        "forward": [
+          "EC",
+          "JP",
+          "USD",
+          "JPY",
+          "250"
+        ],
+        "changed": [
+          "EC",
+          "JP",
+          "USD",
+          "JPY",
+          "250"
+        ]
+      }
+    },
+    {
+      "area": "A",
+      "name": "Reload restores the shared route",
+      "ok": true,
+      "detail": [
+        "EC",
+        "JP",
+        "USD",
+        "JPY",
+        "250"
+      ]
+    },
+    {
+      "area": "A",
+      "name": "Converter does not silently replace an unsupported requested currency",
+      "ok": true,
+      "detail": {
+        "from": "🇺🇸 USD United States Dollar",
+        "to": "FOK",
+        "result": "This converter only supports currencies listed by Frankfurter. No different currency has been substituted. Choose a currency from the list, or use the homepage converter.",
+        "rows": 0,
+        "url": "http://127.0.0.1:38907/convert.html?from=USD&to=FOK"
+      }
+    },
+    {
+      "area": "A",
+      "name": "Converter rejects partially numeric input and clears previous data",
+      "ok": true,
+      "detail": {
+        "result": "Enter an amount above zero.",
+        "rows": 0,
+        "chart": 0
+      }
+    },
+    {
+      "area": "A",
+      "name": "Converter accepts a valid amount after invalid input",
+      "ok": true,
+      "detail": "1,250.5 USD = 187,049.79 NPR"
+    },
+    {
+      "area": "B",
+      "name": "Frankfurter outage falls back to live ExchangeRate-API (intercepted primary)",
+      "ok": true,
+      "detail": {
+        "displayed": {
+          "pair": "USD → NPR",
+          "rate": "1 USD = 149.6544 NPR",
+          "converted": "149,654.44 NPR",
+          "source": "ExchangeRate-API Open · Secondary",
+          "date": "2026-12-29",
+          "note": "",
+          "preview": "Rs 148,590",
+          "kind": "Best live quote · Remitly"
+        },
+        "expected": 149.654439,
+        "date": "2026-12-29"
+      }
+    },
+    {
+      "area": "B",
+      "name": "Both feeds down: cached rate is labelled stale with original date (intercepted)",
+      "ok": true,
+      "detail": {
+        "original": {
+          "pair": "USD → NPR",
+          "rate": "1 USD = 149.58 NPR",
+          "converted": "149,580.00 NPR",
+          "source": "Frankfurter API v2 · Direct",
+          "date": "2026-12-29",
+          "note": "",
+          "preview": "Rs 148,590",
+          "kind": "Best live quote · Remitly"
+        },
+        "after": {
+          "pair": "USD → NPR",
+          "rate": "1 USD = 149.58 NPR",
+          "converted": "149,580.00 NPR",
+          "source": "Cached (Stale) · Rate from 2026-12-29",
+          "date": "Original rate date 2026-12-29",
+          "note": "Cached (Stale) — original rate date 2026-12-29. Live providers could not be reached, so the last saved rate is shown and is not live.",
+          "preview": "Rs 148,590",
+          "kind": "Best cached quote · Remitly"
+        },
+        "cached": {
+          "rate": 149.58,
+          "date": "2026-12-29",
+          "source": "Frankfurter API v2",
+          "method": "direct",
+          "isCrossRate": false,
+          "pivot": null,
+          "fetchedAt": "2026-12-29T13:05:25.900Z"
+        }
+      }
+    },
+    {
+      "area": "B",
+      "name": "Both feeds down without cache: no invented rate (intercepted)",
+      "ok": true,
+      "detail": {
+        "pair": "USD → NPR",
+        "rate": "Rate unavailable",
+        "converted": "—",
+        "source": "Providers unavailable",
+        "date": "—",
+        "note": "Exchange-rate providers could not be reached and no cached rate is stored for USD → NPR. No rate is shown rather than an estimate.",
+        "preview": "—",
+        "kind": "Indicative market reference"
+      }
+    },
+    {
+      "area": "B",
+      "name": "A 40-day-old upstream observation is not presented as a current rate (intercepted)",
+      "ok": true,
+      "detail": {
+        "pair": "USD → NPR",
+        "rate": "1 USD = 149.58 NPR",
+        "converted": "149,580.00 NPR",
+        "source": "Stale · Frankfurter API v2 · 2026-11-19",
+        "date": "Original rate date 2026-11-19",
+        "note": "Stale — original rate date 2026-11-19. Frankfurter API v2 returned a rate more than 14 days old. This rate is not current.",
+        "preview": "Rs 148,590",
+        "kind": "Best live quote · Remitly"
+      }
+    },
+    {
+      "area": "B",
+      "name": "Nepal/India independence: NPR failure does not affect INR (intercepted)",
+      "ok": true,
+      "detail": {
+        "displayed": {
+          "NPR": "Live rate temporarily unavailable — indicative market rate",
+          "INR": "Market rate (not a transfer quote)\nMid-market: 1 USD = 93.39 INR\nFrankfurter v2 · 29 Dec 2026\n≈ ₹ 93,390.00 at mid-market (before fees)"
+        },
+        "healthyApi": [
+          {
+            "date": "2026-12-29",
+            "base": "USD",
+            "quote": "INR",
+            "rate": 93.39
+          }
+        ]
+      }
+    },
+    {
+      "area": "B",
+      "name": "Nepal/India independence: INR failure does not affect NPR (intercepted)",
+      "ok": true,
+      "detail": {
+        "displayed": {
+          "INR": "Live rate temporarily unavailable — indicative market rate",
+          "NPR": "Market rate (not a transfer quote)\nMid-market: 1 USD = 149.58 NPR\nFrankfurter v2 · 29 Dec 2026\n≈ Rs 149,580.00 at mid-market (before fees)"
+        },
+        "healthyApi": [
+          {
+            "date": "2026-12-29",
+            "base": "USD",
+            "quote": "NPR",
+            "rate": 149.58
+          }
+        ]
+      }
+    },
+    {
+      "area": "C",
+      "name": "Converter 7-day history: dates, table, change, chart and source match live API",
+      "ok": true,
+      "detail": {
+        "observations": 8,
+        "tableRows": 8,
+        "change": "+1.08% from 2026-12-22 to 2026-12-29 (low 147.98, high 149.58)",
+        "meta": "1 USD = 149.58 NPR. Reference rate from Frankfurter, dated 2026-12-29, retrieved 12/29/2026, 6:47:10 PM. Not a transfer quote.",
+        "result": "100 USD = 14,958 NPR"
+      }
+    },
+    {
+      "area": "C",
+      "name": "Converter 30-day history: dates, table, change, chart and source match live API",
+      "ok": true,
+      "detail": {
+        "observations": 31,
+        "tableRows": 31,
+        "change": "+0.76% from 2026-11-29 to 2026-12-29 (low 147.29, high 149.58)",
+        "meta": "1 USD = 149.58 NPR. Reference rate from Frankfurter, dated 2026-12-29, retrieved 12/29/2026, 6:47:10 PM. Not a transfer quote.",
+        "result": "100 USD = 14,958 NPR"
+      }
+    },
+    {
+      "area": "C",
+      "name": "Converter 90-day history: dates, table, change, chart and source match live API",
+      "ok": true,
+      "detail": {
+        "observations": 91,
+        "tableRows": 91,
+        "change": "-2.51% from 2026-09-30 to 2026-12-29 (low 147.29, high 154.83)",
+        "meta": "1 USD = 149.58 NPR. Reference rate from Frankfurter, dated 2026-12-29, retrieved 12/29/2026, 6:47:11 PM. Not a transfer quote.",
+        "result": "100 USD = 14,958 NPR"
+      }
+    },
+    {
+      "area": "C",
+      "name": "Converter sorts reversed history and does not invent missing dates (intercepted)",
+      "ok": true,
+      "detail": {
+        "original": 31,
+        "supplied": 21,
+        "displayed": 21,
+        "chartPoints": 21
+      }
+    },
+    {
+      "area": "C",
+      "name": "Unavailable converter history clears previous result and chart data (intercepted)",
+      "ok": true,
+      "detail": {
+        "result": "No rate is available for USD to NPR.",
+        "change": "",
+        "chart": 0,
+        "rows": 0
+      }
+    },
+    {
+      "area": "C",
+      "name": "Analytics 7-day statistics and source match live response",
+      "ok": true,
+      "detail": {
+        "status": "Showing 2 currency series against USD (2026-12-22 to 2026-12-29). Source: Frankfurter API v2.",
+        "series": 2,
+        "problems": []
+      }
+    },
+    {
+      "area": "C",
+      "name": "Analytics 7-day browser response matches independent API request",
+      "ok": true,
+      "detail": {
+        "observations": 16,
+        "from": [
+          "2026-12-22"
+        ],
+        "to": [
+          "2026-12-29"
+        ]
+      }
+    },
+    {
+      "area": "C",
+      "name": "Analytics 30-day statistics and source match live response",
+      "ok": true,
+      "detail": {
+        "status": "Showing 2 currency series against USD (2026-11-29 to 2026-12-29). Source: Frankfurter API v2.",
+        "series": 2,
+        "problems": []
+      }
+    },
+    {
+      "area": "C",
+      "name": "Analytics 30-day browser response matches independent API request",
+      "ok": true,
+      "detail": {
+        "observations": 62,
+        "from": [
+          "2026-11-29"
+        ],
+        "to": [
+          "2026-12-29"
+        ]
+      }
+    },
+    {
+      "area": "C",
+      "name": "Analytics 90-day statistics and source match live response",
+      "ok": true,
+      "detail": {
+        "status": "Showing 2 currency series against USD (2026-09-30 to 2026-12-29). Source: Frankfurter API v2.",
+        "series": 2,
+        "problems": []
+      }
+    },
+    {
+      "area": "C",
+      "name": "Analytics 90-day browser response matches independent API request",
+      "ok": true,
+      "detail": {
+        "observations": 182,
+        "from": [
+          "2026-09-30"
+        ],
+        "to": [
+          "2026-12-29"
+        ]
+      }
+    },
+    {
+      "area": "C",
+      "name": "Converter historical limits: live USD→IRR history is available",
+      "ok": true,
+      "detail": {
+        "analyticsIncludesHighValueCurrency": null,
+        "analyticsBaseCount": 12
+      }
+    },
+    {
+      "area": "C",
+      "name": "Analytics unavailable history shows an error and clears old chart (intercepted)",
+      "ok": true,
+      "detail": "Historical data is unavailable right now. Please try again later."
+    },
+    {
+      "area": "C",
+      "name": "Currency-pair page latest rate, date and 30-day data match live API",
+      "ok": true,
+      "detail": {
+        "rate": "1 USD = 1.4357 CAD (dated 2026-12-29)",
+        "range": "Last 30 days: 1.424 to 1.4448 CAD.",
+        "last": {
+          "date": "2026-12-29",
+          "base": "USD",
+          "quote": "CAD",
+          "rate": 1.4357
+        }
+      }
+    },
+    {
+      "area": "D",
+      "name": "1440px: sending-side symbols or currency codes for representative currencies",
+      "ok": true,
+      "detail": {
+        "checked": 9,
+        "failures": []
+      }
+    },
+    {
+      "area": "D",
+      "name": "1440px: whole currency catalogue renders converted amounts and symbols",
+      "ok": true,
+      "detail": {
+        "catalogue": 169,
+        "checked": 169,
+        "missingFromSelector": [],
+        "failureCount": 0,
+        "failures": []
+      }
+    },
+    {
+      "area": "D",
+      "name": "390px: sending-side symbols or currency codes for representative currencies",
+      "ok": true,
+      "detail": {
+        "checked": 9,
+        "failures": []
+      }
+    },
+    {
+      "area": "D",
+      "name": "390px: whole currency catalogue renders converted amounts and symbols",
+      "ok": true,
+      "detail": {
+        "catalogue": 169,
+        "checked": 169,
+        "missingFromSelector": [],
+        "failureCount": 0,
+        "failures": []
+      }
+    },
+    {
+      "area": "E",
+      "name": "1440px: all pages return 200, have no console errors and no horizontal overflow",
+      "ok": true,
+      "detail": {
+        "pages": 44,
+        "failures": []
+      }
+    },
+    {
+      "area": "E",
+      "name": "1440px: page language, single main heading and labelled visible controls",
+      "ok": true,
+      "detail": {
+        "pages": 44,
+        "failures": []
+      }
+    },
+    {
+      "area": "E",
+      "name": "390px: all pages return 200, have no console errors and no horizontal overflow",
+      "ok": true,
+      "detail": {
+        "pages": 44,
+        "failures": []
+      }
+    },
+    {
+      "area": "E",
+      "name": "390px: page language, single main heading and labelled visible controls",
+      "ok": true,
+      "detail": {
+        "pages": 44,
+        "failures": []
+      }
+    },
+    {
+      "area": "E",
+      "name": "All internal links and referenced scripts/styles return HTTP 200",
+      "ok": true,
+      "detail": {
+        "uniqueUrls": 259,
+        "failures": []
+      }
+    },
+    {
+      "area": "E",
+      "name": "Internal fragment links point to existing elements",
+      "ok": true,
+      "detail": {
+        "fragments": 42,
+        "missing": []
+      }
+    },
+    {
+      "area": "E",
+      "name": "Homepage light mode text contrast spot-check",
+      "ok": true,
+      "detail": {
+        "checked": 77,
+        "failures": [],
+        "failureCount": 0
+      }
+    },
+    {
+      "area": "E",
+      "name": "Homepage dark mode text contrast spot-check",
+      "ok": true,
+      "detail": {
+        "checked": 77,
+        "failures": [],
+        "failureCount": 0
+      }
+    },
+    {
+      "area": "E",
+      "name": "Dark and light theme choices persist across pages and reloads",
+      "ok": true,
+      "detail": {
+        "initial": "light",
+        "otherPage": "dark",
+        "reload": "dark",
+        "light": "light",
+        "lightReload": "light"
+      }
+    },
+    {
+      "area": "E",
+      "name": "Keyboard navigation: skip link, logical calculator order and visible focus",
+      "ok": true,
+      "detail": {
+        "first": {
+          "text": "Skip to main content",
+          "href": "#main-content"
+        },
+        "focused": [
+          "amount",
+          "fromCountry",
+          "fx-pick-from",
+          "swap-route"
+        ],
+        "outline": "solid"
+      }
+    },
+    {
+      "area": "E",
+      "name": "Local web/ source and docs/ deployment files are byte-identical",
+      "ok": true,
+      "detail": {
+        "files": 73,
+        "differences": []
+      }
+    },
+    {
+      "area": "E",
+      "name": "Every local JavaScript and CSS reference has one consistent cache-busting version",
+      "ok": true,
+      "detail": {
+        "assets": 20,
+        "inconsistent": {},
+        "unversioned": []
+      }
+    }
+  ]
+}
