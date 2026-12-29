@@ -1113,8 +1113,9 @@ html body[data-page="home"] .site-footer { margin-top: 12px; padding-top: 36px; 
   html body[data-page='home'] main #compare .premium-stage { grid-template-columns: minmax(0,1fr); display: flex; flex-direction: column; align-items: stretch; gap: 26px; padding: 32px; }
   html body[data-page='home'] main #compare .hero.hero-home, html body[data-page='home'] main #compare .hero-home .hero-layout { display: contents; }
   html body[data-page='home'] main #compare .hero-home .hero-copy { order: 1; }
-  html body[data-page='home'] main #compare .premium-calculator { order: 2; width: 100%; box-sizing: border-box; }
-  html body[data-page='home'] main #compare .hero-map { order: 3; max-width: 100%; justify-content: center; align-self: center; }
+  html body[data-page='home'] main #compare .premium-calculator { order: 4; width: 100%; box-sizing: border-box; }
+  html body[data-page='home'] main #compare .hero-map { order: 2; max-width: 100%; justify-content: center; align-self: center; }
+  html body[data-page='home'] main #compare ul.premium-trust { order: 3; width: 100%; box-sizing: border-box; }
   html body[data-page='home'] main #compare .hero-map svg.ne-world-map { max-width: 620px; }
   html body[data-page='home'] main #compare .hero-home .lede { max-width: 600px; }
   html body[data-page='home'] main #compare ul.premium-trust { grid-template-columns: repeat(2,minmax(0,1fr)); }
@@ -1241,4 +1242,56 @@ html body[data-page="home"] .site-header .header-inner .theme-toggle {
 html body[data-page="home"] main #compare .best-rate-featured a.btn-gold-cta::after { display: none; }
 html body[data-page="home"] main #compare .best-rate-featured a.btn-gold-cta span {
  position: relative; z-index: 1; opacity: 1; color: #112226 !important; -webkit-text-fill-color: #112226;
+}
+
+/* Mobile homepage order: hero text, world map, four trust boxes, then the calculator.
+   The trust list now lives inside .premium-stage (after the hero, before the calculator),
+   so DOM order, reading order and mobile visual order agree. On desktop the stage is a
+   two-column grid, so the trust list is placed explicitly on its own full-width row below
+   both columns, keeping the desktop arrangement: hero text + map left, calculator right,
+   trust boxes underneath. */
+@media (min-width: 1001px) {
+  html body[data-page='home'] main #compare .premium-stage > .hero.hero-home { grid-column: 1; grid-row: 1; }
+  html body[data-page='home'] main #compare .premium-stage > .premium-calculator { grid-column: 2; grid-row: 1; }
+  html body[data-page='home'] main #compare .premium-stage > ul.premium-trust { grid-column: 1 / -1; grid-row: 2; }
+}
+
+/* Desktop: keep the trust boxes outside and below the hero panel, as before. The panel's
+   background, border and dotted texture are painted by ::after over the first grid row only,
+   so the trust list on the second row sits on the page background beneath the panel. */
+@media (min-width: 1001px) {
+  html body[data-page='home'] main #compare .premium-stage {
+    --stage-pad: clamp(28px,4vw,56px);
+    background: none; border-color: transparent;
+    padding-bottom: 0;
+  }
+  html body[data-page='home'] main #compare .premium-stage::before { display: none; }
+  html body[data-page='home'] main #compare .premium-stage::after {
+    display: block; grid-column: 1 / -1; grid-row: 1;
+    position: relative; z-index: -2; align-self: stretch; justify-self: stretch;
+    inset: auto; width: auto; height: auto; border-radius: 36px;
+    margin: calc(-1 * var(--stage-pad) - 1px) calc(-1 * var(--stage-pad) - 1px) calc(-1 * var(--stage-pad) - 1px);
+    -webkit-mask-image: none;
+    border: 1px solid #d5eee6;
+    background:
+      radial-gradient(rgba(13,124,117,.16) 1px,transparent 1px) 0 0 / 22px 22px,
+      radial-gradient(ellipse 60% 70% at 95% 5%, rgba(34,211,238,.22), transparent 70%),
+      radial-gradient(ellipse 55% 65% at 0% 100%, rgba(251,191,36,.12), transparent 70%),
+      linear-gradient(135deg,#e5f7f0 0%,#f3fcf8 55%,#dff5f3 100%);
+    box-shadow: none;
+  }
+  html body[data-page='home'] main #compare .premium-stage > ul.premium-trust {
+    margin: 24px calc(-1 * var(--stage-pad) - 1px) 0;
+  }
+  :root[data-theme="dark"] body[data-page="home"] main #compare .premium-stage { background: none; border-color: transparent; }
+  :root[data-theme="dark"] body[data-page="home"] main #compare .premium-stage::after {
+    border-color: #1a4b50;
+    background:
+      radial-gradient(rgba(94,234,212,.15) 1px,transparent 1px) 0 0 / 22px 22px,
+      radial-gradient(ellipse 60% 70% at 95% 5%,rgba(34,211,238,.16),transparent 70%),
+      linear-gradient(135deg,#062b2d 0%,#073638 55%,#062a2d 100%);
+  }
+}
+@media (min-width: 1001px) and (max-width: 1150px) {
+  html body[data-page='home'] main #compare .premium-stage { --stage-pad: 30px; }
 }

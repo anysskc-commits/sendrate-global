@@ -302,7 +302,7 @@ with sync_playwright() as pw:
             }
           }
           return {text:h.textContent.replace(/\s+/g,' ').trim(),lines,
-            copy:rect('.hero-copy'),calc:rect('#transfer-calculator'),map:rect('#hero-world-map'),
+            copy:rect('.hero-copy'),calc:rect('#transfer-calculator'),map:rect('#hero-world-map'),trust:rect('.premium-trust'),
             payout:!!document.querySelector('#transfer-calculator #payout-filter'),
             lede:document.querySelector('.hero-home .lede').textContent.trim(),
             separate:!document.querySelector('#best-offer').contains(document.querySelector('#fx-strip'))&&!document.querySelector('#results').contains(document.querySelector('#fx-strip'))};
@@ -313,7 +313,10 @@ with sync_playwright() as pw:
         if width>1000:
             layout=premium["calc"]["x"]>=premium["copy"]["right"]
         else:
-            layout=premium["calc"]["y"]>=premium["copy"]["bottom"] and premium["map"]["y"]>=premium["calc"]["bottom"]
+            # Owner request (Dec 29): on stacked layouts the order is hero text, world map,
+            # the four trust boxes, then the calculator.
+            layout=(premium["map"]["y"]>=premium["copy"]["bottom"] and premium["trust"]["y"]>=premium["map"]["bottom"]
+                    and premium["calc"]["y"]>=premium["trust"]["bottom"])
         check(f"{width}px: calculator integrated into responsive hero",layout and premium["payout"],str(premium))
         check(f"{width}px: indicative reference is outside quote results",premium["separate"])
         check(f"{width}px: hero and map preserved",p.locator("#hero-world-map svg").count()>0 and "More value." in p.inner_text(".hero-display"))
