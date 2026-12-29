@@ -21,15 +21,15 @@
   <meta property="og:title" content="Compare. Save. Send. | SendRate Global">
   <meta property="og:description" content="Get the best money transfer rates worldwide with real-time comparisons across transfer services and banks.">
   <meta property="og:url" content="https://anysskc-commits.github.io/sendrate-global/">
-  <script src="config.js?v=20261228j" defer></script>
+  <script src="config.js?v=20261229a" defer></script>
   <script src="data.js" defer></script>
-  <script src="world-map.js?v=20261228j" defer></script>
-  <script src="fx-engine.js?v=20261228j" defer></script>
-  <script src="quote-engine.js?v=20261228j" defer></script>
-  <script src="home.js?v=20261228j" defer></script>
-  <link rel="stylesheet" href="theme.css?v=20261228j">
+  <script src="world-map.js?v=20261229a" defer></script>
+  <script src="fx-engine.js?v=20261229a" defer></script>
+  <script src="quote-engine.js?v=20261229a" defer></script>
+  <script src="home.js?v=20261229a" defer></script>
+  <link rel="stylesheet" href="theme.css?v=20261229a">
   <script src="theme.js"></script>
-  <script src="snapshot.js?v=20261228j" defer></script>
+  <script src="snapshot.js?v=20261229a" defer></script>
 </head>
 <body data-page="home">
   <a class="sr-only" href="#main-content">Skip to main content</a>
@@ -85,7 +85,10 @@
         <div class="calc-pill-group calc-recv-group">
           <span class="calc-pill-label">They receive</span>
           <div class="calc-pill-row">
-            <div id="receive-preview" class="calc-recv-value" aria-live="polite">…</div>
+            <div class="calc-recv-stack">
+              <div id="receive-preview" class="calc-recv-value" aria-live="polite">…</div>
+              <span id="receive-kind" class="calc-recv-kind">Indicative market reference</span>
+            </div>
             <div class="calc-pair-selects">
               <select id="toCountry" aria-label="Receiving country"></select>
               <select id="toCur" aria-label="Receiving currency"></select>
@@ -111,7 +114,10 @@
 
       <div class="fx-strip" id="fx-strip" aria-live="polite" aria-label="Universal currency conversion">
         <div class="fx-strip-head">
-          <span class="fx-strip-eyebrow">Universal conversion</span>
+          <div class="fx-strip-head-left">
+            <span class="fx-strip-eyebrow">Market reference rate</span>
+            <span class="fx-strip-disclaimer">Indicative only · Not a guaranteed remittance quote</span>
+          </div>
           <span class="fx-strip-pair" id="fx-pair">USD → NPR</span>
         </div>
         <div class="fx-strip-grid">
@@ -178,6 +184,7 @@
         </details>
 
         <div id="results" class="cmp-wrap"></div>
+        <div id="provider-coverage" class="coverage-section" hidden></div>
         <div id="directory-providers" class="dir-section" hidden></div>
 
         <p class="disclaimer-line"><small>Live provider and bank quotes come from configured feeds (Wise Comparison API v4) and are separated from official central-bank published rates (Bank of Canada) and Frankfurter indicative market references. Confirm final checkout terms with the provider. SendRate never holds or sends money.</small></p>
