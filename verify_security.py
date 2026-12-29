@@ -92,8 +92,8 @@ def check_sync():
     check("docs/.nojekyll exists", os.path.isfile(os.path.join(DOCS, ".nojekyll")))
     check("docs/vercel.json does not exist", not os.path.exists(os.path.join(DOCS, "vercel.json")))
     check("docs/_headers does not exist", not os.path.exists(os.path.join(DOCS, "_headers")))
-    check("docs/ has 66 top-level files (65 site files + .nojekyll)", len(docs_files) == 66, f"found {len(docs_files)}")
-    check("web/ has 68 top-level entries (65 site files + fonts/ + vercel.json + _headers)", len(os.listdir(WEB)) == 68, f"found {len(os.listdir(WEB))}")
+    check("docs/ has 67 top-level files (66 site files + .nojekyll)", len(docs_files) == 67, f"found {len(docs_files)}")
+    check("web/ has 69 top-level entries (66 site files + fonts/ + vercel.json + _headers)", len(os.listdir(WEB)) == 69, f"found {len(os.listdir(WEB))}")
     expected_docs = sorted(web_files + [".nojekyll"])
     check("docs/ file list equals web/ minus vercel.json and _headers plus .nojekyll", docs_files == expected_docs,
           f"docs-only {sorted(set(docs_files) - set(expected_docs))}, web-only {sorted(set(expected_docs) - set(docs_files))}")

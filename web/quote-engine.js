@@ -17,6 +17,25 @@
   "use strict";
 
   var CFG = (root && root.SENDRATE_CONFIG) || {};
+  function getProviderDb() {
+    if (root && root.SENDRATE_PROVIDERS_DB) return root.SENDRATE_PROVIDERS_DB;
+    if (typeof require === "function") {
+      try { return require("./providers-db.js"); } catch (e) {}
+    }
+    return { schemaVersion: 1, providers: [] };
+  }
+  function getCapableProviders(corridor) {
+    var db = getProviderDb();
+    var list = (db && Array.isArray(db.providers)) ? db.providers : [];
+    if (!corridor || !corridor.sendCountry || !corridor.receiveCountry) return [];
+    var key = normCountry(corridor.sendCountry) + "->" + normCountry(corridor.receiveCountry)
+      + ":" + normCur(corridor.sourceCurrency) + "->" + normCur(corridor.targetCurrency);
+    return list.filter(function (p) {
+      return p && p.verificationStatus === "verified-live"
+        && Array.isArray(p.verifiedCorridors)
+        && p.verifiedCorridors.indexOf(key) !== -1;
+    });
+  }
   var CACHE_PREFIX = "sr:qe:v2:";
   var DEFAULT_TIMEOUT_MS = 8000;
   var MAX_RETRIES = 1;
@@ -931,6 +950,7 @@
         referenceRates: [],
         sourceStatuses: [],
         providerStatuses: [],
+        availabilityReason: "invalid-currency-combination",
         error: "Invalid currency code or transfer amount."
       });
     }
@@ -979,6 +999,24 @@
 
       var providerStatuses = outcomeOrder.map(function (id) { return outcomeMap[id]; });
 
+      var availabilityReason = "ok";
+      if (!quotes.length) {
+        if (corridor.sourceCurrency === corridor.targetCurrency) {
+          availabilityReason = "invalid-currency-combination";
+        } else {
+          var liveFeedStatuses = statuses.filter(function (st) {
+            return st.category === "provider_aggregator" || st.category === "direct_provider";
+          });
+          var anyRateLimited = liveFeedStatuses.some(function (st) { return st.status === "rate_limited"; });
+          var anyApiUnavailable = liveFeedStatuses.some(function (st) {
+            return st.status === "temporarily-unavailable" || st.status === "api-error" || st.status === "error";
+          });
+          if (anyRateLimited) availabilityReason = "quote-temporarily-unavailable";
+          else if (anyApiUnavailable) availabilityReason = "provider-api-unavailable";
+          else availabilityReason = "route-not-supported";
+        }
+      }
+
       return {
         corridor: Object.assign({ sendAmount: amount }, corridor),
         generatedAt: nowIso(),
@@ -986,7 +1024,8 @@
         quotes: quotes,
         referenceRates: allRefs,
         sourceStatuses: statuses,
-        providerStatuses: providerStatuses
+        providerStatuses: providerStatuses,
+        availabilityReason: availabilityReason
       };
     });
   }
@@ -1067,6 +1106,8 @@
     getAdapters: getAdapters,
     getLog: getLog,
     clearCache: clearCache,
+    getProviderDb: getProviderDb,
+    getCapableProviders: getCapableProviders,
     WISE_TRACKED_PROVIDERS: WISE_TRACKED_PROVIDERS,
     PARTNER_ONLY_PROVIDERS: PARTNER_ONLY_PROVIDERS
   };

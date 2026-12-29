@@ -21,15 +21,16 @@
   <meta property="og:title" content="Compare. Save. Send. | SendRate Global">
   <meta property="og:description" content="Get the best money transfer rates worldwide with real-time comparisons across transfer services and banks.">
   <meta property="og:url" content="https://anysskc-commits.github.io/sendrate-global/">
-  <script src="config.js?v=20261229a" defer></script>
+  <script src="config.js?v=20261229b" defer></script>
   <script src="data.js" defer></script>
-  <script src="world-map.js?v=20261229a" defer></script>
-  <script src="fx-engine.js?v=20261229a" defer></script>
-  <script src="quote-engine.js?v=20261229a" defer></script>
-  <script src="home.js?v=20261229a" defer></script>
-  <link rel="stylesheet" href="theme.css?v=20261229a">
+  <script src="world-map.js?v=20261229b" defer></script>
+  <script src="fx-engine.js?v=20261229b" defer></script>
+  <script src="providers-db.js?v=20261229b" defer></script>
+  <script src="quote-engine.js?v=20261229b" defer></script>
+  <script src="home.js?v=20261229b" defer></script>
+  <link rel="stylesheet" href="theme.css?v=20261229b">
   <script src="theme.js"></script>
-  <script src="snapshot.js?v=20261229a" defer></script>
+  <script src="snapshot.js?v=20261229b" defer></script>
 </head>
 <body data-page="home">
   <a class="sr-only" href="#main-content">Skip to main content</a>
@@ -68,7 +69,7 @@
           <label for="amount" class="calc-pill-label">You send</label>
           <div class="calc-pill-row">
             <div class="calc-amount-wrap">
-              <span id="from-symbol" class="calc-symbol" aria-hidden="true">$</span>
+              <span id="from-symbol" class="calc-symbol" aria-hidden="true"></span>
               <input id="amount" type="text" inputmode="decimal" autocomplete="off" value="1000" aria-label="Amount to send">
             </div>
             <div class="calc-pair-selects">
@@ -101,13 +102,14 @@
         </div>
       </div>
 
+      <div id="url-notice" class="url-notice" role="status" hidden></div>
       <div class="calc-subbar">
         <div class="amount-presets" id="amount-presets" role="group" aria-label="Quick send amounts">
           <span class="preset-label">Quick amount:</span>
-          <button type="button" class="preset-chip" data-amount="250">$250</button>
-          <button type="button" class="preset-chip" data-amount="500">$500</button>
-          <button type="button" class="preset-chip active" data-amount="1000">$1,000</button>
-          <button type="button" class="preset-chip" data-amount="5000">$5,000</button>
+          <button type="button" class="preset-chip" data-amount="250">250</button>
+          <button type="button" class="preset-chip" data-amount="500">500</button>
+          <button type="button" class="preset-chip active" data-amount="1000">1,000</button>
+          <button type="button" class="preset-chip" data-amount="5000">5,000</button>
         </div>
       </div>
 
@@ -118,7 +120,7 @@
             <span class="fx-strip-eyebrow">Market reference rate</span>
             <span class="fx-strip-disclaimer">Indicative only · Not a guaranteed remittance quote</span>
           </div>
-          <span class="fx-strip-pair" id="fx-pair">USD → NPR</span>
+          <span class="fx-strip-pair" id="fx-pair">—</span>
         </div>
         <div class="fx-strip-grid">
           <div class="fx-cell">
@@ -184,7 +186,7 @@
         </details>
 
         <div id="results" class="cmp-wrap"></div>
-        <div id="provider-coverage" class="coverage-section" hidden></div>
+        <div id="route-empty-disclosure" class="route-disclosure-wrap" hidden></div>
         <div id="directory-providers" class="dir-section" hidden></div>
 
         <p class="disclaimer-line"><small>Live provider and bank quotes come from configured feeds (Wise Comparison API v4) and are separated from official central-bank published rates (Bank of Canada) and Frankfurter indicative market references. Confirm final checkout terms with the provider. SendRate never holds or sends money.</small></p>

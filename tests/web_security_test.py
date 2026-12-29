@@ -228,7 +228,7 @@ def main():
         page.set_viewport_size({"width": 360, "height": 740})
         page.wait_for_timeout(500)
         check("global home: fits 360px with no errors", page.evaluate("document.documentElement.scrollWidth - innerWidth") <= 0 and not errors, "; ".join(errors))
-        check("global home: renders country-verified quote without wrong-country leak", "Remitly" in page.inner_text("#results") or "No verified quotes" in page.inner_text("#status"), page.inner_text("#status"))
+        check("global home: renders country-verified quote without wrong-country leak", "Remitly" in page.inner_text("#results") or "No verified remittance providers" in page.inner_text("#status"), page.inner_text("#status"))
         ctx.close()
 
         ctx, page, errors, _ = visit(browser, base + "alerts.html")
