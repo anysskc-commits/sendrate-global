@@ -293,6 +293,24 @@
     return (item.deliveryEstimate && item.deliveryEstimate.label) || "Not disclosed";
   }
 
+  /* A quote is labelled "Live" only when the provider's own quote time (Wise dateCollected)
+     is recent. Cut-off: 6 hours. Wise describes its comparison quotes as collected roughly hourly,
+     so 6 hours allows normal collection delays but excludes quotes many hours old. A quote with no
+     valid quote time, or a quote time more than 1 hour in the future, is never labelled Live. */
+  var LIVE_QUOTE_MAX_AGE_MS = 6 * 60 * 60 * 1000;
+  var QUOTE_TIME_FUTURE_TOLERANCE_MS = 60 * 60 * 1000;
+  function quoteTimeState(item) {
+    var t = quoteTime(item);
+    var ms = typeof t === "string" && t ? Date.parse(t) : NaN;
+    if (!isFinite(ms)) return "unknown";
+    var age = Date.now() - ms;
+    if (age < -QUOTE_TIME_FUTURE_TOLERANCE_MS) return "unknown";
+    return age <= LIVE_QUOTE_MAX_AGE_MS ? "recent" : "older";
+  }
+  function isLiveQuote(item) {
+    return !!item && item.freshness === "live" && !item.isStale && quoteTimeState(item) === "recent";
+  }
+
   function dataStatusMeta(item) {
     if (item.dataType === "official_bank_published_rate") {
       return { label: "Official bank-published rate", cls: "qbadge qbadge-official" };
@@ -315,7 +333,15 @@
     if (item.freshness !== "live") {
       return { label: "Quote status unavailable", cls: "qbadge qbadge-ref" };
     }
-    if (item.dataType === "bank_transfer_quote" || item.institutionType === "bank") {
+    var bank = item.dataType === "bank_transfer_quote" || item.institutionType === "bank";
+    var timeState = quoteTimeState(item);
+    if (timeState === "unknown") {
+      return { label: (bank ? "Bank quote" : "Provider quote") + " · quote time not disclosed", cls: "qbadge qbadge-cached" };
+    }
+    if (timeState === "older") {
+      return { label: (bank ? "Earlier bank quote" : "Earlier provider quote") + " · over 6 hours old", cls: "qbadge qbadge-cached" };
+    }
+    if (bank) {
       return { label: "Live bank quote", cls: "qbadge qbadge-bank" };
     }
     return { label: "Live provider quote", cls: "qbadge qbadge-live" };
@@ -1819,7 +1845,15 @@
     var h = el("h2", route.legacy ? "Gulf → Nepal provider rates" : "Published provider rates", head, "gulf-title");
     h.id = "gulf-board-title";
     el("p", GULF_LABEL, box, "gulf-label");
-    el("p", "Rates refresh about every 30 minutes. Where a fee is published, it is deducted from your " + fmtConverted(route.amt, cur) +
+    var savedAt = gulfData && typeof gulfData.generatedAt === "string" && isFinite(Date.parse(gulfData.generatedAt)) ? gulfData.generatedAt : null;
+    /* The refresh is scheduled every 30 minutes. Only repeat that when the saved data is recent
+       (within 90 minutes, i.e. no more than two missed runs); otherwise say it is overdue. */
+    var savedAgeMin = savedAt ? (Date.now() - Date.parse(savedAt)) / 60000 : null;
+    var savedText = !gulfData ? ""
+      : !savedAt ? "Last update time for these published rates is not available. "
+      : savedAgeMin <= 90 ? "Rates refresh about every 30 minutes. Published rates last updated: " + formatTimestamp(savedAt) + ". "
+      : "Published rates last updated: " + formatTimestamp(savedAt) + ". That is more than 90 minutes ago, so the usual 30-minute refresh is overdue. ";
+    el("p", savedText + "Check the time shown on each rate. Where a fee is published, it is deducted from your " + fmtConverted(route.amt, cur) +
       " and the rest is converted at the published rate.", box, "gulf-meta");
 
     if (!gulfData) {
@@ -1990,7 +2024,7 @@
         }
         if ($("receive-kind")) {
           var topFreshness = byPayout[0].freshness;
-          $("receive-kind").textContent = (topFreshness === "stale" ? "Best stale quote · " : topFreshness === "cached" ? "Best cached quote · " : "Best live quote · ") + byPayout[0].name;
+          $("receive-kind").textContent = (topFreshness === "stale" ? "Best stale quote · " : topFreshness === "cached" ? "Best cached quote · " : isLiveQuote(byPayout[0]) ? "Best live quote · " : "Best quote · ") + byPayout[0].name;
           $("receive-kind").className = "calc-recv-kind calc-recv-kind-live";
         }
         renderBestOffer(byPayout, currentMeta);

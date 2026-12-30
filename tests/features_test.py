@@ -7,6 +7,9 @@ from playwright.sync_api import sync_playwright
 
 import json as _json
 from urllib.parse import urlparse as _urlparse, parse_qs as _parse_qs
+# Quote times relative to the run, so quotes count as recent under the 6-hour "Live" rule.
+import datetime as _dt
+RECENT = (_dt.datetime.now(_dt.timezone.utc) - _dt.timedelta(minutes=10)).isoformat().replace("+00:00", "Z")
 
 _USD = {"USD": 1, "EUR": 0.92, "GBP": 0.78, "JPY": 150.0, "NPR": 148.88, "INR": 92.83, "QAR": 3.64, "AED": 3.6725,
         "MYR": 4.45, "SAR": 3.75, "PHP": 58.5, "BDT": 122.0, "KWD": 0.307, "CHF": 0.88, "ZAR": 18.2, "SGD": 1.34,
@@ -101,9 +104,9 @@ with sync_playwright() as p:
 
     # Default homepage opens USA -> India, $1,000 USD -> INR with populated multi-source quotes
     us_in_wise = {"providers": [
-        {"name": "Remitly", "alias": "remitly", "type": "moneyTransferProvider", "quotes": [{"receivedAmount": 93072.02, "rate": 93.072, "fee": 0, "sourceCountry": "US", "targetCountry": "IN", "dateCollected": str(W.TODAY) + "T05:45:00Z"}]},
-        {"name": "Wise", "alias": "wise", "type": "moneyTransferProvider", "quotes": [{"receivedAmount": 92756.54, "rate": 93.3963, "fee": 6.85, "sourceCountry": "US", "targetCountry": "IN", "deliveryEstimation": {"duration": {"min": "PT1S", "max": "PT1S"}}, "dateCollected": str(W.TODAY) + "T06:30:00Z"}]},
-        {"name": "Chase (US)", "alias": "chase", "type": "bank", "quotes": [{"receivedAmount": 89914.83, "rate": 90.3667, "fee": 5, "sourceCountry": "US", "targetCountry": "IN", "dateCollected": str(W.TODAY) + "T01:00:00Z"}]}
+        {"name": "Remitly", "alias": "remitly", "type": "moneyTransferProvider", "quotes": [{"receivedAmount": 93072.02, "rate": 93.072, "fee": 0, "sourceCountry": "US", "targetCountry": "IN", "dateCollected": RECENT}]},
+        {"name": "Wise", "alias": "wise", "type": "moneyTransferProvider", "quotes": [{"receivedAmount": 92756.54, "rate": 93.3963, "fee": 6.85, "sourceCountry": "US", "targetCountry": "IN", "deliveryEstimation": {"duration": {"min": "PT1S", "max": "PT1S"}}, "dateCollected": RECENT}]},
+        {"name": "Chase (US)", "alias": "chase", "type": "bank", "quotes": [{"receivedAmount": 89914.83, "rate": 90.3667, "fee": 5, "sourceCountry": "US", "targetCountry": "IN", "dateCollected": RECENT}]}
     ]}
     pts = [{"date": str(W.TODAY - __import__("datetime").timedelta(days=d)), "base": "USD", "quote": c, "rate": r}
            for c, old, new in (("EUR", 1.0, 0.8), ("GBP", 1.0, 1.25)) for d, r in ((1, old), (0, new))]
@@ -174,7 +177,7 @@ with sync_playwright() as p:
     # Additional corridors: Thailand -> India, 1,000 THB
     page.evaluate("localStorage.clear()")
     page.unroute("**/*")
-    th_wise = {"providers": [{"name": "Wise", "alias": "wise", "type": "moneyTransferProvider", "quotes": [{"receivedAmount": 2610.55, "rate": 2.7395, "fee": 47.07, "sourceCountry": "TH", "targetCountry": "IN", "deliveryEstimation": {"duration": {"min": "PT1S", "max": "PT1S"}}, "dateCollected": str(W.TODAY) + "T06:00:00Z"}]}]}
+    th_wise = {"providers": [{"name": "Wise", "alias": "wise", "type": "moneyTransferProvider", "quotes": [{"receivedAmount": 2610.55, "rate": 2.7395, "fee": 47.07, "sourceCountry": "TH", "targetCountry": "IN", "deliveryEstimation": {"duration": {"min": "PT1S", "max": "PT1S"}}, "dateCollected": RECENT}]}]}
     page.route("**/*", multi_route(th_wise, [{"date": str(W.TODAY), "base": "THB", "quote": "INR", "rate": 2.7297}]))
     page.goto(base + "index.html?send=TH&receive=IN&amount=1000&sc=THB&tc=INR", wait_until="networkidle")
     W.check("TH->IN restores corridor, renders best offer and excludes TapTap Send", page.input_value("#fromCountry") == "TH" and page.input_value("#toCountry") == "IN" and "2,610.55" in page.inner_text("#best-offer") and "Under 1 min" in page.inner_text("#results") and "Taptap" not in page.inner_text("#directory-providers"))
@@ -188,8 +191,8 @@ with sync_playwright() as p:
     # UK -> Nepal, 1,000 GBP
     page.unroute("**/*")
     gb_np_wise = {"providers": [
-        {"name": "Remitly", "alias": "remitly", "type": "moneyTransferProvider", "quotes": [{"receivedAmount": 188680.65, "rate": 188.8676, "fee": 0.99, "sourceCountry": "GB", "targetCountry": "NP", "dateCollected": str(W.TODAY) + "T05:40:00Z"}]},
-        {"name": "Wise", "alias": "wise", "type": "moneyTransferProvider", "quotes": [{"receivedAmount": 188590.0, "rate": 190.908, "fee": 12.14, "sourceCountry": "GB", "targetCountry": "NP", "deliveryEstimation": {"duration": {"min": "PT30M", "max": "PT30M"}}, "dateCollected": str(W.TODAY) + "T06:30:00Z"}]}
+        {"name": "Remitly", "alias": "remitly", "type": "moneyTransferProvider", "quotes": [{"receivedAmount": 188680.65, "rate": 188.8676, "fee": 0.99, "sourceCountry": "GB", "targetCountry": "NP", "dateCollected": RECENT}]},
+        {"name": "Wise", "alias": "wise", "type": "moneyTransferProvider", "quotes": [{"receivedAmount": 188590.0, "rate": 190.908, "fee": 12.14, "sourceCountry": "GB", "targetCountry": "NP", "deliveryEstimation": {"duration": {"min": "PT30M", "max": "PT30M"}}, "dateCollected": RECENT}]}
     ]}
     page.route("**/*", multi_route(gb_np_wise, [{"date": str(W.TODAY), "base": "GBP", "quote": "NPR", "rate": 190.07}]))
     page.goto(base + "index.html?send=GB&receive=NP&amount=1000&sc=GBP&tc=NPR", wait_until="networkidle")
