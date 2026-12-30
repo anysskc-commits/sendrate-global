@@ -62,7 +62,7 @@ async def run(browser, mode, block=False):
       text: document.body.innerText,
       quotes: document.querySelectorAll('#compare .quote').length,
       delivery: [...document.querySelectorAll('#compare .quote-details dt')].filter(d => d.textContent === 'Delivery method').length,
-      bank: [...document.querySelectorAll('#compare .quote-details dd')].filter(d => d.textContent.trim() === 'Bank transfer').length,
+      deliveryValues: [...document.querySelectorAll('#compare .quote-details dt')].filter(d => d.textContent === 'Delivery method').map(d => (d.nextElementSibling?.textContent || '').trim()),
       corridors: document.querySelectorAll('.corridor-links a, #popular-corridors a').length,
       providers: [...document.querySelectorAll('#providers .provider h3')].map(e => e.textContent),
       taptapCompare: [...document.querySelectorAll('#compare [data-taptap-comparison]')].map(e => e.innerText),
@@ -98,8 +98,9 @@ async def main():
             check(f"{mode}: 21 corridor rows in table", r["tableRows"] == 21 and r["tableUnavailable"] == 0,
                   f"rows={r['tableRows']} unavailable={r['tableUnavailable']}")
             check(f"{mode}: live quote cards rendered", r["quotes"] > 0, f"quotes={r['quotes']}")
-            check(f"{mode}: Bank transfer labels on quote cards", r["delivery"] > 0 and r["delivery"] == r["bank"],
-                  f"delivery={r['delivery']} bank={r['bank']}")
+            check(f"{mode}: Delivery method shown honestly (disclosed or Not disclosed)",
+                  r["delivery"] > 0 and all(bool(v) for v in r["deliveryValues"]),
+                  f"delivery={r['delivery']} values={r['deliveryValues'][:6]}")
             check(f"{mode}: Sending-from selector hidden for USD", r["sendFromHidden"])
             check(f"{mode}: no broken images", r["broken"] == 0, f"broken={r['broken']}")
             check(f"{mode}: no horizontal overflow", not r["overflow"])
@@ -115,8 +116,8 @@ async def main():
             else:
                 check("INR: NRB card hidden", r["nrbHidden"])
                 tt = r["taptapCompare"]
-                check("INR: TapTap Send in main comparison with verified $1.99 US fee and no rank",
-                      len(tt) == 1 and "Live rate in app" in tt[0] and "$1.99" in tt[0] and "#1" not in tt[0],
+                check("INR: TapTap Send in main comparison with app-checked fee (no hardcoded fee) and no rank",
+                      len(tt) == 1 and "Live rate in app" in tt[0] and "Check in the Taptap Send app" in tt[0] and "#1" not in tt[0],
                       (tt[0][:240] if tt else "missing"))
                 check("INR: TapTap Send not duplicated in provider directory",
                       not any("Taptap" in x for x in r["providers"]), str(r["providers"]))
@@ -154,7 +155,8 @@ async def main():
         check("methodology.html: no 'public Comparison API' claim", "public Comparison API" not in mtxt)
         check("methodology.html: describes Sending from selector", "Sending from" in mtxt)
         sm = await page.request.get(BASE + "sitemap.xml")
-        check("sitemap.xml lists 27 URLs", sm.ok and (await sm.text()).count("<loc>") == 27)
+        sm_count = (await sm.text()).count("<loc>") if sm.ok else 0
+        check("sitemap.xml lists all 44 site URLs", sm.ok and sm_count == 44, f"found={sm_count}")
         await ctx.close()
         await browser.close()
     failed = [r for r in results if not r[1]]
