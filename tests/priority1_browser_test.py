@@ -120,7 +120,9 @@ with sync_playwright() as pw:
     best=p.inner_text("#best-offer")
     check("best deal saves against next-best offer","820 INR vs next-best offer (Wise)" in best,best)
     check("best deal includes required details",all(x in best for x in ["Remitly","90,000 INR","1 USD = 90 INR","Transfer fee","Estimated delivery\nNot disclosed","Payout method\nNot disclosed","Continue to provider","Verified quote","Live provider quote","Quote:"]) and p.locator("#best-offer .provider-avatar").count()==1,best)
-    check("undisclosed payout methods are labeled", "Payout: Not disclosed" in p.inner_text("#results") and p.locator("#payout-filter").is_disabled())
+    check("undisclosed payout methods are labeled", "Payout: Not disclosed" in p.inner_text("#results"))
+    check("payout selector hidden when no payout options can be shown", not p.locator("#payout-filter-wrap").is_visible() and not p.locator(".mf-payout-row").is_visible())
+    check("copy link button removed", p.locator("#copy-link, #copy-link-status").count() == 0 and "Copy link" not in p.inner_text("#transfer-calculator"))
     check("delivery estimates shown only when supplied","30 min" in p.inner_text('[data-provider="wise"]') and "Not disclosed" in p.inner_text('[data-provider="remitly"] .cmp-speed'))
     check("quote timestamp is separate and machine readable",p.locator("#results .cmp-status time").first.get_attribute("datetime")==RECENT_ATTR)
     links=p.locator("#results .btn-row-send, #best-offer .btn-gold-cta").evaluate_all("es=>es.map(e=>({href:e.href,rel:e.rel}))")
@@ -182,6 +184,7 @@ with sync_playwright() as pw:
     p.locator("#filters-panel summary").click()
     options=p.locator("#payout-filter option").evaluate_all("es=>es.map(e=>e.value)")
     check("payout filter lists only present methods",options==["all","bank_deposit","cash_pickup"],str(options))
+    check("payout selector shown when real payout options exist",p.locator("#payout-filter-wrap").is_visible() and not p.locator("#payout-filter").is_disabled())
     p.select_option("#payout-filter","bank_deposit")
     check("payout filter updates rows and best deal",rows(p)==["wise"] and "Wise" in p.inner_text("#best-offer .summary-title") and p.locator("#best-offer .summary-diff").count()==0)
     p.locator("#results .btn-expand").click()
@@ -197,9 +200,11 @@ with sync_playwright() as pw:
     state["mode"]="empty"
     p.select_option("#toCountry","AE"); wait(p)
     check("no-quote route clears previous payout methods",p.locator("#payout-filter").is_disabled() and p.locator("#payout-filter option").evaluate_all("es=>es.map(e=>e.value)")==["all"] and p.locator("#best-offer").is_hidden())
+    check("no-quote route hides payout selector and its explanation",not p.locator(".mf-payout-row").is_visible() and not p.locator("#payout-filter-note").is_visible())
     state["mode"]="normal"
     p.select_option("#toCountry","NP"); wait(p)
     check("route change resets payout filter",p.input_value("#payout-filter")=="all" and p.locator("#payout-filter").is_disabled())
+    check("route without disclosed payout methods hides payout selector",not p.locator(".mf-payout-row").is_visible())
     ctx.close()
 
     ctx,p=fresh(mode="tie")
@@ -252,12 +257,7 @@ with sync_playwright() as pw:
     ctx.close()
 
     ctx,p=fresh()
-    p.evaluate("""() => {
-      Object.defineProperty(navigator,'clipboard',{configurable:true,value:{writeText:async text=>{window.__copied=text;}}});
-    }""")
-    p.click("#copy-link")
-    p.wait_for_function("!document.querySelector('#copy-link-status').hidden")
-    check("copy link shares the current transfer",p.evaluate("window.__copied===location.href") and "Link copied" in p.inner_text("#copy-link-status"))
+    check("copy link button removed from calculator", p.locator("#copy-link").count() == 0)
     p.evaluate("document.documentElement.setAttribute('data-theme','dark')")
     check("dark mode styles the homepage headline",p.locator(".hero-display").evaluate("e=>getComputedStyle(e).color") == "rgb(240, 253, 250)")
     ctx.close()
@@ -301,7 +301,7 @@ with sync_playwright() as pw:
             focused.append(p.evaluate("document.activeElement.id"))
         check(f"{width}px: logical calculator tab order",focused==["amount","fromCountry","fx-pick-from","swap-route"],str(focused))
         p.focus("#fx-pick-to"); p.keyboard.press("Enter")
-        p.wait_for_function("document.activeElement.id==='fx-picker-search'")
+        p.wait_for_function("() => document.activeElement && document.activeElement.id === 'fx-picker-search'")
         p.keyboard.press("Escape")
         check(f"{width}px: currency picker keyboard opens and restores focus",p.evaluate("document.activeElement.id")=="fx-pick-to" and p.locator("#fx-picker").is_hidden())
         toggle=p.locator("#results .btn-expand").first
