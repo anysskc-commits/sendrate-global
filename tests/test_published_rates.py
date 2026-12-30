@@ -47,6 +47,9 @@ class FakeNet:
             P.SPEEDFAST: fx("speedfast.html"), P.SYD_PAGE: fx("sydney.html"), P.SYD_FEES: fx("sydney-terms.html"),
             P.SYD_CHARGES: fx("sydney-charges.html"), P.KANG_FAQ: fx("kangaroo-faq.html"),
             P.FELIX_PAGE: fx("felix.html"), P.FELIX_API: fx("felix.json"),
+            P.EASTERN_HOME: fx("eastern-home.html"), P.MUSANDAM_HOME: fx("musandam-home.html"),
+            P.BIIECO_HOME: fx("biieco-home.html"),
+            **{P.MUSANDAM_RATE + str(i): fx(f"musandam-{i}.json") for i in range(1, 6)},
         })
         self.pages.update(override or {})
 
@@ -99,7 +102,7 @@ class ParserTests(unittest.TestCase):
                 self.assertIn("INR", rates)
 
     def test_parsers_reject_unrelated_pages(self):
-        parsers = list(P.GULF_MULTI.values()) + [P.p_dcom, P.p_smtj, P.p_speedfast, P.p_sydney, P.f_sharaf, P.f_ime,
+        parsers = list(P.GULF_MULTI.values()) + [P.p_eastern, P.musandam_options, P.p_biieco, P.p_musandam_rate, P.p_dcom, P.p_smtj, P.p_speedfast, P.p_sydney, P.f_sharaf, P.f_ime,
                                                  P.f_smtj, P.f_kangaroo, P.felix_config, P.ime_japan,
                                                  lambda d: P.f_dcom(d, NOW), lambda d: P.p_cross(d, "nepal")]
         for p in parsers:
@@ -136,6 +139,38 @@ class ParserTests(unittest.TestCase):
         doc = fx("cross-nepal.html").replace("111,175", "151,175")
         with self.assertRaises(G.ParseError):
             P.p_cross(doc, "nepal")
+
+    def test_added_gulf_providers(self):
+        eastern = P.p_eastern(fx("eastern-home.html"))
+        self.assertEqual(eastern["NPR"][0], 40.25)
+        self.assertEqual(eastern["INR"][0], 25.2)
+        self.assertNotIn("KWD", eastern)  # shown as 0.00 on the page
+        self.assertNotIn("QAR", eastern)
+        opts, shown = P.musandam_options(fx("musandam-home.html"))
+        self.assertEqual(opts, [("1", "INR"), ("2", "BDT"), ("3", "PKR"), ("4", "LKR"), ("5", "PHP")])
+        self.assertEqual(shown, "242.9")
+        self.assertEqual(P.p_musandam_rate(fx("musandam-3.json")), 717.0)
+        biieco = P.p_biieco(fx("biieco-home.html"))
+        self.assertEqual(biieco["NPR"][0], 393.162)  # Credit to Account column
+        self.assertEqual(set(biieco), {"INR", "NPR", "BDT", "PKR", "PHP", "LKR"})
+
+    def test_musandam_homepage_mismatch_is_skipped(self):
+        doc = fx("musandam-home.html").replace('id="exchange_remittance_rate">242.9<', 'id="exchange_remittance_rate">250.0<')
+        data, _, _ = run(override={P.MUSANDAM_HOME: doc})
+        self.assertIsNone(find(data, "musandam-om", "OM", "INR"))
+        self.assertIsNotNone(find(data, "musandam-om", "OM", "BDT"))
+
+    def test_added_providers_have_no_fee(self):
+        data, _, _ = run()
+        for sid, cc in (("eastern-qa", "QA"), ("musandam-om", "OM"), ("biieco-bh", "BH")):
+            rows = [e for e in data["providers"] if e["sourceId"] == sid]
+            self.assertTrue(rows, sid)
+            for e in rows:
+                self.assertIsNone(e["fee"])
+                self.assertEqual(e["country"], cc)
+        self.assertIsNone(find(data, "eastern-qa", "QA", "JOD"))  # reverse-quoted
+        self.assertIsNone(find(data, "eastern-qa", "QA", "OMR"))  # reverse-quoted
+        self.assertEqual(find(data, "eastern-qa", "QA", "NPR")["reference"], "nrb")
 
     def test_excluded_providers_are_absent(self):
         blob = json.dumps([[s["provider"], s["url"]] for s in P.SOURCES]).lower()

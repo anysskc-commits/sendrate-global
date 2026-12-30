@@ -1,6 +1,6 @@
 # Published provider rate sources
 
-Checked 29 Dec 2026. The Gulf → Nepal sources and their exclusions are listed in [GULF_SOURCES.md](GULF_SOURCES.md).
+Checked 29 Dec 2026; Eastern Exchange, Musandam Exchange and BIIECO added 30 Dec 2026. The Gulf → Nepal sources and their exclusions are listed in [GULF_SOURCES.md](GULF_SOURCES.md).
 `scripts/fetch_published_rates.py` refreshes `web/data/published-rates.json` every 4 hours.
 
 ## Rules
@@ -28,6 +28,21 @@ Checked 29 Dec 2026. The Gulf → Nepal sources and their exclusions are listed 
 | Australia | Sydney Forex | https://www.sydneyforex.com.au/ (standard account-deposit rate; promotion ignored) | https://www.sydneyforex.com.au/terms.aspx cross-checked with /m/ServiceandCharges.aspx |
 | Australia | Kangaroo Service | https://www.kangaroo-service.com/au/countries calculator (helix-api.kangaroo-service.com) | https://www.kangaroo-service.com/au/faq flat fee, used only when the calculator agrees |
 | US | Félix | https://www.felixpago.com/en calculator (fx-engine.prod.fpago.com/v1/public/rates, standard rate) | Bank-deposit fees in the same page's calculator configuration |
+| Qatar | Eastern Exchange | https://easternexchange.com.qa/ homepage "Today's Rate" slider (per 1.00 QAR; matches the Remittance column on /todays-rate/) | Not published |
+| Oman | Musandam Exchange | https://www.musandamexchange.om/ "Direct Bank Credit Rate" dropdown; the page loads each rate from /remittance/{id} on the same site | Not published |
+| Bahrain | BIIECO | https://biieco.com/ "Latest Remittance Rate" table, "Credit to Account" column (per BHD) | Not published |
+
+## Added 30 Dec 2026
+
+- Eastern Exchange (Qatar), Musandam Exchange (Oman) and BIIECO (Bahrain) publish remittance rates on their own
+  homepages and publish no fee, so they appear in the "Fee not published, confirm with provider" group.
+- robots.txt rechecked 30 Dec 2026: Eastern Exchange allows all (empty Disallow), Musandam Exchange allows all,
+  BIIECO disallows only /wp-admin/. No terms-of-use page restricting reuse was found on any of the three
+  (Eastern Exchange has only a privacy policy). No written permission has been received.
+- Eastern Exchange lists JOD 5.16 and OMR 9.48, which are quoted in the reverse direction; the 5% check drops them.
+  Its KWD, BHD, EUR and GBP remittance cells show 0 and are skipped.
+- Musandam Exchange publishes INR, BDT, PKR, LKR and PHP only (no NPR), so it does not appear on Oman → Nepal.
+- BIIECO also lists Cash Pick-Up and Mobile Wallet rates; only the Credit to Account rate is shown.
 
 ## Gulf fees
 

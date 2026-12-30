@@ -61,6 +61,7 @@ NAMES = {
     "THAILAND": "THB", "SINGAPORE": "SGD", "MALAYSIA": "MYR", "BAHRAIN": "BHD", "KUWAIT": "KWD",
     "QATAR": "QAR", "TANZANIA": "TZS", "KENYA": "KES", "INDONESIA": "IDR", "EGYPT": "EGP",
     "CHINA": "CNY", "HONG KONG": "HKD", "JAPAN": "JPY", "SOUTH KOREA": "KRW", "VIETNAM": "VND",
+    "SRI LANKA RUPEE": "LKR", "PHILIPPINESS": "PHP",
 }
 ALIASES = {"PAK": "PKR"}
 
@@ -1032,6 +1033,114 @@ def run_felix(net, now, log):
     return [Q(c, rates[c][0], None, cc, fee) for c, (cc, fee) in cfg.items() if c in rates]
 
 
+# ---------------------------------------------------------------- Gulf providers added 30 Dec 2026
+# Eastern Exchange (Qatar), Musandam Exchange (Oman), BIIECO (Bahrain). None publishes a fee.
+
+EASTERN_HOME = "https://easternexchange.com.qa/"
+
+
+def p_eastern(doc):
+    """Homepage 'Today's Rate' slider: <h5>RATE <sub>CUR</sub></h5>, quoted per 1.00 QAR."""
+    doc = G.strip_markup(doc)
+    i = doc.find('class="rates-block"')
+    if i < 0:
+        raise ParseError("Eastern rate block not found")
+    j = doc.find("</section>", i)
+    seg = doc[i:j] if j > 0 else doc[i:]
+    text = page_text(seg)
+    if not re.search(r"Today.s Rate", text) or not re.search(r"\b1\.00\s*QAR\b", text):
+        raise ParseError("Eastern rate basis missing")
+    pairs = []
+    for rate, cur in re.findall(r"<h5>\s*([\d.,]*)\s*<sub>\s*([A-Z]{3})\s*</sub>\s*</h5>", seg):
+        if cur != "QAR":
+            pairs.append((cur, rate, None))
+    return collect(pairs)
+
+
+MUSANDAM_HOME = "https://www.musandamexchange.om/"
+MUSANDAM_RATE = "https://www.musandamexchange.om/remittance/"
+
+
+def musandam_options(doc):
+    """[(id, currency)] from the 'Direct Bank Credit Rate' dropdown, plus the rate shown for the first option."""
+    doc = G.strip_markup(doc)
+    i = doc.find("Direct Bank Credit Rate")
+    if i < 0:
+        raise ParseError("Musandam 'Direct Bank Credit Rate' tab not found")
+    seg = doc[i:]
+    k = seg.find('id="tab2"')
+    seg = seg[:k] if k > 0 else seg
+    m = re.search(r'<select[^>]*exchangeRateDropdown[^>]*>(.*?)</select>', seg, re.S)
+    if not m:
+        raise ParseError("Musandam currency dropdown not found")
+    opts = []
+    for oid, name in re.findall(r'<option\s+value="(\d+)"[^>]*>\s*([^<]+?)\s*</option>', m.group(1)):
+        cur = code_of(name)
+        if not cur:
+            raise ParseError(f"unknown Musandam currency {name!r}")
+        opts.append((oid, cur))
+    if not opts or len({o for o, _ in opts}) != len(opts) or len({c for _, c in opts}) != len(opts):
+        raise ParseError("unexpected Musandam dropdown")
+    shown = re.search(r'id="exchange_remittance_rate"[^>]*>\s*([\d.,]+)\s*<', seg)
+    return opts, (shown.group(1) if shown else None)
+
+
+def p_musandam_rate(doc):
+    d = load_json(doc)
+    if not isinstance(d, dict) or "value" not in d:
+        raise ParseError("unexpected Musandam payload")
+    return rate_num(d["value"])
+
+
+BIIECO_HOME = "https://biieco.com/"
+
+
+def p_biieco(doc):
+    """'Latest Remittance Rate' table; uses the 'Credit to Account' column."""
+    doc = G.strip_markup(doc)
+    i = doc.find("Latest Remittance Rate")
+    if i < 0:
+        raise ParseError("BIIECO remittance table not found")
+    found = []
+    for t in tables(doc[i:i + 20000]):
+        if t and len(t[0]) == 5 and [c.lower() for c in t[0]] == ["currency", "", "credit to account", "cash pick-up", "mobile wallet"]:
+            found.append(t[1:])
+    if len(found) != 1:
+        raise ParseError(f"expected one BIIECO remittance table, found {len(found)}")
+    pairs = []
+    for r in found[0]:
+        if len(r) != 5 or not re.fullmatch(r"[A-Z]{3}", r[1]):
+            raise ParseError(f"unexpected BIIECO row {r!r}")
+        pairs.append((r[1], r[2], None))
+    return collect(pairs)
+
+
+def run_eastern(net, now, log):
+    return [Q(c, r, w, kind="Today's remittance rate") for c, (r, w) in p_eastern(net.get(EASTERN_HOME)).items()]
+
+
+def run_musandam(net, now, log):
+    opts, shown = musandam_options(net.get(MUSANDAM_HOME))
+    out = []
+    for n, (oid, cur) in enumerate(opts):
+        rate = safe(lambda: p_musandam_rate(net.get(MUSANDAM_RATE + oid)), log, f"musandam {cur}")
+        if rate is None:
+            continue
+        if n == 0 and shown is not None:
+            try:
+                if rate_num(shown) != rate:
+                    log(f"musandam {cur}: homepage shows {shown}, endpoint {rate}; skipped")
+                    continue
+            except ParseError:
+                pass
+        out.append(Q(cur, rate, None, kind="Direct bank credit rate"))
+    return out
+
+
+def run_biieco(net, now, log):
+    return [Q(c, r, w, kind="Credit to account rate") for c, (r, w) in p_biieco(net.get(BIIECO_HOME)).items()]
+
+
 def S(id, provider, country, url, run, kind):
     return dict(id=id, provider=provider, country=country, url=url, run=run, kind=kind)
 
@@ -1046,6 +1155,9 @@ SOURCES = [
     S("sydneyforex-au", "Sydney Forex", "AU", SYD_PAGE, run_sydney, "Account deposit rate"),
     S("kangaroo-au", "Kangaroo Service", "AU", KANG_PAGE, run_kangaroo, "Calculator rate"),
     S("felix-us", "Félix", "US", FELIX_PAGE, run_felix, "Standard exchange rate"),
+    S("eastern-qa", "Eastern Exchange", "QA", EASTERN_HOME, run_eastern, "Today's remittance rate"),
+    S("musandam-om", "Musandam Exchange", "OM", MUSANDAM_HOME, run_musandam, "Direct bank credit rate"),
+    S("biieco-bh", "BIIECO", "BH", BIIECO_HOME, run_biieco, "Credit to account rate"),
 ]
 
 

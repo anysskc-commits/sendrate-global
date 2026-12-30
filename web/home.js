@@ -1646,7 +1646,8 @@
     "www.nrb.org.np",
     "sendmoney.co.jp", "www.smtj.co.jp", "www.crossenf.com", "www.expresslinksintl.com", "speedfast.co.uk",
     "unitylink.com", "www.sydneyforex.com.au", "www.kangaroo-service.com", "www.felixpago.com",
-    "www.exchangerate-api.com", "frankfurter.dev", "www.bankofcanada.ca"
+    "www.exchangerate-api.com", "frankfurter.dev", "www.bankofcanada.ca",
+    "easternexchange.com.qa", "www.musandamexchange.om", "biieco.com"
   ];
   var GULF_LABEL = "Published exchange rates · fees shown where the provider publishes them · not a live executable quote";
   var NO_FEE = "Fee not published, confirm with provider";
