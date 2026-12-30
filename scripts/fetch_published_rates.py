@@ -1205,7 +1205,13 @@ def build(previous, now, get=G.http_get, post=http_post, sources=SOURCES, gulf_s
           gulf_previous=None, delay=0.0, log=print, approval_registry="default"):
     previous = previous or {}
     if approval_registry == "default":
-        approval_registry = A.load_registry()
+        try:
+            approval_registry = A.load_registry()
+        except (ValueError, OSError) as exc:
+            log(f"approval registry unreadable ({exc}); failing closed")
+            approval_registry = None
+        if approval_registry is None:
+            approval_registry = {"schema": 1, "approved": {}, "pending": {}, "rejected": {}}
     gulf_sources, q_gulf = A.filter_approved_sources(gulf_sources, approval_registry, log=log)
     sources, q_pub = A.filter_approved_sources(sources, approval_registry, log=log)
     quarantined = q_gulf + q_pub

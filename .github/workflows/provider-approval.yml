@@ -1,95 +1,86 @@
 name: Provider source admin approval
 
+# Administrator approval for published provider sources.
+#
+# The repository owner approves or rejects sources by commenting on an issue:
+#   /sources            list every source and its approval status
+#   /approve <id>       approve a new or changed source
+#   /reject <id>        reject a source (its published rows are removed at once)
+#
+# Only a comment written by the repository owner is acted on. Comments from anyone
+# else, including bots, are ignored. There is no workflow_dispatch write path, so a
+# token that can only start workflows (such as the refresh timer) cannot approve
+# or reject anything.
+#
+# Routine 30-minute refreshes of already-approved sources are unaffected.
+
 on:
-  workflow_dispatch:
-    inputs:
-      action:
-        description: "Admin action to run"
-        required: true
-        type: choice
-        default: list
-        options:
-          - list
-          - scan
-          - approve
-          - reject
-      source_id:
-        description: "Provider source ID (required for approve or reject, e.g. ime, sharaf-ae)"
-        required: false
-        type: string
-        default: ""
-      note:
-        description: "Reason or review note"
-        required: false
-        type: string
-        default: ""
-      direct_commit:
-        description: "Commit directly to main (unchecked opens a reviewable Pull Request)"
-        required: false
-        type: boolean
-        default: false
+  issue_comment:
+    types: [created]
 
 permissions:
   contents: write
-  pull-requests: write
+  issues: write
+  pages: write
+
+# Share the refresh job's concurrency group so an approval commit and a rate
+# refresh never push to main at the same time.
+concurrency:
+  group: gulf-rate-refresh
+  cancel-in-progress: false
 
 jobs:
-  admin-approval:
+  owner-command:
+    if: >-
+      github.event.issue.pull_request == null &&
+      github.event.comment.user.login == github.repository_owner &&
+      github.event.comment.author_association == 'OWNER' &&
+      startsWith(github.event.comment.body, '/')
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          ref: ${{ github.event.repository.default_branch }}
       - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6.3.0
         with: { python-version: "3.12" }
 
-      - name: Run admin approval action
+      - name: Apply the owner's command
+        id: cmd
         env:
-          ACTION: ${{ inputs.action }}
-          SOURCE_ID: ${{ inputs.source_id }}
-          NOTE: ${{ inputs.note }}
-          ACTOR: ${{ github.actor }}
+          COMMENT_BODY: ${{ github.event.comment.body }}
+          ACTOR: ${{ github.event.comment.user.login }}
         run: |
-          if [ "$ACTION" = "list" ]; then
-            python scripts/admin_approval.py list
-          elif [ "$ACTION" = "scan" ]; then
-            python scripts/admin_approval.py --by "$ACTOR" scan
-          elif [ "$ACTION" = "approve" ]; then
-            test -n "$SOURCE_ID" || { echo "source_id is required for approve" >&2; exit 1; }
-            python scripts/admin_approval.py --by "$ACTOR" --note "$NOTE" approve "$SOURCE_ID"
-          elif [ "$ACTION" = "reject" ]; then
-            test -n "$SOURCE_ID" || { echo "source_id is required for reject" >&2; exit 1; }
-            python scripts/admin_approval.py --by "$ACTOR" --note "$NOTE" reject "$SOURCE_ID"
-          else
-            echo "Unsupported action: $ACTION" >&2
-            exit 1
-          fi
-          python scripts/admin_approval.py verify
+          printf '%s' "$COMMENT_BODY" > "$RUNNER_TEMP/comment.txt"
+          python scripts/admin_approval.py --by "$ACTOR" comment \
+            --body-file "$RUNNER_TEMP/comment.txt" \
+            --reply-file "$RUNNER_TEMP/reply.md" \
+            --changed-file "$RUNNER_TEMP/changed.txt"
+          echo "changed=$(cat "$RUNNER_TEMP/changed.txt")" >> "$GITHUB_OUTPUT"
 
-      - name: Persist registry change (PR or direct commit)
-        if: inputs.action != 'list'
+      - name: Commit approval change and rebuild the site
+        if: steps.cmd.outputs.changed == 'true'
         env:
           GH_TOKEN: ${{ github.token }}
-          ACTION: ${{ inputs.action }}
-          SOURCE_ID: ${{ inputs.source_id }}
-          ACTOR: ${{ github.actor }}
-          DIRECT: ${{ inputs.direct_commit }}
         run: |
-          git add config/approved-sources.json web/data/approved-sources.json docs/data/approved-sources.json
-          if git diff --cached --quiet; then
-            echo "No registry changes to commit."
-            exit 0
-          fi
+          git add config/approved-sources.json web/data/approved-sources.json docs/data/approved-sources.json \
+            web/data/published-rates.json docs/data/published-rates.json web/data/gulf-rates.json docs/data/gulf-rates.json
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          MSG="Admin approval: ${ACTION} ${SOURCE_ID:-sources} (by ${ACTOR})"
-          if [ "$DIRECT" = "true" ]; then
-            git commit -m "$MSG"
-            git pull --rebase origin "${GITHUB_REF_NAME}"
-            git push origin "HEAD:${GITHUB_REF_NAME}"
-          else
-            BRANCH="admin-approval/${ACTION}-${GITHUB_RUN_ID}"
-            git checkout -b "$BRANCH"
-            git commit -m "$MSG"
-            git push origin "$BRANCH"
-            gh pr create --base "${GITHUB_REF_NAME}" --head "$BRANCH" --title "$MSG" --body "Triggered via GitHub Actions by @${ACTOR}. Review the diff in `config/approved-sources.json` and merge to apply."
-          fi
+          git commit -m "Admin approval change by repository owner"
+          for attempt in 1 2 3; do
+            if git pull --rebase origin "${{ github.event.repository.default_branch }}" && git push origin "HEAD:${{ github.event.repository.default_branch }}"; then
+              break
+            fi
+            git rebase --abort || true
+            sleep 5
+          done
+          git fetch origin "${{ github.event.repository.default_branch }}"
+          git merge-base --is-ancestor HEAD "origin/${{ github.event.repository.default_branch }}"
+          # A push made with GITHUB_TOKEN does not start a Pages build by itself.
+          gh api -X POST "repos/${GITHUB_REPOSITORY}/pages/builds" --silent
+
+      - name: Reply on the issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh issue comment "${{ github.event.issue.number }}" --repo "${GITHUB_REPOSITORY}" --body-file "$RUNNER_TEMP/reply.md"

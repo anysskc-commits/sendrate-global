@@ -128,10 +128,11 @@ with sync_playwright() as p:
         return r.fulfill(json=fx_rows(r.request.url, [{"date": str(W.TODAY), "base": "USD", "quote": "INR", "rate": 92.83}]), headers={"Access-Control-Allow-Origin": "*"})
     page.route("**/*", default_home_route)
     page.goto(base + "index.html", wait_until="networkidle")
-    W.check("mobile-first homepage omits oversized hero, globe and duplicate secondary cards",
-            page.locator(".hero-home, #hero-world-map, .premium-trust, .premium-how, .rd-tools, .rd-calc-tabs").count() == 0
-            and page.locator("#transfer-calculator").is_visible()
-            and page.locator(".mf-page-title").is_visible())
+    W.check("homepage keeps globe and Send Smarter headline, omits duplicate secondary cards",
+            page.locator("#hero-world-map svg.sr-globe").count() == 1
+            and "Save More." in page.inner_text(".hero-display")
+            and page.locator(".premium-trust, .premium-how, .rd-tools, .rd-calc-tabs, .rd-bottom-bar").count() == 0
+            and page.locator("#transfer-calculator").is_visible())
     W.check("default homepage corridor is USA -> Nepal 1000 USD -> NPR", page.input_value("#fromCountry") == "US" and page.input_value("#toCountry") == "NP" and page.input_value("#fromCur") == "USD" and page.input_value("#toCur") == "NPR" and page.input_value("#amount") == "1000")
     page.locator("#fx-rate").filter(has_text="1 ").first.wait_for(timeout=15000)
     page.wait_for_timeout(400)
@@ -202,7 +203,7 @@ with sync_playwright() as p:
 
     # USA -> Nepal Natural Earth map highlight & route arc check
     page.goto(base + "index.html?send=US&receive=NP&amount=1000&sc=USD&tc=NPR", wait_until="networkidle")
-    W.check("US->NP calculator is visible without decorative world map", page.locator("#hero-world-map").count() == 0 and page.locator("#transfer-calculator").is_visible())
+    W.check("US->NP globe highlights US and NP with route arc", page.locator('#hero-world-map .ne-country-send[data-iso="US"]').count() == 1 and page.locator('#hero-world-map .ne-country-recv[data-iso="NP"]').count() == 1 and page.locator("#hero-world-map .ne-route-arc").count() >= 1 and page.locator("#transfer-calculator").is_visible())
 
     # India -> Nepal, 100,000 INR
     page.unroute("**/*")

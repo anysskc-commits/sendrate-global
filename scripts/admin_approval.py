@@ -107,7 +107,7 @@ def check_source(source, registry):
     Returns (status, reason) where status is 'approved', 'rejected', or 'pending'.
     """
     if registry is None:
-        return "approved", None
+        return "pending", "approval registry missing (fail closed)"
     sid = source["id"]
     chash = config_hash(source)
     if sid in registry.get("rejected", {}):
@@ -123,7 +123,7 @@ def check_source(source, registry):
 def filter_approved_sources(sources, registry, log=print):
     """Split sources into (approved_sources, quarantined_records)."""
     if registry is None:
-        return list(sources), []
+        log("approval registry missing: failing closed, no published source is approved")
     ok, quarantined = [], []
     for s in sources:
         status, reason = check_source(s, registry)
@@ -283,6 +283,149 @@ def cmd_verify(args):
     return 0
 
 
+
+DATA_FILES = [
+    (ROOT / "web" / "data" / "published-rates.json", ROOT / "docs" / "data" / "published-rates.json"),
+    (ROOT / "web" / "data" / "gulf-rates.json", ROOT / "docs" / "data" / "gulf-rates.json"),
+]
+
+
+def approved_ids(registry):
+    if not registry:
+        return set()
+    return {sid for sid, rec in registry.get("approved", {}).items() if isinstance(rec, dict) and rec.get("status") == "approved"}
+
+
+def entry_source_id(entry, known):
+    if entry.get("sourceId"):
+        return entry["sourceId"]
+    eid = str(entry.get("id") or "")
+    if eid in known:
+        return eid
+    return eid.rsplit("-", 1)[0]
+
+
+def prune_published(registry=None, files=None, log=print):
+    # Remove already-published rows whose source is not currently approved, so a
+    # rejected source disappears immediately instead of at the next refresh.
+    if registry is None:
+        registry = load_registry()
+    ok = approved_ids(registry)
+    reg = registry or {}
+    known = set(all_code_sources()) | set(reg.get("approved", {})) | set(reg.get("rejected", {})) | set(reg.get("pending", {}))
+    removed_total = 0
+    for pair in (files or DATA_FILES):
+        src = Path(pair[0])
+        if not src.exists():
+            continue
+        raw = src.read_text(encoding="utf-8")
+        data = json.loads(raw)
+        rows = data.get("providers")
+        if not isinstance(rows, list):
+            continue
+        keep = [e for e in rows if isinstance(e, dict) and entry_source_id(e, known) in ok]
+        removed = len(rows) - len(keep)
+        if not removed:
+            continue
+        data["providers"] = keep
+        indent = 2 if "\n  " in raw[:200] else 1
+        text = json.dumps(data, indent=indent, ensure_ascii=False) + "\n"
+        for target in pair:
+            Path(target).write_text(text, encoding="utf-8")
+        removed_total += removed
+        log(f"pruned {removed} row(s) of unapproved sources from {src.name}")
+    return removed_total
+
+
+def parse_command(body):
+    # First non-empty line: /sources | /approve <id> [note] | /reject <id> [note]
+    import re
+    for line in (body or "").splitlines():
+        line = line.strip()
+        if not line:
+            continue
+        m = re.fullmatch(r"/(sources|approve|reject)(?:\s+([A-Za-z0-9._-]{1,64}))?(?:\s+(.{0,200}))?", line)
+        if not m:
+            return None
+        action, sid, note = m.group(1), m.group(2), (m.group(3) or "").strip()
+        if action in ("approve", "reject") and not sid:
+            return ("invalid", None, "Please add the source ID, for example: /" + action + " ime")
+        if action == "sources" and sid:
+            return ("invalid", None, "Use /sources on its own.")
+        return (action, sid, note)
+    return None
+
+
+def summary_markdown(registry=None):
+    if registry is None:
+        registry = load_registry()
+    if registry is None:
+        return "The approval registry is missing, so no published source is being shown (fail closed)."
+    sources = all_code_sources()
+    lines = ["### SendRate provider source approvals", "", "| Source ID | Provider | Status |", "|---|---|---|"]
+    ids = sorted(set(sources) | set(registry["approved"]) | set(registry["pending"]) | set(registry["rejected"]))
+    for sid in ids:
+        if sid in sources:
+            status, reason = check_source(sources[sid], registry)
+            name = sources[sid].get("provider", "")
+        else:
+            status = "rejected" if sid in registry["rejected"] else "removed"
+            name = (registry["rejected"].get(sid) or registry["approved"].get(sid) or {}).get("provider", "")
+        label = {"approved": "Approved", "pending": "Waiting for approval", "rejected": "Rejected"}.get(status, status)
+        if status == "pending" and reason and reason.startswith("config_modified"):
+            label = "Waiting for approval (settings changed)"
+        shown = sid if sid in sources else sid + " (not in code)"
+        lines.append("| " + shown + " | " + name + " | " + label + " |")
+    lines += ["", "To approve, comment /approve <source-id>. To reject, comment /reject <source-id>. Only the repository owner can do this."]
+    return "\n".join(lines)
+
+
+def cmd_prune(args):
+    prune_published(log=print)
+    return 0
+
+
+def cmd_summary(args):
+    print(summary_markdown())
+    return 0
+
+
+def cmd_comment(args):
+    body = Path(args.body_file).read_text(encoding="utf-8")
+    parsed = parse_command(body)
+    changed = False
+    if parsed is None:
+        reply = "Sorry, I did not understand that command. Use /sources, /approve <source-id> or /reject <source-id>."
+    elif parsed[0] == "invalid":
+        reply = parsed[2]
+    elif parsed[0] == "sources":
+        reply = summary_markdown()
+    else:
+        action, sid, note = parsed
+        ns = argparse.Namespace(registry=args.registry, by=args.by, note=note, no_mirror=args.no_mirror, source_id=sid)
+        rp = Path(args.registry)
+        before = rp.read_text(encoding="utf-8") if rp.exists() else ""
+        rc = cmd_approve(ns) if action == "approve" else cmd_reject(ns)
+        after = rp.read_text(encoding="utf-8") if rp.exists() else ""
+        changed = rc == 0 and before != after
+        if rc != 0:
+            reply = "Could not " + action + " " + sid + ". Check the source ID with /sources."
+        else:
+            pruned = prune_published(load_registry(args.registry), log=print) if action == "reject" else 0
+            verb = "approved" if action == "approve" else "rejected"
+            reply = sid + " is now " + verb + "."
+            if action == "reject":
+                reply += (" " + str(pruned) + " already-published row(s) were removed.") if pruned else " It had no published rows."
+            else:
+                reply += " Its rates will appear after the next 30-minute refresh."
+            reply += "\n\n" + summary_markdown()
+    Path(args.reply_file).write_text(reply + "\n", encoding="utf-8")
+    if args.changed_file:
+        Path(args.changed_file).write_text("true" if changed else "false", encoding="utf-8")
+    print(reply)
+    return 0
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--registry", default=str(REGISTRY_PATH), help="Path to approved-sources.json")
@@ -298,6 +441,12 @@ def main(argv=None):
     p_rej = sub.add_parser("reject", help="Reject (quarantine) a provider source by ID")
     p_rej.add_argument("source_id")
     sub.add_parser("verify", help="Verify registry schema and web/docs sync")
+    sub.add_parser("prune", help="Remove published rows whose source is not approved")
+    sub.add_parser("summary", help="Print the approval list as Markdown")
+    p_cmd = sub.add_parser("comment", help="Handle an owner issue comment (/sources, /approve ID, /reject ID)")
+    p_cmd.add_argument("--body-file", required=True)
+    p_cmd.add_argument("--reply-file", required=True)
+    p_cmd.add_argument("--changed-file")
     args = ap.parse_args(argv)
     return {
         "init": cmd_init,
@@ -306,6 +455,9 @@ def main(argv=None):
         "approve": cmd_approve,
         "reject": cmd_reject,
         "verify": cmd_verify,
+        "prune": cmd_prune,
+        "summary": cmd_summary,
+        "comment": cmd_comment,
     }[args.cmd](args)
 
 

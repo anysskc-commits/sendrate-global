@@ -259,7 +259,7 @@ with sync_playwright() as pw:
     p.wait_for_function("!document.querySelector('#copy-link-status').hidden")
     check("copy link shares the current transfer",p.evaluate("window.__copied===location.href") and "Link copied" in p.inner_text("#copy-link-status"))
     p.evaluate("document.documentElement.setAttribute('data-theme','dark')")
-    check("dark mode styles the mobile-first homepage",p.locator(".mf-page-title").evaluate("e=>getComputedStyle(e).color") == "rgb(235, 249, 246)")
+    check("dark mode styles the homepage headline",p.locator(".hero-display").evaluate("e=>getComputedStyle(e).color") == "rgb(240, 253, 250)")
     ctx.close()
 
     for width in [1440,1280,768,430,390,360,320]:
@@ -308,17 +308,33 @@ with sync_playwright() as pw:
         toggle.focus(); p.keyboard.press("Enter")
         check(f"{width}px: details open with keyboard and show focus",toggle.get_attribute("aria-expanded")=="true" and toggle.evaluate("e=>getComputedStyle(e).outlineStyle")!="none")
         premium=p.evaluate(r"""() => {
-          const rect=q=>{const r=document.querySelector(q).getBoundingClientRect();return {x:r.x,y:r.y+scrollY,right:r.right,bottom:r.bottom+scrollY,width:r.width,height:r.height};};
-          const h=document.querySelector('.mf-page-title');
-          return {text:h.textContent.replace(/\s+/g,' ').trim(),
-            head:rect('.mf-page-head'),calc:rect('#transfer-calculator'),
+          const rect=q=>{const e=document.querySelector(q); if(!e) return null; const r=e.getBoundingClientRect();return {x:r.x,y:r.y+scrollY,right:r.right,bottom:r.bottom+scrollY,width:r.width,height:r.height};};
+          const h=document.querySelector('.hero-display');
+          return {text:h?h.textContent.replace(/\s+/g,' ').trim():null,
+            h1s:document.querySelectorAll('h1').length,
+            head:rect('.hero-copy'),map:rect('#hero-world-map'),calc:rect('#transfer-calculator'),
+            globe:document.querySelectorAll('#hero-world-map svg.sr-globe').length,
             payout:!!document.querySelector('#transfer-calculator #payout-filter'),
-            removed:document.querySelectorAll('.hero-home,#hero-world-map,.premium-trust,.premium-how,.rd-tools,.rd-calc-tabs').length,
+            removed:document.querySelectorAll('.premium-trust,.premium-how,.rd-tools,.rd-calc-tabs,.rd-bottom-bar,.mf-page-title').length,
+            menuBtn:(()=>{const b=document.querySelector('.mf-menu-btn');return !!b && b.checkVisibility();})(),
+            navVisible:[...document.querySelectorAll('header .nav a')].filter(a=>a.checkVisibility()).length,
+            goBottom:(()=>{const r=document.querySelector('#go').getBoundingClientRect();return Math.round(r.bottom+scrollY);})(),
             separate:!document.querySelector('#best-offer').contains(document.querySelector('#fx-strip'))&&!document.querySelector('#results').contains(document.querySelector('#fx-strip'))};
         }""")
-        check(f"{width}px: compact mobile-first heading and calculator first",
-              "Compare International Money Transfers" in premium["text"] and premium["calc"]["y"]>=premium["head"]["bottom"] and premium["payout"],str(premium))
-        check(f"{width}px: oversized hero, globe and duplicate secondary cards removed",premium["removed"]==0,str(premium))
+        # Owner decision (Dec 30, later): keep the globe and the "Send Smarter. / Save More." headline.
+        check(f"{width}px: Send Smarter headline kept, single h1",
+              premium["text"]=="Send Smarter. Save More." and premium["h1s"]==1, str(premium))
+        if width>1000:
+            pos = premium["map"]["x"]>=premium["head"]["right"]-1 and premium["calc"]["y"]>=max(premium["head"]["bottom"],premium["map"]["bottom"])-1
+        else:
+            pos = premium["map"]["y"]>=premium["head"]["bottom"]-1 and premium["calc"]["y"]>=premium["map"]["bottom"]-1
+        check(f"{width}px: globe beside headline on desktop, below headline and above calculator on mobile",
+              premium["globe"]==1 and pos and premium["payout"], str(premium))
+        check(f"{width}px: duplicate converter tab, promo sections, tool cards and bottom bar removed",premium["removed"]==0,str(premium))
+        if width<=1000:
+            check(f"{width}px: compact navigation (Menu button, no cut-off link row)",premium["menuBtn"] and premium["navVisible"]==0,str(premium))
+        else:
+            check(f"{width}px: desktop navigation shows all links",premium["navVisible"]==7 and not premium["menuBtn"],str(premium))
         check(f"{width}px: indicative reference is outside quote results",premium["separate"])
         ctx.close()
 
