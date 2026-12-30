@@ -1,0 +1,95 @@
+name: Provider source admin approval
+
+on:
+  workflow_dispatch:
+    inputs:
+      action:
+        description: "Admin action to run"
+        required: true
+        type: choice
+        default: list
+        options:
+          - list
+          - scan
+          - approve
+          - reject
+      source_id:
+        description: "Provider source ID (required for approve or reject, e.g. ime, sharaf-ae)"
+        required: false
+        type: string
+        default: ""
+      note:
+        description: "Reason or review note"
+        required: false
+        type: string
+        default: ""
+      direct_commit:
+        description: "Commit directly to main (unchecked opens a reviewable Pull Request)"
+        required: false
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  admin-approval:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6.3.0
+        with: { python-version: "3.12" }
+
+      - name: Run admin approval action
+        env:
+          ACTION: ${{ inputs.action }}
+          SOURCE_ID: ${{ inputs.source_id }}
+          NOTE: ${{ inputs.note }}
+          ACTOR: ${{ github.actor }}
+        run: |
+          if [ "$ACTION" = "list" ]; then
+            python scripts/admin_approval.py list
+          elif [ "$ACTION" = "scan" ]; then
+            python scripts/admin_approval.py --by "$ACTOR" scan
+          elif [ "$ACTION" = "approve" ]; then
+            test -n "$SOURCE_ID" || { echo "source_id is required for approve" >&2; exit 1; }
+            python scripts/admin_approval.py --by "$ACTOR" --note "$NOTE" approve "$SOURCE_ID"
+          elif [ "$ACTION" = "reject" ]; then
+            test -n "$SOURCE_ID" || { echo "source_id is required for reject" >&2; exit 1; }
+            python scripts/admin_approval.py --by "$ACTOR" --note "$NOTE" reject "$SOURCE_ID"
+          else
+            echo "Unsupported action: $ACTION" >&2
+            exit 1
+          fi
+          python scripts/admin_approval.py verify
+
+      - name: Persist registry change (PR or direct commit)
+        if: inputs.action != 'list'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ACTION: ${{ inputs.action }}
+          SOURCE_ID: ${{ inputs.source_id }}
+          ACTOR: ${{ github.actor }}
+          DIRECT: ${{ inputs.direct_commit }}
+        run: |
+          git add config/approved-sources.json web/data/approved-sources.json docs/data/approved-sources.json
+          if git diff --cached --quiet; then
+            echo "No registry changes to commit."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          MSG="Admin approval: ${ACTION} ${SOURCE_ID:-sources} (by ${ACTOR})"
+          if [ "$DIRECT" = "true" ]; then
+            git commit -m "$MSG"
+            git pull --rebase origin "${GITHUB_REF_NAME}"
+            git push origin "HEAD:${GITHUB_REF_NAME}"
+          else
+            BRANCH="admin-approval/${ACTION}-${GITHUB_RUN_ID}"
+            git checkout -b "$BRANCH"
+            git commit -m "$MSG"
+            git push origin "$BRANCH"
+            gh pr create --base "${GITHUB_REF_NAME}" --head "$BRANCH" --title "$MSG" --body "Triggered via GitHub Actions by @${ACTOR}. Review the diff in `config/approved-sources.json` and merge to apply."
+          fi

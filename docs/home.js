@@ -1632,7 +1632,7 @@
   ];
   var GULF_LABEL = "Published exchange rates · fees shown where the provider publishes them · not a live executable quote";
   var NO_FEE = "Fee not published, confirm with provider";
-  var gulfData = null, gulfLoading = null, gulfFailed = false, gulfRoute = null, gulfJumpCard = null;
+  var gulfData = null, gulfLoading = null, gulfFailed = false, gulfRoute = null, gulfJumpCard = null, approvedSources = null;
 
   function scrollToSection(node, focusNode) {
     if (!node || !node.scrollIntoView) return;
@@ -1685,13 +1685,29 @@
   function loadGulfData() {
     if (gulfData) return Promise.resolve(gulfData);
     if (gulfLoading) return gulfLoading;
-    gulfLoading = fetch("data/published-rates.json", { cache: "no-cache" }).then(function (r) {
-      if (!r.ok) throw new Error("published rates unavailable");
-      return r.json();
-    }).then(function (d) {
+    var approvalReq = fetch("data/approved-sources.json", { cache: "no-cache" }).then(function (r) {
+      return r.ok ? r.json() : null;
+    }).then(function (reg) {
+      if (reg && reg.approved && typeof reg.approved === "object") approvedSources = reg.approved;
+    }).catch(function () { return null; });
+    gulfLoading = Promise.all([
+      fetch("data/published-rates.json", { cache: "no-cache" }).then(function (r) {
+        if (!r.ok) throw new Error("published rates unavailable");
+        return r.json();
+      }),
+      approvalReq
+    ]).then(function (res) {
+      var d = res[0];
       if (!d || !Array.isArray(d.providers)) throw new Error("invalid published rates");
       gulfData = d;
       gulfFailed = false;
+      var mfStatus = $("mf-refresh-status");
+      if (mfStatus && typeof d.generatedAt === "string" && isFinite(Date.parse(d.generatedAt))) {
+        var ageM = (Date.now() - Date.parse(d.generatedAt)) / 60000;
+        mfStatus.textContent = ageM <= 90
+          ? "Published rates updated " + formatTimestamp(d.generatedAt) + " · 30m refresh"
+          : "Published rates updated " + formatTimestamp(d.generatedAt) + " (refresh overdue)";
+      }
       return d;
     }).catch(function () {
       gulfFailed = true;
@@ -1708,8 +1724,15 @@
     if (C[route.tc] !== route.to) return false;
     return route.to !== "USD" || route.tc === "US";
   }
+  function isApprovedPublishedSource(e) {
+    if (!approvedSources) return true;
+    var sid = e && (e.sourceId || e.id);
+    if (!sid) return false;
+    var rec = approvedSources[sid];
+    return !!(rec && rec.status === "approved");
+  }
   function gulfEntries(route) {
-    return gulfData ? gulfData.providers.filter(function (e) { return gulfMatches(e, route); }) : [];
+    return gulfData ? gulfData.providers.filter(function (e) { return gulfMatches(e, route) && isApprovedPublishedSource(e); }) : [];
   }
   function updateGulfBoard(sc, tc, s, t, amt) {
     if (!own(PUBLISHED_FROM, sc) || s !== PUBLISHED_FROM[sc] || s === t) { hideGulfBoard(); return; }
@@ -1831,6 +1854,25 @@
     var act = el("div", "", li, "gulf-act");
     var a = gulfLink(act, e.sourceUrl, "Visit provider", "gulf-visit");
     if (a) a.setAttribute("aria-label", "Visit provider: " + e.provider);
+
+    var det = el("details", "", li, "gulf-details");
+    var sum = el("summary", "Details", det);
+    sum.setAttribute("aria-label", "More details for " + e.provider);
+    var grid = el("div", "", det, "gulf-details-grid");
+    function addDetail(k, v) {
+      var item = el("div", "", grid, "gulf-details-item");
+      el("span", k, item, "gulf-details-k");
+      el("span", v, item, "gulf-details-v");
+    }
+    addDetail("Quote type", String(e.rateType || "Published exchange rate") + " (estimate, not checkout quote)");
+    addDetail("Exchange rate", "1 " + cur + " = " + fmtRate(e.rate) + " " + to);
+    addDetail("Fee status", r.fee !== null
+      ? ((e.fee.maximum ? "Up to " : "") + fmtConverted(r.fee, cur) + " (published)")
+      : (feeHint(e.fee, cur, now) || "Fee not published — confirm with provider"));
+    addDetail("Last fetched", formatFullTimestamp(e.fetchedAt));
+    if (hasPub) addDetail("Provider published", formatFullTimestamp(e.publishedAt));
+    if (e.referenceRate > 0) addDetail("Reference rate", "1 " + cur + " = " + fmtRate(e.referenceRate) + " " + to);
+    addDetail("Approval", "Admin-approved source (" + String(e.sourceId || e.id || "verified") + ")");
   }
   function renderGulfBoard() {
     var box = $("gulf-board");

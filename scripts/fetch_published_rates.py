@@ -25,7 +25,8 @@ from urllib import parse as urlparse
 from urllib import request as urlrequest
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-import fetch_gulf_rates as G  # noqa: E402
+import fetch_gulf_rates as G
+import admin_approval as A  # noqa: E402
 
 from fetch_gulf_rates import (  # noqa: E402
     ParseError, clean, iso, parse_iso, page_text, tables, table_with, local_time, find_time, load_json,
@@ -1201,8 +1202,13 @@ def entry_id(sid, cc, cur, dst=None):
 
 
 def build(previous, now, get=G.http_get, post=http_post, sources=SOURCES, gulf_sources=G.SOURCES,
-          gulf_previous=None, delay=0.0, log=print):
+          gulf_previous=None, delay=0.0, log=print, approval_registry="default"):
     previous = previous or {}
+    if approval_registry == "default":
+        approval_registry = A.load_registry()
+    gulf_sources, q_gulf = A.filter_approved_sources(gulf_sources, approval_registry, log=log)
+    sources, q_pub = A.filter_approved_sources(sources, approval_registry, log=log)
+    quarantined = q_gulf + q_pub
     net = Net(get, post, delay)
     stamp = iso(now)
     gulf = G.build(gulf_previous or {}, now, get=net.raw, sources=gulf_sources, log=log)
@@ -1316,6 +1322,11 @@ def build(previous, now, get=G.http_get, post=http_post, sources=SOURCES, gulf_s
         "reference": gulf["reference"],
         "nrbRates": nrb,
         "marketReference": market,
+        "approval": {
+            "enforced": approval_registry is not None,
+            "approvedSourceCount": len(gulf_sources) + len(sources),
+            "quarantined": quarantined,
+        },
         "countries": countries,
         "providers": entries,
     }
