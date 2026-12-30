@@ -134,7 +134,7 @@ async def main():
         provs = await pg.eval_on_selector_all("#providers .provider h3", "e=>e.map(x=>x.textContent)")
         check("switch to INR: provider directory rendered, no duplicate TapTap Send", len(provs) > 0 and not any("Taptap" in x for x in provs), str(provs))
         tt_inr = await pg.eval_on_selector_all("#compare [data-taptap-comparison]", "e=>e.map(x=>x.innerText)")
-        check("AED → INR: TapTap Send in comparison with AED 5.00 fee", len(tt_inr) == 1 and "Live rate in app" in tt_inr[0] and "AED 5.00" in tt_inr[0], (tt_inr[0][:240] if tt_inr else "missing"))
+        check("AED → INR: TapTap Send in comparison with app-checked fee (no hardcoded fee)", len(tt_inr) == 1 and "Live rate in app" in tt_inr[0] and "Check in the Taptap Send app" in tt_inr[0], (tt_inr[0][:240] if tt_inr else "missing"))
 
         before = len(frank)
         await pg.click("#tab-NPR")
@@ -150,11 +150,11 @@ async def main():
         await pg.fill("#amount", "100")
         await pg.wait_for_timeout(900)
         fee100 = await pg.eval_on_selector_all("#compare [data-taptap-comparison] .taptap-fee", "e=>e.map(x=>x.textContent)")
-        check("USD → NPR amount 100: TapTap Send fee $1.99", fee100 == ["$1.99"], str(fee100))
+        check("USD → NPR amount 100: TapTap Send directs to app (no hardcoded fee)", fee100 == ["Check in the Taptap Send app"], str(fee100))
         await pg.fill("#amount", "1000")
         await pg.wait_for_timeout(900)
         fee1000 = await pg.eval_on_selector_all("#compare [data-taptap-comparison] .taptap-fee", "e=>e.map(x=>x.textContent)")
-        check("USD → NPR amount 1000: TapTap Send fee $0.00", fee1000 == ["$0.00"], str(fee1000))
+        check("USD → NPR amount 1000: TapTap Send directs to app (no hardcoded fee)", fee1000 == ["Check in the Taptap Send app"], str(fee1000))
         check("NPR: Sending from hidden for USD", await pg.is_hidden("#send-from"))
 
         # EUR → INR selector
@@ -404,8 +404,8 @@ async def main():
         # Global homepage (index.html) & Rate Alerts (alerts.html)
         for g_label, g_qs in [("US → India", "?send=US&receive=IN"), ("UK → Philippines", "?send=GB&receive=PH"), ("US → Nepal", "?send=US&receive=NP")]:
             await pg.goto(BASE + "index.html" + g_qs, wait_until="networkidle")
-            await pg.wait_for_selector("#results .quote", timeout=15000)
-            q_cnt = await pg.locator("#results .quote").count()
+            await pg.wait_for_selector("#results .cmp-row", timeout=15000)
+            q_cnt = await pg.locator("#results .cmp-row").count()
             check(f"global home {g_label}: loads verified live quotes", q_cnt >= 1, f"{q_cnt} quotes")
             check(f"global home {g_label} 390px: no horizontal overflow", not await pg.evaluate("() => document.documentElement.scrollWidth > window.innerWidth + 1"))
         await pg.goto(BASE + "alerts.html", wait_until="networkidle")
