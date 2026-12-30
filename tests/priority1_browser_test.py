@@ -311,7 +311,11 @@ with sync_playwright() as pw:
               premium["text"]=="Your money. More value. Everywhere." and premium["lines"]==[1,1,1] and
               premium["lede"]=="Compare international money transfers and discover how much your recipient could actually receive.",str(premium))
         if width>1000:
-            layout=premium["calc"]["x"]>=premium["copy"]["right"]
+            # Owner request (Dec 30): mockup layout. On desktop the hero copy and world map share
+            # the top row, the four trust boxes sit below them, and the calculator is a wide card
+            # underneath spanning the full stage.
+            layout=(premium["map"]["x"]>=premium["copy"]["right"] and premium["trust"]["y"]>=premium["copy"]["bottom"]
+                    and premium["calc"]["y"]>=premium["trust"]["bottom"] and premium["calc"]["width"]>premium["copy"]["width"])
         else:
             # Owner request (Dec 29): on stacked layouts the order is hero text, world map,
             # the four trust boxes, then the calculator.
