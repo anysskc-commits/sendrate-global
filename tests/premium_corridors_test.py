@@ -60,8 +60,8 @@ with ns["sync_playwright"]() as pw:
       document.querySelector('#fromCur').value===s&&document.querySelector('#toCur').value===t&&
       document.querySelector('#results').getAttribute('aria-busy')==='false'&&
       document.querySelector('#results .cmp-row')&&
-      document.querySelector('#best-offer .summary-payout')&&
-      document.querySelector('#best-offer .summary-payout').textContent.includes(t);
+      document.querySelector('#best-offer .qs-gets .qs-value')&&
+      document.querySelector('#best-offer .qs-gets .qs-value').textContent.includes(t);
    }""",arg=[sending,receiving,mapping[sending],mapping[receiving]],timeout=5000)
    checked+=1
   except Exception as e:

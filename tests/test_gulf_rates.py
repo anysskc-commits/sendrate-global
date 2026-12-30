@@ -224,7 +224,7 @@ class BuildTests(unittest.TestCase):
 
     def test_committed_data_is_valid(self):
         data = json.loads((ROOT / "web/data/gulf-rates.json").read_text(encoding="utf-8"))
-        self.assertEqual(data["refreshHours"], 4)
+        self.assertEqual(data["refreshHours"], 0.5)
         self.assertEqual(set(data["reference"]["rates"]), set(F.CURRENCY_COUNTRY))
         home = (ROOT / "web/home.js").read_text(encoding="utf-8")
         for s in F.SOURCES:

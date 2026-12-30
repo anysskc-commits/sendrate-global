@@ -887,8 +887,21 @@ REFERENCES = [
 ]
 
 
+ER_API_MIN_INTERVAL = dt.timedelta(minutes=60)  # open ExchangeRate-API asks for at most hourly requests
+
+
 def market_reference(net, previous, now, log):
-    for name, page, url, parser in REFERENCES:
+    old_market = (previous or {}).get("marketReference") or {}
+    references = REFERENCES
+    if old_market.get("name") == "ExchangeRate-API" and old_market.get("rates") and old_market.get("status") == "ok":
+        try:
+            age = now - dt.datetime.fromisoformat(str(old_market.get("fetchedAt")).replace("Z", "+00:00"))
+        except ValueError:
+            age = None
+        if age is not None and dt.timedelta(0) <= age < ER_API_MIN_INTERVAL:
+            log("ExchangeRate-API reference reused from the previous run (requested at most once per hour)")
+            return dict(old_market)
+    for name, page, url, parser in references:
         try:
             rates, day = parser(net.get(url), now)
             return {"name": name, "basis": "Indicative market reference", "sourceUrl": page, "status": "ok",
