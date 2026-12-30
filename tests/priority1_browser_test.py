@@ -147,8 +147,9 @@ with sync_playwright() as pw:
     check("manual currency combination is explained",p.locator("#currency-notice").is_visible() and "QAR" in p.inner_text("#currency-notice"))
     p.click("#swap-route"); wait(p)
     check("swap exchanges countries and selected currencies",values(p)[:4]==("PK","QA","PKR","EUR"),str(values(p)))
-    p.click('#amount-presets [data-amount="5000"]'); wait(p)
-    check("amount preset updates URL",params(p)["amount"]=="5000")
+    # After the swap the sending currency is PKR, whose quick amounts are 50,000 / 100,000 / 200,000 / 1,000,000.
+    p.click('#amount-presets [data-amount="1000000"]'); wait(p)
+    check("amount preset updates URL",params(p)["amount"]=="1000000")
     query=parse_qs(urlparse(p.url).query)
     check("unrelated query parameters and fragment preserved",query.get("utm_source")==["share"] and query.get("tag")==["a","b"] and urlparse(p.url).fragment=="compare",p.url)
     before=values(p)
@@ -358,8 +359,9 @@ with sync_playwright() as pw:
               all(abs((x["pick"]["top"]+x["pick"]["bottom"])/2-(x["country"]["top"]+x["country"]["bottom"])/2)<=3
                   and x["country"]["right"]<=x["pick"]["left"]+.5 for x in layout["pairs"]),str(layout["pairs"]))
         if width<=1000:
-            check(f"{width}px: mobile globe is 180-200px",
-                  179.5<=layout["svg"]["height"]<=200.5 and 179.5<=layout["svg"]["width"]<=200.5,str(layout["svg"]))
+            # Quick usability fix: the mobile globe is smaller (about 104px) so the calculator sits higher.
+            check(f"{width}px: mobile globe is small (96-112px) so the calculator sits higher",
+                  95.5<=layout["svg"]["height"]<=112.5 and 95.5<=layout["svg"]["width"]<=112.5,str(layout["svg"]))
         else:
             calc=p.locator("#transfer-calculator").evaluate("e=>{const s=getComputedStyle(e);return e.getBoundingClientRect().width-parseFloat(s.paddingLeft)-parseFloat(s.paddingRight)-parseFloat(s.borderLeftWidth)-parseFloat(s.borderRightWidth);}")
             check(f"{width}px: desktop payout method before full-width Compare button",
