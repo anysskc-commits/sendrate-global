@@ -256,6 +256,22 @@
     return money(amount, currencyCode) + " " + currencyCode;
   }
 
+  // Sensible starting amounts per sending currency. Each is roughly US$500-1,000
+  // (Dec 2026 rates), rounded to a familiar figure; currencies where 1,000 is already
+  // a normal transfer keep 1,000. Quick-amount buttons are 1/4, 1/2, 1x and 5x of it.
+  var DEFAULT_SEND_AMOUNTS = { AFN: 50000, ALL: 50000, AMD: 250000, AOA: 500000, ARS: 1000000, BDT: 100000, BHD: 250, BIF: 2000000, BOB: 10000, BTN: 50000, BWP: 10000, CDF: 2000000, CLF: 20, CLP: 1000000, COP: 2500000, CRC: 250000, CUP: 20000, CVE: 100000, CZK: 20000, DJF: 100000, DOP: 50000, DZD: 100000, EGP: 50000, ERN: 10000, ETB: 100000, GHS: 10000, GMD: 50000, GNF: 5000000, GYD: 200000, HNL: 20000, HTG: 100000, HUF: 250000, IDR: 10000000, INR: 50000, IQD: 1000000, IRR: 500000000, ISK: 100000, JMD: 100000, JPY: 100000, KES: 100000, KGS: 50000, KHR: 2500000, KMF: 250000, KRW: 1000000, KWD: 200, KZT: 250000, LAK: 20000000, LBP: 50000000, LKR: 250000, LRD: 100000, LSL: 10000, MAD: 10000, MDL: 10000, MGA: 2500000, MKD: 50000, MMK: 2000000, MNT: 2500000, MRU: 25000, MUR: 25000, MVR: 10000, MWK: 1000000, MXN: 10000, MZN: 50000, NAD: 10000, NGN: 1000000, NIO: 25000, NPR: 100000, OMR: 250, PHP: 50000, PKR: 200000, PYG: 5000000, RSD: 100000, RUB: 50000, RWF: 1000000, SCR: 10000, SDG: 250000, SEK: 10000, SLE: 20000, SLL: 20000000, SOS: 500000, SRD: 25000, SSP: 5000000, STN: 20000, SYP: 100000, SZL: 10000, THB: 25000, TRY: 50000, TWD: 25000, TZS: 2000000, UAH: 25000, UGX: 2500000, UYU: 25000, UZS: 10000000, VES: 500000, VND: 20000000, VUV: 100000, XAF: 500000, XOF: 500000, XPF: 100000, YER: 200000, ZAR: 10000, ZMW: 20000 };
+  function defaultSendAmount(currencyCode) {
+    var v = DEFAULT_SEND_AMOUNTS[currencyCode];
+    return v && isFinite(v) && v > 0 ? v : 1000;
+  }
+  // True once the visitor typed an amount, tapped a quick amount, or opened a link with an amount.
+  var amountChosenByUser = false;
+  function applyDefaultAmountForCurrency() {
+    if (amountChosenByUser) return;
+    var d = defaultSendAmount($("fromCur").value);
+    $("amount").value = String(d);
+  }
+
   function updatePresetChips(currencyCode, activeAmt) {
     var sym = CUR_SYMBOLS[currencyCode] || (currencyCode + " ");
     if ($("from-symbol")) {
@@ -263,7 +279,10 @@
     }
     var wrap = $("amount-presets");
     if (!wrap) return;
-    Array.prototype.forEach.call(wrap.querySelectorAll(".preset-chip"), function (btn) {
+    var base = defaultSendAmount(currencyCode);
+    var steps = [base / 4, base / 2, base, base * 5];
+    Array.prototype.forEach.call(wrap.querySelectorAll(".preset-chip"), function (btn, i) {
+      if (i < steps.length) btn.setAttribute("data-amount", String(steps[i]));
       var val = Number(btn.getAttribute("data-amount"));
       btn.textContent = sym + val.toLocaleString("en-US");
       var isAct = Math.abs(Number(activeAmt) - val) < 0.001;
@@ -449,8 +468,10 @@
 
     var amountParam = q.get("amount");
     if (amountParam === null || String(amountParam).trim() === "") {
-      $("amount").value = "1000";
+      amountChosenByUser = false;
+      $("amount").value = String(defaultSendAmount($("fromCur").value));
     } else {
+      amountChosenByUser = true;
       var aInit = parseAmt(amountParam);
       if (aInit > 0 && isFinite(aInit) && aInit <= MAX_AMOUNT) {
         $("amount").value = String(amountParam).trim().replace(/,/g, "");
@@ -478,6 +499,7 @@
         $("fromCur").value = p.from;
         $("toCur").value = p.to;
         $("amount").value = String(p.amount);
+        amountChosenByUser = true;
         updatePresetChips(p.from, p.amount);
         compare(false, { historyMode: "push" });
         var target = $("compare");
@@ -495,6 +517,7 @@
       $("toCountry").value = fc;
       $("fromCur").value = tcur;
       $("toCur").value = fcur;
+      applyDefaultAmountForCurrency();
       updatePresetChips(tcur, parseAmt($("amount").value));
       compare(false, { historyMode: "push" });
     });
@@ -1477,7 +1500,7 @@
     curSel.value = code;
     closePicker(true);
     refreshPickerButtons();
-    if (side === "from") updatePresetChips(code, parseAmt($("amount").value));
+    if (side === "from") { applyDefaultAmountForCurrency(); updatePresetChips(code, parseAmt($("amount").value)); }
     compare(false, { historyMode: "push" });
   }
 
@@ -2289,6 +2312,7 @@
       ensureCurrency(localCur);
       $("fromCur").value = localCur;
     }
+    applyDefaultAmountForCurrency();
     updatePresetChips($("fromCur").value, parseAmt($("amount").value));
     compare(false, { historyMode: "push" });
   };
@@ -2301,6 +2325,7 @@
     compare(false, { historyMode: "push" });
   };
   $("fromCur").onchange = function () {
+    applyDefaultAmountForCurrency();
     updatePresetChips($("fromCur").value, parseAmt($("amount").value));
     compare(false, { historyMode: "push" });
   };
@@ -2316,6 +2341,7 @@
     Array.prototype.forEach.call($("amount-presets").querySelectorAll(".preset-chip"), function (btn) {
       btn.addEventListener("click", function () {
         var val = btn.getAttribute("data-amount");
+        amountChosenByUser = true;
         $("amount").value = val;
         updatePresetChips($("fromCur").value, Number(val));
         compare(false);
@@ -2324,6 +2350,7 @@
   }
   var amountDebounce = null;
   $("amount").addEventListener("input", function () {
+    amountChosenByUser = true;
     updatePresetChips($("fromCur").value, parseAmt($("amount").value));
     if (amountDebounce) clearTimeout(amountDebounce);
     amountDebounce = setTimeout(function () { compare(false); }, 220);

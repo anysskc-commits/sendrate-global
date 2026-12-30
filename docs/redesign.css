@@ -544,3 +544,14 @@ html body[data-page='home'] main #compare #status.status-dup-empty { position: a
 @media (max-width: 380px) {
   html body[data-page='home'] main #compare #gulf-board .gulf-when time.gulf-v { white-space: nowrap; font-size: .84rem; }
 }
+
+/* Quick usability fix: smaller globe and tighter hero on phones and tablets so the
+   calculator and the recipient amount sit higher. Desktop (1001px and up) is unchanged. */
+@media (max-width: 1000px) {
+  html body[data-page='home'] main #compare .premium-stage.mf-stage { padding-top: 4px; gap: 4px; }
+  html body[data-page='home'] main #compare .premium-stage.mf-stage > .hero.hero-home .hero-layout { gap: 4px; }
+  html body[data-page='home'] main #compare .premium-stage.mf-stage .hero-map { margin: 0 auto; }
+  html body[data-page='home'] main #compare .premium-stage.mf-stage .hero-map svg.sr-globe,
+  html body[data-page='home'] main #compare .hero-map svg.sr-globe { width: 104px; height: 104px; max-width: 104px; max-height: 104px; margin: 0 auto; }
+  html body[data-page='home'] main #compare .premium-stage.mf-stage .hero-home .lede { margin-top: 4px; }
+}
