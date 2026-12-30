@@ -1662,7 +1662,7 @@
   /* ---------- Published provider rates by corridor (separate from live quotes) ---------- */
   var GULF = { QA: "QAR", AE: "AED", SA: "SAR", KW: "KWD", OM: "OMR", BH: "BHD" };
   var PUBLISHED_FROM = { QA: "QAR", AE: "AED", SA: "SAR", KW: "KWD", OM: "OMR", BH: "BHD",
-    JP: "JPY", KR: "KRW", GB: "GBP", AU: "AUD", US: "USD" };
+    JP: "JPY", KR: "KRW", MY: "MYR", GB: "GBP", AU: "AUD", US: "USD" };
   var GULF_HOSTS = [
     "www.globalexchange.com.qa", "nationalexchangeqatar.com", "cityexchange.qa", "alzamanexchange.com.qa",
     "imeremit.com.np", "federalexchange.ae", "www.sharafexchange.ae", "www.multinettrust.com",
@@ -1672,7 +1672,8 @@
     "sendmoney.co.jp", "www.smtj.co.jp", "www.crossenf.com", "www.expresslinksintl.com", "speedfast.co.uk",
     "unitylink.com", "www.sydneyforex.com.au", "www.kangaroo-service.com", "www.felixpago.com",
     "www.exchangerate-api.com", "frankfurter.dev", "www.bankofcanada.ca",
-    "easternexchange.com.qa", "www.musandamexchange.om", "biieco.com"
+    "easternexchange.com.qa", "www.musandamexchange.om", "biieco.com",
+    "www.lotusremit.com", "www.sbicosmoney.com"
   ];
   var GULF_LABEL = "Published exchange rates · fees shown where the provider publishes them · not a live executable quote";
   var NO_FEE = "Fee not published, confirm with provider";

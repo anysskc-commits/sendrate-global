@@ -1,10 +1,10 @@
 # Published provider rate sources
 
-Checked 29 Dec 2026; Eastern Exchange, Musandam Exchange and BIIECO added 30 Dec 2026. The Gulf → Nepal sources and their exclusions are listed in [GULF_SOURCES.md](GULF_SOURCES.md).
+Checked 29 Dec 2026; Eastern Exchange, Musandam Exchange and BIIECO added 30 Dec 2026; Lotus Remit and SBI Cosmoney added 31 Dec 2026. The Gulf → Nepal sources and their exclusions are listed in [GULF_SOURCES.md](GULF_SOURCES.md).
 `scripts/fetch_published_rates.py` updates `web/data/published-rates.json`. It is scheduled every 30 minutes, but scheduled GitHub runs can be delayed or skipped, so the site shows when the rates were actually last updated (`generatedAt`). The board says "Rates refresh about every 30 minutes" only while that saved time is no more than 90 minutes old; after that it says the refresh is overdue.
 
 Refresh schedule: GitHub Actions runs the refresh at minutes 7 and 37 of every hour (`7,37 * * * *`), with a 12-minute timeout and a concurrency group so runs do not overlap.
-Source exception: the open ExchangeRate-API endpoint (open.er-api.com), used as the market reference, updates once a day and asks clients to request it at most once per hour. When the saved ExchangeRate-API reference is less than 60 minutes old, the next run reuses it instead of requesting it again, so that source is contacted at most hourly. Provider pages are checked on each refresh run. No robots.txt crawl-delay was found for the included sources.
+Source exception: the open ExchangeRate-API endpoint (open.er-api.com), used as the market reference, updates once a day and asks clients to request it at most once per hour. When the saved ExchangeRate-API reference is less than 60 minutes old, the next run reuses it instead of requesting it again, so that source is contacted at most hourly. Provider pages are checked on each refresh run. Lotus Remit declares Crawl-delay: 1 in robots.txt and is requested once per 30-minute refresh; no crawl-delay was found for the other included sources.
 
 ## Rules
 
@@ -34,6 +34,8 @@ Source exception: the open ExchangeRate-API endpoint (open.er-api.com), used as 
 | Qatar | Eastern Exchange | https://easternexchange.com.qa/ homepage "Today's Rate" slider (per 1.00 QAR; matches the Remittance column on /todays-rate/) | Not published |
 | Oman | Musandam Exchange | https://www.musandamexchange.om/ "Direct Bank Credit Rate" dropdown; the page loads each rate from /remittance/{id} on the same site | Not published |
 | Bahrain | BIIECO | https://biieco.com/ "Latest Remittance Rate" table, "Credit to Account" column (per BHD) | Not published |
+| Malaysia | Lotus Remit | https://www.lotusremit.com/transaction-fees schema.org ExchangeRateSpecification blocks (per MYR) | Same page schema.org Service offers (10 MYR for Nepal; Pakistan free above RM850) |
+| South Korea | SBI Cosmoney | https://www.sbicosmoney.com/?lang=en homepage calculator payload (cp1000Amount / 1000, with lockId timestamp) | Same payload FEE_OUT bank-transfer fees (5,000 KRW for Nepal) |
 
 ## Added 30 Dec 2026
 
@@ -46,6 +48,26 @@ Source exception: the open ExchangeRate-API endpoint (open.er-api.com), used as 
   Its KWD, BHD, EUR and GBP remittance cells show 0 and are skipped.
 - Musandam Exchange publishes INR, BDT, PKR, LKR and PHP only (no NPR), so it does not appear on Oman → Nepal.
 - BIIECO also lists Cash Pick-Up and Mobile Wallet rates; only the Credit to Account rate is shown.
+
+## Added 31 Dec 2026
+
+- **Lotus Remit** (Lotus Group ENT SDN BHD, licensed Malaysian MSB): publishes live MYR exchange rates and per-transfer
+  fees for 7 destinations (including Nepal at 10 MYR fee; Pakistan free above RM850) on /transaction-fees.
+  robots.txt allows /transaction-fees (Crawl-delay: 1; we fetch one URL every 30 minutes) and /terms-conditions does not
+  forbid republishing.
+- **SBI Cosmoney** (licensed South Korean small-amount overseas remittance operator): publishes live KRW exchange rates,
+  KST lock timestamps, and bank-transfer FEE_OUT fees for 16 destinations (including Nepal at 5,000 KRW fee) on
+  /?lang=en. robots.txt explicitly allows /?*lang=* and /terms-privacy does not forbid republishing.
+- Re-checked weak Nepal routes (31 Dec 2026):
+  - **Saudi Arabia (SA)**: Ersal (HTTP 503); Fawri/Bank AlJazira, TeleMoney/ANB, QuickPay/SNB, Urpay (TLS handshake/EOF
+    errors); Alinma Bank/Pay, Friendi Pay, D360 Bank, Tiqmo, Al Amoudi Exchange (no public NPR rate on page).
+  - **Malaysia (MY)**: Merchantrade/CIMB (HTTP 403); Hong Leong (HTTP 567); Maybank2u/Public Bank/IME Malaysia
+    (timeouts/TLS EOF); MaxMoney/RHB (no public NPR rate).
+  - **South Korea (KR)**: WireBarley/Coinshot (HTTP 403); JRF Korea/GmoneyTrans API (TLS EOF); SentBe (no public NPR rate).
+  - **Kuwait (KW)**: Gulf Bank (HTTP 403); Dollarco/Aman/Wall Street/City International/KIIEC/Burgan/Al Nada (TLS/cert
+    errors); KFH/Joyalukkas/National Exchange KW/UAE Exchange KW (no public NPR rate).
+  - **Qatar (QA)**: Al Mana Exchange (prints NEPALI RUPEE 0); Al Mirqab Exchange (no public remittance NPR rate on
+    homepage); Arabian Exchange (no NPR); Al Dar/Islamic/Habib/Trust/Al Fardan/Unimoni (TLS/cert errors).
 
 ## Gulf fees
 

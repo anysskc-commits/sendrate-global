@@ -49,6 +49,7 @@ class FakeNet:
             P.FELIX_PAGE: fx("felix.html"), P.FELIX_API: fx("felix.json"),
             P.EASTERN_HOME: fx("eastern-home.html"), P.MUSANDAM_HOME: fx("musandam-home.html"),
             P.BIIECO_HOME: fx("biieco-home.html"),
+            P.LOTUS_URL: fx("lotus-fees.html"), P.SBI_URL: fx("sbicosmoney-home.html"),
             **{P.MUSANDAM_RATE + str(i): fx(f"musandam-{i}.json") for i in range(1, 6)},
         })
         self.pages.update(override or {})
@@ -159,6 +160,28 @@ class ParserTests(unittest.TestCase):
         data, _, _ = run(override={P.MUSANDAM_HOME: doc})
         self.assertIsNone(find(data, "musandam-om", "OM", "INR"))
         self.assertIsNotNone(find(data, "musandam-om", "OM", "BDT"))
+
+
+    def test_lotus_and_sbicosmoney(self):
+        lotus = {q["toCurrency"]: q for q in P.p_lotus(fx("lotus-fees.html"))}
+        self.assertEqual(lotus["NPR"]["rate"], 35.25)
+        self.assertEqual(lotus["NPR"]["toCountry"], "NP")
+        self.assertEqual(P.fee_for(lotus["NPR"]["fee"], 1000), 10.0)
+        self.assertEqual(P.fee_for(lotus["PKR"]["fee"], 500), 10.0)
+        self.assertEqual(P.fee_for(lotus["PKR"]["fee"], 1000), 0.0)
+
+        sbi = {q["toCurrency"]: q for q in P.p_sbicosmoney(fx("sbicosmoney-home.html"))}
+        self.assertAlmostEqual(sbi["NPR"]["rate"], 0.11188037008)
+        self.assertEqual(sbi["NPR"]["toCountry"], "NP")
+        self.assertEqual(sbi["NPR"]["publishedAt"], "2026-12-29T07:00:00Z")
+        self.assertEqual(P.fee_for(sbi["NPR"]["fee"], 500000), 5000.0)
+        self.assertEqual(P.fee_for(sbi["CNY"]["fee"], 500000), 5000.0)
+        self.assertEqual(P.fee_for(sbi["CNY"]["fee"], 1000000), 10000.0)
+
+        with self.assertRaises(P.ParseError):
+            P.p_lotus("<html><body>nothing</body></html>")
+        with self.assertRaises(P.ParseError):
+            P.p_sbicosmoney("<html><body>nothing</body></html>")
 
     def test_added_providers_have_no_fee(self):
         data, _, _ = run()

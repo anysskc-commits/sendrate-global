@@ -41,6 +41,7 @@ COUNTRIES = dict(G.COUNTRIES)
 COUNTRIES.update({
     "JP": ("Japan", "JPY", 9),
     "KR": ("South Korea", "KRW", 9),
+    "MY": ("Malaysia", "MYR", 8),
     "GB": ("United Kingdom", "GBP", 0),
     "AU": ("Australia", "AUD", 11),
     "US": ("United States", "USD", -5),
@@ -1155,6 +1156,159 @@ def run_biieco(net, now, log):
     return [Q(c, r, w, kind="Credit to account rate") for c, (r, w) in p_biieco(net.get(BIIECO_HOME)).items()]
 
 
+
+
+LOTUS_URL = "https://www.lotusremit.com/transaction-fees"
+LOTUS_DEST = {
+    "NEPAL": ("NPR", "NP"),
+    "INDIA": ("INR", "IN"),
+    "BANGLADESH": ("BDT", "BD"),
+    "INDONESIA": ("IDR", "ID"),
+    "PAKISTAN": ("PKR", "PK"),
+    "PHILIPPINES": ("PHP", "PH"),
+    "SRI LANKA": ("LKR", "LK"),
+}
+
+
+def p_lotus(doc):
+    """Parse Lotus Remit /transaction-fees schema.org JSON-LD blocks."""
+    rates = {}
+    fees = {}
+    for raw in re.findall(r"""<script[^>]*type=["']application/ld\+json["'][^>]*>(.*?)</script>""", doc, re.S | re.I):
+        try:
+            obj = json.loads(raw)
+        except json.JSONDecodeError:
+            continue
+        t = obj.get("@type")
+        if t == "ExchangeRateSpecification":
+            cur = str(obj.get("currency") or "").upper()
+            cer = obj.get("currentExchangeRate") or {}
+            if cur and str(cer.get("unitCode") or "").upper() == "MYR":
+                val = cer.get("price")
+                if val is not None:
+                    rates[cur] = rate_num(str(val))
+        elif t == "Service":
+            name = str(obj.get("name") or "")
+            m = re.search(r"Malaysia\s+to\s+([A-Za-z ]+)$", name, re.I)
+            if not m:
+                continue
+            dest = m.group(1).strip().upper()
+            if dest not in LOTUS_DEST:
+                continue
+            cur, _ = LOTUS_DEST[dest]
+            offer = obj.get("offers") or {}
+            if str(offer.get("priceCurrency") or "").upper() == "MYR" and offer.get("price") is not None:
+                fees[cur] = float(offer["price"])
+    if not rates:
+        raise ParseError("Lotus Remit JSON-LD rates missing")
+    pkr_free_above = bool(re.search(r"No service charge for Pakistan transfers above RM\s*850", doc, re.I))
+    out = []
+    for dest, (cur, cc) in LOTUS_DEST.items():
+        if cur not in rates:
+            continue
+        fee = None
+        if cur in fees:
+            fv = fees[cur]
+            if cur == "PKR" and pkr_free_above:
+                fee = fee_bands(
+                    [{"min": 0, "max": 850, "fixed": fv}, {"min": 850.01, "max": None, "fixed": 0}],
+                    LOTUS_URL,
+                    "No service charge for Pakistan transfers above RM850",
+                )
+            else:
+                fee = fee_bands([{"min": 0, "max": None, "fixed": fv}], LOTUS_URL, "Published per-transfer transaction fee")
+        out.append(Q(cur, rates[cur], None, cc, fee, "Published exchange rate"))
+    return out
+
+
+def run_lotus(net, now, log):
+    return p_lotus(net.get(LOTUS_URL))
+
+
+SBI_URL = "https://www.sbicosmoney.com/?lang=en"
+SBI_ISO = {
+    "NEPAL": "NP", "VIETNAM": "VN", "CHINA": "CN", "PHILIPPINES": "PH",
+    "CAMBODIA": "KH", "INDONESIA": "ID", "USA": "US", "CANADA": "CA",
+    "AUSTRALIA": "AU", "UK": "GB", "SINGAPORE": "SG", "MALAYSIA": "MY",
+    "THAILAND": "TH", "MYANMAR": "MM", "SRI LANKA": "LK", "MONGOLIA": "MN",
+}
+
+
+def p_sbicosmoney(doc):
+    """Parse SBI Cosmoney homepage embedded country/rate/fee JSON array."""
+    idx = doc.find('[{"countryName"')
+    if idx < 0:
+        raise ParseError("SBI Cosmoney rate array missing")
+    try:
+        arr, _ = json.JSONDecoder().raw_decode(doc, idx)
+    except json.JSONDecodeError as e:
+        raise ParseError(f"SBI Cosmoney JSON decode failed: {e}")
+    if not isinstance(arr, list) or not arr:
+        raise ParseError("SBI Cosmoney rate array empty")
+    kst = dt.timezone(dt.timedelta(hours=9))
+    out = []
+    for c in arr:
+        cid = str(c.get("countryId") or "").strip().upper()
+        cur = str(c.get("currencyText") or "").strip().upper()
+        amt1000 = c.get("cp1000Amount")
+        if not cur or amt1000 is None:
+            continue
+        try:
+            rate = float(amt1000) / 1000.0
+        except (TypeError, ValueError):
+            continue
+        if rate <= 0:
+            continue
+        when = None
+        lock = str(c.get("lockId") or "").strip()
+        if re.fullmatch(r"\d{12}", lock):
+            try:
+                t = dt.datetime.strptime(lock, "%Y%m%d%H%M").replace(tzinfo=kst)
+                when = iso(t.astimezone(dt.timezone.utc))
+            except ValueError:
+                when = None
+        policies = [p for p in (c.get("partnerPolicyList") or []) if p.get("policyType") == "FEE_OUT"]
+        method = None
+        for pref in ("BANK", "CUPCARD", "CASH", "MWALLET"):
+            if any(p.get("remitMethod") == pref for p in policies):
+                method = pref
+                break
+        fee = None
+        if method:
+            raw_bands = []
+            seen = set()
+            for p_item in policies:
+                if p_item.get("remitMethod") != method:
+                    continue
+                lo = float(p_item.get("amountFrom") or 0)
+                hi_raw = p_item.get("amountTo")
+                hi = None if (hi_raw is None or float(hi_raw) >= 9_000_000_000) else float(hi_raw)
+                val = float(p_item.get("value") or 0)
+                fr = str(p_item.get("fixedRate") or "F").upper()
+                key = (lo, hi, val, fr)
+                if key in seen:
+                    continue
+                seen.add(key)
+                b = {"min": lo, "max": hi, "fixed": val if fr == "F" else 0}
+                if fr == "R":
+                    b["percent"] = val
+                raw_bands.append(b)
+            if raw_bands:
+                label = "Bank transfer fee" if method == "BANK" else f"{method.title()} transfer fee"
+                try:
+                    fee = fee_bands(raw_bands, SBI_URL, label)
+                except ParseError:
+                    fee = None
+        out.append(Q(cur, rate, when, SBI_ISO.get(cid), fee, "Calculator rate"))
+    if not out:
+        raise ParseError("SBI Cosmoney produced no valid quotes")
+    return out
+
+
+def run_sbicosmoney(net, now, log):
+    return p_sbicosmoney(net.get(SBI_URL))
+
+
 def S(id, provider, country, url, run, kind):
     return dict(id=id, provider=provider, country=country, url=url, run=run, kind=kind)
 
@@ -1172,6 +1326,8 @@ SOURCES = [
     S("eastern-qa", "Eastern Exchange", "QA", EASTERN_HOME, run_eastern, "Today's remittance rate"),
     S("musandam-om", "Musandam Exchange", "OM", MUSANDAM_HOME, run_musandam, "Direct bank credit rate"),
     S("biieco-bh", "BIIECO", "BH", BIIECO_HOME, run_biieco, "Credit to account rate"),
+    S("lotus-my", "Lotus Remit", "MY", LOTUS_URL, run_lotus, "Published exchange rate"),
+    S("sbicosmoney-kr", "SBI Cosmoney", "KR", SBI_URL, run_sbicosmoney, "Calculator rate"),
 ]
 
 
