@@ -110,7 +110,7 @@ def check_sync():
     wd = sorted(os.listdir(os.path.join(WEB, "data"))) if os.path.isdir(os.path.join(WEB, "data")) else []
     dd = sorted(os.listdir(os.path.join(DOCS, "data"))) if os.path.isdir(os.path.join(DOCS, "data")) else []
     data_bad = [f for f in wd if f not in dd or open(os.path.join(WEB, "data", f), "rb").read() != open(os.path.join(DOCS, "data", f), "rb").read()]
-    check(f"web/data/ and docs/data/ match byte-for-byte ({len(wd)} files)", wd == dd and not data_bad and "gulf-rates.json" in wd, ", ".join(data_bad))
+    check(f"web/data/ and docs/data/ match byte-for-byte ({len(wd)} files)", wd == dd and not data_bad and "gulf-rates.json" in wd and "published-rates.json" in wd, ", ".join(data_bad))
 
 
 def check_logo_allowlist():

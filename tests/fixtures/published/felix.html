@@ -1,0 +1,185 @@
+<html><body><script>const countries = {
+      mx: {
+        currency: "MXN",
+        flag: "67ed61d8ac4cd66bf5160105_df7d3f5d6dcb7cb802e2b1702a4fc168_mx",
+        name: "México",
+        promoFxApplies: true,
+        deliveryMethodOptions: { WALLET: ['Mercado Pago', 'Cuenta Nu', 'Spin by Oxxo'] },
+        fees: {
+          bank: { fee_type: 'fixed', value_usd: 2.99 },
+          cash: { fee_type: 'fixed', value_usd: 4.98 },
+          wallet: { fee_type: 'fixed', value_usd: 2.99 }
+        }
+      },
+      gt: {
+        currency: "GTQ",
+        flag: "69cf4989d310d80a99ba35f4_gt",
+        name: "Guatemala",
+        promoFxApplies: true,
+        fees: {
+          bank: { fee_type: 'fixed', value_usd: 2.99 },
+          cash: { fee_type: 'fixed', value_usd: 4.98 }
+        }
+      },
+      hn: {
+        currency: "HNL",
+        flag: "67ed61d8adb6b633b510ab9e_hn",
+        name: "Honduras",
+        promoFxApplies: true,
+        fees: {
+          bank: {
+            fee_type: 'tiered',
+            tiers: [
+              { max: 200, value_usd: 5.99 },
+              { max: 400, value_usd: 7.99 },
+              { max: 600, value_usd: 8.99 },
+              { max: 800, value_usd: 10.99 },
+              { max: 1000, value_usd: 11.99 },
+              { max: 2000, value_usd: 19.99 },
+              { max: 3000, value_usd: 27.99 }
+            ]
+          },
+          cash: {
+            fee_type: 'tiered',
+            tiers: [
+              { max: 200, value_usd: 5.99 },
+              { max: 400, value_usd: 7.99 },
+              { max: 600, value_usd: 8.99 },
+              { max: 800, value_usd: 10.99 },
+              { max: 1000, value_usd: 11.99 },
+              { max: 2000, value_usd: 19.99 },
+              { max: 3000, value_usd: 27.99 }
+            ]
+          }
+        }
+      },
+      sv: {
+        currency: "USD",
+        flag: "67ed61d898d802d277c23fbd_sv",
+        name: "El Salvador",
+        promoFxApplies: false,
+        fees: {
+          bank: { fee_type: 'fixed_plus_percentage', value_usd: 3.99, percent: 0.0125 },
+          cash: { fee_type: 'fixed_plus_percentage', value_usd: 4.99, percent: 0.0125 }
+        }
+      },
+      do: {
+        currency: "USD",
+        flag: "67ed61d89dae136bce76b3cd_85253140d36be6cb57c90ea81eff01f6_do",
+        name: "República Dominicana",
+        promoFxApplies: false,
+        dualAssociatedCountry: 'do_dop',
+        dualPrimaryFlag: '67ed78469d95f06872073182_c291a1987e2cd0589332052083a13d33_us',
+        dualAssociatedFlag: '67ed61d89dae136bce76b3cd_85253140d36be6cb57c90ea81eff01f6_do',
+        fees: {
+          bank: { fee_type: 'fixed_plus_percentage', value_usd: 2.99, percent: 0.01 },
+          cash: { fee_type: 'fixed_plus_percentage', value_usd: 3.99, percent: 0.01 }
+        }
+      },
+      do_dop: {
+        currency: "DOP",
+        flag: "67ed61d89dae136bce76b3cd_85253140d36be6cb57c90ea81eff01f6_do",
+        name: "República Dominicana",
+        promoFxApplies: true,
+        dualAssociatedCountry: 'do',
+        dualPrimaryFlag: '67ed61d89dae136bce76b3cd_85253140d36be6cb57c90ea81eff01f6_do',
+        dualAssociatedFlag: '67ed78469d95f06872073182_c291a1987e2cd0589332052083a13d33_us',
+        fees: {
+          bank: { fee_type: 'fixed', value_usd: 2.99 },
+          cash: { fee_type: 'fixed', value_usd: 4.98 }
+        }
+      },
+      co: {
+        currency: "COP",
+        flag: "681d73614851c13b68b32bae_co",
+        name: "Colombia",
+        promoFxApplies: true,
+        deliveryMethodOptions: { WALLET: ['Daviplata', 'Nequi', 'Bre B'] },
+        fees: {
+          bank: { fee_type: 'fixed', value_usd: 2.99 },
+          cash: { fee_type: 'fixed', value_usd: 4.98 },
+          wallet: { fee_type: 'fixed', value_usd: 2.99 }
+        }
+      },
+      br: {
+        currency: "BRL",
+        flag: "6a06899158f60fd72855bf57_Country%3DBrasil",
+        name: "Brasil",
+        promoFxApplies: true,
+        deliveryMethodsEnabled: false
+      },
+      pe_pen: {
+        currency: "PEN",
+        flag: "69cf3bae39291f113fde3c7e_05266fb98c2129f0f89d8e1fc3f0a5f1_pe",
+        name: "Perú",
+        promoFxApplies: true,
+        dualAssociatedCountry: 'pe',
+        dualPrimaryFlag: '69cf3bae39291f113fde3c7e_05266fb98c2129f0f89d8e1fc3f0a5f1_pe',
+        dualAssociatedFlag: '67ed78469d95f06872073182_c291a1987e2cd0589332052083a13d33_us',
+        fees: {
+          bank: { fee_type: 'fixed', value_usd: 2.99 },
+          cash: { fee_type: 'fixed', value_usd: 4.98 }
+        }
+      },
+      pe: {
+        currency: "USD",
+        flag: "69cf3bae39291f113fde3c7e_05266fb98c2129f0f89d8e1fc3f0a5f1_pe",
+        name: "Perú",
+        promoFxApplies: false,
+        dualAssociatedCountry: 'pe_pen',
+        dualPrimaryFlag: '67ed78469d95f06872073182_c291a1987e2cd0589332052083a13d33_us',
+        dualAssociatedFlag: '69cf3bae39291f113fde3c7e_05266fb98c2129f0f89d8e1fc3f0a5f1_pe',
+        fees: {
+          bank: { fee_type: 'fixed_plus_percentage', value_usd: 2.99, percent: 0.01 },
+          cash: { fee_type: 'fixed_plus_percentage', value_usd: 4.98, percent: 0.01 }
+        }
+      },
+      ni: {
+        currency: "USD",
+        flag: "68839386acf23b4b7a4bc42b_2b19f0fe9ebc93a8a63bacb1796a2402_ni",
+        name: "Nicaragua",
+        promoFxApplies: false,
+        fees: {
+          bank: { fee_type: 'fixed_plus_percentage', value_usd: 3.99, percent: 0.011 },
+          cash: { fee_type: 'fixed_plus_percentage', value_usd: 3.99, percent: 0.011 }
+        }
+      },
+      ec: {
+        currency: "USD",
+        flag: "69b8c5f10a07dce1e0b74e73_ec",
+        name: "Ecuador",
+        promoFxApplies: false,
+        fees: {
+          bank: { fee_type: 'fixed_plus_percentage', value_usd: 3.99, percent: 0.011 },
+          cash: { fee_type: 'fixed_plus_percentage', value_usd: 3.99, percent: 0.011 }
+        }
+      },
+      cr_crc: {
+        currency: "CRC",
+        flag: "6a47bb760b1b1dc5c593e63c_47c30265bd37a0e0a0c1951201c65366_Flag%20OG%20-%20Costa%20Rica",
+        name: "Costa Rica",
+        promoFxApplies: true,
+        dualAssociatedCountry: 'cr',
+        dualPrimaryFlag: '6a47bb760b1b1dc5c593e63c_47c30265bd37a0e0a0c1951201c65366_Flag%20OG%20-%20Costa%20Rica',
+        dualAssociatedFlag: '67ed78469d95f06872073182_c291a1987e2cd0589332052083a13d33_us',
+        fees: {
+          bank: { fee_type: 'fixed', value_usd: 2.99 },
+          cash: { fee_type: 'fixed', value_usd: 4.98 }
+        }
+      },
+      cr: {
+        currency: "USD",
+        flag: "6a47bb760b1b1dc5c593e63c_47c30265bd37a0e0a0c1951201c65366_Flag%20OG%20-%20Costa%20Rica",
+        name: "Costa Rica",
+        promoFxApplies: false,
+        dualAssociatedCountry: 'cr_crc',
+        dualPrimaryFlag: '67ed78469d95f06872073182_c291a1987e2cd0589332052083a13d33_us',
+        dualAssociatedFlag: '6a47bb760b1b1dc5c593e63c_47c30265bd37a0e0a0c1951201c65366_Flag%20OG%20-%20Costa%20Rica',
+        fees: {
+          bank: { fee_type: 'fixed_plus_percentage', value_usd: 2.99, percent: 0.0075 },
+          cash: { fee_type: 'fixed_plus_percentage', value_usd: 4.98, percent: 0.0075 }
+        }
+      },
+    };
+
+    window.felixCountryConfig = {}; const DEFAULT_USD_AMOUNT_CAP = 10000;</script></body></html>

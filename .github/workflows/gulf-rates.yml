@@ -1,4 +1,4 @@
-name: Gulf rate refresh
+name: Published rate refresh
 
 on:
   schedule:
@@ -16,19 +16,19 @@ concurrency:
 jobs:
   refresh:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
       - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6.3.0
         with: { python-version: "3.12" }
-      - name: Fetch published Gulf -> Nepal rates
-        run: python scripts/fetch_gulf_rates.py
+      - name: Fetch published provider rates and fees
+        run: python scripts/fetch_published_rates.py
       - name: Check web/ and docs/ stay in sync
-        run: cmp web/data/gulf-rates.json docs/data/gulf-rates.json
+        run: cmp web/data/gulf-rates.json docs/data/gulf-rates.json && cmp web/data/published-rates.json docs/data/published-rates.json
       - name: Commit only when the data changed
         id: commit
         run: |
-          git add web/data/gulf-rates.json docs/data/gulf-rates.json
+          git add web/data/gulf-rates.json docs/data/gulf-rates.json web/data/published-rates.json docs/data/published-rates.json
           if git diff --cached --quiet; then
             echo "No data changes."
             echo "changed=false" >> "$GITHUB_OUTPUT"
@@ -36,7 +36,7 @@ jobs:
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit -m "Refresh Gulf to Nepal provider rates"
+          git commit -m "Refresh published provider rates"
           git pull --rebase origin "${GITHUB_REF_NAME}"
           git push origin "HEAD:${GITHUB_REF_NAME}"
           echo "changed=true" >> "$GITHUB_OUTPUT"
