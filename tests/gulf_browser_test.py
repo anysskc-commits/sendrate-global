@@ -132,9 +132,8 @@ with sync_playwright() as pw:
             check(f"{tag}: NRB reference row", "Nepal Rastra Bank official rate" in p.inner_text("#gulf-nrb") and "Reference only" in p.inner_text("#gulf-nrb"))
             check(f"{tag}: board is separate from live quotes", p.locator("#best-offer").is_hidden() and p.locator("#results .cmp-row").count() == 0
                   and p.locator("#results .gulf-row, #best-offer .gulf-row").count() == 0 and "Best" not in text)
-            check(f"{tag}: payout filter disabled with explanation", p.locator("#payout-filter").is_disabled()
-                  and p.locator("#payout-filter-note").is_visible() and p.inner_text("#payout-filter-note") == NOTE
-                  and p.eval_on_selector("#payout-filter", "e => getComputedStyle(e).borderTopStyle") == "dashed")
+            check(f"{tag}: payout selector hidden when no payout options can be shown", not p.locator(".mf-payout-row").is_visible()
+                  and not p.locator("#payout-filter-wrap").is_visible() and not p.locator("#payout-filter-note").is_visible())
             p.click("#go")
             wait(p)
             top = p.evaluate("() => Math.min(...['#compare-results','#results'].map(s => document.querySelector(s).getBoundingClientRect().top).filter(v => v >= 0))")
@@ -170,7 +169,7 @@ with sync_playwright() as pw:
 
     ctx, p = open_page(route("QA", "QAR", "IN", "INR"))
     check("route without published data hides board", p.locator("#gulf-board").is_hidden())
-    check("any no-quote route explains payout filter", p.inner_text("#payout-filter-note") == NOTE and p.locator(".gulf-pointer").count() == 0)
+    check("any no-quote route hides payout selector", not p.locator(".mf-payout-row").is_visible() and p.locator(".gulf-pointer").count() == 0)
     p.click("#go")
     wait(p)
     top = p.evaluate("() => Math.min(...['#compare-results','#results'].map(s => document.querySelector(s).getBoundingClientRect().top).filter(v => v >= 0))")
