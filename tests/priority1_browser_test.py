@@ -4,6 +4,12 @@ import functools, http.server, json, sys, threading
 from urllib.parse import parse_qs, urlparse
 import web_security_test as W
 from playwright.sync_api import sync_playwright
+# Provider quote times are relative to the test run so quotes count as recent under the 6-hour "Live" rule.
+import datetime as _dt
+RECENT = (_dt.datetime.now(_dt.timezone.utc) - _dt.timedelta(minutes=10)).isoformat().replace("+00:00", "Z")
+RECENT_ATTR = _dt.datetime.fromisoformat(RECENT.replace("Z", "+00:00")).isoformat(timespec="milliseconds").replace("+00:00", "Z")
+OLD_QUOTE = (_dt.datetime.now(_dt.timezone.utc) - _dt.timedelta(hours=15)).isoformat().replace("+00:00", "Z")
+FUTURE_QUOTE = (_dt.datetime.now(_dt.timezone.utc) + _dt.timedelta(hours=3)).isoformat().replace("+00:00", "Z")
 
 CORS = {"Access-Control-Allow-Origin": "*"}
 US = "index.html?send=US&receive=IN&amount=1000&sc=USD&tc=INR"
@@ -25,7 +31,7 @@ def handler(r):
         sc, tc = q.get("sourceCountry"), q.get("targetCountry")
         def offer(rate, fee, **extra):
             d = dict(rate=rate, fee=fee, receivedAmount=round((amount-fee)*rate, 2),
-                     sourceCountry=sc, targetCountry=tc, dateCollected="2026-12-29T01:00:00Z")
+                     sourceCountry=sc, targetCountry=tc, dateCollected=RECENT)
             d.update(extra)
             return d
         name = W.EVIL if mode == "hostile" else "Remitly"
@@ -39,6 +45,20 @@ def handler(r):
             {"alias":"xoom","name":"Xoom","type":"moneyTransferProvider","quotes":[offer(95,0,targetCountry="ZZ")]},
             {"alias":"taptap-send","name":"Taptap Send","type":"moneyTransferProvider","quotes":[offer(96,0)]},
         ]
+        if mode == "oldtop":
+            # The highest payout (Remitly) was collected 15 hours ago.
+            providers = [
+                {"alias":"remitly","name":"Remitly","type":"moneyTransferProvider","quotes":[offer(90,0,dateCollected=OLD_QUOTE)]},
+                {"alias":"wise","name":"Wise","type":"moneyTransferProvider","quotes":[offer(89,5)]},
+            ]
+        if mode in ("oldquote", "notime", "futurequote"):
+            # Wise collected Xoom 15 hours ago; the other quotes were collected minutes ago.
+            stamp = {"oldquote": OLD_QUOTE, "notime": None, "futurequote": FUTURE_QUOTE}[mode]
+            providers = [
+                {"alias":"remitly","name":"Remitly","type":"moneyTransferProvider","quotes":[offer(90,0)]},
+                {"alias":"wise","name":"Wise","type":"moneyTransferProvider","quotes":[offer(89,5)]},
+                {"alias":"xoom","name":"Xoom","type":"moneyTransferProvider","quotes":[offer(80,4,dateCollected=stamp)]},
+            ]
         if sc == "QA" or mode == "empty":
             providers = []
         if mode == "tie":
@@ -102,7 +122,7 @@ with sync_playwright() as pw:
     check("best deal includes required details",all(x in best for x in ["Remitly","90,000 INR","1 USD = 90 INR","Transfer fee","Estimated delivery\nNot disclosed","Payout method\nNot disclosed","Continue to provider","Verified quote","Live provider quote","Quote:"]) and p.locator("#best-offer .provider-avatar").count()==1,best)
     check("undisclosed payout methods are labeled", "Payout: Not disclosed" in p.inner_text("#results") and p.locator("#payout-filter").is_disabled())
     check("delivery estimates shown only when supplied","30 min" in p.inner_text('[data-provider="wise"]') and "Not disclosed" in p.inner_text('[data-provider="remitly"] .cmp-speed'))
-    check("quote timestamp is separate and machine readable",p.locator("#results .cmp-status time").first.get_attribute("datetime")=="2026-12-29T01:00:00.000Z")
+    check("quote timestamp is separate and machine readable",p.locator("#results .cmp-status time").first.get_attribute("datetime")==RECENT_ATTR)
     links=p.locator("#results .btn-row-send, #best-offer .btn-gold-cta").evaluate_all("es=>es.map(e=>({href:e.href,rel:e.rel}))")
     check("official links are HTTPS and isolated",len(links)==4 and all(x["href"].startswith("https://") and "noopener" in x["rel"] for x in links),str(links))
     check("partner sources remain in collapsed disclosure",not p.locator("#checked-sources").evaluate("e=>e.open") and p.locator('#checked-sources [data-state="partner-only"]').count()>=4 and "Taptap Send" not in p.inner_text("#results"))
@@ -325,6 +345,27 @@ with sync_playwright() as pw:
         check(f"{width}px: indicative reference is outside quote results",premium["separate"])
         check(f"{width}px: hero and map preserved",p.locator("#hero-world-map svg").count()>0 and "Save More." in p.inner_text(".hero-display"))
         ctx.close()
+
+    # "Live" depends on the provider's own quote time (6-hour cut-off), not on when SendRate fetched the feed.
+    def row_status(p, alias):
+        return p.locator('#results .cmp-row[data-provider="' + alias + '"] .cmp-status').inner_text()
+    for mode, expect in (("oldquote", "Earlier provider quote"), ("notime", "quote time not disclosed"), ("futurequote", "quote time not disclosed")):
+        ctx,p=fresh(mode=mode)
+        xoom = row_status(p, "xoom")
+        remitly = row_status(p, "remitly")
+        check(f"{mode}: quote without a recent provider quote time is not labelled Live", expect in xoom and "Live" not in xoom, xoom)
+        check(f"{mode}: recently collected quote on the same route stays Live", "Live provider quote" in remitly, remitly)
+        check(f"{mode}: quote amounts are unchanged by the label", p.locator("#results .cmp-row").count() == 3, str(rows(p)))
+        ctx.close()
+    ctx,p=fresh("index.html?send=US&receive=NP&amount=1000&sc=USD&tc=NPR", mode="oldquote")
+    kind = p.inner_text("#receive-kind") if p.locator("#receive-kind").count() else ""
+    check("calculator preview says Best live quote when the top quote is recent", "Best live quote" in kind, kind)
+    ctx.close()
+    ctx,p=fresh("index.html?send=US&receive=NP&amount=1000&sc=USD&tc=NPR", mode="oldtop")
+    kind = p.inner_text("#receive-kind") if p.locator("#receive-kind").count() else ""
+    best = p.inner_text("#best-offer")
+    check("calculator preview does not say Best live quote when the top quote is 15 hours old", "Best live quote" not in kind and "Live provider quote" not in best and "Earlier provider quote" in best, kind + " | " + best[:200])
+    ctx.close()
 
     check("no browser script errors",not errors,"; ".join(errors))
     br.close()
