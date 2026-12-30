@@ -259,10 +259,10 @@ with sync_playwright() as pw:
     p.wait_for_function("!document.querySelector('#copy-link-status').hidden")
     check("copy link shares the current transfer",p.evaluate("window.__copied===location.href") and "Link copied" in p.inner_text("#copy-link-status"))
     p.evaluate("document.documentElement.setAttribute('data-theme','dark')")
-    check("dark mode styles the premium homepage",p.locator(".hero-display").evaluate("e=>getComputedStyle(e).color")=="rgb(240, 253, 250)")
+    check("dark mode styles the homepage headline",p.locator(".hero-display").evaluate("e=>getComputedStyle(e).color") == "rgb(240, 253, 250)")
     ctx.close()
 
-    for width in [1440,1280,768,390,360]:
+    for width in [1440,1280,768,430,390,360,320]:
         ctx,p=fresh(width=width,mode="methods")
         p.locator("#filters-panel summary").click()
         info=p.evaluate("""() => {
@@ -285,15 +285,13 @@ with sync_playwright() as pw:
         else:
             check(f"{width}px: desktop comparison remains a table",info["display"]=="table-row")
 
-        p.locator(".hero-primary-cta").focus()
+        p.evaluate("window.scrollTo(0, 0)")
+        check(f"{width}px: calculator amount input is visible near top",p.locator("#amount").evaluate("e=>{const r=e.getBoundingClientRect();return r.top>=0&&r.top<innerHeight}"))
+        p.locator("#go").focus()
         p.keyboard.press("Shift+Tab")
-        # Return to the CTA with Tab so the browser applies keyboard focus styling.
         p.keyboard.press("Tab")
-        outline=p.locator(".hero-primary-cta").evaluate("e=>getComputedStyle(e).outlineStyle")
-        check(f"{width}px: hero CTA has visible keyboard focus",outline!="none",outline)
-        p.keyboard.press("Enter")
-        p.wait_for_timeout(300)
-        check(f"{width}px: hero CTA reaches calculator",p.evaluate("document.activeElement.id")=="amount" and p.locator("#amount").evaluate("e=>{const r=e.getBoundingClientRect();return r.top>=0&&r.bottom<=innerHeight}"))
+        outline=p.locator("#go").evaluate("e=>getComputedStyle(e).outlineStyle")
+        check(f"{width}px: Compare Transfers button has visible keyboard focus",outline!="none",outline)
         order=p.evaluate("""() => {
           const a=document.querySelector('#amount'); a.focus(); return document.activeElement.id;
         }""")
@@ -309,41 +307,66 @@ with sync_playwright() as pw:
         toggle=p.locator("#results .btn-expand").first
         toggle.focus(); p.keyboard.press("Enter")
         check(f"{width}px: details open with keyboard and show focus",toggle.get_attribute("aria-expanded")=="true" and toggle.evaluate("e=>getComputedStyle(e).outlineStyle")!="none")
-        premium=p.evaluate("""() => {
-          const rect=q=>{const r=document.querySelector(q).getBoundingClientRect();return {x:r.x,y:r.y+scrollY,right:r.right,bottom:r.bottom+scrollY,width:r.width,height:r.height};};
+        premium=p.evaluate(r"""() => {
+          const rect=q=>{const e=document.querySelector(q); if(!e) return null; const r=e.getBoundingClientRect();return {x:r.x,y:r.y+scrollY,right:r.right,bottom:r.bottom+scrollY,width:r.width,height:r.height};};
           const h=document.querySelector('.hero-display');
-          const range=document.createRange();
-          const lines=[];
-          for(const n of h.childNodes){
-            if(n.nodeType===3&&n.textContent.trim()||n.nodeType===1&&n.tagName==='SPAN'){
-              range.selectNodeContents(n);
-              const boxes=[...range.getClientRects()].filter(r=>r.width>0);
-              lines.push(new Set(boxes.map(r=>Math.round(r.top))).size);
-            }
-          }
-          return {text:h.textContent.replace(/\s+/g,' ').trim(),lines,
-            copy:rect('.hero-copy'),calc:rect('#transfer-calculator'),map:rect('#hero-world-map'),trust:rect('.premium-trust'),
+          return {text:h?h.textContent.replace(/\s+/g,' ').trim():null,
+            h1s:document.querySelectorAll('h1').length,
+            head:rect('.hero-copy'),map:rect('#hero-world-map'),calc:rect('#transfer-calculator'),
+            globe:document.querySelectorAll('#hero-world-map svg.sr-globe').length,
             payout:!!document.querySelector('#transfer-calculator #payout-filter'),
-            lede:document.querySelector('.hero-home .lede').textContent.trim(),
+            removed:document.querySelectorAll('.premium-trust,.premium-how,.rd-tools,.rd-calc-tabs,.rd-bottom-bar,.mf-page-title').length,
+            menuBtn:(()=>{const b=document.querySelector('.mf-menu-btn');return !!b && b.checkVisibility();})(),
+            navVisible:[...document.querySelectorAll('header .nav a')].filter(a=>a.checkVisibility()).length,
+            goBottom:(()=>{const r=document.querySelector('#go').getBoundingClientRect();return Math.round(r.bottom+scrollY);})(),
             separate:!document.querySelector('#best-offer').contains(document.querySelector('#fx-strip'))&&!document.querySelector('#results').contains(document.querySelector('#fx-strip'))};
         }""")
-        check(f"{width}px: premium hero copy and two-line headline",
-              premium["text"]=="Send Smarter. Save More." and premium["lines"]==[1,1] and
-              premium["lede"]=="Compare international money transfers and discover how much your recipient could actually receive.",str(premium))
+        # Owner decision (Dec 30, later): keep the globe and the "Send Smarter. / Save More." headline.
+        check(f"{width}px: Send Smarter headline kept, single h1",
+              premium["text"]=="Send Smarter. Save More." and premium["h1s"]==1, str(premium))
         if width>1000:
-            # Owner request (Dec 30): mockup layout. On desktop the hero copy and world map share
-            # the top row, the four trust boxes sit below them, and the calculator is a wide card
-            # underneath spanning the full stage.
-            layout=(premium["map"]["x"]>=premium["copy"]["right"] and premium["trust"]["y"]>=premium["copy"]["bottom"]
-                    and premium["calc"]["y"]>=premium["trust"]["bottom"] and premium["calc"]["width"]>premium["copy"]["width"])
+            pos = premium["map"]["x"]>=premium["head"]["right"]-1 and premium["calc"]["y"]>=max(premium["head"]["bottom"],premium["map"]["bottom"])-1
         else:
-            # Owner request (Dec 29): on stacked layouts the order is hero text, world map,
-            # the four trust boxes, then the calculator.
-            layout=(premium["map"]["y"]>=premium["copy"]["bottom"] and premium["trust"]["y"]>=premium["map"]["bottom"]
-                    and premium["calc"]["y"]>=premium["trust"]["bottom"])
-        check(f"{width}px: calculator integrated into responsive hero",layout and premium["payout"],str(premium))
+            pos = premium["map"]["y"]>=premium["head"]["bottom"]-1 and premium["calc"]["y"]>=premium["map"]["bottom"]-1
+        check(f"{width}px: globe beside headline on desktop, below headline and above calculator on mobile",
+              premium["globe"]==1 and pos and premium["payout"], str(premium))
+        check(f"{width}px: duplicate converter tab, promo sections, tool cards and bottom bar removed",premium["removed"]==0,str(premium))
+        if width<=1000:
+            check(f"{width}px: compact navigation (Menu button, no cut-off link row)",premium["menuBtn"] and premium["navVisible"]==0,str(premium))
+        else:
+            check(f"{width}px: desktop navigation shows all links",premium["navVisible"]==7 and not premium["menuBtn"],str(premium))
+        layout=p.evaluate(r"""() => {
+          const box=e=>{const r=e.getBoundingClientRect();return {left:r.left,right:r.right,top:r.top,bottom:r.bottom,width:r.width,height:r.height};};
+          const q=s=>document.querySelector(s);
+          const pairs=[['from','#fx-pick-from'],['to','#fx-pick-to']].map(([side,id])=>{
+            const pick=q(id), country=q('#'+side+'Country'), card=pick.closest('.calc-pill-group'), cs=getComputedStyle(card);
+            const c=box(card);
+            return {side,pick:box(pick),country:box(country),card:c,
+              inner:{left:c.left+parseFloat(cs.borderLeftWidth),right:c.right-parseFloat(cs.borderRightWidth),
+                     top:c.top+parseFloat(cs.borderTopWidth),bottom:c.bottom-parseFloat(cs.borderBottomWidth)},
+              content:[...pick.children].filter(e=>e.checkVisibility()).map(box)};
+          });
+          return {pairs,svg:box(q('#hero-world-map svg.sr-globe')),send:box(q('.calc-send-group')),recv:box(q('.calc-recv-group')),
+                  calc:box(q('#transfer-calculator')),go:box(q('#go')),payout:box(q('#payout-filter-wrap'))};
+        }""")
+        def inside(a,b):
+            return a["left"]>=b["left"]-.5 and a["right"]<=b["right"]+.5 and a["top"]>=b["top"]-.5 and a["bottom"]<=b["bottom"]+.5
+        check(f"{width}px: currency pickers sit fully inside their cards",
+              all(x["pick"]["width"]>0 and inside(x["pick"],x["inner"]) and inside(x["country"],x["inner"])
+                  and all(inside(c,x["pick"]) for c in x["content"]) for x in layout["pairs"]),str(layout["pairs"]))
+        check(f"{width}px: currency picker is beside its country picker",
+              all(abs((x["pick"]["top"]+x["pick"]["bottom"])/2-(x["country"]["top"]+x["country"]["bottom"])/2)<=3
+                  and x["country"]["right"]<=x["pick"]["left"]+.5 for x in layout["pairs"]),str(layout["pairs"]))
+        if width<=1000:
+            check(f"{width}px: mobile globe is 180-200px",
+                  179.5<=layout["svg"]["height"]<=200.5 and 179.5<=layout["svg"]["width"]<=200.5,str(layout["svg"]))
+        else:
+            calc=p.locator("#transfer-calculator").evaluate("e=>{const s=getComputedStyle(e);return e.getBoundingClientRect().width-parseFloat(s.paddingLeft)-parseFloat(s.paddingRight)-parseFloat(s.borderLeftWidth)-parseFloat(s.borderRightWidth);}")
+            check(f"{width}px: desktop payout method before full-width Compare button",
+                  layout["payout"]["bottom"]<=layout["go"]["top"]+.5 and abs(layout["go"]["width"]-calc)<=2,str(layout))
+            check(f"{width}px: desktop calculator cards have equal heights",
+                  abs(layout["send"]["height"]-layout["recv"]["height"])<=1 and abs(layout["send"]["top"]-layout["recv"]["top"])<=1,str(layout))
         check(f"{width}px: indicative reference is outside quote results",premium["separate"])
-        check(f"{width}px: hero and map preserved",p.locator("#hero-world-map svg").count()>0 and "Save More." in p.inner_text(".hero-display"))
         ctx.close()
 
     # "Live" depends on the provider's own quote time (6-hour cut-off), not on when SendRate fetched the feed.
