@@ -369,6 +369,28 @@ with sync_playwright() as pw:
         check(f"{width}px: indicative reference is outside quote results",premium["separate"])
         ctx.close()
 
+    # The swap button must have its own space between the stacked calculator cards.
+    ctx,p=fresh(width=390,mode="methods")
+    for width in [320,360,390,412,430,768]:
+        p.set_viewport_size({"width":width,"height":900})
+        p.evaluate("() => new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)))")
+        sw=p.evaluate("""() => {
+          const box=s=>{const r=document.querySelector(s).getBoundingClientRect();return {left:r.left,right:r.right,top:r.top,bottom:r.bottom};};
+          const swap=document.querySelector('#swap-route'), a=box('#swap-route');
+          // Include the visible ring drawn around the button.
+          const ring=4, outer={left:a.left-ring,right:a.right+ring,top:a.top-ring,bottom:a.bottom+ring};
+          const hit=b=>outer.left<b.right && outer.right>b.left && outer.top<b.bottom && outer.bottom>b.top;
+          const targets=['.calc-send-group','.calc-recv-group','#fromCountry','#toCountry','#fx-pick-from','#fx-pick-to'];
+          return {visible:swap.checkVisibility() && a.right>a.left && a.bottom>a.top,
+                  hits:targets.filter(s=>hit(box(s))),
+                  above:a.top-box('.calc-send-group').bottom,
+                  below:box('.calc-recv-group').top-a.bottom,
+                  overflow:document.documentElement.scrollWidth-innerWidth};
+        }""")
+        check(f"{width}px: swap button clear of both cards and pickers",
+              sw["visible"] and not sw["hits"] and sw["above"]>=8 and sw["below"]>=8 and sw["overflow"]<=0,str(sw))
+    ctx.close()
+
     # "Live" depends on the provider's own quote time (6-hour cut-off), not on when SendRate fetched the feed.
     def row_status(p, alias):
         return p.locator('#results .cmp-row[data-provider="' + alias + '"] .cmp-status').inner_text()
