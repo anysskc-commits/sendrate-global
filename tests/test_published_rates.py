@@ -238,7 +238,7 @@ class BuildTests(unittest.TestCase):
     def test_schema(self):
         d = self.data
         self.assertEqual(d["schema"], 2)
-        self.assertEqual(d["refreshHours"], 4)
+        self.assertEqual(d["refreshHours"], 0.5)
         self.assertEqual(d["disclaimer"], P.LABEL)
         ids = [e["id"] for e in d["providers"]]
         self.assertEqual(len(ids), len(set(ids)))
@@ -309,8 +309,16 @@ class BuildTests(unittest.TestCase):
         rates, day = P.parse_boc(boc, NOW)
         self.assertNotIn("VND", rates)
         self.assertAlmostEqual(rates["INR"], 1.4 / 0.015)
-        data, _, _ = run(self.data, fail=[P.ER_API])
+        # Within an hour the saved ExchangeRate-API reference is reused without requesting it again.
+        data, _, net = run(self.data, fail=[P.ER_API])
+        self.assertEqual(data["marketReference"]["status"], "ok")
+        self.assertEqual(data["marketReference"]["name"], "ExchangeRate-API")
+        self.assertNotIn(P.ER_API, net.calls)
+        # Once the saved reference is an hour old and every reference source fails, it is marked stale.
+        data, _, net = run(self.data, now=NOW + dt.timedelta(minutes=61),
+                           fail=[P.ER_API, P.FRANKFURTER_API, P.BOC_API])
         self.assertEqual(data["marketReference"]["status"], "stale")
+        self.assertIn(P.ER_API, net.calls)
 
     def test_no_reference_means_no_new_rates(self):
         data, _, _ = run(fail=[P.ER_API])

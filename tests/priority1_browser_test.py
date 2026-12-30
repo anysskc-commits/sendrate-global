@@ -307,8 +307,8 @@ with sync_playwright() as pw:
             lede:document.querySelector('.hero-home .lede').textContent.trim(),
             separate:!document.querySelector('#best-offer').contains(document.querySelector('#fx-strip'))&&!document.querySelector('#results').contains(document.querySelector('#fx-strip'))};
         }""")
-        check(f"{width}px: premium hero copy and three-line headline",
-              premium["text"]=="Your money. More value. Everywhere." and premium["lines"]==[1,1,1] and
+        check(f"{width}px: premium hero copy and two-line headline",
+              premium["text"]=="Send Smarter. Save More." and premium["lines"]==[1,1] and
               premium["lede"]=="Compare international money transfers and discover how much your recipient could actually receive.",str(premium))
         if width>1000:
             # Owner request (Dec 30): mockup layout. On desktop the hero copy and world map share
@@ -323,7 +323,7 @@ with sync_playwright() as pw:
                     and premium["calc"]["y"]>=premium["trust"]["bottom"])
         check(f"{width}px: calculator integrated into responsive hero",layout and premium["payout"],str(premium))
         check(f"{width}px: indicative reference is outside quote results",premium["separate"])
-        check(f"{width}px: hero and map preserved",p.locator("#hero-world-map svg").count()>0 and "More value." in p.inner_text(".hero-display"))
+        check(f"{width}px: hero and map preserved",p.locator("#hero-world-map svg").count()>0 and "Save More." in p.inner_text(".hero-display"))
         ctx.close()
 
     check("no browser script errors",not errors,"; ".join(errors))
