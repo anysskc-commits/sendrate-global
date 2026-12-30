@@ -1846,7 +1846,13 @@
     h.id = "gulf-board-title";
     el("p", GULF_LABEL, box, "gulf-label");
     var savedAt = gulfData && typeof gulfData.generatedAt === "string" && isFinite(Date.parse(gulfData.generatedAt)) ? gulfData.generatedAt : null;
-    var savedText = !gulfData ? "" : savedAt ? "Published rates last updated: " + formatTimestamp(savedAt) + ". " : "Last update time for these published rates is not available. ";
+    /* The refresh is scheduled every 30 minutes. Only repeat that when the saved data is recent
+       (within 90 minutes, i.e. no more than two missed runs); otherwise say it is overdue. */
+    var savedAgeMin = savedAt ? (Date.now() - Date.parse(savedAt)) / 60000 : null;
+    var savedText = !gulfData ? ""
+      : !savedAt ? "Last update time for these published rates is not available. "
+      : savedAgeMin <= 90 ? "Rates refresh about every 30 minutes. Published rates last updated: " + formatTimestamp(savedAt) + ". "
+      : "Published rates last updated: " + formatTimestamp(savedAt) + ". That is more than 90 minutes ago, so the usual 30-minute refresh is overdue. ";
     el("p", savedText + "Check the time shown on each rate. Where a fee is published, it is deducted from your " + fmtConverted(route.amt, cur) +
       " and the rest is converted at the published rate.", box, "gulf-meta");
 

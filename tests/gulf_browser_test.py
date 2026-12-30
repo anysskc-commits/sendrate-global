@@ -122,7 +122,8 @@ with sync_playwright() as pw:
             qa = sorted([e for e in state["data"]["providers"] if e["country"] == "QA"], key=lambda e: -e["rate"])
             ids = p.locator("#gulf-board .gulf-row").evaluate_all("es => es.map(e => e.dataset.gulfProvider)")
             check(f"{tag}: board title and label", "Gulf → Nepal provider rates" in text and LABEL in text)
-            check(f"{tag}: real last-updated time shown, no fixed-cadence promise", "Published rates last updated:" in text and "every 30 minutes" not in text)
+            check(f"{tag}: real last-updated time shown", "Published rates last updated:" in text)
+            check(f"{tag}: 30-minute wording only while data is recent, otherwise overdue", ("Rates refresh about every 30 minutes." in text) != ("refresh is overdue" in text))
             check(f"{tag}: all Qatar providers sorted by rate", ids == [e["id"] for e in qa], str(ids))
             first = p.locator("#gulf-board .gulf-row").first
             expect = f"{1000 * qa[0]['rate']:,.2f} NPR"

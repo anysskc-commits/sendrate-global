@@ -1,7 +1,7 @@
 # Published provider rate sources
 
 Checked 29 Dec 2026; Eastern Exchange, Musandam Exchange and BIIECO added 30 Dec 2026. The Gulf → Nepal sources and their exclusions are listed in [GULF_SOURCES.md](GULF_SOURCES.md).
-`scripts/fetch_published_rates.py` updates `web/data/published-rates.json`. It is scheduled every 30 minutes, but scheduled GitHub runs can be delayed or skipped, so the site shows when the rates were actually last updated (`generatedAt`) instead of promising a fixed interval.
+`scripts/fetch_published_rates.py` updates `web/data/published-rates.json`. It is scheduled every 30 minutes, but scheduled GitHub runs can be delayed or skipped, so the site shows when the rates were actually last updated (`generatedAt`). The board says "Rates refresh about every 30 minutes" only while that saved time is no more than 90 minutes old; after that it says the refresh is overdue.
 
 Refresh schedule: GitHub Actions runs the refresh at minutes 7 and 37 of every hour (`7,37 * * * *`), with a 12-minute timeout and a concurrency group so runs do not overlap.
 Source exception: the open ExchangeRate-API endpoint (open.er-api.com), used as the market reference, updates once a day and asks clients to request it at most once per hour. When the saved ExchangeRate-API reference is less than 60 minutes old, the next run reuses it instead of requesting it again, so that source is contacted at most hourly. Provider pages are checked on each refresh run. No robots.txt crawl-delay was found for the included sources.
