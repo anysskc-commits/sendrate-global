@@ -335,6 +335,37 @@ with sync_playwright() as pw:
             check(f"{width}px: compact navigation (Menu button, no cut-off link row)",premium["menuBtn"] and premium["navVisible"]==0,str(premium))
         else:
             check(f"{width}px: desktop navigation shows all links",premium["navVisible"]==7 and not premium["menuBtn"],str(premium))
+        layout=p.evaluate(r"""() => {
+          const box=e=>{const r=e.getBoundingClientRect();return {left:r.left,right:r.right,top:r.top,bottom:r.bottom,width:r.width,height:r.height};};
+          const q=s=>document.querySelector(s);
+          const pairs=[['from','#fx-pick-from'],['to','#fx-pick-to']].map(([side,id])=>{
+            const pick=q(id), country=q('#'+side+'Country'), card=pick.closest('.calc-pill-group'), cs=getComputedStyle(card);
+            const c=box(card);
+            return {side,pick:box(pick),country:box(country),card:c,
+              inner:{left:c.left+parseFloat(cs.borderLeftWidth),right:c.right-parseFloat(cs.borderRightWidth),
+                     top:c.top+parseFloat(cs.borderTopWidth),bottom:c.bottom-parseFloat(cs.borderBottomWidth)},
+              content:[...pick.children].filter(e=>e.checkVisibility()).map(box)};
+          });
+          return {pairs,svg:box(q('#hero-world-map svg.sr-globe')),send:box(q('.calc-send-group')),recv:box(q('.calc-recv-group')),
+                  calc:box(q('#transfer-calculator')),go:box(q('#go')),payout:box(q('#payout-filter-wrap'))};
+        }""")
+        def inside(a,b):
+            return a["left"]>=b["left"]-.5 and a["right"]<=b["right"]+.5 and a["top"]>=b["top"]-.5 and a["bottom"]<=b["bottom"]+.5
+        check(f"{width}px: currency pickers sit fully inside their cards",
+              all(x["pick"]["width"]>0 and inside(x["pick"],x["inner"]) and inside(x["country"],x["inner"])
+                  and all(inside(c,x["pick"]) for c in x["content"]) for x in layout["pairs"]),str(layout["pairs"]))
+        check(f"{width}px: currency picker is beside its country picker",
+              all(abs((x["pick"]["top"]+x["pick"]["bottom"])/2-(x["country"]["top"]+x["country"]["bottom"])/2)<=3
+                  and x["country"]["right"]<=x["pick"]["left"]+.5 for x in layout["pairs"]),str(layout["pairs"]))
+        if width<=1000:
+            check(f"{width}px: mobile globe is 180-200px",
+                  179.5<=layout["svg"]["height"]<=200.5 and 179.5<=layout["svg"]["width"]<=200.5,str(layout["svg"]))
+        else:
+            calc=p.locator("#transfer-calculator").evaluate("e=>{const s=getComputedStyle(e);return e.getBoundingClientRect().width-parseFloat(s.paddingLeft)-parseFloat(s.paddingRight)-parseFloat(s.borderLeftWidth)-parseFloat(s.borderRightWidth);}")
+            check(f"{width}px: desktop payout method before full-width Compare button",
+                  layout["payout"]["bottom"]<=layout["go"]["top"]+.5 and abs(layout["go"]["width"]-calc)<=2,str(layout))
+            check(f"{width}px: desktop calculator cards have equal heights",
+                  abs(layout["send"]["height"]-layout["recv"]["height"])<=1 and abs(layout["send"]["top"]-layout["recv"]["top"])<=1,str(layout))
         check(f"{width}px: indicative reference is outside quote results",premium["separate"])
         ctx.close()
 
