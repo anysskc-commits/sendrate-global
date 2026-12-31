@@ -209,7 +209,7 @@
  },
  "approval": {
   "enforced": true,
-  "approvedSourceCount": 28,
+  "approvedSourceCount": 30,
   "quarantined": []
  },
  "countries": {
@@ -363,11 +363,20 @@
   "KR": {
    "name": "South Korea",
    "currency": "KRW",
-   "sources": 1,
+   "sources": 2,
    "destinations": [
+    "AUD",
+    "CAD",
+    "CNY",
+    "GBP",
+    "IDR",
+    "LKR",
+    "MYR",
     "NPR",
     "PHP",
+    "SGD",
     "THB",
+    "USD",
     "VND"
    ]
   },
@@ -424,6 +433,20 @@
     "HNL",
     "MXN",
     "PEN"
+   ]
+  },
+  "MY": {
+   "name": "Malaysia",
+   "currency": "MYR",
+   "sources": 1,
+   "destinations": [
+    "BDT",
+    "IDR",
+    "INR",
+    "LKR",
+    "NPR",
+    "PHP",
+    "PKR"
    ]
   }
  },
@@ -6332,6 +6355,668 @@
     "sourceUrl": "https://unitylink.com/",
     "note": "Calculator fee for this exact amount",
     "fetchedAt": "2026-12-30T07:50:55Z"
+   },
+   "rankable": true
+  },
+  {
+   "id": "lotus-my-my-npr-np",
+   "sourceId": "lotus-my",
+   "provider": "Lotus Remit",
+   "country": "MY",
+   "currency": "MYR",
+   "toCurrency": "NPR",
+   "toCountry": "NP",
+   "rateType": "Published exchange rate",
+   "sourceUrl": "https://www.lotusremit.com/transaction-fees",
+   "rate": 35.25,
+   "referenceRate": 35.89,
+   "reference": "nrb",
+   "publishedAt": null,
+   "fetchedAt": "2026-12-31T02:06:09Z",
+   "status": "ok",
+   "fee": {
+    "kind": "bands",
+    "bands": [
+     {
+      "min": 0,
+      "max": null,
+      "fixed": 10.0
+     }
+    ],
+    "sourceUrl": "https://www.lotusremit.com/transaction-fees",
+    "note": "Published per-transfer transaction fee",
+    "fetchedAt": "2026-12-31T02:06:09Z"
+   },
+   "rankable": true
+  },
+  {
+   "id": "lotus-my-my-inr-in",
+   "sourceId": "lotus-my",
+   "provider": "Lotus Remit",
+   "country": "MY",
+   "currency": "MYR",
+   "toCurrency": "INR",
+   "toCountry": "IN",
+   "rateType": "Published exchange rate",
+   "sourceUrl": "https://www.lotusremit.com/transaction-fees",
+   "rate": 22.05,
+   "referenceRate": 22.502077,
+   "reference": "market",
+   "publishedAt": null,
+   "fetchedAt": "2026-12-31T02:06:09Z",
+   "status": "ok",
+   "fee": {
+    "kind": "bands",
+    "bands": [
+     {
+      "min": 0,
+      "max": null,
+      "fixed": 5.0
+     }
+    ],
+    "sourceUrl": "https://www.lotusremit.com/transaction-fees",
+    "note": "Published per-transfer transaction fee",
+    "fetchedAt": "2026-12-31T02:06:09Z"
+   },
+   "rankable": true
+  },
+  {
+   "id": "lotus-my-my-bdt-bd",
+   "sourceId": "lotus-my",
+   "provider": "Lotus Remit",
+   "country": "MY",
+   "currency": "MYR",
+   "toCurrency": "BDT",
+   "toCountry": "BD",
+   "rateType": "Published exchange rate",
+   "sourceUrl": "https://www.lotusremit.com/transaction-fees",
+   "rate": 29.88,
+   "referenceRate": 30.068186,
+   "reference": "market",
+   "publishedAt": null,
+   "fetchedAt": "2026-12-31T02:06:09Z",
+   "status": "ok",
+   "fee": {
+    "kind": "bands",
+    "bands": [
+     {
+      "min": 0,
+      "max": null,
+      "fixed": 10.0
+     }
+    ],
+    "sourceUrl": "https://www.lotusremit.com/transaction-fees",
+    "note": "Published per-transfer transaction fee",
+    "fetchedAt": "2026-12-31T02:06:09Z"
+   },
+   "rankable": true
+  },
+  {
+   "id": "lotus-my-my-idr-id",
+   "sourceId": "lotus-my",
+   "provider": "Lotus Remit",
+   "country": "MY",
+   "currency": "MYR",
+   "toCurrency": "IDR",
+   "toCountry": "ID",
+   "rateType": "Published exchange rate",
+   "sourceUrl": "https://www.lotusremit.com/transaction-fees",
+   "rate": 4376.37,
+   "referenceRate": 4439.2899,
+   "reference": "market",
+   "publishedAt": null,
+   "fetchedAt": "2026-12-31T02:06:09Z",
+   "status": "ok",
+   "fee": {
+    "kind": "bands",
+    "bands": [
+     {
+      "min": 0,
+      "max": null,
+      "fixed": 5.0
+     }
+    ],
+    "sourceUrl": "https://www.lotusremit.com/transaction-fees",
+    "note": "Published per-transfer transaction fee",
+    "fetchedAt": "2026-12-31T02:06:09Z"
+   },
+   "rankable": true
+  },
+  {
+   "id": "lotus-my-my-pkr-pk",
+   "sourceId": "lotus-my",
+   "provider": "Lotus Remit",
+   "country": "MY",
+   "currency": "MYR",
+   "toCurrency": "PKR",
+   "toCountry": "PK",
+   "rateType": "Published exchange rate",
+   "sourceUrl": "https://www.lotusremit.com/transaction-fees",
+   "rate": 66.0,
+   "referenceRate": 66.348148,
+   "reference": "market",
+   "publishedAt": null,
+   "fetchedAt": "2026-12-31T02:06:09Z",
+   "status": "ok",
+   "fee": {
+    "kind": "bands",
+    "bands": [
+     {
+      "min": 0,
+      "max": 850,
+      "fixed": 10.0
+     },
+     {
+      "min": 850.01,
+      "max": null,
+      "fixed": 0
+     }
+    ],
+    "sourceUrl": "https://www.lotusremit.com/transaction-fees",
+    "note": "No service charge for Pakistan transfers above RM850",
+    "fetchedAt": "2026-12-31T02:06:09Z"
+   },
+   "rankable": true
+  },
+  {
+   "id": "lotus-my-my-php-ph",
+   "sourceId": "lotus-my",
+   "provider": "Lotus Remit",
+   "country": "MY",
+   "currency": "MYR",
+   "toCurrency": "PHP",
+   "toCountry": "PH",
+   "rateType": "Published exchange rate",
+   "sourceUrl": "https://www.lotusremit.com/transaction-fees",
+   "rate": 15.3,
+   "referenceRate": 15.434846,
+   "reference": "market",
+   "publishedAt": null,
+   "fetchedAt": "2026-12-31T02:06:09Z",
+   "status": "ok",
+   "fee": {
+    "kind": "bands",
+    "bands": [
+     {
+      "min": 0,
+      "max": null,
+      "fixed": 10.0
+     }
+    ],
+    "sourceUrl": "https://www.lotusremit.com/transaction-fees",
+    "note": "Published per-transfer transaction fee",
+    "fetchedAt": "2026-12-31T02:06:09Z"
+   },
+   "rankable": true
+  },
+  {
+   "id": "lotus-my-my-lkr-lk",
+   "sourceId": "lotus-my",
+   "provider": "Lotus Remit",
+   "country": "MY",
+   "currency": "MYR",
+   "toCurrency": "LKR",
+   "toCountry": "LK",
+   "rateType": "Published exchange rate",
+   "sourceUrl": "https://www.lotusremit.com/transaction-fees",
+   "rate": 79.6,
+   "referenceRate": 80.110238,
+   "reference": "market",
+   "publishedAt": null,
+   "fetchedAt": "2026-12-31T02:06:09Z",
+   "status": "ok",
+   "fee": {
+    "kind": "bands",
+    "bands": [
+     {
+      "min": 0,
+      "max": null,
+      "fixed": 10.0
+     }
+    ],
+    "sourceUrl": "https://www.lotusremit.com/transaction-fees",
+    "note": "Published per-transfer transaction fee",
+    "fetchedAt": "2026-12-31T02:06:09Z"
+   },
+   "rankable": true
+  },
+  {
+   "id": "sbicosmoney-kr-kr-vnd-vn",
+   "sourceId": "sbicosmoney-kr",
+   "provider": "SBI Cosmoney",
+   "country": "KR",
+   "currency": "KRW",
+   "toCurrency": "VND",
+   "toCountry": "VN",
+   "rateType": "Calculator rate",
+   "sourceUrl": "https://www.sbicosmoney.com/?lang=en",
+   "rate": 19.48675017908,
+   "referenceRate": 19.452639,
+   "reference": "market",
+   "publishedAt": "2026-12-31T02:07:00Z",
+   "fetchedAt": "2026-12-31T02:06:09Z",
+   "status": "ok",
+   "fee": {
+    "kind": "bands",
+    "bands": [
+     {
+      "min": 0.0,
+      "max": null,
+      "fixed": 7000.0
+     }
+    ],
+    "sourceUrl": "https://www.sbicosmoney.com/?lang=en",
+    "note": "Bank transfer fee",
+    "fetchedAt": "2026-12-31T02:06:09Z"
+   },
+   "rankable": true
+  },
+  {
+   "id": "sbicosmoney-kr-kr-cny-cn",
+   "sourceId": "sbicosmoney-kr",
+   "provider": "SBI Cosmoney",
+   "country": "KR",
+   "currency": "KRW",
+   "toCurrency": "CNY",
+   "toCountry": "CN",
+   "rateType": "Calculator rate",
+   "sourceUrl": "https://www.sbicosmoney.com/?lang=en",
+   "rate": 0.00495621,
+   "referenceRate": 0.0050044834,
+   "reference": "market",
+   "publishedAt": "2026-12-31T02:07:00Z",
+   "fetchedAt": "2026-12-31T02:06:09Z",
+   "status": "ok",
+   "fee": {
+    "kind": "bands",
+    "bands": [
+     {
+      "min": 0.0,
+      "max": 500000.0,
+      "fixed": 5000.0
+     },
+     {
+      "min": 500001.0,
+      "max": null,
+      "fixed": 0,
+      "percent": 1.0
+     }
+    ],
+    "sourceUrl": "https://www.sbicosmoney.com/?lang=en",
+    "note": "Cupcard transfer fee",
+    "fetchedAt": "2026-12-31T02:06:09Z"
+   },
+   "rankable": true
+  },
+  {
+   "id": "sbicosmoney-kr-kr-php-ph",
+   "sourceId": "sbicosmoney-kr",
+   "provider": "SBI Cosmoney",
+   "country": "KR",
+   "currency": "KRW",
+   "toCurrency": "PHP",
+   "toCountry": "PH",
+   "rateType": "Calculator rate",
+   "sourceUrl": "https://www.sbicosmoney.com/?lang=en",
+   "rate": 0.04798140002,
+   "referenceRate": 0.048218066,
+   "reference": "market",
+   "publishedAt": "2026-12-31T02:07:00Z",
+   "fetchedAt": "2026-12-31T02:06:09Z",
+   "status": "ok",
+   "fee": {
+    "kind": "bands",
+    "bands": [
+     {
+      "min": 0.0,
+      "max": null,
+      "fixed": 5000.0
+     }
+    ],
+    "sourceUrl": "https://www.sbicosmoney.com/?lang=en",
+    "note": "Bank transfer fee",
+    "fetchedAt": "2026-12-31T02:06:09Z"
+   },
+   "rankable": true
+  },
+  {
+   "id": "sbicosmoney-kr-kr-npr-np",
+   "sourceId": "sbicosmoney-kr",
+   "provider": "SBI Cosmoney",
+   "country": "KR",
+   "currency": "KRW",
+   "toCurrency": "NPR",
+   "toCountry": "NP",
+   "rateType": "Calculator rate",
+   "sourceUrl": "https://www.sbicosmoney.com/?lang=en",
+   "rate": 0.11190887003,
+   "referenceRate": 0.1122,
+   "reference": "nrb",
+   "publishedAt": "2026-12-31T02:07:00Z",
+   "fetchedAt": "2026-12-31T02:06:09Z",
+   "status": "ok",
+   "fee": {
+    "kind": "bands",
+    "bands": [
+     {
+      "min": 0.0,
+      "max": null,
+      "fixed": 5000.0
+     }
+    ],
+    "sourceUrl": "https://www.sbicosmoney.com/?lang=en",
+    "note": "Bank transfer fee",
+    "fetchedAt": "2026-12-31T02:06:09Z"
+   },
+   "rankable": true
+  },
+  {
+   "id": "sbicosmoney-kr-kr-usd-kh",
+   "sourceId": "sbicosmoney-kr",
+   "provider": "SBI Cosmoney",
+   "country": "KR",
+   "currency": "KRW",
+   "toCurrency": "USD",
+   "toCountry": "KH",
+   "rateType": "Calculator rate",
+   "sourceUrl": "https://www.sbicosmoney.com/?lang=en",
+   "rate": 0.00074514,
+   "referenceRate": 0.00074968997,
+   "reference": "market",
+   "publishedAt": "2026-12-31T02:07:00Z",
+   "fetchedAt": "2026-12-31T02:06:09Z",
+   "status": "ok",
+   "fee": {
+    "kind": "bands",
+    "bands": [
+     {
+      "min": 0.0,
+      "max": null,
+      "fixed": 5000.0
+     }
+    ],
+    "sourceUrl": "https://www.sbicosmoney.com/?lang=en",
+    "note": "Bank transfer fee",
+    "fetchedAt": "2026-12-31T02:06:09Z"
+   },
+   "rankable": true
+  },
+  {
+   "id": "sbicosmoney-kr-kr-idr-id",
+   "sourceId": "sbicosmoney-kr",
+   "provider": "SBI Cosmoney",
+   "country": "KR",
+   "currency": "KRW",
+   "toCurrency": "IDR",
+   "toCountry": "ID",
+   "rateType": "Calculator rate",
+   "sourceUrl": "https://www.sbicosmoney.com/?lang=en",
+   "rate": 13.79182699091,
+   "referenceRate": 13.868229,
+   "reference": "market",
+   "publishedAt": "2026-12-31T02:07:00Z",
+   "fetchedAt": "2026-12-31T02:06:09Z",
+   "status": "ok",
+   "fee": {
+    "kind": "bands",
+    "bands": [
+     {
+      "min": 0.0,
+      "max": null,
+      "fixed": 5000.0
+     }
+    ],
+    "sourceUrl": "https://www.sbicosmoney.com/?lang=en",
+    "note": "Bank transfer fee",
+    "fetchedAt": "2026-12-31T02:06:09Z"
+   },
+   "rankable": true
+  },
+  {
+   "id": "sbicosmoney-kr-kr-usd-us",
+   "sourceId": "sbicosmoney-kr",
+   "provider": "SBI Cosmoney",
+   "country": "KR",
+   "currency": "KRW",
+   "toCurrency": "USD",
+   "toCountry": "US",
+   "rateType": "Calculator rate",
+   "sourceUrl": "https://www.sbicosmoney.com/?lang=en",
+   "rate": 0.0007449599999999999,
+   "referenceRate": 0.00074968997,
+   "reference": "market",
+   "publishedAt": "2026-12-31T02:07:00Z",
+   "fetchedAt": "2026-12-31T02:06:09Z",
+   "status": "ok",
+   "fee": {
+    "kind": "bands",
+    "bands": [
+     {
+      "min": 0.0,
+      "max": null,
+      "fixed": 3000.0
+     }
+    ],
+    "sourceUrl": "https://www.sbicosmoney.com/?lang=en",
+    "note": "Bank transfer fee",
+    "fetchedAt": "2026-12-31T02:06:09Z"
+   },
+   "rankable": true
+  },
+  {
+   "id": "sbicosmoney-kr-kr-cad-ca",
+   "sourceId": "sbicosmoney-kr",
+   "provider": "SBI Cosmoney",
+   "country": "KR",
+   "currency": "KRW",
+   "toCurrency": "CAD",
+   "toCountry": "CA",
+   "rateType": "Calculator rate",
+   "sourceUrl": "https://www.sbicosmoney.com/?lang=en",
+   "rate": 0.00107383,
+   "referenceRate": 0.001080978,
+   "reference": "market",
+   "publishedAt": "2026-12-31T02:07:00Z",
+   "fetchedAt": "2026-12-31T02:06:09Z",
+   "status": "ok",
+   "fee": {
+    "kind": "bands",
+    "bands": [
+     {
+      "min": 0.0,
+      "max": null,
+      "fixed": 4000.0
+     }
+    ],
+    "sourceUrl": "https://www.sbicosmoney.com/?lang=en",
+    "note": "Bank transfer fee",
+    "fetchedAt": "2026-12-31T02:06:09Z"
+   },
+   "rankable": true
+  },
+  {
+   "id": "sbicosmoney-kr-kr-aud-au",
+   "sourceId": "sbicosmoney-kr",
+   "provider": "SBI Cosmoney",
+   "country": "KR",
+   "currency": "KRW",
+   "toCurrency": "AUD",
+   "toCountry": "AU",
+   "rateType": "Calculator rate",
+   "sourceUrl": "https://www.sbicosmoney.com/?lang=en",
+   "rate": 0.00114842,
+   "referenceRate": 0.0011580948,
+   "reference": "market",
+   "publishedAt": "2026-12-31T02:07:00Z",
+   "fetchedAt": "2026-12-31T02:06:09Z",
+   "status": "ok",
+   "fee": {
+    "kind": "bands",
+    "bands": [
+     {
+      "min": 0.0,
+      "max": null,
+      "fixed": 4000.0
+     }
+    ],
+    "sourceUrl": "https://www.sbicosmoney.com/?lang=en",
+    "note": "Bank transfer fee",
+    "fetchedAt": "2026-12-31T02:06:09Z"
+   },
+   "rankable": true
+  },
+  {
+   "id": "sbicosmoney-kr-kr-gbp-gb",
+   "sourceId": "sbicosmoney-kr",
+   "provider": "SBI Cosmoney",
+   "country": "KR",
+   "currency": "KRW",
+   "toCurrency": "GBP",
+   "toCountry": "GB",
+   "rateType": "Calculator rate",
+   "sourceUrl": "https://www.sbicosmoney.com/?lang=en",
+   "rate": 0.00058601,
+   "referenceRate": 0.0005899108,
+   "reference": "market",
+   "publishedAt": "2026-12-31T02:07:00Z",
+   "fetchedAt": "2026-12-31T02:06:09Z",
+   "status": "ok",
+   "fee": {
+    "kind": "bands",
+    "bands": [
+     {
+      "min": 0.0,
+      "max": null,
+      "fixed": 4000.0
+     }
+    ],
+    "sourceUrl": "https://www.sbicosmoney.com/?lang=en",
+    "note": "Bank transfer fee",
+    "fetchedAt": "2026-12-31T02:06:09Z"
+   },
+   "rankable": true
+  },
+  {
+   "id": "sbicosmoney-kr-kr-sgd-sg",
+   "sourceId": "sbicosmoney-kr",
+   "provider": "SBI Cosmoney",
+   "country": "KR",
+   "currency": "KRW",
+   "toCurrency": "SGD",
+   "toCountry": "SG",
+   "rateType": "Calculator rate",
+   "sourceUrl": "https://www.sbicosmoney.com/?lang=en",
+   "rate": 0.00096274,
+   "referenceRate": 0.0009762133,
+   "reference": "market",
+   "publishedAt": "2026-12-31T02:07:00Z",
+   "fetchedAt": "2026-12-31T02:06:09Z",
+   "status": "ok",
+   "fee": {
+    "kind": "bands",
+    "bands": [
+     {
+      "min": 0.0,
+      "max": null,
+      "fixed": 4000.0
+     }
+    ],
+    "sourceUrl": "https://www.sbicosmoney.com/?lang=en",
+    "note": "Bank transfer fee",
+    "fetchedAt": "2026-12-31T02:06:09Z"
+   },
+   "rankable": true
+  },
+  {
+   "id": "sbicosmoney-kr-kr-myr-my",
+   "sourceId": "sbicosmoney-kr",
+   "provider": "SBI Cosmoney",
+   "country": "KR",
+   "currency": "KRW",
+   "toCurrency": "MYR",
+   "toCountry": "MY",
+   "rateType": "Calculator rate",
+   "sourceUrl": "https://www.sbicosmoney.com/?lang=en",
+   "rate": 0.00309956,
+   "referenceRate": 0.0031239746,
+   "reference": "market",
+   "publishedAt": "2026-12-31T02:07:00Z",
+   "fetchedAt": "2026-12-31T02:06:09Z",
+   "status": "ok",
+   "fee": {
+    "kind": "bands",
+    "bands": [
+     {
+      "min": 0.0,
+      "max": null,
+      "fixed": 4000.0
+     }
+    ],
+    "sourceUrl": "https://www.sbicosmoney.com/?lang=en",
+    "note": "Bank transfer fee",
+    "fetchedAt": "2026-12-31T02:06:09Z"
+   },
+   "rankable": true
+  },
+  {
+   "id": "sbicosmoney-kr-kr-thb-th",
+   "sourceId": "sbicosmoney-kr",
+   "provider": "SBI Cosmoney",
+   "country": "KR",
+   "currency": "KRW",
+   "toCurrency": "THB",
+   "toCountry": "TH",
+   "rateType": "Calculator rate",
+   "sourceUrl": "https://www.sbicosmoney.com/?lang=en",
+   "rate": 0.02529131,
+   "referenceRate": 0.025485358,
+   "reference": "market",
+   "publishedAt": "2026-12-31T02:07:00Z",
+   "fetchedAt": "2026-12-31T02:06:09Z",
+   "status": "ok",
+   "fee": {
+    "kind": "bands",
+    "bands": [
+     {
+      "min": 0.0,
+      "max": null,
+      "fixed": 5000.0
+     }
+    ],
+    "sourceUrl": "https://www.sbicosmoney.com/?lang=en",
+    "note": "Bank transfer fee",
+    "fetchedAt": "2026-12-31T02:06:09Z"
+   },
+   "rankable": true
+  },
+  {
+   "id": "sbicosmoney-kr-kr-lkr-lk",
+   "sourceId": "sbicosmoney-kr",
+   "provider": "SBI Cosmoney",
+   "country": "KR",
+   "currency": "KRW",
+   "toCurrency": "LKR",
+   "toCountry": "LK",
+   "rateType": "Calculator rate",
+   "sourceUrl": "https://www.sbicosmoney.com/?lang=en",
+   "rate": 0.25068980056,
+   "referenceRate": 0.25026235,
+   "reference": "market",
+   "publishedAt": "2026-12-31T02:07:00Z",
+   "fetchedAt": "2026-12-31T02:06:09Z",
+   "status": "ok",
+   "fee": {
+    "kind": "bands",
+    "bands": [
+     {
+      "min": 0.0,
+      "max": null,
+      "fixed": 5000.0
+     }
+    ],
+    "sourceUrl": "https://www.sbicosmoney.com/?lang=en",
+    "note": "Bank transfer fee",
+    "fetchedAt": "2026-12-31T02:06:09Z"
    },
    "rankable": true
   }

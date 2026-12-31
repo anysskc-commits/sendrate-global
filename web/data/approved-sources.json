@@ -199,6 +199,18 @@
       "updatedBy": "anysskc-commits",
       "url": "https://kbe.com.kw/currencyrate.php"
     },
+    "lotus-my": {
+      "configHash": "d2264e906b0f51f7",
+      "country": "MY",
+      "id": "lotus-my",
+      "kind": "Published exchange rate",
+      "note": "Lotus Remit (Lotus Group ENT SDN BHD, licensed Malaysian MSB): public /transaction-fees schema.org rates and fees; robots.txt allows path (Crawl-delay: 1, one request per 30m refresh); terms reviewed 31 Dec 2026.",
+      "provider": "Lotus Remit",
+      "status": "approved",
+      "updatedAt": "2026-12-30T23:23:22Z",
+      "updatedBy": "anysskc-commits",
+      "url": "https://www.lotusremit.com/transaction-fees"
+    },
     "multinet-ae": {
       "configHash": "4b75656980858003",
       "currencies": [
@@ -295,6 +307,18 @@
       "updatedBy": "anysskc-commits",
       "url": "https://www.progotiexchange.com/"
     },
+    "sbicosmoney-kr": {
+      "configHash": "b8fbd05568798849",
+      "country": "KR",
+      "id": "sbicosmoney-kr",
+      "kind": "Calculator rate",
+      "note": "SBI Cosmoney (licensed South Korean small-amount overseas remittance operator): public homepage calculator rates, lock timestamp and FEE_OUT bank fees; robots.txt allows /?*lang=*; terms reviewed 31 Dec 2026.",
+      "provider": "SBI Cosmoney",
+      "status": "approved",
+      "updatedAt": "2026-12-30T23:23:22Z",
+      "updatedBy": "anysskc-commits",
+      "url": "https://www.sbicosmoney.com/?lang=en"
+    },
     "sharaf-ae": {
       "configHash": "2eb0a96f4279e164",
       "currencies": [
@@ -376,6 +400,6 @@
   "policy": "New provider sources and changes to existing source URLs or configurations require administrator approval before appearing publicly. Routine 30-minute refreshes from already-approved sources run automatically.",
   "rejected": {},
   "schema": 1,
-  "updatedAt": "2026-12-30T14:37:50Z",
+  "updatedAt": "2026-12-30T23:23:22Z",
   "updatedBy": "anysskc-commits"
 }
