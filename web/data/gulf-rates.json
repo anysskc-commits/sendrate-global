@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generatedAt": "2026-12-31T08:07:23Z",
+  "generatedAt": "2026-12-31T08:37:22Z",
   "refreshHours": 0.5,
   "staleAfterHours": 12,
   "hideAfterHours": 48,
@@ -9,8 +9,8 @@
     "name": "Nepal Rastra Bank",
     "basis": "Official buy rate",
     "sourceUrl": "https://www.nrb.org.np/forex/",
-    "status": "stale",
-    "fetchedAt": "2026-12-31T07:37:35Z",
+    "status": "ok",
+    "fetchedAt": "2026-12-31T08:37:22Z",
     "rates": {
       "SAR": {
         "rate": 39.86,
@@ -99,7 +99,7 @@
       "fee": null,
       "rate": 41.04,
       "publishedAt": "2026-12-31T05:00:00Z",
-      "fetchedAt": "2026-12-31T08:07:23Z",
+      "fetchedAt": "2026-12-31T08:37:22Z",
       "status": "ok",
       "rankable": true
     },
@@ -113,7 +113,7 @@
       "fee": null,
       "rate": 41.09,
       "publishedAt": null,
-      "fetchedAt": "2026-12-31T08:07:23Z",
+      "fetchedAt": "2026-12-31T08:37:22Z",
       "status": "ok",
       "rankable": true
     },
@@ -127,7 +127,7 @@
       "fee": null,
       "rate": 40.97,
       "publishedAt": "2026-12-30T11:08:35Z",
-      "fetchedAt": "2026-12-31T08:07:23Z",
+      "fetchedAt": "2026-12-31T08:37:22Z",
       "status": "ok",
       "rankable": true
     },
@@ -141,7 +141,7 @@
       "fee": null,
       "rate": 40.92,
       "publishedAt": null,
-      "fetchedAt": "2026-12-31T08:07:23Z",
+      "fetchedAt": "2026-12-31T08:37:22Z",
       "status": "ok",
       "rankable": true
     },
@@ -153,9 +153,9 @@
       "rateType": "Remittance rate",
       "sourceUrl": "https://imeremit.com.np/exchange-rate/",
       "fee": null,
-      "rate": 41.13,
+      "rate": 41.08,
       "publishedAt": null,
-      "fetchedAt": "2026-12-31T08:07:23Z",
+      "fetchedAt": "2026-12-31T08:37:22Z",
       "status": "ok",
       "rankable": true
     },
@@ -167,9 +167,9 @@
       "rateType": "Remittance rate",
       "sourceUrl": "https://imeremit.com.np/exchange-rate/",
       "fee": null,
-      "rate": 40.79,
+      "rate": 40.75,
       "publishedAt": null,
-      "fetchedAt": "2026-12-31T08:07:23Z",
+      "fetchedAt": "2026-12-31T08:37:22Z",
       "status": "ok",
       "rankable": true
     },
@@ -181,9 +181,9 @@
       "rateType": "Remittance rate",
       "sourceUrl": "https://imeremit.com.np/exchange-rate/",
       "fee": null,
-      "rate": 490.18,
+      "rate": 489.66,
       "publishedAt": null,
-      "fetchedAt": "2026-12-31T08:07:23Z",
+      "fetchedAt": "2026-12-31T08:37:22Z",
       "status": "ok",
       "rankable": true
     },
@@ -195,9 +195,9 @@
       "rateType": "Remittance rate",
       "sourceUrl": "https://imeremit.com.np/exchange-rate/",
       "fee": null,
-      "rate": 397.45,
+      "rate": 397.03,
       "publishedAt": null,
-      "fetchedAt": "2026-12-31T08:07:23Z",
+      "fetchedAt": "2026-12-31T08:37:22Z",
       "status": "ok",
       "rankable": true
     },
@@ -211,7 +211,7 @@
       "fee": null,
       "rate": 40.8,
       "publishedAt": null,
-      "fetchedAt": "2026-12-31T08:07:23Z",
+      "fetchedAt": "2026-12-31T08:37:22Z",
       "status": "ok",
       "rankable": true
     },
@@ -225,7 +225,7 @@
       "fee": null,
       "rate": 40.65,
       "publishedAt": null,
-      "fetchedAt": "2026-12-31T08:07:23Z",
+      "fetchedAt": "2026-12-31T08:37:22Z",
       "status": "ok",
       "rankable": true
     },
@@ -239,7 +239,7 @@
       "fee": null,
       "rate": 40.77,
       "publishedAt": null,
-      "fetchedAt": "2026-12-31T08:07:23Z",
+      "fetchedAt": "2026-12-31T08:37:22Z",
       "status": "ok",
       "rankable": true
     },
@@ -253,7 +253,7 @@
       "fee": null,
       "rate": 40.48,
       "publishedAt": null,
-      "fetchedAt": "2026-12-31T08:07:23Z",
+      "fetchedAt": "2026-12-31T08:37:22Z",
       "status": "ok",
       "rankable": true
     },
@@ -267,7 +267,7 @@
       "fee": null,
       "rate": 40.35,
       "publishedAt": null,
-      "fetchedAt": "2026-12-31T08:07:23Z",
+      "fetchedAt": "2026-12-31T08:37:22Z",
       "status": "ok",
       "rankable": true
     },
@@ -281,7 +281,7 @@
       "fee": null,
       "rate": 40.65,
       "publishedAt": null,
-      "fetchedAt": "2026-12-31T08:07:23Z",
+      "fetchedAt": "2026-12-31T08:37:22Z",
       "status": "ok",
       "rankable": true
     },
@@ -295,7 +295,7 @@
       "fee": null,
       "rate": 40.79,
       "publishedAt": "2026-12-31T06:33:00Z",
-      "fetchedAt": "2026-12-31T08:07:23Z",
+      "fetchedAt": "2026-12-31T08:37:22Z",
       "status": "ok",
       "rankable": true
     },
@@ -309,7 +309,7 @@
       "fee": null,
       "rate": 40.63,
       "publishedAt": "2026-12-30T08:26:27Z",
-      "fetchedAt": "2026-12-31T08:07:23Z",
+      "fetchedAt": "2026-12-31T08:37:22Z",
       "status": "ok",
       "rankable": true
     },
@@ -322,8 +322,8 @@
       "sourceUrl": "https://kbe.com.kw/currencyrate.php",
       "fee": null,
       "rate": 468.0114,
-      "publishedAt": "2026-12-31T08:00:00Z",
-      "fetchedAt": "2026-12-31T08:07:23Z",
+      "publishedAt": "2026-12-31T08:30:00Z",
+      "fetchedAt": "2026-12-31T08:37:22Z",
       "status": "ok",
       "rankable": true
     },
@@ -337,7 +337,7 @@
       "fee": null,
       "rate": 387.0,
       "publishedAt": "2026-12-31",
-      "fetchedAt": "2026-12-31T08:07:23Z",
+      "fetchedAt": "2026-12-31T08:37:22Z",
       "status": "ok",
       "rankable": true
     },
@@ -351,7 +351,7 @@
       "fee": null,
       "rate": 387.0,
       "publishedAt": "2026-12-29T11:06:23Z",
-      "fetchedAt": "2026-12-31T08:07:23Z",
+      "fetchedAt": "2026-12-31T08:37:22Z",
       "status": "ok",
       "rankable": true
     }
