@@ -1,6 +1,6 @@
 {
  "schema": 2,
- "generatedAt": "2026-12-31T18:37:37Z",
+ "generatedAt": "2026-12-31T19:07:22Z",
  "refreshHours": 0.5,
  "staleAfterHours": 12,
  "hideAfterHours": 48,
@@ -10,7 +10,7 @@
   "basis": "Official buy rate",
   "sourceUrl": "https://www.nrb.org.np/forex/",
   "status": "ok",
-  "fetchedAt": "2026-12-31T18:37:37Z",
+  "fetchedAt": "2026-12-31T19:07:22Z",
   "rates": {
    "SAR": {
     "rate": 39.75,
@@ -151,7 +151,7 @@
   "basis": "Indicative market reference",
   "sourceUrl": "https://www.exchangerate-api.com",
   "status": "ok",
-  "fetchedAt": "2026-12-31T17:48:54Z",
+  "fetchedAt": "2026-12-31T19:07:22Z",
   "date": "2026-12-31",
   "base": "USD",
   "rates": {
@@ -467,7 +467,7 @@
    "referenceRate": 40.93,
    "reference": "nrb",
    "publishedAt": "2026-12-31T05:00:00Z",
-   "fetchedAt": "2026-12-31T18:37:37Z",
+   "fetchedAt": "2026-12-31T19:07:22Z",
    "status": "ok",
    "rankable": true,
    "fee": null
@@ -486,8 +486,8 @@
    "referenceRate": 40.93,
    "reference": "nrb",
    "publishedAt": null,
-   "fetchedAt": "2026-12-31T17:48:54Z",
-   "status": "stale",
+   "fetchedAt": "2026-12-31T19:07:22Z",
+   "status": "ok",
    "rankable": true,
    "fee": null
   },
@@ -505,8 +505,8 @@
    "referenceRate": 40.93,
    "reference": "nrb",
    "publishedAt": "2026-12-30T11:08:35Z",
-   "fetchedAt": "2026-12-31T17:48:54Z",
-   "status": "stale",
+   "fetchedAt": "2026-12-31T19:07:22Z",
+   "status": "ok",
    "rankable": true,
    "fee": null
   },
@@ -524,7 +524,7 @@
    "referenceRate": 40.93,
    "reference": "nrb",
    "publishedAt": null,
-   "fetchedAt": "2026-12-31T18:37:37Z",
+   "fetchedAt": "2026-12-31T19:07:22Z",
    "status": "ok",
    "rankable": true,
    "fee": null
@@ -543,14 +543,14 @@
    "referenceRate": 40.93,
    "reference": "nrb",
    "publishedAt": null,
-   "fetchedAt": "2026-12-31T18:37:37Z",
+   "fetchedAt": "2026-12-31T19:07:22Z",
    "status": "ok",
    "rankable": true,
    "fee": {
     "kind": "info",
     "text": "Published fee range 18–22 QAR per transfer",
     "sourceUrl": "https://imeremit.com.np/service-charge/",
-    "fetchedAt": "2026-12-31T18:37:37Z"
+    "fetchedAt": "2026-12-31T19:07:22Z"
    }
   },
   {
@@ -567,14 +567,14 @@
    "referenceRate": 40.63,
    "reference": "nrb",
    "publishedAt": null,
-   "fetchedAt": "2026-12-31T18:37:37Z",
+   "fetchedAt": "2026-12-31T19:07:22Z",
    "status": "ok",
    "rankable": true,
    "fee": {
     "kind": "info",
     "text": "Published fee range 15–22 AED per transfer",
     "sourceUrl": "https://imeremit.com.np/service-charge/",
-    "fetchedAt": "2026-12-31T18:37:37Z"
+    "fetchedAt": "2026-12-31T19:07:22Z"
    }
   },
   {
@@ -591,14 +591,14 @@
    "referenceRate": 480.72,
    "reference": "nrb",
    "publishedAt": null,
-   "fetchedAt": "2026-12-31T18:37:37Z",
+   "fetchedAt": "2026-12-31T19:07:22Z",
    "status": "ok",
    "rankable": true,
    "fee": {
     "kind": "info",
     "text": "Published fee range 0.25–1.25 KWD per transfer",
     "sourceUrl": "https://imeremit.com.np/service-charge/",
-    "fetchedAt": "2026-12-31T18:37:37Z"
+    "fetchedAt": "2026-12-31T19:07:22Z"
    }
   },
   {
@@ -615,14 +615,14 @@
    "referenceRate": 395.78,
    "reference": "nrb",
    "publishedAt": null,
-   "fetchedAt": "2026-12-31T18:37:37Z",
+   "fetchedAt": "2026-12-31T19:07:22Z",
    "status": "ok",
    "rankable": true,
    "fee": {
     "kind": "info",
     "text": "Published fee range 1–1.5 BHD per transfer",
     "sourceUrl": "https://imeremit.com.np/service-charge/",
-    "fetchedAt": "2026-12-31T18:37:37Z"
+    "fetchedAt": "2026-12-31T19:07:22Z"
    }
   },
   {
@@ -639,8 +639,8 @@
    "referenceRate": 40.63,
    "reference": "nrb",
    "publishedAt": null,
-   "fetchedAt": "2026-12-31T17:48:54Z",
-   "status": "stale",
+   "fetchedAt": "2026-12-31T19:07:22Z",
+   "status": "ok",
    "rankable": true,
    "fee": null
   },
@@ -658,7 +658,7 @@
    "referenceRate": 40.63,
    "reference": "nrb",
    "publishedAt": null,
-   "fetchedAt": "2026-12-31T18:37:37Z",
+   "fetchedAt": "2026-12-31T19:07:22Z",
    "status": "ok",
    "rankable": true,
    "fee": {
@@ -679,7 +679,7 @@
     "note": "Maximum direct-bank fee incl. 5% VAT",
     "maximum": true,
     "vatPercent": 5.0,
-    "fetchedAt": "2026-12-31T18:37:37Z"
+    "fetchedAt": "2026-12-31T19:07:22Z"
    }
   },
   {
@@ -696,7 +696,7 @@
    "referenceRate": 40.63,
    "reference": "nrb",
    "publishedAt": null,
-   "fetchedAt": "2026-12-31T18:37:37Z",
+   "fetchedAt": "2026-12-31T19:07:22Z",
    "status": "ok",
    "rankable": true,
    "fee": null
@@ -715,7 +715,7 @@
    "referenceRate": 40.63,
    "reference": "nrb",
    "publishedAt": null,
-   "fetchedAt": "2026-12-31T18:37:37Z",
+   "fetchedAt": "2026-12-31T19:07:22Z",
    "status": "ok",
    "rankable": true,
    "fee": null
@@ -734,7 +734,7 @@
    "referenceRate": 40.63,
    "reference": "nrb",
    "publishedAt": null,
-   "fetchedAt": "2026-12-31T18:37:37Z",
+   "fetchedAt": "2026-12-31T19:07:22Z",
    "status": "ok",
    "rankable": true,
    "fee": null
@@ -753,7 +753,7 @@
    "referenceRate": 40.63,
    "reference": "nrb",
    "publishedAt": null,
-   "fetchedAt": "2026-12-31T18:37:37Z",
+   "fetchedAt": "2026-12-31T19:07:22Z",
    "status": "ok",
    "rankable": true,
    "fee": null
@@ -772,7 +772,7 @@
    "referenceRate": 40.63,
    "reference": "nrb",
    "publishedAt": "2026-12-31T10:08:00Z",
-   "fetchedAt": "2026-12-31T18:37:37Z",
+   "fetchedAt": "2026-12-31T19:07:22Z",
    "status": "ok",
    "rankable": true,
    "fee": null
@@ -791,7 +791,7 @@
    "referenceRate": 40.63,
    "reference": "nrb",
    "publishedAt": "2026-12-30T08:26:27Z",
-   "fetchedAt": "2026-12-31T18:37:37Z",
+   "fetchedAt": "2026-12-31T19:07:22Z",
    "status": "ok",
    "rankable": true,
    "fee": null
@@ -810,7 +810,7 @@
    "referenceRate": 480.72,
    "reference": "nrb",
    "publishedAt": "2026-12-31T18:00:00Z",
-   "fetchedAt": "2026-12-31T18:37:37Z",
+   "fetchedAt": "2026-12-31T19:07:22Z",
    "status": "ok",
    "rankable": true,
    "fee": null
@@ -829,7 +829,7 @@
    "referenceRate": 387.61,
    "reference": "nrb",
    "publishedAt": "2026-12-31",
-   "fetchedAt": "2026-12-31T18:37:37Z",
+   "fetchedAt": "2026-12-31T19:07:22Z",
    "status": "ok",
    "rankable": true,
    "fee": null
@@ -848,7 +848,7 @@
    "referenceRate": 387.61,
    "reference": "nrb",
    "publishedAt": "2026-12-31T10:57:43Z",
-   "fetchedAt": "2026-12-31T18:37:37Z",
+   "fetchedAt": "2026-12-31T19:07:22Z",
    "status": "ok",
    "rankable": true,
    "fee": null
@@ -866,7 +866,7 @@
    "referenceRate": 1.0089286,
    "reference": "market",
    "publishedAt": "2026-12-31T05:00:00Z",
-   "fetchedAt": "2026-12-31T18:37:37Z",
+   "fetchedAt": "2026-12-31T19:07:22Z",
    "status": "ok",
    "fee": null,
    "rankable": true
@@ -884,7 +884,7 @@
    "referenceRate": 34.421646,
    "reference": "market",
    "publishedAt": "2026-12-31T05:00:00Z",
-   "fetchedAt": "2026-12-31T18:37:37Z",
+   "fetchedAt": "2026-12-31T19:07:22Z",
    "status": "ok",
    "fee": null,
    "rankable": true
@@ -902,7 +902,7 @@
    "referenceRate": 14.683212,
    "reference": "market",
    "publishedAt": "2026-12-31T05:00:00Z",
-   "fetchedAt": "2026-12-31T18:37:37Z",
+   "fetchedAt": "2026-12-31T19:07:22Z",
    "status": "ok",
    "fee": null,
    "rankable": true
@@ -920,7 +920,7 @@
    "referenceRate": 5082.0381,
    "reference": "market",
    "publishedAt": "2026-12-31T05:00:00Z",
-   "fetchedAt": "2026-12-31T18:37:37Z",
+   "fetchedAt": "2026-12-31T19:07:22Z",
    "status": "ok",
    "fee": null,
    "rankable": true
@@ -938,7 +938,7 @@
    "referenceRate": 25.760068,
    "reference": "market",
    "publishedAt": "2026-12-31T05:00:00Z",
-   "fetchedAt": "2026-12-31T18:37:37Z",
+   "fetchedAt": "2026-12-31T19:07:22Z",
    "status": "ok",
    "fee": null,
    "rankable": true
@@ -956,7 +956,7 @@
    "referenceRate": 91.7091,
    "reference": "market",
    "publishedAt": "2026-12-31T05:00:00Z",
-   "fetchedAt": "2026-12-31T18:37:37Z",
+   "fetchedAt": "2026-12-31T19:07:22Z",
    "status": "ok",
    "fee": null,
    "rankable": true
@@ -974,7 +974,7 @@
    "referenceRate": 17.669599,
    "reference": "market",
    "publishedAt": "2026-12-31T05:00:00Z",
-   "fetchedAt": "2026-12-31T18:37:37Z",
+   "fetchedAt": "2026-12-31T19:07:22Z",
    "status": "ok",
    "fee": null,
    "rankable": true
@@ -992,7 +992,7 @@
    "referenceRate": 75.954448,
    "reference": "market",
    "publishedAt": "2026-12-31T05:00:00Z",
-   "fetchedAt": "2026-12-31T18:37:37Z",
+   "fetchedAt": "2026-12-31T19:07:22Z",
    "status": "ok",
    "fee": null,
    "rankable": true
@@ -1010,7 +1010,7 @@
    "referenceRate": 1.0302198,
    "reference": "market",
    "publishedAt": "2026-12-31T05:00:00Z",
-   "fetchedAt": "2026-12-31T18:37:37Z",
+   "fetchedAt": "2026-12-31T19:07:22Z",
    "status": "ok",
    "fee": null,
    "rankable": true
@@ -1028,7 +1028,7 @@
    "referenceRate": 9.3391566,
    "reference": "market",
    "publishedAt": "2026-12-31T05:00:00Z",
-   "fetchedAt": "2026-12-31T18:37:37Z",
+   "fetchedAt": "2026-12-31T19:07:22Z",
    "status": "ok",
    "fee": null,
    "rankable": true
@@ -1046,7 +1046,349 @@
    "referenceRate": 35.693007,
    "reference": "market",
    "publishedAt": "2026-12-31T05:00:00Z",
-   "fetchedAt": "2026-12-31T18:37:37Z",
+   "fetchedAt": "2026-12-31T19:07:22Z",
+   "status": "ok",
+   "fee": null,
+   "rankable": true
+  },
+  {
+   "id": "national-exchange-qa-qa-inr",
+   "sourceId": "national-exchange-qa",
+   "provider": "National Exchange",
+   "country": "QA",
+   "currency": "QAR",
+   "toCurrency": "INR",
+   "rateType": "Transfer rate",
+   "sourceUrl": "https://nationalexchangeqatar.com/",
+   "rate": 25.61,
+   "referenceRate": 25.760068,
+   "reference": "market",
+   "publishedAt": null,
+   "fetchedAt": "2026-12-31T19:07:22Z",
+   "status": "ok",
+   "fee": null,
+   "rankable": true
+  },
+  {
+   "id": "national-exchange-qa-qa-pkr",
+   "sourceId": "national-exchange-qa",
+   "provider": "National Exchange",
+   "country": "QA",
+   "currency": "QAR",
+   "toCurrency": "PKR",
+   "rateType": "Transfer rate",
+   "sourceUrl": "https://nationalexchangeqatar.com/",
+   "rate": 77.52,
+   "referenceRate": 75.954448,
+   "reference": "market",
+   "publishedAt": null,
+   "fetchedAt": "2026-12-31T19:07:22Z",
+   "status": "ok",
+   "fee": null,
+   "rankable": true
+  },
+  {
+   "id": "national-exchange-qa-qa-egp",
+   "sourceId": "national-exchange-qa",
+   "provider": "National Exchange",
+   "country": "QA",
+   "currency": "QAR",
+   "toCurrency": "EGP",
+   "rateType": "Transfer rate",
+   "sourceUrl": "https://nationalexchangeqatar.com/",
+   "rate": 14.64,
+   "referenceRate": 14.683212,
+   "reference": "market",
+   "publishedAt": null,
+   "fetchedAt": "2026-12-31T19:07:22Z",
+   "status": "ok",
+   "fee": null,
+   "rankable": true
+  },
+  {
+   "id": "national-exchange-qa-qa-bdt",
+   "sourceId": "national-exchange-qa",
+   "provider": "National Exchange",
+   "country": "QA",
+   "currency": "QAR",
+   "toCurrency": "BDT",
+   "rateType": "Transfer rate",
+   "sourceUrl": "https://nationalexchangeqatar.com/",
+   "rate": 34.63,
+   "referenceRate": 34.421646,
+   "reference": "market",
+   "publishedAt": null,
+   "fetchedAt": "2026-12-31T19:07:22Z",
+   "status": "ok",
+   "fee": null,
+   "rankable": true
+  },
+  {
+   "id": "national-exchange-qa-qa-kes",
+   "sourceId": "national-exchange-qa",
+   "provider": "National Exchange",
+   "country": "QA",
+   "currency": "QAR",
+   "toCurrency": "KES",
+   "rateType": "Transfer rate",
+   "sourceUrl": "https://nationalexchangeqatar.com/",
+   "rate": 35.58,
+   "referenceRate": 35.693007,
+   "reference": "market",
+   "publishedAt": null,
+   "fetchedAt": "2026-12-31T19:07:22Z",
+   "status": "ok",
+   "fee": null,
+   "rankable": true
+  },
+  {
+   "id": "national-exchange-qa-qa-php",
+   "sourceId": "national-exchange-qa",
+   "provider": "National Exchange",
+   "country": "QA",
+   "currency": "QAR",
+   "toCurrency": "PHP",
+   "rateType": "Transfer rate",
+   "sourceUrl": "https://nationalexchangeqatar.com/",
+   "rate": 17.63,
+   "referenceRate": 17.669599,
+   "reference": "market",
+   "publishedAt": null,
+   "fetchedAt": "2026-12-31T19:07:22Z",
+   "status": "ok",
+   "fee": null,
+   "rankable": true
+  },
+  {
+   "id": "national-exchange-qa-qa-lkr",
+   "sourceId": "national-exchange-qa",
+   "provider": "National Exchange",
+   "country": "QA",
+   "currency": "QAR",
+   "toCurrency": "LKR",
+   "rateType": "Transfer rate",
+   "sourceUrl": "https://nationalexchangeqatar.com/",
+   "rate": 91.53,
+   "referenceRate": 91.7091,
+   "reference": "market",
+   "publishedAt": null,
+   "fetchedAt": "2026-12-31T19:07:22Z",
+   "status": "ok",
+   "fee": null,
+   "rankable": true
+  },
+  {
+   "id": "city-exchange-qa-qa-idr",
+   "sourceId": "city-exchange-qa",
+   "provider": "City Exchange",
+   "country": "QA",
+   "currency": "QAR",
+   "toCurrency": "IDR",
+   "rateType": "Remittance rate",
+   "sourceUrl": "https://cityexchange.qa/currency_rate",
+   "rate": 5030.0,
+   "referenceRate": 5082.0381,
+   "reference": "market",
+   "publishedAt": "2026-12-30T11:08:35Z",
+   "fetchedAt": "2026-12-31T19:07:22Z",
+   "status": "ok",
+   "fee": null,
+   "rankable": true
+  },
+  {
+   "id": "city-exchange-qa-qa-inr",
+   "sourceId": "city-exchange-qa",
+   "provider": "City Exchange",
+   "country": "QA",
+   "currency": "QAR",
+   "toCurrency": "INR",
+   "rateType": "Remittance rate",
+   "sourceUrl": "https://cityexchange.qa/currency_rate",
+   "rate": 25.63,
+   "referenceRate": 25.760068,
+   "reference": "market",
+   "publishedAt": "2026-12-30T11:08:35Z",
+   "fetchedAt": "2026-12-31T19:07:22Z",
+   "status": "ok",
+   "fee": null,
+   "rankable": true
+  },
+  {
+   "id": "city-exchange-qa-qa-tnd",
+   "sourceId": "city-exchange-qa",
+   "provider": "City Exchange",
+   "country": "QA",
+   "currency": "QAR",
+   "toCurrency": "TND",
+   "rateType": "Remittance rate",
+   "sourceUrl": "https://cityexchange.qa/currency_rate",
+   "rate": 0.8433,
+   "referenceRate": 0.86295714,
+   "reference": "market",
+   "publishedAt": "2026-12-30T11:08:35Z",
+   "fetchedAt": "2026-12-31T19:07:22Z",
+   "status": "ok",
+   "fee": null,
+   "rankable": true
+  },
+  {
+   "id": "city-exchange-qa-qa-bdt",
+   "sourceId": "city-exchange-qa",
+   "provider": "City Exchange",
+   "country": "QA",
+   "currency": "QAR",
+   "toCurrency": "BDT",
+   "rateType": "Remittance rate",
+   "sourceUrl": "https://cityexchange.qa/currency_rate",
+   "rate": 34.52,
+   "referenceRate": 34.421646,
+   "reference": "market",
+   "publishedAt": "2026-12-30T11:08:35Z",
+   "fetchedAt": "2026-12-31T19:07:22Z",
+   "status": "ok",
+   "fee": null,
+   "rankable": true
+  },
+  {
+   "id": "city-exchange-qa-qa-php",
+   "sourceId": "city-exchange-qa",
+   "provider": "City Exchange",
+   "country": "QA",
+   "currency": "QAR",
+   "toCurrency": "PHP",
+   "rateType": "Remittance rate",
+   "sourceUrl": "https://cityexchange.qa/currency_rate",
+   "rate": 17.58,
+   "referenceRate": 17.669599,
+   "reference": "market",
+   "publishedAt": "2026-12-30T11:08:35Z",
+   "fetchedAt": "2026-12-31T19:07:22Z",
+   "status": "ok",
+   "fee": null,
+   "rankable": true
+  },
+  {
+   "id": "city-exchange-qa-qa-pkr",
+   "sourceId": "city-exchange-qa",
+   "provider": "City Exchange",
+   "country": "QA",
+   "currency": "QAR",
+   "toCurrency": "PKR",
+   "rateType": "Remittance rate",
+   "sourceUrl": "https://cityexchange.qa/currency_rate",
+   "rate": 77.03,
+   "referenceRate": 75.954448,
+   "reference": "market",
+   "publishedAt": "2026-12-30T11:08:35Z",
+   "fetchedAt": "2026-12-31T19:07:22Z",
+   "status": "ok",
+   "fee": null,
+   "rankable": true
+  },
+  {
+   "id": "city-exchange-qa-qa-lkr",
+   "sourceId": "city-exchange-qa",
+   "provider": "City Exchange",
+   "country": "QA",
+   "currency": "QAR",
+   "toCurrency": "LKR",
+   "rateType": "Remittance rate",
+   "sourceUrl": "https://cityexchange.qa/currency_rate",
+   "rate": 91.5,
+   "referenceRate": 91.7091,
+   "reference": "market",
+   "publishedAt": "2026-12-30T11:08:35Z",
+   "fetchedAt": "2026-12-31T19:07:22Z",
+   "status": "ok",
+   "fee": null,
+   "rankable": true
+  },
+  {
+   "id": "city-exchange-qa-qa-kwd",
+   "sourceId": "city-exchange-qa",
+   "provider": "City Exchange",
+   "country": "QA",
+   "currency": "QAR",
+   "toCurrency": "KWD",
+   "rateType": "Remittance rate",
+   "sourceUrl": "https://cityexchange.qa/currency_rate",
+   "rate": 0.0852,
+   "referenceRate": 0.085729945,
+   "reference": "market",
+   "publishedAt": "2026-12-30T11:08:35Z",
+   "fetchedAt": "2026-12-31T19:07:22Z",
+   "status": "ok",
+   "fee": null,
+   "rankable": true
+  },
+  {
+   "id": "city-exchange-qa-qa-aed",
+   "sourceId": "city-exchange-qa",
+   "provider": "City Exchange",
+   "country": "QA",
+   "currency": "QAR",
+   "toCurrency": "AED",
+   "rateType": "Remittance rate",
+   "sourceUrl": "https://cityexchange.qa/currency_rate",
+   "rate": 1.0,
+   "referenceRate": 1.0089286,
+   "reference": "market",
+   "publishedAt": "2026-12-30T11:08:35Z",
+   "fetchedAt": "2026-12-31T19:07:22Z",
+   "status": "ok",
+   "fee": null,
+   "rankable": true
+  },
+  {
+   "id": "city-exchange-qa-qa-egp",
+   "sourceId": "city-exchange-qa",
+   "provider": "City Exchange",
+   "country": "QA",
+   "currency": "QAR",
+   "toCurrency": "EGP",
+   "rateType": "Remittance rate",
+   "sourceUrl": "https://cityexchange.qa/currency_rate",
+   "rate": 14.758,
+   "referenceRate": 14.683212,
+   "reference": "market",
+   "publishedAt": "2026-12-30T11:08:35Z",
+   "fetchedAt": "2026-12-31T19:07:22Z",
+   "status": "ok",
+   "fee": null,
+   "rankable": true
+  },
+  {
+   "id": "city-exchange-qa-qa-sar",
+   "sourceId": "city-exchange-qa",
+   "provider": "City Exchange",
+   "country": "QA",
+   "currency": "QAR",
+   "toCurrency": "SAR",
+   "rateType": "Remittance rate",
+   "sourceUrl": "https://cityexchange.qa/currency_rate",
+   "rate": 1.0219,
+   "referenceRate": 1.0302198,
+   "reference": "market",
+   "publishedAt": "2026-12-30T11:08:35Z",
+   "fetchedAt": "2026-12-31T19:07:22Z",
+   "status": "ok",
+   "fee": null,
+   "rankable": true
+  },
+  {
+   "id": "city-exchange-qa-qa-jod",
+   "sourceId": "city-exchange-qa",
+   "provider": "City Exchange",
+   "country": "QA",
+   "currency": "QAR",
+   "toCurrency": "JOD",
+   "rateType": "Remittance rate",
+   "sourceUrl": "https://cityexchange.qa/currency_rate",
+   "rate": 0.19379,
+   "referenceRate": 0.19478022,
+   "reference": "market",
+   "publishedAt": "2026-12-30T11:08:35Z",
+   "fetchedAt": "2026-12-31T19:07:22Z",
    "status": "ok",
    "fee": null,
    "rankable": true
@@ -1064,7 +1406,7 @@
    "referenceRate": 25.760068,
    "reference": "market",
    "publishedAt": null,
-   "fetchedAt": "2026-12-31T18:37:37Z",
+   "fetchedAt": "2026-12-31T19:07:22Z",
    "status": "ok",
    "fee": null,
    "rankable": true
@@ -1082,7 +1424,7 @@
    "referenceRate": 91.7091,
    "reference": "market",
    "publishedAt": null,
-   "fetchedAt": "2026-12-31T18:37:37Z",
+   "fetchedAt": "2026-12-31T19:07:22Z",
    "status": "ok",
    "fee": null,
    "rankable": true
@@ -1100,7 +1442,7 @@
    "referenceRate": 17.669599,
    "reference": "market",
    "publishedAt": null,
-   "fetchedAt": "2026-12-31T18:37:37Z",
+   "fetchedAt": "2026-12-31T19:07:22Z",
    "status": "ok",
    "fee": null,
    "rankable": true
@@ -1118,7 +1460,7 @@
    "referenceRate": 75.954448,
    "reference": "market",
    "publishedAt": null,
-   "fetchedAt": "2026-12-31T18:37:37Z",
+   "fetchedAt": "2026-12-31T19:07:22Z",
    "status": "ok",
    "fee": null,
    "rankable": true
@@ -1136,7 +1478,7 @@
    "referenceRate": 5082.0381,
    "reference": "market",
    "publishedAt": null,
-   "fetchedAt": "2026-12-31T18:37:37Z",
+   "fetchedAt": "2026-12-31T19:07:22Z",
    "status": "ok",
    "fee": null,
    "rankable": true
@@ -1154,7 +1496,133 @@
    "referenceRate": 34.421646,
    "reference": "market",
    "publishedAt": null,
-   "fetchedAt": "2026-12-31T18:37:37Z",
+   "fetchedAt": "2026-12-31T19:07:22Z",
+   "status": "ok",
+   "fee": null,
+   "rankable": true
+  },
+  {
+   "id": "federal-ae-ae-inr",
+   "sourceId": "federal-ae",
+   "provider": "Federal Exchange",
+   "country": "AE",
+   "currency": "AED",
+   "toCurrency": "INR",
+   "rateType": "Money transfer rate",
+   "sourceUrl": "https://federalexchange.ae/",
+   "rate": 25.5,
+   "referenceRate": 25.532103,
+   "reference": "market",
+   "publishedAt": null,
+   "fetchedAt": "2026-12-31T19:07:22Z",
+   "status": "ok",
+   "fee": null,
+   "rankable": true
+  },
+  {
+   "id": "federal-ae-ae-pkr",
+   "sourceId": "federal-ae",
+   "provider": "Federal Exchange",
+   "country": "AE",
+   "currency": "AED",
+   "toCurrency": "PKR",
+   "rateType": "Money transfer rate",
+   "sourceUrl": "https://federalexchange.ae/",
+   "rate": 76.89,
+   "referenceRate": 75.282285,
+   "reference": "market",
+   "publishedAt": null,
+   "fetchedAt": "2026-12-31T19:07:22Z",
+   "status": "ok",
+   "fee": null,
+   "rankable": true
+  },
+  {
+   "id": "federal-ae-ae-php",
+   "sourceId": "federal-ae",
+   "provider": "Federal Exchange",
+   "country": "AE",
+   "currency": "AED",
+   "toCurrency": "PHP",
+   "rateType": "Money transfer rate",
+   "sourceUrl": "https://federalexchange.ae/",
+   "rate": 17.53,
+   "referenceRate": 17.513231,
+   "reference": "market",
+   "publishedAt": null,
+   "fetchedAt": "2026-12-31T19:07:22Z",
+   "status": "ok",
+   "fee": null,
+   "rankable": true
+  },
+  {
+   "id": "federal-ae-ae-egp",
+   "sourceId": "federal-ae",
+   "provider": "Federal Exchange",
+   "country": "AE",
+   "currency": "AED",
+   "toCurrency": "EGP",
+   "rateType": "Money transfer rate",
+   "sourceUrl": "https://federalexchange.ae/",
+   "rate": 14.6,
+   "referenceRate": 14.553272,
+   "reference": "market",
+   "publishedAt": null,
+   "fetchedAt": "2026-12-31T19:07:22Z",
+   "status": "ok",
+   "fee": null,
+   "rankable": true
+  },
+  {
+   "id": "federal-ae-ae-lkr",
+   "sourceId": "federal-ae",
+   "provider": "Federal Exchange",
+   "country": "AE",
+   "currency": "AED",
+   "toCurrency": "LKR",
+   "rateType": "Money transfer rate",
+   "sourceUrl": "https://federalexchange.ae/",
+   "rate": 90.88,
+   "referenceRate": 90.897515,
+   "reference": "market",
+   "publishedAt": null,
+   "fetchedAt": "2026-12-31T19:07:22Z",
+   "status": "ok",
+   "fee": null,
+   "rankable": true
+  },
+  {
+   "id": "federal-ae-ae-bdt",
+   "sourceId": "federal-ae",
+   "provider": "Federal Exchange",
+   "country": "AE",
+   "currency": "AED",
+   "toCurrency": "BDT",
+   "rateType": "Money transfer rate",
+   "sourceUrl": "https://federalexchange.ae/",
+   "rate": 34.35,
+   "referenceRate": 34.11703,
+   "reference": "market",
+   "publishedAt": null,
+   "fetchedAt": "2026-12-31T19:07:22Z",
+   "status": "ok",
+   "fee": null,
+   "rankable": true
+  },
+  {
+   "id": "federal-ae-ae-idr",
+   "sourceId": "federal-ae",
+   "provider": "Federal Exchange",
+   "country": "AE",
+   "currency": "AED",
+   "toCurrency": "IDR",
+   "rateType": "Money transfer rate",
+   "sourceUrl": "https://federalexchange.ae/",
+   "rate": 5029.0,
+   "referenceRate": 5037.0643,
+   "reference": "market",
+   "publishedAt": null,
+   "fetchedAt": "2026-12-31T19:07:22Z",
    "status": "ok",
    "fee": null,
    "rankable": true
@@ -1172,7 +1640,7 @@
    "referenceRate": 75.282285,
    "reference": "market",
    "publishedAt": null,
-   "fetchedAt": "2026-12-31T18:37:37Z",
+   "fetchedAt": "2026-12-31T19:07:22Z",
    "status": "ok",
    "fee": {
     "kind": "bands",
@@ -1192,7 +1660,7 @@
     "note": "Maximum direct-bank fee incl. 5% VAT",
     "maximum": true,
     "vatPercent": 5.0,
-    "fetchedAt": "2026-12-31T18:37:37Z"
+    "fetchedAt": "2026-12-31T19:07:22Z"
    },
    "rankable": true
   },
@@ -1209,7 +1677,7 @@
    "referenceRate": 25.532103,
    "reference": "market",
    "publishedAt": null,
-   "fetchedAt": "2026-12-31T18:37:37Z",
+   "fetchedAt": "2026-12-31T19:07:22Z",
    "status": "ok",
    "fee": {
     "kind": "bands",
@@ -1229,7 +1697,7 @@
     "note": "Maximum direct-bank fee incl. 5% VAT",
     "maximum": true,
     "vatPercent": 5.0,
-    "fetchedAt": "2026-12-31T18:37:37Z"
+    "fetchedAt": "2026-12-31T19:07:22Z"
    },
    "rankable": true
   },
@@ -1246,7 +1714,7 @@
    "referenceRate": 34.11703,
    "reference": "market",
    "publishedAt": null,
-   "fetchedAt": "2026-12-31T18:37:37Z",
+   "fetchedAt": "2026-12-31T19:07:22Z",
    "status": "ok",
    "fee": {
     "kind": "bands",
@@ -1266,7 +1734,7 @@
     "note": "Maximum direct-bank fee incl. 5% VAT",
     "maximum": true,
     "vatPercent": 5.0,
-    "fetchedAt": "2026-12-31T18:37:37Z"
+    "fetchedAt": "2026-12-31T19:07:22Z"
    },
    "rankable": true
   },
@@ -1283,7 +1751,7 @@
    "referenceRate": 17.513231,
    "reference": "market",
    "publishedAt": null,
-   "fetchedAt": "2026-12-31T18:37:37Z",
+   "fetchedAt": "2026-12-31T19:07:22Z",
    "status": "ok",
    "fee": {
     "kind": "bands",
@@ -1298,7 +1766,7 @@
     "note": "Maximum direct-bank fee incl. 5% VAT",
     "maximum": true,
     "vatPercent": 5.0,
-    "fetchedAt": "2026-12-31T18:37:37Z"
+    "fetchedAt": "2026-12-31T19:07:22Z"
    },
    "rankable": true
   },
@@ -1315,7 +1783,7 @@
    "referenceRate": 90.897515,
    "reference": "market",
    "publishedAt": null,
-   "fetchedAt": "2026-12-31T18:37:37Z",
+   "fetchedAt": "2026-12-31T19:07:22Z",
    "status": "ok",
    "fee": {
     "kind": "bands",
@@ -1335,7 +1803,7 @@
     "note": "Maximum direct-bank fee incl. 5% VAT",
     "maximum": true,
     "vatPercent": 5.0,
-    "fetchedAt": "2026-12-31T18:37:37Z"
+    "fetchedAt": "2026-12-31T19:07:22Z"
    },
    "rankable": true
   },
@@ -1352,7 +1820,7 @@
    "referenceRate": 5037.0643,
    "reference": "market",
    "publishedAt": null,
-   "fetchedAt": "2026-12-31T18:37:37Z",
+   "fetchedAt": "2026-12-31T19:07:22Z",
    "status": "ok",
    "fee": {
     "kind": "bands",
@@ -1367,7 +1835,7 @@
     "note": "Maximum direct-bank fee incl. 5% VAT",
     "maximum": true,
     "vatPercent": 5.0,
-    "fetchedAt": "2026-12-31T18:37:37Z"
+    "fetchedAt": "2026-12-31T19:07:22Z"
    },
    "rankable": true
   },
@@ -1384,7 +1852,7 @@
    "referenceRate": 1.1346554,
    "reference": "market",
    "publishedAt": null,
-   "fetchedAt": "2026-12-31T18:37:37Z",
+   "fetchedAt": "2026-12-31T19:07:22Z",
    "status": "ok",
    "fee": null,
    "rankable": true
@@ -1402,7 +1870,7 @@
    "referenceRate": 1142.4078,
    "reference": "market",
    "publishedAt": null,
-   "fetchedAt": "2026-12-31T18:37:37Z",
+   "fetchedAt": "2026-12-31T19:07:22Z",
    "status": "ok",
    "fee": null,
    "rankable": true
@@ -1420,7 +1888,7 @@
    "referenceRate": 35.37714,
    "reference": "market",
    "publishedAt": null,
-   "fetchedAt": "2026-12-31T18:37:37Z",
+   "fetchedAt": "2026-12-31T19:07:22Z",
    "status": "ok",
    "fee": null,
    "rankable": true
@@ -1438,7 +1906,7 @@
    "referenceRate": 3.2554366,
    "reference": "market",
    "publishedAt": null,
-   "fetchedAt": "2026-12-31T18:37:37Z",
+   "fetchedAt": "2026-12-31T19:07:22Z",
    "status": "ok",
    "fee": null,
    "rankable": true
@@ -1456,7 +1924,7 @@
    "referenceRate": 2.8014331,
    "reference": "market",
    "publishedAt": null,
-   "fetchedAt": "2026-12-31T18:37:37Z",
+   "fetchedAt": "2026-12-31T19:07:22Z",
    "status": "ok",
    "fee": {
     "kind": "bands",
@@ -1486,7 +1954,7 @@
     "note": "Maximum direct-bank fee incl. 5% VAT",
     "maximum": true,
     "vatPercent": 5.0,
-    "fetchedAt": "2026-12-31T18:37:37Z"
+    "fetchedAt": "2026-12-31T19:07:22Z"
    },
    "rankable": true
   },
@@ -1503,7 +1971,7 @@
    "referenceRate": 0.27229408,
    "reference": "market",
    "publishedAt": null,
-   "fetchedAt": "2026-12-31T18:37:37Z",
+   "fetchedAt": "2026-12-31T19:07:22Z",
    "status": "ok",
    "fee": null,
    "rankable": true
@@ -1521,7 +1989,7 @@
    "referenceRate": 0.25680245,
    "reference": "market",
    "publishedAt": null,
-   "fetchedAt": "2026-12-31T18:37:37Z",
+   "fetchedAt": "2026-12-31T19:07:22Z",
    "status": "ok",
    "fee": null,
    "rankable": true
@@ -1539,7 +2007,7 @@
    "referenceRate": 0.21426086,
    "reference": "market",
    "publishedAt": null,
-   "fetchedAt": "2026-12-31T18:37:37Z",
+   "fetchedAt": "2026-12-31T19:07:22Z",
    "status": "ok",
    "fee": null,
    "rankable": true
@@ -1557,7 +2025,7 @@
    "referenceRate": 0.39262083,
    "reference": "market",
    "publishedAt": null,
-   "fetchedAt": "2026-12-31T18:37:37Z",
+   "fetchedAt": "2026-12-31T19:07:22Z",
    "status": "ok",
    "fee": null,
    "rankable": true
@@ -1575,7 +2043,7 @@
    "referenceRate": 0.42063036,
    "reference": "market",
    "publishedAt": null,
-   "fetchedAt": "2026-12-31T18:37:37Z",
+   "fetchedAt": "2026-12-31T19:07:22Z",
    "status": "ok",
    "fee": null,
    "rankable": true
@@ -1593,7 +2061,7 @@
    "referenceRate": 0.35456937,
    "reference": "market",
    "publishedAt": null,
-   "fetchedAt": "2026-12-31T18:37:37Z",
+   "fetchedAt": "2026-12-31T19:07:22Z",
    "status": "ok",
    "fee": null,
    "rankable": true
@@ -1611,7 +2079,7 @@
    "referenceRate": 0.23649912,
    "reference": "market",
    "publishedAt": null,
-   "fetchedAt": "2026-12-31T18:37:37Z",
+   "fetchedAt": "2026-12-31T19:07:22Z",
    "status": "ok",
    "fee": null,
    "rankable": true
@@ -1629,7 +2097,7 @@
    "referenceRate": 0.084971273,
    "reference": "market",
    "publishedAt": null,
-   "fetchedAt": "2026-12-31T18:37:37Z",
+   "fetchedAt": "2026-12-31T19:07:22Z",
    "status": "ok",
    "fee": null,
    "rankable": true
@@ -1647,7 +2115,7 @@
    "referenceRate": 0.10238257,
    "reference": "market",
    "publishedAt": null,
-   "fetchedAt": "2026-12-31T18:37:37Z",
+   "fetchedAt": "2026-12-31T19:07:22Z",
    "status": "ok",
    "fee": null,
    "rankable": true
@@ -1665,7 +2133,7 @@
    "referenceRate": 1.817673,
    "reference": "market",
    "publishedAt": null,
-   "fetchedAt": "2026-12-31T18:37:37Z",
+   "fetchedAt": "2026-12-31T19:07:22Z",
    "status": "ok",
    "fee": null,
    "rankable": true
@@ -1683,7 +2151,7 @@
    "referenceRate": 9.2565092,
    "reference": "market",
    "publishedAt": null,
-   "fetchedAt": "2026-12-31T18:37:37Z",
+   "fetchedAt": "2026-12-31T19:07:22Z",
    "status": "ok",
    "fee": null,
    "rankable": true
@@ -1701,7 +2169,7 @@
    "referenceRate": 1.0211028,
    "reference": "market",
    "publishedAt": null,
-   "fetchedAt": "2026-12-31T18:37:37Z",
+   "fetchedAt": "2026-12-31T19:07:22Z",
    "status": "ok",
    "fee": null,
    "rankable": true
@@ -1719,7 +2187,7 @@
    "referenceRate": 0.99115044,
    "reference": "market",
    "publishedAt": null,
-   "fetchedAt": "2026-12-31T18:37:37Z",
+   "fetchedAt": "2026-12-31T19:07:22Z",
    "status": "ok",
    "fee": null,
    "rankable": true
@@ -1737,7 +2205,7 @@
    "referenceRate": 0.10469626,
    "reference": "market",
    "publishedAt": null,
-   "fetchedAt": "2026-12-31T18:37:37Z",
+   "fetchedAt": "2026-12-31T19:07:22Z",
    "status": "ok",
    "fee": null,
    "rankable": true
@@ -1755,7 +2223,7 @@
    "referenceRate": 0.1930565,
    "reference": "market",
    "publishedAt": null,
-   "fetchedAt": "2026-12-31T18:37:37Z",
+   "fetchedAt": "2026-12-31T19:07:22Z",
    "status": "ok",
    "fee": {
     "kind": "bands",
@@ -1775,7 +2243,7 @@
     "note": "Maximum direct-bank fee incl. 5% VAT",
     "maximum": true,
     "vatPercent": 5.0,
-    "fetchedAt": "2026-12-31T18:37:37Z"
+    "fetchedAt": "2026-12-31T19:07:22Z"
    },
    "rankable": true
   },
@@ -1792,7 +2260,7 @@
    "referenceRate": 2.1350666,
    "reference": "market",
    "publishedAt": null,
-   "fetchedAt": "2026-12-31T18:37:37Z",
+   "fetchedAt": "2026-12-31T19:07:22Z",
    "status": "ok",
    "fee": null,
    "rankable": true
@@ -1810,7 +2278,7 @@
    "referenceRate": 25.532103,
    "reference": "market",
    "publishedAt": null,
-   "fetchedAt": "2026-12-31T18:37:37Z",
+   "fetchedAt": "2026-12-31T19:07:22Z",
    "status": "ok",
    "fee": null,
    "rankable": true
@@ -1828,7 +2296,7 @@
    "referenceRate": 34.11703,
    "reference": "market",
    "publishedAt": null,
-   "fetchedAt": "2026-12-31T18:37:37Z",
+   "fetchedAt": "2026-12-31T19:07:22Z",
    "status": "ok",
    "fee": null,
    "rankable": true
@@ -1846,7 +2314,7 @@
    "referenceRate": 75.282285,
    "reference": "market",
    "publishedAt": null,
-   "fetchedAt": "2026-12-31T18:37:37Z",
+   "fetchedAt": "2026-12-31T19:07:22Z",
    "status": "ok",
    "fee": null,
    "rankable": true
@@ -1864,7 +2332,7 @@
    "referenceRate": 17.513231,
    "reference": "market",
    "publishedAt": null,
-   "fetchedAt": "2026-12-31T18:37:37Z",
+   "fetchedAt": "2026-12-31T19:07:22Z",
    "status": "ok",
    "fee": null,
    "rankable": true
@@ -1882,7 +2350,7 @@
    "referenceRate": 90.897515,
    "reference": "market",
    "publishedAt": null,
-   "fetchedAt": "2026-12-31T18:37:37Z",
+   "fetchedAt": "2026-12-31T19:07:22Z",
    "status": "ok",
    "fee": null,
    "rankable": true
@@ -1900,7 +2368,7 @@
    "referenceRate": 34.11703,
    "reference": "market",
    "publishedAt": null,
-   "fetchedAt": "2026-12-31T18:37:37Z",
+   "fetchedAt": "2026-12-31T19:07:22Z",
    "status": "ok",
    "fee": null,
    "rankable": true
@@ -1918,7 +2386,7 @@
    "referenceRate": 17.513231,
    "reference": "market",
    "publishedAt": null,
-   "fetchedAt": "2026-12-31T18:37:37Z",
+   "fetchedAt": "2026-12-31T19:07:22Z",
    "status": "ok",
    "fee": null,
    "rankable": true
@@ -1936,7 +2404,7 @@
    "referenceRate": 25.532103,
    "reference": "market",
    "publishedAt": null,
-   "fetchedAt": "2026-12-31T18:37:37Z",
+   "fetchedAt": "2026-12-31T19:07:22Z",
    "status": "ok",
    "fee": null,
    "rankable": true
@@ -1954,7 +2422,7 @@
    "referenceRate": 75.282285,
    "reference": "market",
    "publishedAt": null,
-   "fetchedAt": "2026-12-31T18:37:37Z",
+   "fetchedAt": "2026-12-31T19:07:22Z",
    "status": "ok",
    "fee": null,
    "rankable": true
@@ -1972,7 +2440,7 @@
    "referenceRate": 90.897515,
    "reference": "market",
    "publishedAt": null,
-   "fetchedAt": "2026-12-31T18:37:37Z",
+   "fetchedAt": "2026-12-31T19:07:22Z",
    "status": "ok",
    "fee": null,
    "rankable": true
@@ -1990,7 +2458,7 @@
    "referenceRate": 25.532103,
    "reference": "market",
    "publishedAt": null,
-   "fetchedAt": "2026-12-31T18:37:37Z",
+   "fetchedAt": "2026-12-31T19:07:22Z",
    "status": "ok",
    "fee": null,
    "rankable": true
@@ -2008,7 +2476,7 @@
    "referenceRate": 90.897515,
    "reference": "market",
    "publishedAt": null,
-   "fetchedAt": "2026-12-31T18:37:37Z",
+   "fetchedAt": "2026-12-31T19:07:22Z",
    "status": "ok",
    "fee": null,
    "rankable": true
@@ -2026,7 +2494,7 @@
    "referenceRate": 34.11703,
    "reference": "market",
    "publishedAt": null,
-   "fetchedAt": "2026-12-31T18:37:37Z",
+   "fetchedAt": "2026-12-31T19:07:22Z",
    "status": "ok",
    "fee": null,
    "rankable": true
@@ -2044,7 +2512,7 @@
    "referenceRate": 75.282285,
    "reference": "market",
    "publishedAt": null,
-   "fetchedAt": "2026-12-31T18:37:37Z",
+   "fetchedAt": "2026-12-31T19:07:22Z",
    "status": "ok",
    "fee": null,
    "rankable": true
@@ -2062,7 +2530,7 @@
    "referenceRate": 17.513231,
    "reference": "market",
    "publishedAt": null,
-   "fetchedAt": "2026-12-31T18:37:37Z",
+   "fetchedAt": "2026-12-31T19:07:22Z",
    "status": "ok",
    "fee": null,
    "rankable": true
@@ -2080,7 +2548,7 @@
    "referenceRate": 17.513231,
    "reference": "market",
    "publishedAt": null,
-   "fetchedAt": "2026-12-31T18:37:37Z",
+   "fetchedAt": "2026-12-31T19:07:22Z",
    "status": "ok",
    "fee": null,
    "rankable": true
@@ -2098,7 +2566,7 @@
    "referenceRate": 75.282285,
    "reference": "market",
    "publishedAt": null,
-   "fetchedAt": "2026-12-31T18:37:37Z",
+   "fetchedAt": "2026-12-31T19:07:22Z",
    "status": "ok",
    "fee": null,
    "rankable": true
@@ -2116,7 +2584,7 @@
    "referenceRate": 25.532103,
    "reference": "market",
    "publishedAt": null,
-   "fetchedAt": "2026-12-31T18:37:37Z",
+   "fetchedAt": "2026-12-31T19:07:22Z",
    "status": "ok",
    "fee": null,
    "rankable": true
@@ -2134,7 +2602,7 @@
    "referenceRate": 0.42063036,
    "reference": "market",
    "publishedAt": "2026-12-31T10:08:00Z",
-   "fetchedAt": "2026-12-31T18:37:37Z",
+   "fetchedAt": "2026-12-31T19:07:22Z",
    "status": "ok",
    "fee": null,
    "rankable": true
@@ -2152,7 +2620,7 @@
    "referenceRate": 0.10238257,
    "reference": "market",
    "publishedAt": "2026-12-31T10:08:00Z",
-   "fetchedAt": "2026-12-31T18:37:37Z",
+   "fetchedAt": "2026-12-31T19:07:22Z",
    "status": "ok",
    "fee": null,
    "rankable": true
@@ -2170,7 +2638,7 @@
    "referenceRate": 34.11703,
    "reference": "market",
    "publishedAt": "2026-12-31T10:08:00Z",
-   "fetchedAt": "2026-12-31T18:37:37Z",
+   "fetchedAt": "2026-12-31T19:07:22Z",
    "status": "ok",
    "fee": null,
    "rankable": true
@@ -2188,7 +2656,7 @@
    "referenceRate": 0.39262083,
    "reference": "market",
    "publishedAt": "2026-12-31T10:08:00Z",
-   "fetchedAt": "2026-12-31T18:37:37Z",
+   "fetchedAt": "2026-12-31T19:07:22Z",
    "status": "ok",
    "fee": null,
    "rankable": true
@@ -2206,7 +2674,7 @@
    "referenceRate": 0.25680245,
    "reference": "market",
    "publishedAt": "2026-12-31T10:08:00Z",
-   "fetchedAt": "2026-12-31T18:37:37Z",
+   "fetchedAt": "2026-12-31T19:07:22Z",
    "status": "ok",
    "fee": null,
    "rankable": true
@@ -2224,7 +2692,7 @@
    "referenceRate": 25.532103,
    "reference": "market",
    "publishedAt": "2026-12-31T10:08:00Z",
-   "fetchedAt": "2026-12-31T18:37:37Z",
+   "fetchedAt": "2026-12-31T19:07:22Z",
    "status": "ok",
    "fee": null,
    "rankable": true
@@ -2242,7 +2710,7 @@
    "referenceRate": 5037.0643,
    "reference": "market",
    "publishedAt": "2026-12-31T10:08:00Z",
-   "fetchedAt": "2026-12-31T18:37:37Z",
+   "fetchedAt": "2026-12-31T19:07:22Z",
    "status": "ok",
    "fee": null,
    "rankable": true
@@ -2260,7 +2728,7 @@
    "referenceRate": 0.1930565,
    "reference": "market",
    "publishedAt": "2026-12-31T10:08:00Z",
-   "fetchedAt": "2026-12-31T18:37:37Z",
+   "fetchedAt": "2026-12-31T19:07:22Z",
    "status": "ok",
    "fee": null,
    "rankable": true
@@ -2278,7 +2746,7 @@
    "referenceRate": 0.084971273,
    "reference": "market",
    "publishedAt": "2026-12-31T10:08:00Z",
-   "fetchedAt": "2026-12-31T18:37:37Z",
+   "fetchedAt": "2026-12-31T19:07:22Z",
    "status": "ok",
    "fee": null,
    "rankable": true
@@ -2296,7 +2764,7 @@
    "referenceRate": 0.10469626,
    "reference": "market",
    "publishedAt": "2026-12-31T10:08:00Z",
-   "fetchedAt": "2026-12-31T18:37:37Z",
+   "fetchedAt": "2026-12-31T19:07:22Z",
    "status": "ok",
    "fee": null,
    "rankable": true
@@ -2314,7 +2782,7 @@
    "referenceRate": 75.282285,
    "reference": "market",
    "publishedAt": "2026-12-31T10:08:00Z",
-   "fetchedAt": "2026-12-31T18:37:37Z",
+   "fetchedAt": "2026-12-31T19:07:22Z",
    "status": "ok",
    "fee": null,
    "rankable": true
@@ -2332,7 +2800,7 @@
    "referenceRate": 17.513231,
    "reference": "market",
    "publishedAt": "2026-12-31T10:08:00Z",
-   "fetchedAt": "2026-12-31T18:37:37Z",
+   "fetchedAt": "2026-12-31T19:07:22Z",
    "status": "ok",
    "fee": null,
    "rankable": true
@@ -2350,7 +2818,7 @@
    "referenceRate": 1.0211028,
    "reference": "market",
    "publishedAt": "2026-12-31T10:08:00Z",
-   "fetchedAt": "2026-12-31T18:37:37Z",
+   "fetchedAt": "2026-12-31T19:07:22Z",
    "status": "ok",
    "fee": null,
    "rankable": true
@@ -2368,7 +2836,7 @@
    "referenceRate": 90.897515,
    "reference": "market",
    "publishedAt": "2026-12-31T10:08:00Z",
-   "fetchedAt": "2026-12-31T18:37:37Z",
+   "fetchedAt": "2026-12-31T19:07:22Z",
    "status": "ok",
    "fee": null,
    "rankable": true
@@ -2386,7 +2854,7 @@
    "referenceRate": 0.23649912,
    "reference": "market",
    "publishedAt": "2026-12-31T10:08:00Z",
-   "fetchedAt": "2026-12-31T18:37:37Z",
+   "fetchedAt": "2026-12-31T19:07:22Z",
    "status": "ok",
    "fee": null,
    "rankable": true
@@ -2404,7 +2872,7 @@
    "referenceRate": 0.21426086,
    "reference": "market",
    "publishedAt": "2026-12-31T10:08:00Z",
-   "fetchedAt": "2026-12-31T18:37:37Z",
+   "fetchedAt": "2026-12-31T19:07:22Z",
    "status": "ok",
    "fee": null,
    "rankable": true
@@ -2422,7 +2890,7 @@
    "referenceRate": 0.27229408,
    "reference": "market",
    "publishedAt": "2026-12-31T10:08:00Z",
-   "fetchedAt": "2026-12-31T18:37:37Z",
+   "fetchedAt": "2026-12-31T19:07:22Z",
    "status": "ok",
    "fee": null,
    "rankable": true
@@ -2440,7 +2908,7 @@
    "referenceRate": 5037.0643,
    "reference": "market",
    "publishedAt": "2026-12-31T08:23:52Z",
-   "fetchedAt": "2026-12-31T18:37:37Z",
+   "fetchedAt": "2026-12-31T19:07:22Z",
    "status": "ok",
    "fee": null,
    "rankable": true
@@ -2458,7 +2926,7 @@
    "referenceRate": 17.513231,
    "reference": "market",
    "publishedAt": "2026-12-29T08:00:21Z",
-   "fetchedAt": "2026-12-31T18:37:37Z",
+   "fetchedAt": "2026-12-31T19:07:22Z",
    "status": "stale",
    "fee": null,
    "rankable": false
@@ -2476,7 +2944,7 @@
    "referenceRate": 25.532103,
    "reference": "market",
    "publishedAt": "2026-12-31T10:31:06Z",
-   "fetchedAt": "2026-12-31T18:37:37Z",
+   "fetchedAt": "2026-12-31T19:07:22Z",
    "status": "ok",
    "fee": null,
    "rankable": true
@@ -2494,7 +2962,7 @@
    "referenceRate": 75.282285,
    "reference": "market",
    "publishedAt": "2026-12-31T08:18:54Z",
-   "fetchedAt": "2026-12-31T18:37:37Z",
+   "fetchedAt": "2026-12-31T19:07:22Z",
    "status": "ok",
    "fee": null,
    "rankable": true
@@ -2512,7 +2980,7 @@
    "referenceRate": 90.897515,
    "reference": "market",
    "publishedAt": "2026-12-31T08:28:12Z",
-   "fetchedAt": "2026-12-31T18:37:37Z",
+   "fetchedAt": "2026-12-31T19:07:22Z",
    "status": "ok",
    "fee": null,
    "rankable": true
@@ -2530,7 +2998,7 @@
    "referenceRate": 14.553272,
    "reference": "market",
    "publishedAt": "2026-12-25T13:24:10Z",
-   "fetchedAt": "2026-12-31T18:37:37Z",
+   "fetchedAt": "2026-12-31T19:07:22Z",
    "status": "stale",
    "fee": null,
    "rankable": false
@@ -2548,7 +3016,7 @@
    "referenceRate": 0.1930565,
    "reference": "market",
    "publishedAt": "2026-12-25T13:15:44Z",
-   "fetchedAt": "2026-12-31T18:37:37Z",
+   "fetchedAt": "2026-12-31T19:07:22Z",
    "status": "stale",
    "fee": null,
    "rankable": false
@@ -2566,7 +3034,7 @@
    "referenceRate": 1142.4078,
    "reference": "market",
    "publishedAt": "2026-12-31T08:25:47Z",
-   "fetchedAt": "2026-12-31T18:37:37Z",
+   "fetchedAt": "2026-12-31T19:07:22Z",
    "status": "ok",
    "fee": null,
    "rankable": true
@@ -2584,7 +3052,7 @@
    "referenceRate": 35.37714,
    "reference": "market",
    "publishedAt": "2026-12-29T08:06:22Z",
-   "fetchedAt": "2026-12-31T18:37:37Z",
+   "fetchedAt": "2026-12-31T19:07:22Z",
    "status": "stale",
    "fee": null,
    "rankable": false
@@ -2602,7 +3070,7 @@
    "referenceRate": 34.11703,
    "reference": "market",
    "publishedAt": "2026-12-31T14:18:49Z",
-   "fetchedAt": "2026-12-31T18:37:37Z",
+   "fetchedAt": "2026-12-31T19:07:22Z",
    "status": "ok",
    "fee": null,
    "rankable": true
@@ -2620,7 +3088,7 @@
    "referenceRate": 401.51252,
    "reference": "market",
    "publishedAt": "2026-12-31T18:00:00Z",
-   "fetchedAt": "2026-12-31T18:37:37Z",
+   "fetchedAt": "2026-12-31T19:07:22Z",
    "status": "ok",
    "fee": null,
    "rankable": true
@@ -2638,7 +3106,7 @@
    "referenceRate": 1.2049081,
    "reference": "market",
    "publishedAt": "2026-12-31T18:00:00Z",
-   "fetchedAt": "2026-12-31T18:37:37Z",
+   "fetchedAt": "2026-12-31T19:07:22Z",
    "status": "ok",
    "fee": null,
    "rankable": true
@@ -2656,7 +3124,7 @@
    "referenceRate": 171.27284,
    "reference": "market",
    "publishedAt": "2026-12-31T18:00:00Z",
-   "fetchedAt": "2026-12-31T18:37:37Z",
+   "fetchedAt": "2026-12-31T19:07:22Z",
    "status": "ok",
    "fee": null,
    "rankable": true
@@ -2674,7 +3142,7 @@
    "referenceRate": 3.0222267,
    "reference": "market",
    "publishedAt": "2026-12-31T18:00:00Z",
-   "fetchedAt": "2026-12-31T18:37:37Z",
+   "fetchedAt": "2026-12-31T19:07:22Z",
    "status": "ok",
    "fee": null,
    "rankable": true
@@ -2692,7 +3160,7 @@
    "referenceRate": 300.47924,
    "reference": "market",
    "publishedAt": "2026-12-31T18:00:00Z",
-   "fetchedAt": "2026-12-31T18:37:37Z",
+   "fetchedAt": "2026-12-31T19:07:22Z",
    "status": "ok",
    "fee": null,
    "rankable": true
@@ -2710,7 +3178,7 @@
    "referenceRate": 59279.614,
    "reference": "market",
    "publishedAt": "2026-12-31T18:00:00Z",
-   "fetchedAt": "2026-12-31T18:37:37Z",
+   "fetchedAt": "2026-12-31T19:07:22Z",
    "status": "ok",
    "fee": null,
    "rankable": true
@@ -2728,7 +3196,7 @@
    "referenceRate": 885.97337,
    "reference": "market",
    "publishedAt": "2026-12-31T18:00:00Z",
-   "fetchedAt": "2026-12-31T18:37:37Z",
+   "fetchedAt": "2026-12-31T19:07:22Z",
    "status": "ok",
    "fee": null,
    "rankable": true
@@ -2746,7 +3214,7 @@
    "referenceRate": 206.10767,
    "reference": "market",
    "publishedAt": "2026-12-31T18:00:00Z",
-   "fetchedAt": "2026-12-31T18:37:37Z",
+   "fetchedAt": "2026-12-31T19:07:22Z",
    "status": "ok",
    "fee": null,
    "rankable": true
@@ -2764,7 +3232,7 @@
    "referenceRate": 2.5215682,
    "reference": "market",
    "publishedAt": "2026-12-31T18:00:00Z",
-   "fetchedAt": "2026-12-31T18:37:37Z",
+   "fetchedAt": "2026-12-31T19:07:22Z",
    "status": "ok",
    "fee": null,
    "rankable": true
@@ -2782,7 +3250,7 @@
    "referenceRate": 12.017035,
    "reference": "market",
    "publishedAt": "2026-12-31T18:00:00Z",
-   "fetchedAt": "2026-12-31T18:37:37Z",
+   "fetchedAt": "2026-12-31T19:07:22Z",
    "status": "ok",
    "fee": null,
    "rankable": true
@@ -2800,7 +3268,7 @@
    "referenceRate": 1069.7441,
    "reference": "market",
    "publishedAt": "2026-12-31T18:00:00Z",
-   "fetchedAt": "2026-12-31T18:37:37Z",
+   "fetchedAt": "2026-12-31T19:07:22Z",
    "status": "ok",
    "fee": null,
    "rankable": true
@@ -2818,7 +3286,7 @@
    "referenceRate": 11.768683,
    "reference": "market",
    "publishedAt": "2026-12-31T18:00:00Z",
-   "fetchedAt": "2026-12-31T18:37:37Z",
+   "fetchedAt": "2026-12-31T19:07:22Z",
    "status": "ok",
    "fee": null,
    "rankable": true
@@ -2836,7 +3304,7 @@
    "referenceRate": 3.2045428,
    "reference": "market",
    "publishedAt": "2026-12-31T18:00:00Z",
-   "fetchedAt": "2026-12-31T18:37:37Z",
+   "fetchedAt": "2026-12-31T19:07:22Z",
    "status": "ok",
    "fee": null,
    "rankable": true
@@ -2854,7 +3322,7 @@
    "referenceRate": 9.753002,
    "reference": "market",
    "publishedAt": "2026-12-31",
-   "fetchedAt": "2026-12-31T18:37:37Z",
+   "fetchedAt": "2026-12-31T19:07:22Z",
    "status": "ok",
    "fee": null,
    "rankable": true
@@ -2872,7 +3340,7 @@
    "referenceRate": 9.5514399,
    "reference": "market",
    "publishedAt": "2026-12-31",
-   "fetchedAt": "2026-12-31T18:37:37Z",
+   "fetchedAt": "2026-12-31T19:07:22Z",
    "status": "ok",
    "fee": null,
    "rankable": true
@@ -2890,7 +3358,7 @@
    "referenceRate": 2.6008005,
    "reference": "market",
    "publishedAt": "2026-12-31",
-   "fetchedAt": "2026-12-31T18:37:37Z",
+   "fetchedAt": "2026-12-31T19:07:22Z",
    "status": "ok",
    "fee": null,
    "rankable": true
@@ -2908,7 +3376,7 @@
    "referenceRate": 243.86835,
    "reference": "market",
    "publishedAt": "2026-12-31",
-   "fetchedAt": "2026-12-31T18:37:37Z",
+   "fetchedAt": "2026-12-31T19:07:22Z",
    "status": "ok",
    "fee": null,
    "rankable": true
@@ -2926,7 +3394,7 @@
    "referenceRate": 325.86676,
    "reference": "market",
    "publishedAt": "2026-12-31",
-   "fetchedAt": "2026-12-31T18:37:37Z",
+   "fetchedAt": "2026-12-31T19:07:22Z",
    "status": "ok",
    "fee": null,
    "rankable": true
@@ -2944,7 +3412,7 @@
    "referenceRate": 719.05422,
    "reference": "market",
    "publishedAt": "2026-12-31",
-   "fetchedAt": "2026-12-31T18:37:37Z",
+   "fetchedAt": "2026-12-31T19:07:22Z",
    "status": "ok",
    "fee": null,
    "rankable": true
@@ -2962,7 +3430,7 @@
    "referenceRate": 167.27658,
    "reference": "market",
    "publishedAt": "2026-12-31",
-   "fetchedAt": "2026-12-31T18:37:37Z",
+   "fetchedAt": "2026-12-31T19:07:22Z",
    "status": "ok",
    "fee": null,
    "rankable": true
@@ -2980,7 +3448,7 @@
    "referenceRate": 868.20216,
    "reference": "market",
    "publishedAt": "2026-12-31",
-   "fetchedAt": "2026-12-31T18:37:37Z",
+   "fetchedAt": "2026-12-31T19:07:22Z",
    "status": "ok",
    "fee": null,
    "rankable": true
@@ -2998,7 +3466,7 @@
    "referenceRate": 88.412992,
    "reference": "market",
    "publishedAt": "2026-12-31",
-   "fetchedAt": "2026-12-31T18:37:37Z",
+   "fetchedAt": "2026-12-31T19:07:22Z",
    "status": "ok",
    "fee": null,
    "rankable": true
@@ -3016,7 +3484,7 @@
    "referenceRate": 10.837593,
    "reference": "market",
    "publishedAt": "2026-12-31",
-   "fetchedAt": "2026-12-31T18:37:37Z",
+   "fetchedAt": "2026-12-31T19:07:22Z",
    "status": "ok",
    "fee": null,
    "rankable": true
@@ -3034,7 +3502,7 @@
    "referenceRate": 0.977901,
    "reference": "market",
    "publishedAt": "2026-12-31",
-   "fetchedAt": "2026-12-31T18:37:37Z",
+   "fetchedAt": "2026-12-31T19:07:22Z",
    "status": "ok",
    "fee": null,
    "rankable": true
@@ -3052,7 +3520,7 @@
    "referenceRate": 7294.1307,
    "reference": "market",
    "publishedAt": "2026-12-31",
-   "fetchedAt": "2026-12-31T18:37:37Z",
+   "fetchedAt": "2026-12-31T19:07:22Z",
    "status": "ok",
    "fee": null,
    "rankable": true
@@ -3070,7 +3538,7 @@
    "referenceRate": 337.90262,
    "reference": "market",
    "publishedAt": "2026-12-31",
-   "fetchedAt": "2026-12-31T18:37:37Z",
+   "fetchedAt": "2026-12-31T19:07:22Z",
    "status": "ok",
    "fee": null,
    "rankable": true
@@ -3088,7 +3556,7 @@
    "referenceRate": 243.86835,
    "reference": "market",
    "publishedAt": "2026-12-31T10:57:20Z",
-   "fetchedAt": "2026-12-31T18:37:37Z",
+   "fetchedAt": "2026-12-31T19:07:22Z",
    "status": "ok",
    "fee": null,
    "rankable": true
@@ -3106,7 +3574,7 @@
    "referenceRate": 719.05422,
    "reference": "market",
    "publishedAt": "2026-12-30T11:25:20Z",
-   "fetchedAt": "2026-12-31T18:37:37Z",
+   "fetchedAt": "2026-12-31T19:07:22Z",
    "status": "ok",
    "fee": null,
    "rankable": true
@@ -3124,7 +3592,7 @@
    "referenceRate": 325.86676,
    "reference": "market",
    "publishedAt": "2026-12-29T05:30:41Z",
-   "fetchedAt": "2026-12-31T18:37:37Z",
+   "fetchedAt": "2026-12-31T19:07:22Z",
    "status": "stale",
    "fee": null,
    "rankable": false
@@ -3142,7 +3610,7 @@
    "referenceRate": 167.27658,
    "reference": "market",
    "publishedAt": "2026-12-31T10:57:28Z",
-   "fetchedAt": "2026-12-31T18:37:37Z",
+   "fetchedAt": "2026-12-31T19:07:22Z",
    "status": "ok",
    "fee": null,
    "rankable": true
@@ -3160,7 +3628,7 @@
    "referenceRate": 868.20216,
    "reference": "market",
    "publishedAt": "2026-12-29T11:06:10Z",
-   "fetchedAt": "2026-12-31T18:37:37Z",
+   "fetchedAt": "2026-12-31T19:07:22Z",
    "status": "stale",
    "fee": null,
    "rankable": false
@@ -3178,7 +3646,7 @@
    "referenceRate": 2.6008005,
    "reference": "market",
    "publishedAt": "2026-11-09T10:10:52Z",
-   "fetchedAt": "2026-12-31T18:37:37Z",
+   "fetchedAt": "2026-12-31T19:07:22Z",
    "status": "stale",
    "fee": null,
    "rankable": false
@@ -3196,7 +3664,7 @@
    "referenceRate": 139.0047,
    "reference": "market",
    "publishedAt": "2026-12-31T08:45:20Z",
-   "fetchedAt": "2026-12-31T18:37:37Z",
+   "fetchedAt": "2026-12-31T19:07:22Z",
    "status": "ok",
    "fee": null,
    "rankable": true
@@ -3214,7 +3682,7 @@
    "referenceRate": 0.0095085226,
    "reference": "market",
    "publishedAt": "2026-12-31T01:24:00Z",
-   "fetchedAt": "2026-12-31T18:37:37Z",
+   "fetchedAt": "2026-12-31T19:07:22Z",
    "status": "ok",
    "fee": {
     "kind": "bands",
@@ -3232,7 +3700,7 @@
     ],
     "sourceUrl": "https://sendmoney.co.jp/en/fee-rate",
     "note": "Account deposit fee",
-    "fetchedAt": "2026-12-31T18:37:37Z"
+    "fetchedAt": "2026-12-31T19:07:22Z"
    },
    "rankable": true
   },
@@ -3249,7 +3717,7 @@
    "referenceRate": 0.77122952,
    "reference": "market",
    "publishedAt": "2026-12-31T01:24:00Z",
-   "fetchedAt": "2026-12-31T18:37:37Z",
+   "fetchedAt": "2026-12-31T19:07:22Z",
    "status": "ok",
    "fee": {
     "kind": "bands",
@@ -3272,7 +3740,7 @@
     ],
     "sourceUrl": "https://sendmoney.co.jp/en/fee-rate",
     "note": "Account deposit fee",
-    "fetchedAt": "2026-12-31T18:37:37Z"
+    "fetchedAt": "2026-12-31T19:07:22Z"
    },
    "rankable": true
   },
@@ -3289,7 +3757,7 @@
    "referenceRate": 0.034993196,
    "reference": "market",
    "publishedAt": "2026-12-31T01:24:00Z",
-   "fetchedAt": "2026-12-31T18:37:37Z",
+   "fetchedAt": "2026-12-31T19:07:22Z",
    "status": "ok",
    "fee": {
     "kind": "bands",
@@ -3307,7 +3775,7 @@
     ],
     "sourceUrl": "https://sendmoney.co.jp/en/fee-rate",
     "note": "Account deposit fee",
-    "fetchedAt": "2026-12-31T18:37:37Z"
+    "fetchedAt": "2026-12-31T19:07:22Z"
    },
    "rankable": true
   },
@@ -3324,7 +3792,7 @@
    "referenceRate": 0.0058051252,
    "reference": "market",
    "publishedAt": "2026-12-31T01:24:00Z",
-   "fetchedAt": "2026-12-31T18:37:37Z",
+   "fetchedAt": "2026-12-31T19:07:22Z",
    "status": "ok",
    "fee": null,
    "rankable": true
@@ -3342,7 +3810,7 @@
    "referenceRate": 113.86491,
    "reference": "market",
    "publishedAt": "2026-12-31T01:24:00Z",
-   "fetchedAt": "2026-12-31T18:37:37Z",
+   "fetchedAt": "2026-12-31T19:07:22Z",
    "status": "ok",
    "fee": {
     "kind": "bands",
@@ -3365,7 +3833,7 @@
     ],
     "sourceUrl": "https://sendmoney.co.jp/en/fee-rate",
     "note": "Account deposit fee",
-    "fetchedAt": "2026-12-31T18:37:37Z"
+    "fetchedAt": "2026-12-31T19:07:22Z"
    },
    "rankable": true
   },
@@ -3382,7 +3850,7 @@
    "referenceRate": 0.57716371,
    "reference": "market",
    "publishedAt": "2026-12-31T01:24:00Z",
-   "fetchedAt": "2026-12-31T18:37:37Z",
+   "fetchedAt": "2026-12-31T19:07:22Z",
    "status": "ok",
    "fee": {
     "kind": "bands",
@@ -3405,7 +3873,7 @@
     ],
     "sourceUrl": "https://sendmoney.co.jp/en/fee-rate",
     "note": "Account deposit fee",
-    "fetchedAt": "2026-12-31T18:37:37Z"
+    "fetchedAt": "2026-12-31T19:07:22Z"
    },
    "rankable": true
   },
@@ -3422,7 +3890,7 @@
    "referenceRate": 25.107514,
    "reference": "market",
    "publishedAt": "2026-12-31T01:24:00Z",
-   "fetchedAt": "2026-12-31T18:37:37Z",
+   "fetchedAt": "2026-12-31T19:07:22Z",
    "status": "ok",
    "fee": {
     "kind": "bands",
@@ -3445,7 +3913,7 @@
     ],
     "sourceUrl": "https://sendmoney.co.jp/en/fee-rate",
     "note": "Account deposit fee",
-    "fetchedAt": "2026-12-31T18:37:37Z"
+    "fetchedAt": "2026-12-31T19:07:22Z"
    },
    "rankable": true
   },
@@ -3462,7 +3930,7 @@
    "referenceRate": 8.2104871,
    "reference": "market",
    "publishedAt": "2026-12-31T01:24:00Z",
-   "fetchedAt": "2026-12-31T18:37:37Z",
+   "fetchedAt": "2026-12-31T19:07:22Z",
    "status": "ok",
    "fee": {
     "kind": "bands",
@@ -3480,7 +3948,7 @@
     ],
     "sourceUrl": "https://sendmoney.co.jp/en/fee-rate",
     "note": "Account deposit fee",
-    "fetchedAt": "2026-12-31T18:37:37Z"
+    "fetchedAt": "2026-12-31T19:07:22Z"
    },
    "rankable": true
   },
@@ -3497,7 +3965,7 @@
    "referenceRate": 2.0547758,
    "reference": "market",
    "publishedAt": "2026-12-31T01:24:00Z",
-   "fetchedAt": "2026-12-31T18:37:37Z",
+   "fetchedAt": "2026-12-31T19:07:22Z",
    "status": "ok",
    "fee": {
     "kind": "bands",
@@ -3520,7 +3988,7 @@
     ],
     "sourceUrl": "https://sendmoney.co.jp/en/fee-rate",
     "note": "Account deposit fee",
-    "fetchedAt": "2026-12-31T18:37:37Z"
+    "fetchedAt": "2026-12-31T19:07:22Z"
    },
    "rankable": true
   },
@@ -3537,7 +4005,7 @@
    "referenceRate": 0.025649353,
    "reference": "market",
    "publishedAt": "2026-12-31T01:24:00Z",
-   "fetchedAt": "2026-12-31T18:37:37Z",
+   "fetchedAt": "2026-12-31T19:07:22Z",
    "status": "ok",
    "fee": {
     "kind": "bands",
@@ -3560,7 +4028,7 @@
     ],
     "sourceUrl": "https://sendmoney.co.jp/en/fee-rate",
     "note": "Account deposit fee",
-    "fetchedAt": "2026-12-31T18:37:37Z"
+    "fetchedAt": "2026-12-31T19:07:22Z"
    },
    "rankable": true
   },
@@ -3577,7 +4045,7 @@
    "referenceRate": 0.918,
    "reference": "nrb",
    "publishedAt": "2026-12-31T01:24:00Z",
-   "fetchedAt": "2026-12-31T18:37:37Z",
+   "fetchedAt": "2026-12-31T19:07:22Z",
    "status": "ok",
    "fee": {
     "kind": "bands",
@@ -3600,7 +4068,7 @@
     ],
     "sourceUrl": "https://sendmoney.co.jp/en/fee-rate",
     "note": "Account deposit fee",
-    "fetchedAt": "2026-12-31T18:37:37Z"
+    "fetchedAt": "2026-12-31T19:07:22Z"
    },
    "rankable": true
   },
@@ -3617,7 +4085,7 @@
    "referenceRate": 0.01150252,
    "reference": "market",
    "publishedAt": "2026-12-31T01:24:00Z",
-   "fetchedAt": "2026-12-31T18:37:37Z",
+   "fetchedAt": "2026-12-31T19:07:22Z",
    "status": "ok",
    "fee": null,
    "rankable": true
@@ -3635,7 +4103,7 @@
    "referenceRate": 0.39589381,
    "reference": "market",
    "publishedAt": "2026-12-31T01:24:00Z",
-   "fetchedAt": "2026-12-31T18:37:37Z",
+   "fetchedAt": "2026-12-31T19:07:22Z",
    "status": "ok",
    "fee": {
     "kind": "bands",
@@ -3668,7 +4136,7 @@
     ],
     "sourceUrl": "https://sendmoney.co.jp/en/fee-rate",
     "note": "Account deposit fee",
-    "fetchedAt": "2026-12-31T18:37:37Z"
+    "fetchedAt": "2026-12-31T19:07:22Z"
    },
    "rankable": true
   },
@@ -3685,7 +4153,7 @@
    "referenceRate": 1.7017871,
    "reference": "market",
    "publishedAt": "2026-12-31T01:24:00Z",
-   "fetchedAt": "2026-12-31T18:37:37Z",
+   "fetchedAt": "2026-12-31T19:07:22Z",
    "status": "ok",
    "fee": {
     "kind": "bands",
@@ -3708,7 +4176,7 @@
     ],
     "sourceUrl": "https://sendmoney.co.jp/en/fee-rate",
     "note": "Account deposit fee",
-    "fetchedAt": "2026-12-31T18:37:37Z"
+    "fetchedAt": "2026-12-31T19:07:22Z"
    },
    "rankable": true
   },
@@ -3725,7 +4193,7 @@
    "referenceRate": 0.0080151867,
    "reference": "market",
    "publishedAt": "2026-12-31T01:24:00Z",
-   "fetchedAt": "2026-12-31T18:37:37Z",
+   "fetchedAt": "2026-12-31T19:07:22Z",
    "status": "ok",
    "fee": {
     "kind": "bands",
@@ -3748,7 +4216,7 @@
     ],
     "sourceUrl": "https://sendmoney.co.jp/en/fee-rate",
     "note": "Account deposit fee",
-    "fetchedAt": "2026-12-31T18:37:37Z"
+    "fetchedAt": "2026-12-31T19:07:22Z"
    },
    "rankable": true
   },
@@ -3765,7 +4233,7 @@
    "referenceRate": 0.2092472,
    "reference": "market",
    "publishedAt": "2026-12-31T01:24:00Z",
-   "fetchedAt": "2026-12-31T18:37:37Z",
+   "fetchedAt": "2026-12-31T19:07:22Z",
    "status": "ok",
    "fee": {
     "kind": "bands",
@@ -3788,7 +4256,7 @@
     ],
     "sourceUrl": "https://sendmoney.co.jp/en/fee-rate",
     "note": "Account deposit fee",
-    "fetchedAt": "2026-12-31T18:37:37Z"
+    "fetchedAt": "2026-12-31T19:07:22Z"
    },
    "rankable": true
   },
@@ -3805,7 +4273,7 @@
    "referenceRate": 0.0061553198,
    "reference": "market",
    "publishedAt": "2026-12-31T01:24:00Z",
-   "fetchedAt": "2026-12-31T18:37:37Z",
+   "fetchedAt": "2026-12-31T19:07:22Z",
    "status": "ok",
    "fee": null,
    "rankable": true
@@ -3823,7 +4291,7 @@
    "referenceRate": 159.71564,
    "reference": "market",
    "publishedAt": "2026-12-31T01:24:00Z",
-   "fetchedAt": "2026-12-31T18:37:37Z",
+   "fetchedAt": "2026-12-31T19:07:22Z",
    "status": "ok",
    "fee": {
     "kind": "bands",
@@ -3846,7 +4314,7 @@
     ],
     "sourceUrl": "https://sendmoney.co.jp/en/fee-rate",
     "note": "Account deposit fee",
-    "fetchedAt": "2026-12-31T18:37:37Z"
+    "fetchedAt": "2026-12-31T19:07:22Z"
    },
    "rankable": true
   },
@@ -3863,7 +4331,7 @@
    "referenceRate": 0.39589381,
    "reference": "market",
    "publishedAt": null,
-   "fetchedAt": "2026-12-31T18:37:37Z",
+   "fetchedAt": "2026-12-31T19:07:22Z",
    "status": "ok",
    "fee": {
     "kind": "bands",
@@ -3911,7 +4379,7 @@
     ],
     "sourceUrl": "https://www.smtj.co.jp/services/remittance-fee/",
     "note": "Cash pickup / credit to account fee",
-    "fetchedAt": "2026-12-31T18:37:37Z"
+    "fetchedAt": "2026-12-31T19:07:22Z"
    },
    "rankable": true
   },
@@ -3928,7 +4396,7 @@
    "referenceRate": 159.71564,
    "reference": "market",
    "publishedAt": null,
-   "fetchedAt": "2026-12-31T18:37:37Z",
+   "fetchedAt": "2026-12-31T19:07:22Z",
    "status": "ok",
    "fee": {
     "kind": "bands",
@@ -3956,7 +4424,7 @@
     ],
     "sourceUrl": "https://www.smtj.co.jp/services/remittance-fee/",
     "note": "Cash pickup / credit to account fee",
-    "fetchedAt": "2026-12-31T18:37:37Z"
+    "fetchedAt": "2026-12-31T19:07:22Z"
    },
    "rankable": true
   },
@@ -3973,7 +4441,7 @@
    "referenceRate": 113.86491,
    "reference": "market",
    "publishedAt": null,
-   "fetchedAt": "2026-12-31T18:37:37Z",
+   "fetchedAt": "2026-12-31T19:07:22Z",
    "status": "ok",
    "fee": {
     "kind": "bands",
@@ -3996,7 +4464,7 @@
     ],
     "sourceUrl": "https://www.smtj.co.jp/services/remittance-fee/",
     "note": "Cash pickup / credit to account fee",
-    "fetchedAt": "2026-12-31T18:37:37Z"
+    "fetchedAt": "2026-12-31T19:07:22Z"
    },
    "rankable": true
   },
@@ -4013,7 +4481,7 @@
    "referenceRate": 0.57716371,
    "reference": "market",
    "publishedAt": null,
-   "fetchedAt": "2026-12-31T18:37:37Z",
+   "fetchedAt": "2026-12-31T19:07:22Z",
    "status": "ok",
    "fee": {
     "kind": "bands",
@@ -4031,7 +4499,7 @@
     ],
     "sourceUrl": "https://www.smtj.co.jp/services/remittance-fee/",
     "note": "Cash pickup / credit to account fee",
-    "fetchedAt": "2026-12-31T18:37:37Z"
+    "fetchedAt": "2026-12-31T19:07:22Z"
    },
    "rankable": true
   },
@@ -4048,7 +4516,7 @@
    "referenceRate": 0.918,
    "reference": "nrb",
    "publishedAt": null,
-   "fetchedAt": "2026-12-31T18:37:37Z",
+   "fetchedAt": "2026-12-31T19:07:22Z",
    "status": "ok",
    "fee": {
     "kind": "bands",
@@ -4071,7 +4539,7 @@
     ],
     "sourceUrl": "https://www.smtj.co.jp/services/remittance-fee/",
     "note": "Cash pickup / credit to account fee",
-    "fetchedAt": "2026-12-31T18:37:37Z"
+    "fetchedAt": "2026-12-31T19:07:22Z"
    },
    "rankable": true
   },
@@ -4085,11 +4553,11 @@
    "toCountry": "NP",
    "rateType": "Today's rate",
    "sourceUrl": "https://www.crossenf.com/en/remittance/nepal",
-   "rate": 0.111323,
+   "rate": 0.11135,
    "referenceRate": 0.1122,
    "reference": "nrb",
-   "publishedAt": "2026-12-31T18:16:00Z",
-   "fetchedAt": "2026-12-31T18:37:37Z",
+   "publishedAt": "2026-12-31T18:38:00Z",
+   "fetchedAt": "2026-12-31T19:07:22Z",
    "status": "ok",
    "fee": {
     "kind": "bands",
@@ -4102,7 +4570,7 @@
     ],
     "sourceUrl": "https://www.crossenf.com/en/remittance/nepal",
     "note": "Bank account fee",
-    "fetchedAt": "2026-12-31T18:37:37Z"
+    "fetchedAt": "2026-12-31T19:07:22Z"
    },
    "rankable": true
   },
@@ -4116,11 +4584,11 @@
    "toCountry": "PH",
    "rateType": "Today's rate",
    "sourceUrl": "https://www.crossenf.com/en/remittance/philippines",
-   "rate": 0.047953,
+   "rate": 0.047999,
    "referenceRate": 0.048218066,
    "reference": "market",
-   "publishedAt": "2026-12-31T17:56:00Z",
-   "fetchedAt": "2026-12-31T18:37:37Z",
+   "publishedAt": "2026-12-31T18:38:00Z",
+   "fetchedAt": "2026-12-31T19:07:22Z",
    "status": "ok",
    "fee": {
     "kind": "bands",
@@ -4133,7 +4601,7 @@
     ],
     "sourceUrl": "https://www.crossenf.com/en/remittance/philippines",
     "note": "Bank account fee",
-    "fetchedAt": "2026-12-31T18:37:37Z"
+    "fetchedAt": "2026-12-31T19:07:22Z"
    },
    "rankable": true
   },
@@ -4150,8 +4618,8 @@
    "rate": 0.02532,
    "referenceRate": 0.025485358,
    "reference": "market",
-   "publishedAt": "2026-12-31T18:29:00Z",
-   "fetchedAt": "2026-12-31T18:37:37Z",
+   "publishedAt": "2026-12-31T18:48:00Z",
+   "fetchedAt": "2026-12-31T19:07:22Z",
    "status": "ok",
    "fee": {
     "kind": "bands",
@@ -4164,7 +4632,7 @@
     ],
     "sourceUrl": "https://www.crossenf.com/en/remittance/thailand",
     "note": "Bank account fee",
-    "fetchedAt": "2026-12-31T18:37:37Z"
+    "fetchedAt": "2026-12-31T19:07:22Z"
    },
    "rankable": true
   },
@@ -4181,8 +4649,8 @@
    "rate": 19.401,
    "referenceRate": 19.452639,
    "reference": "market",
-   "publishedAt": "2026-12-31T17:46:00Z",
-   "fetchedAt": "2026-12-31T18:37:37Z",
+   "publishedAt": "2026-12-31T18:46:00Z",
+   "fetchedAt": "2026-12-31T19:07:22Z",
    "status": "ok",
    "fee": {
     "kind": "bands",
@@ -4195,7 +4663,7 @@
     ],
     "sourceUrl": "https://www.crossenf.com/en/remittance/vietnam",
     "note": "Bank account fee",
-    "fetchedAt": "2026-12-31T18:37:37Z"
+    "fetchedAt": "2026-12-31T19:07:22Z"
    },
    "rankable": true
   },
@@ -4213,7 +4681,7 @@
    "referenceRate": 22.817569,
    "reference": "market",
    "publishedAt": null,
-   "fetchedAt": "2026-12-31T18:37:37Z",
+   "fetchedAt": "2026-12-31T19:07:22Z",
    "status": "ok",
    "fee": {
     "kind": "bands",
@@ -4226,7 +4694,7 @@
     ],
     "sourceUrl": "https://www.expresslinksintl.com/",
     "note": "Bank delivery fee",
-    "fetchedAt": "2026-12-31T18:37:37Z"
+    "fetchedAt": "2026-12-31T19:07:22Z"
    },
    "rankable": true
   },
@@ -4244,7 +4712,7 @@
    "referenceRate": 1.2708531,
    "reference": "market",
    "publishedAt": null,
-   "fetchedAt": "2026-12-31T18:37:37Z",
+   "fetchedAt": "2026-12-31T19:07:22Z",
    "status": "ok",
    "fee": {
     "kind": "bands",
@@ -4257,7 +4725,7 @@
     ],
     "sourceUrl": "https://www.expresslinksintl.com/",
     "note": "Wallet delivery fee",
-    "fetchedAt": "2026-12-31T18:37:37Z"
+    "fetchedAt": "2026-12-31T19:07:22Z"
    },
    "rankable": true
   },
@@ -4275,7 +4743,7 @@
    "referenceRate": 22.817456,
    "reference": "market",
    "publishedAt": null,
-   "fetchedAt": "2026-12-31T18:37:37Z",
+   "fetchedAt": "2026-12-31T19:07:22Z",
    "status": "ok",
    "fee": {
     "kind": "bands",
@@ -4288,7 +4756,7 @@
     ],
     "sourceUrl": "https://www.expresslinksintl.com/",
     "note": "Bank delivery fee",
-    "fetchedAt": "2026-12-31T18:37:37Z"
+    "fetchedAt": "2026-12-31T19:07:22Z"
    },
    "rankable": true
   },
@@ -4306,7 +4774,7 @@
    "referenceRate": 1.2708531,
    "reference": "market",
    "publishedAt": null,
-   "fetchedAt": "2026-12-31T18:37:37Z",
+   "fetchedAt": "2026-12-31T19:07:22Z",
    "status": "ok",
    "fee": {
     "kind": "bands",
@@ -4319,7 +4787,7 @@
     ],
     "sourceUrl": "https://www.expresslinksintl.com/",
     "note": "Cash Pick-up delivery fee",
-    "fetchedAt": "2026-12-31T18:37:37Z"
+    "fetchedAt": "2026-12-31T19:07:22Z"
    },
    "rankable": true
   },
@@ -4337,7 +4805,7 @@
    "referenceRate": 28.908,
    "reference": "market",
    "publishedAt": null,
-   "fetchedAt": "2026-12-31T18:37:37Z",
+   "fetchedAt": "2026-12-31T19:07:22Z",
    "status": "ok",
    "fee": {
     "kind": "bands",
@@ -4350,7 +4818,7 @@
     ],
     "sourceUrl": "https://www.expresslinksintl.com/",
     "note": "Bank delivery fee",
-    "fetchedAt": "2026-12-31T18:37:37Z"
+    "fetchedAt": "2026-12-31T19:07:22Z"
    },
    "rankable": true
   },
@@ -4367,7 +4835,7 @@
    "referenceRate": 7.2248419,
    "reference": "market",
    "publishedAt": null,
-   "fetchedAt": "2026-12-31T18:37:37Z",
+   "fetchedAt": "2026-12-31T19:07:22Z",
    "status": "ok",
    "fee": null,
    "rankable": true
@@ -4385,7 +4853,7 @@
    "referenceRate": 1.1985505,
    "reference": "market",
    "publishedAt": null,
-   "fetchedAt": "2026-12-31T18:37:37Z",
+   "fetchedAt": "2026-12-31T19:07:22Z",
    "status": "ok",
    "fee": null,
    "rankable": true
@@ -4403,7 +4871,7 @@
    "referenceRate": 5.3241934,
    "reference": "market",
    "publishedAt": null,
-   "fetchedAt": "2026-12-31T18:37:37Z",
+   "fetchedAt": "2026-12-31T19:07:22Z",
    "status": "ok",
    "fee": null,
    "rankable": true
@@ -4422,7 +4890,7 @@
    "referenceRate": 15.1938,
    "reference": "market",
    "publishedAt": null,
-   "fetchedAt": "2026-12-31T18:37:37Z",
+   "fetchedAt": "2026-12-31T19:07:22Z",
    "status": "ok",
    "fee": {
     "kind": "samples",
@@ -4442,7 +4910,7 @@
     ],
     "sourceUrl": "https://unitylink.com/",
     "note": "Calculator fee for this exact amount",
-    "fetchedAt": "2026-12-31T18:37:37Z"
+    "fetchedAt": "2026-12-31T19:07:22Z"
    },
    "rankable": true
   },
@@ -4460,7 +4928,7 @@
    "referenceRate": 165.11247,
    "reference": "market",
    "publishedAt": null,
-   "fetchedAt": "2026-12-31T18:37:37Z",
+   "fetchedAt": "2026-12-31T19:07:22Z",
    "status": "ok",
    "fee": {
     "kind": "samples",
@@ -4480,7 +4948,7 @@
     ],
     "sourceUrl": "https://unitylink.com/",
     "note": "Calculator fee for this exact amount",
-    "fetchedAt": "2026-12-31T18:37:37Z"
+    "fetchedAt": "2026-12-31T19:07:22Z"
    },
    "rankable": true
   },
@@ -4498,7 +4966,7 @@
    "referenceRate": 5331.8547,
    "reference": "market",
    "publishedAt": null,
-   "fetchedAt": "2026-12-31T18:37:37Z",
+   "fetchedAt": "2026-12-31T19:07:22Z",
    "status": "ok",
    "fee": {
     "kind": "samples",
@@ -4518,7 +4986,7 @@
     ],
     "sourceUrl": "https://unitylink.com/",
     "note": "Calculator fee for this exact amount",
-    "fetchedAt": "2026-12-31T18:37:37Z"
+    "fetchedAt": "2026-12-31T19:07:22Z"
    },
    "rankable": true
   },
@@ -4536,7 +5004,7 @@
    "referenceRate": 119.16364,
    "reference": "market",
    "publishedAt": null,
-   "fetchedAt": "2026-12-31T18:37:37Z",
+   "fetchedAt": "2026-12-31T19:07:22Z",
    "status": "ok",
    "fee": {
     "kind": "samples",
@@ -4556,7 +5024,7 @@
     ],
     "sourceUrl": "https://unitylink.com/",
     "note": "Calculator fee for this exact amount",
-    "fetchedAt": "2026-12-31T18:37:37Z"
+    "fetchedAt": "2026-12-31T19:07:22Z"
    },
    "rankable": true
   },
@@ -4574,7 +5042,7 @@
    "referenceRate": 351.35809,
    "reference": "market",
    "publishedAt": null,
-   "fetchedAt": "2026-12-31T18:37:37Z",
+   "fetchedAt": "2026-12-31T19:07:22Z",
    "status": "ok",
    "fee": {
     "kind": "samples",
@@ -4594,7 +5062,7 @@
     ],
     "sourceUrl": "https://unitylink.com/",
     "note": "Calculator fee for this exact amount",
-    "fetchedAt": "2026-12-31T18:37:37Z"
+    "fetchedAt": "2026-12-31T19:07:22Z"
    },
    "rankable": true
   },
@@ -4612,7 +5080,7 @@
    "referenceRate": 178.97492,
    "reference": "market",
    "publishedAt": "2026-12-31T16:31:00Z",
-   "fetchedAt": "2026-12-31T18:37:37Z",
+   "fetchedAt": "2026-12-31T19:07:22Z",
    "status": "ok",
    "fee": {
     "kind": "bands",
@@ -4630,7 +5098,7 @@
     ],
     "sourceUrl": "https://www.sydneyforex.com.au/terms.aspx",
     "note": "Bank deposit fee",
-    "fetchedAt": "2026-12-31T18:37:37Z"
+    "fetchedAt": "2026-12-31T19:07:22Z"
    },
    "rankable": true
   },
@@ -4644,11 +5112,11 @@
    "toCountry": "ID",
    "rateType": "Calculator rate",
    "sourceUrl": "https://www.kangaroo-service.com/au/countries",
-   "rate": 11814.495,
+   "rate": 11807.201,
    "referenceRate": 11975.037,
    "reference": "market",
    "publishedAt": null,
-   "fetchedAt": "2026-12-31T18:37:37Z",
+   "fetchedAt": "2026-12-31T19:07:22Z",
    "status": "ok",
    "fee": {
     "kind": "bands",
@@ -4661,7 +5129,7 @@
     ],
     "sourceUrl": "https://www.kangaroo-service.com/au/faq",
     "note": "Flat fee per transfer",
-    "fetchedAt": "2026-12-31T18:37:37Z"
+    "fetchedAt": "2026-12-31T19:07:22Z"
    },
    "rankable": true
   },
@@ -4679,7 +5147,7 @@
    "referenceRate": 41.635681,
    "reference": "market",
    "publishedAt": null,
-   "fetchedAt": "2026-12-31T18:37:37Z",
+   "fetchedAt": "2026-12-31T19:07:22Z",
    "status": "ok",
    "fee": {
     "kind": "bands",
@@ -4692,7 +5160,7 @@
     ],
     "sourceUrl": "https://www.kangaroo-service.com/au/faq",
     "note": "Flat fee per transfer",
-    "fetchedAt": "2026-12-31T18:37:37Z"
+    "fetchedAt": "2026-12-31T19:07:22Z"
    },
    "rankable": true
   },
@@ -4706,11 +5174,11 @@
    "toCountry": "CN",
    "rateType": "Calculator rate",
    "sourceUrl": "https://www.kangaroo-service.com/au/countries",
-   "rate": 4.3016301,
+   "rate": 4.2989744,
    "referenceRate": 4.3213071,
    "reference": "market",
    "publishedAt": null,
-   "fetchedAt": "2026-12-31T18:37:37Z",
+   "fetchedAt": "2026-12-31T19:07:22Z",
    "status": "ok",
    "fee": {
     "kind": "bands",
@@ -4723,7 +5191,7 @@
     ],
     "sourceUrl": "https://www.kangaroo-service.com/au/faq",
     "note": "Flat fee per transfer",
-    "fetchedAt": "2026-12-31T18:37:37Z"
+    "fetchedAt": "2026-12-31T19:07:22Z"
    },
    "rankable": true
   },
@@ -4741,7 +5209,7 @@
    "referenceRate": 863.48715,
    "reference": "market",
    "publishedAt": null,
-   "fetchedAt": "2026-12-31T18:37:37Z",
+   "fetchedAt": "2026-12-31T19:07:22Z",
    "status": "ok",
    "fee": {
     "kind": "bands",
@@ -4754,7 +5222,7 @@
     ],
     "sourceUrl": "https://www.kangaroo-service.com/au/faq",
     "note": "Flat fee per transfer",
-    "fetchedAt": "2026-12-31T18:37:37Z"
+    "fetchedAt": "2026-12-31T19:07:22Z"
    },
    "rankable": true
   },
@@ -4772,7 +5240,7 @@
    "referenceRate": 60.69962,
    "reference": "market",
    "publishedAt": null,
-   "fetchedAt": "2026-12-31T18:37:37Z",
+   "fetchedAt": "2026-12-31T19:07:22Z",
    "status": "ok",
    "fee": {
     "kind": "bands",
@@ -4785,7 +5253,7 @@
     ],
     "sourceUrl": "https://www.kangaroo-service.com/au/faq",
     "note": "Flat fee per transfer",
-    "fetchedAt": "2026-12-31T18:37:37Z"
+    "fetchedAt": "2026-12-31T19:07:22Z"
    },
    "rankable": true
   },
@@ -4803,7 +5271,7 @@
    "referenceRate": 105.16881,
    "reference": "market",
    "publishedAt": null,
-   "fetchedAt": "2026-12-31T18:37:37Z",
+   "fetchedAt": "2026-12-31T19:07:22Z",
    "status": "ok",
    "fee": {
     "kind": "bands",
@@ -4816,7 +5284,7 @@
     ],
     "sourceUrl": "https://www.kangaroo-service.com/au/faq",
     "note": "Flat fee per transfer",
-    "fetchedAt": "2026-12-31T18:37:37Z"
+    "fetchedAt": "2026-12-31T19:07:22Z"
    },
    "rankable": true
   },
@@ -4834,7 +5302,7 @@
    "referenceRate": 16797.104,
    "reference": "market",
    "publishedAt": null,
-   "fetchedAt": "2026-12-31T18:37:37Z",
+   "fetchedAt": "2026-12-31T19:07:22Z",
    "status": "ok",
    "fee": {
     "kind": "bands",
@@ -4847,7 +5315,7 @@
     ],
     "sourceUrl": "https://www.kangaroo-service.com/au/faq",
     "note": "Flat fee per transfer",
-    "fetchedAt": "2026-12-31T18:37:37Z"
+    "fetchedAt": "2026-12-31T19:07:22Z"
    },
    "rankable": true
   },
@@ -4865,7 +5333,7 @@
    "referenceRate": 2.6975119,
    "reference": "market",
    "publishedAt": null,
-   "fetchedAt": "2026-12-31T18:37:37Z",
+   "fetchedAt": "2026-12-31T19:07:22Z",
    "status": "ok",
    "fee": {
     "kind": "bands",
@@ -4878,7 +5346,7 @@
     ],
     "sourceUrl": "https://www.kangaroo-service.com/au/faq",
     "note": "Flat fee per transfer",
-    "fetchedAt": "2026-12-31T18:37:37Z"
+    "fetchedAt": "2026-12-31T19:07:22Z"
    },
    "rankable": true
   },
@@ -4896,7 +5364,7 @@
    "referenceRate": 22.006279,
    "reference": "market",
    "publishedAt": null,
-   "fetchedAt": "2026-12-31T18:37:37Z",
+   "fetchedAt": "2026-12-31T19:07:22Z",
    "status": "ok",
    "fee": {
     "kind": "bands",
@@ -4909,7 +5377,7 @@
     ],
     "sourceUrl": "https://www.kangaroo-service.com/au/faq",
     "note": "Flat fee per transfer",
-    "fetchedAt": "2026-12-31T18:37:37Z"
+    "fetchedAt": "2026-12-31T19:07:22Z"
    },
    "rankable": true
   },
@@ -4927,7 +5395,7 @@
    "referenceRate": 5.0758737,
    "reference": "market",
    "publishedAt": null,
-   "fetchedAt": "2026-12-31T18:37:37Z",
+   "fetchedAt": "2026-12-31T19:07:22Z",
    "status": "ok",
    "fee": {
     "kind": "bands",
@@ -4940,7 +5408,7 @@
     ],
     "sourceUrl": "https://www.kangaroo-service.com/au/faq",
     "note": "Flat fee per transfer",
-    "fetchedAt": "2026-12-31T18:37:37Z"
+    "fetchedAt": "2026-12-31T19:07:22Z"
    },
    "rankable": true
   },
@@ -4958,7 +5426,7 @@
    "referenceRate": 0.84294763,
    "reference": "market",
    "publishedAt": null,
-   "fetchedAt": "2026-12-31T18:37:37Z",
+   "fetchedAt": "2026-12-31T19:07:22Z",
    "status": "ok",
    "fee": {
     "kind": "bands",
@@ -4971,7 +5439,7 @@
     ],
     "sourceUrl": "https://www.kangaroo-service.com/au/faq",
     "note": "Flat fee per transfer",
-    "fetchedAt": "2026-12-31T18:37:37Z"
+    "fetchedAt": "2026-12-31T19:07:22Z"
    },
    "rankable": true
   },
@@ -4989,7 +5457,7 @@
    "referenceRate": 178.97492,
    "reference": "market",
    "publishedAt": null,
-   "fetchedAt": "2026-12-31T18:37:37Z",
+   "fetchedAt": "2026-12-31T19:07:22Z",
    "status": "ok",
    "fee": {
     "kind": "bands",
@@ -5002,7 +5470,7 @@
     ],
     "sourceUrl": "https://www.kangaroo-service.com/au/faq",
     "note": "Flat fee per transfer",
-    "fetchedAt": "2026-12-31T18:37:37Z"
+    "fetchedAt": "2026-12-31T19:07:22Z"
    },
    "rankable": true
   },
@@ -5020,7 +5488,7 @@
    "referenceRate": 0.6105181,
    "reference": "market",
    "publishedAt": null,
-   "fetchedAt": "2026-12-31T18:37:37Z",
+   "fetchedAt": "2026-12-31T19:07:22Z",
    "status": "ok",
    "fee": {
     "kind": "bands",
@@ -5033,7 +5501,7 @@
     ],
     "sourceUrl": "https://www.kangaroo-service.com/au/faq",
     "note": "Flat fee per transfer",
-    "fetchedAt": "2026-12-31T18:37:37Z"
+    "fetchedAt": "2026-12-31T19:07:22Z"
    },
    "rankable": true
   },
@@ -5051,7 +5519,7 @@
    "referenceRate": 0.6105181,
    "reference": "market",
    "publishedAt": null,
-   "fetchedAt": "2026-12-31T18:37:37Z",
+   "fetchedAt": "2026-12-31T19:07:22Z",
    "status": "ok",
    "fee": {
     "kind": "bands",
@@ -5064,7 +5532,7 @@
     ],
     "sourceUrl": "https://www.kangaroo-service.com/au/faq",
     "note": "Flat fee per transfer",
-    "fetchedAt": "2026-12-31T18:37:37Z"
+    "fetchedAt": "2026-12-31T19:07:22Z"
    },
    "rankable": true
   },
@@ -5082,7 +5550,7 @@
    "referenceRate": 0.6105181,
    "reference": "market",
    "publishedAt": null,
-   "fetchedAt": "2026-12-31T18:37:37Z",
+   "fetchedAt": "2026-12-31T19:07:22Z",
    "status": "ok",
    "fee": {
     "kind": "bands",
@@ -5095,7 +5563,7 @@
     ],
     "sourceUrl": "https://www.kangaroo-service.com/au/faq",
     "note": "Flat fee per transfer",
-    "fetchedAt": "2026-12-31T18:37:37Z"
+    "fetchedAt": "2026-12-31T19:07:22Z"
    },
    "rankable": true
   },
@@ -5113,7 +5581,7 @@
    "referenceRate": 0.6105181,
    "reference": "market",
    "publishedAt": null,
-   "fetchedAt": "2026-12-31T18:37:37Z",
+   "fetchedAt": "2026-12-31T19:07:22Z",
    "status": "ok",
    "fee": {
     "kind": "bands",
@@ -5126,7 +5594,7 @@
     ],
     "sourceUrl": "https://www.kangaroo-service.com/au/faq",
     "note": "Flat fee per transfer",
-    "fetchedAt": "2026-12-31T18:37:37Z"
+    "fetchedAt": "2026-12-31T19:07:22Z"
    },
    "rankable": true
   },
@@ -5144,7 +5612,7 @@
    "referenceRate": 0.6105181,
    "reference": "market",
    "publishedAt": null,
-   "fetchedAt": "2026-12-31T18:37:37Z",
+   "fetchedAt": "2026-12-31T19:07:22Z",
    "status": "ok",
    "fee": {
     "kind": "bands",
@@ -5157,7 +5625,7 @@
     ],
     "sourceUrl": "https://www.kangaroo-service.com/au/faq",
     "note": "Flat fee per transfer",
-    "fetchedAt": "2026-12-31T18:37:37Z"
+    "fetchedAt": "2026-12-31T19:07:22Z"
    },
    "rankable": true
   },
@@ -5175,7 +5643,7 @@
    "referenceRate": 0.6105181,
    "reference": "market",
    "publishedAt": null,
-   "fetchedAt": "2026-12-31T18:37:37Z",
+   "fetchedAt": "2026-12-31T19:07:22Z",
    "status": "ok",
    "fee": {
     "kind": "bands",
@@ -5188,7 +5656,7 @@
     ],
     "sourceUrl": "https://www.kangaroo-service.com/au/faq",
     "note": "Flat fee per transfer",
-    "fetchedAt": "2026-12-31T18:37:37Z"
+    "fetchedAt": "2026-12-31T19:07:22Z"
    },
    "rankable": true
   },
@@ -5206,7 +5674,7 @@
    "referenceRate": 19.985692,
    "reference": "market",
    "publishedAt": null,
-   "fetchedAt": "2026-12-31T18:37:37Z",
+   "fetchedAt": "2026-12-31T19:07:22Z",
    "status": "ok",
    "fee": {
     "kind": "bands",
@@ -5219,7 +5687,7 @@
     ],
     "sourceUrl": "https://www.felixpago.com/en",
     "note": "Bank deposit fee",
-    "fetchedAt": "2026-12-31T18:37:37Z"
+    "fetchedAt": "2026-12-31T19:07:22Z"
    },
    "rankable": true
   },
@@ -5237,7 +5705,7 @@
    "referenceRate": 7.668088,
    "reference": "market",
    "publishedAt": null,
-   "fetchedAt": "2026-12-31T18:37:37Z",
+   "fetchedAt": "2026-12-31T19:07:22Z",
    "status": "ok",
    "fee": {
     "kind": "bands",
@@ -5250,7 +5718,7 @@
     ],
     "sourceUrl": "https://www.felixpago.com/en",
     "note": "Bank deposit fee",
-    "fetchedAt": "2026-12-31T18:37:37Z"
+    "fetchedAt": "2026-12-31T19:07:22Z"
    },
    "rankable": true
   },
@@ -5268,7 +5736,7 @@
    "referenceRate": 26.855195,
    "reference": "market",
    "publishedAt": null,
-   "fetchedAt": "2026-12-31T18:37:37Z",
+   "fetchedAt": "2026-12-31T19:07:22Z",
    "status": "ok",
    "fee": {
     "kind": "bands",
@@ -5311,7 +5779,7 @@
     ],
     "sourceUrl": "https://www.felixpago.com/en",
     "note": "Bank deposit fee",
-    "fetchedAt": "2026-12-31T18:37:37Z"
+    "fetchedAt": "2026-12-31T19:07:22Z"
    },
    "rankable": true
   },
@@ -5329,7 +5797,7 @@
    "referenceRate": 61.113504,
    "reference": "market",
    "publishedAt": null,
-   "fetchedAt": "2026-12-31T18:37:37Z",
+   "fetchedAt": "2026-12-31T19:07:22Z",
    "status": "ok",
    "fee": {
     "kind": "bands",
@@ -5342,7 +5810,7 @@
     ],
     "sourceUrl": "https://www.felixpago.com/en",
     "note": "Bank deposit fee",
-    "fetchedAt": "2026-12-31T18:37:37Z"
+    "fetchedAt": "2026-12-31T19:07:22Z"
    },
    "rankable": true
   },
@@ -5360,7 +5828,7 @@
    "referenceRate": 3417.3465,
    "reference": "market",
    "publishedAt": null,
-   "fetchedAt": "2026-12-31T18:37:37Z",
+   "fetchedAt": "2026-12-31T19:07:22Z",
    "status": "ok",
    "fee": {
     "kind": "bands",
@@ -5373,7 +5841,7 @@
     ],
     "sourceUrl": "https://www.felixpago.com/en",
     "note": "Bank deposit fee",
-    "fetchedAt": "2026-12-31T18:37:37Z"
+    "fetchedAt": "2026-12-31T19:07:22Z"
    },
    "rankable": true
   },
@@ -5391,7 +5859,7 @@
    "referenceRate": 5.685033,
    "reference": "market",
    "publishedAt": null,
-   "fetchedAt": "2026-12-31T18:37:37Z",
+   "fetchedAt": "2026-12-31T19:07:22Z",
    "status": "ok",
    "fee": null,
    "rankable": true
@@ -5410,7 +5878,7 @@
    "referenceRate": 3.503496,
    "reference": "market",
    "publishedAt": null,
-   "fetchedAt": "2026-12-31T18:37:37Z",
+   "fetchedAt": "2026-12-31T19:07:22Z",
    "status": "ok",
    "fee": {
     "kind": "bands",
@@ -5423,7 +5891,7 @@
     ],
     "sourceUrl": "https://www.felixpago.com/en",
     "note": "Bank deposit fee",
-    "fetchedAt": "2026-12-31T18:37:37Z"
+    "fetchedAt": "2026-12-31T19:07:22Z"
    },
    "rankable": true
   },
@@ -5441,7 +5909,7 @@
    "referenceRate": 444.78547,
    "reference": "market",
    "publishedAt": null,
-   "fetchedAt": "2026-12-31T18:37:37Z",
+   "fetchedAt": "2026-12-31T19:07:22Z",
    "status": "ok",
    "fee": {
     "kind": "bands",
@@ -5454,8 +5922,206 @@
     ],
     "sourceUrl": "https://www.felixpago.com/en",
     "note": "Bank deposit fee",
-    "fetchedAt": "2026-12-31T18:37:37Z"
+    "fetchedAt": "2026-12-31T19:07:22Z"
    },
+   "rankable": true
+  },
+  {
+   "id": "eastern-qa-qa-inr",
+   "sourceId": "eastern-qa",
+   "provider": "Eastern Exchange",
+   "country": "QA",
+   "currency": "QAR",
+   "toCurrency": "INR",
+   "rateType": "Today's remittance rate",
+   "sourceUrl": "https://easternexchange.com.qa/",
+   "rate": 25.2,
+   "referenceRate": 25.760068,
+   "reference": "market",
+   "publishedAt": null,
+   "fetchedAt": "2026-12-31T19:07:22Z",
+   "status": "ok",
+   "fee": null,
+   "rankable": true
+  },
+  {
+   "id": "eastern-qa-qa-npr",
+   "sourceId": "eastern-qa",
+   "provider": "Eastern Exchange",
+   "country": "QA",
+   "currency": "QAR",
+   "toCurrency": "NPR",
+   "rateType": "Today's remittance rate",
+   "sourceUrl": "https://easternexchange.com.qa/",
+   "rate": 40.25,
+   "referenceRate": 40.93,
+   "reference": "nrb",
+   "publishedAt": null,
+   "fetchedAt": "2026-12-31T19:07:22Z",
+   "status": "ok",
+   "fee": null,
+   "rankable": true
+  },
+  {
+   "id": "eastern-qa-qa-php",
+   "sourceId": "eastern-qa",
+   "provider": "Eastern Exchange",
+   "country": "QA",
+   "currency": "QAR",
+   "toCurrency": "PHP",
+   "rateType": "Today's remittance rate",
+   "sourceUrl": "https://easternexchange.com.qa/",
+   "rate": 17.55,
+   "referenceRate": 17.669599,
+   "reference": "market",
+   "publishedAt": null,
+   "fetchedAt": "2026-12-31T19:07:22Z",
+   "status": "ok",
+   "fee": null,
+   "rankable": true
+  },
+  {
+   "id": "eastern-qa-qa-lkr",
+   "sourceId": "eastern-qa",
+   "provider": "Eastern Exchange",
+   "country": "QA",
+   "currency": "QAR",
+   "toCurrency": "LKR",
+   "rateType": "Today's remittance rate",
+   "sourceUrl": "https://easternexchange.com.qa/",
+   "rate": 91.32,
+   "referenceRate": 91.7091,
+   "reference": "market",
+   "publishedAt": null,
+   "fetchedAt": "2026-12-31T19:07:22Z",
+   "status": "ok",
+   "fee": null,
+   "rankable": true
+  },
+  {
+   "id": "eastern-qa-qa-bdt",
+   "sourceId": "eastern-qa",
+   "provider": "Eastern Exchange",
+   "country": "QA",
+   "currency": "QAR",
+   "toCurrency": "BDT",
+   "rateType": "Today's remittance rate",
+   "sourceUrl": "https://easternexchange.com.qa/",
+   "rate": 34.3,
+   "referenceRate": 34.421646,
+   "reference": "market",
+   "publishedAt": null,
+   "fetchedAt": "2026-12-31T19:07:22Z",
+   "status": "ok",
+   "fee": null,
+   "rankable": true
+  },
+  {
+   "id": "eastern-qa-qa-sar",
+   "sourceId": "eastern-qa",
+   "provider": "Eastern Exchange",
+   "country": "QA",
+   "currency": "QAR",
+   "toCurrency": "SAR",
+   "rateType": "Today's remittance rate",
+   "sourceUrl": "https://easternexchange.com.qa/",
+   "rate": 0.9931,
+   "referenceRate": 1.0302198,
+   "reference": "market",
+   "publishedAt": null,
+   "fetchedAt": "2026-12-31T19:07:22Z",
+   "status": "ok",
+   "fee": null,
+   "rankable": true
+  },
+  {
+   "id": "eastern-qa-qa-aed",
+   "sourceId": "eastern-qa",
+   "provider": "Eastern Exchange",
+   "country": "QA",
+   "currency": "QAR",
+   "toCurrency": "AED",
+   "rateType": "Today's remittance rate",
+   "sourceUrl": "https://easternexchange.com.qa/",
+   "rate": 0.9999,
+   "referenceRate": 1.0089286,
+   "reference": "market",
+   "publishedAt": null,
+   "fetchedAt": "2026-12-31T19:07:22Z",
+   "status": "ok",
+   "fee": null,
+   "rankable": true
+  },
+  {
+   "id": "eastern-qa-qa-pkr",
+   "sourceId": "eastern-qa",
+   "provider": "Eastern Exchange",
+   "country": "QA",
+   "currency": "QAR",
+   "toCurrency": "PKR",
+   "rateType": "Today's remittance rate",
+   "sourceUrl": "https://easternexchange.com.qa/",
+   "rate": 76.55,
+   "referenceRate": 75.954448,
+   "reference": "market",
+   "publishedAt": null,
+   "fetchedAt": "2026-12-31T19:07:22Z",
+   "status": "ok",
+   "fee": null,
+   "rankable": true
+  },
+  {
+   "id": "eastern-qa-qa-egp",
+   "sourceId": "eastern-qa",
+   "provider": "Eastern Exchange",
+   "country": "QA",
+   "currency": "QAR",
+   "toCurrency": "EGP",
+   "rateType": "Today's remittance rate",
+   "sourceUrl": "https://easternexchange.com.qa/",
+   "rate": 14.76,
+   "referenceRate": 14.683212,
+   "reference": "market",
+   "publishedAt": null,
+   "fetchedAt": "2026-12-31T19:07:22Z",
+   "status": "ok",
+   "fee": null,
+   "rankable": true
+  },
+  {
+   "id": "eastern-qa-qa-usd",
+   "sourceId": "eastern-qa",
+   "provider": "Eastern Exchange",
+   "country": "QA",
+   "currency": "QAR",
+   "toCurrency": "USD",
+   "rateType": "Today's remittance rate",
+   "sourceUrl": "https://easternexchange.com.qa/",
+   "rate": 0.27397,
+   "referenceRate": 0.27472527,
+   "reference": "market",
+   "publishedAt": null,
+   "fetchedAt": "2026-12-31T19:07:22Z",
+   "status": "ok",
+   "fee": null,
+   "rankable": true
+  },
+  {
+   "id": "eastern-qa-qa-myr",
+   "sourceId": "eastern-qa",
+   "provider": "Eastern Exchange",
+   "country": "QA",
+   "currency": "QAR",
+   "toCurrency": "MYR",
+   "rateType": "Today's remittance rate",
+   "sourceUrl": "https://easternexchange.com.qa/",
+   "rate": 1.09462,
+   "referenceRate": 1.1447863,
+   "reference": "market",
+   "publishedAt": null,
+   "fetchedAt": "2026-12-31T19:07:22Z",
+   "status": "ok",
+   "fee": null,
    "rankable": true
   },
   {
@@ -5471,7 +6137,7 @@
    "referenceRate": 243.86835,
    "reference": "market",
    "publishedAt": null,
-   "fetchedAt": "2026-12-31T18:37:37Z",
+   "fetchedAt": "2026-12-31T19:07:22Z",
    "status": "ok",
    "fee": null,
    "rankable": true
@@ -5489,7 +6155,7 @@
    "referenceRate": 325.86676,
    "reference": "market",
    "publishedAt": null,
-   "fetchedAt": "2026-12-31T18:37:37Z",
+   "fetchedAt": "2026-12-31T19:07:22Z",
    "status": "ok",
    "fee": null,
    "rankable": true
@@ -5507,7 +6173,7 @@
    "referenceRate": 719.05422,
    "reference": "market",
    "publishedAt": null,
-   "fetchedAt": "2026-12-31T18:37:37Z",
+   "fetchedAt": "2026-12-31T19:07:22Z",
    "status": "ok",
    "fee": null,
    "rankable": true
@@ -5525,7 +6191,7 @@
    "referenceRate": 868.20216,
    "reference": "market",
    "publishedAt": null,
-   "fetchedAt": "2026-12-31T18:37:37Z",
+   "fetchedAt": "2026-12-31T19:07:22Z",
    "status": "ok",
    "fee": null,
    "rankable": true
@@ -5543,7 +6209,115 @@
    "referenceRate": 167.27658,
    "reference": "market",
    "publishedAt": null,
-   "fetchedAt": "2026-12-31T18:37:37Z",
+   "fetchedAt": "2026-12-31T19:07:22Z",
+   "status": "ok",
+   "fee": null,
+   "rankable": true
+  },
+  {
+   "id": "biieco-bh-bh-inr",
+   "sourceId": "biieco-bh",
+   "provider": "BIIECO",
+   "country": "BH",
+   "currency": "BHD",
+   "toCurrency": "INR",
+   "rateType": "Credit to account rate",
+   "sourceUrl": "https://biieco.com/",
+   "rate": 246.0,
+   "referenceRate": 249.37939,
+   "reference": "market",
+   "publishedAt": null,
+   "fetchedAt": "2026-12-31T19:07:22Z",
+   "status": "ok",
+   "fee": null,
+   "rankable": true
+  },
+  {
+   "id": "biieco-bh-bh-npr",
+   "sourceId": "biieco-bh",
+   "provider": "BIIECO",
+   "country": "BH",
+   "currency": "BHD",
+   "toCurrency": "NPR",
+   "rateType": "Credit to account rate",
+   "sourceUrl": "https://biieco.com/",
+   "rate": 393.162,
+   "referenceRate": 395.78,
+   "reference": "nrb",
+   "publishedAt": null,
+   "fetchedAt": "2026-12-31T19:07:22Z",
+   "status": "ok",
+   "fee": null,
+   "rankable": true
+  },
+  {
+   "id": "biieco-bh-bh-bdt",
+   "sourceId": "biieco-bh",
+   "provider": "BIIECO",
+   "country": "BH",
+   "currency": "BHD",
+   "toCurrency": "BDT",
+   "rateType": "Credit to account rate",
+   "sourceUrl": "https://biieco.com/",
+   "rate": 334.478,
+   "referenceRate": 333.23083,
+   "reference": "market",
+   "publishedAt": null,
+   "fetchedAt": "2026-12-31T19:07:22Z",
+   "status": "ok",
+   "fee": null,
+   "rankable": true
+  },
+  {
+   "id": "biieco-bh-bh-pkr",
+   "sourceId": "biieco-bh",
+   "provider": "BIIECO",
+   "country": "BH",
+   "currency": "BHD",
+   "toCurrency": "PKR",
+   "rateType": "Credit to account rate",
+   "sourceUrl": "https://biieco.com/",
+   "rate": 744.22,
+   "referenceRate": 735.3037,
+   "reference": "market",
+   "publishedAt": null,
+   "fetchedAt": "2026-12-31T19:07:22Z",
+   "status": "ok",
+   "fee": null,
+   "rankable": true
+  },
+  {
+   "id": "biieco-bh-bh-php",
+   "sourceId": "biieco-bh",
+   "provider": "BIIECO",
+   "country": "BH",
+   "currency": "BHD",
+   "toCurrency": "PHP",
+   "rateType": "Credit to account rate",
+   "sourceUrl": "https://biieco.com/",
+   "rate": 170.0,
+   "referenceRate": 171.05676,
+   "reference": "market",
+   "publishedAt": null,
+   "fetchedAt": "2026-12-31T19:07:22Z",
+   "status": "ok",
+   "fee": null,
+   "rankable": true
+  },
+  {
+   "id": "biieco-bh-bh-lkr",
+   "sourceId": "biieco-bh",
+   "provider": "BIIECO",
+   "country": "BH",
+   "currency": "BHD",
+   "toCurrency": "LKR",
+   "rateType": "Credit to account rate",
+   "sourceUrl": "https://biieco.com/",
+   "rate": 884.964,
+   "referenceRate": 887.82214,
+   "reference": "market",
+   "publishedAt": null,
+   "fetchedAt": "2026-12-31T19:07:22Z",
    "status": "ok",
    "fee": null,
    "rankable": true
@@ -5562,7 +6336,7 @@
    "referenceRate": 35.7,
    "reference": "nrb",
    "publishedAt": null,
-   "fetchedAt": "2026-12-31T18:37:37Z",
+   "fetchedAt": "2026-12-31T19:07:22Z",
    "status": "ok",
    "fee": {
     "kind": "bands",
@@ -5575,7 +6349,7 @@
     ],
     "sourceUrl": "https://www.lotusremit.com/transaction-fees",
     "note": "Published per-transfer transaction fee",
-    "fetchedAt": "2026-12-31T18:37:37Z"
+    "fetchedAt": "2026-12-31T19:07:22Z"
    },
    "rankable": true
   },
@@ -5593,7 +6367,7 @@
    "referenceRate": 22.502077,
    "reference": "market",
    "publishedAt": null,
-   "fetchedAt": "2026-12-31T18:37:37Z",
+   "fetchedAt": "2026-12-31T19:07:22Z",
    "status": "ok",
    "fee": {
     "kind": "bands",
@@ -5606,7 +6380,7 @@
     ],
     "sourceUrl": "https://www.lotusremit.com/transaction-fees",
     "note": "Published per-transfer transaction fee",
-    "fetchedAt": "2026-12-31T18:37:37Z"
+    "fetchedAt": "2026-12-31T19:07:22Z"
    },
    "rankable": true
   },
@@ -5624,7 +6398,7 @@
    "referenceRate": 30.068186,
    "reference": "market",
    "publishedAt": null,
-   "fetchedAt": "2026-12-31T18:37:37Z",
+   "fetchedAt": "2026-12-31T19:07:22Z",
    "status": "ok",
    "fee": {
     "kind": "bands",
@@ -5637,7 +6411,7 @@
     ],
     "sourceUrl": "https://www.lotusremit.com/transaction-fees",
     "note": "Published per-transfer transaction fee",
-    "fetchedAt": "2026-12-31T18:37:37Z"
+    "fetchedAt": "2026-12-31T19:07:22Z"
    },
    "rankable": true
   },
@@ -5655,7 +6429,7 @@
    "referenceRate": 4439.2899,
    "reference": "market",
    "publishedAt": null,
-   "fetchedAt": "2026-12-31T18:37:37Z",
+   "fetchedAt": "2026-12-31T19:07:22Z",
    "status": "ok",
    "fee": {
     "kind": "bands",
@@ -5668,7 +6442,7 @@
     ],
     "sourceUrl": "https://www.lotusremit.com/transaction-fees",
     "note": "Published per-transfer transaction fee",
-    "fetchedAt": "2026-12-31T18:37:37Z"
+    "fetchedAt": "2026-12-31T19:07:22Z"
    },
    "rankable": true
   },
@@ -5686,7 +6460,7 @@
    "referenceRate": 66.348148,
    "reference": "market",
    "publishedAt": null,
-   "fetchedAt": "2026-12-31T18:37:37Z",
+   "fetchedAt": "2026-12-31T19:07:22Z",
    "status": "ok",
    "fee": {
     "kind": "bands",
@@ -5704,7 +6478,7 @@
     ],
     "sourceUrl": "https://www.lotusremit.com/transaction-fees",
     "note": "No service charge for Pakistan transfers above RM850",
-    "fetchedAt": "2026-12-31T18:37:37Z"
+    "fetchedAt": "2026-12-31T19:07:22Z"
    },
    "rankable": true
   },
@@ -5722,7 +6496,7 @@
    "referenceRate": 15.434846,
    "reference": "market",
    "publishedAt": null,
-   "fetchedAt": "2026-12-31T18:37:37Z",
+   "fetchedAt": "2026-12-31T19:07:22Z",
    "status": "ok",
    "fee": {
     "kind": "bands",
@@ -5735,7 +6509,7 @@
     ],
     "sourceUrl": "https://www.lotusremit.com/transaction-fees",
     "note": "Published per-transfer transaction fee",
-    "fetchedAt": "2026-12-31T18:37:37Z"
+    "fetchedAt": "2026-12-31T19:07:22Z"
    },
    "rankable": true
   },
@@ -5753,7 +6527,7 @@
    "referenceRate": 80.110238,
    "reference": "market",
    "publishedAt": null,
-   "fetchedAt": "2026-12-31T18:37:37Z",
+   "fetchedAt": "2026-12-31T19:07:22Z",
    "status": "ok",
    "fee": {
     "kind": "bands",
@@ -5766,7 +6540,7 @@
     ],
     "sourceUrl": "https://www.lotusremit.com/transaction-fees",
     "note": "Published per-transfer transaction fee",
-    "fetchedAt": "2026-12-31T18:37:37Z"
+    "fetchedAt": "2026-12-31T19:07:22Z"
    },
    "rankable": true
   },
@@ -5780,11 +6554,11 @@
    "toCountry": "VN",
    "rateType": "Calculator rate",
    "sourceUrl": "https://www.sbicosmoney.com/?lang=en",
-   "rate": 19.40016249576,
+   "rate": 19.39857059693,
    "referenceRate": 19.452639,
    "reference": "market",
-   "publishedAt": "2026-12-31T18:37:00Z",
-   "fetchedAt": "2026-12-31T18:37:37Z",
+   "publishedAt": "2026-12-31T19:07:00Z",
+   "fetchedAt": "2026-12-31T19:07:22Z",
    "status": "ok",
    "fee": {
     "kind": "bands",
@@ -5797,7 +6571,7 @@
     ],
     "sourceUrl": "https://www.sbicosmoney.com/?lang=en",
     "note": "Bank transfer fee",
-    "fetchedAt": "2026-12-31T18:37:37Z"
+    "fetchedAt": "2026-12-31T19:07:22Z"
    },
    "rankable": true
   },
@@ -5811,11 +6585,11 @@
    "toCountry": "CN",
    "rateType": "Calculator rate",
    "sourceUrl": "https://www.sbicosmoney.com/?lang=en",
-   "rate": 0.00499106,
+   "rate": 0.00499231,
    "referenceRate": 0.0050044834,
    "reference": "market",
-   "publishedAt": "2026-12-31T18:37:00Z",
-   "fetchedAt": "2026-12-31T18:37:37Z",
+   "publishedAt": "2026-12-31T19:07:00Z",
+   "fetchedAt": "2026-12-31T19:07:22Z",
    "status": "ok",
    "fee": {
     "kind": "bands",
@@ -5834,7 +6608,7 @@
     ],
     "sourceUrl": "https://www.sbicosmoney.com/?lang=en",
     "note": "Cupcard transfer fee",
-    "fetchedAt": "2026-12-31T18:37:37Z"
+    "fetchedAt": "2026-12-31T19:07:22Z"
    },
    "rankable": true
   },
@@ -5848,11 +6622,11 @@
    "toCountry": "PH",
    "rateType": "Calculator rate",
    "sourceUrl": "https://www.sbicosmoney.com/?lang=en",
-   "rate": 0.04788110001,
+   "rate": 0.04788136002,
    "referenceRate": 0.048218066,
    "reference": "market",
-   "publishedAt": "2026-12-31T18:37:00Z",
-   "fetchedAt": "2026-12-31T18:37:37Z",
+   "publishedAt": "2026-12-31T19:07:00Z",
+   "fetchedAt": "2026-12-31T19:07:22Z",
    "status": "ok",
    "fee": {
     "kind": "bands",
@@ -5865,7 +6639,7 @@
     ],
     "sourceUrl": "https://www.sbicosmoney.com/?lang=en",
     "note": "Bank transfer fee",
-    "fetchedAt": "2026-12-31T18:37:37Z"
+    "fetchedAt": "2026-12-31T19:07:22Z"
    },
    "rankable": true
   },
@@ -5879,11 +6653,11 @@
    "toCountry": "NP",
    "rateType": "Calculator rate",
    "sourceUrl": "https://www.sbicosmoney.com/?lang=en",
-   "rate": 0.11211165004,
+   "rate": 0.11214965001999999,
    "referenceRate": 0.1122,
    "reference": "nrb",
-   "publishedAt": "2026-12-31T18:37:00Z",
-   "fetchedAt": "2026-12-31T18:37:37Z",
+   "publishedAt": "2026-12-31T19:07:00Z",
+   "fetchedAt": "2026-12-31T19:07:22Z",
    "status": "ok",
    "fee": {
     "kind": "bands",
@@ -5896,7 +6670,7 @@
     ],
     "sourceUrl": "https://www.sbicosmoney.com/?lang=en",
     "note": "Bank transfer fee",
-    "fetchedAt": "2026-12-31T18:37:37Z"
+    "fetchedAt": "2026-12-31T19:07:22Z"
    },
    "rankable": true
   },
@@ -5910,11 +6684,11 @@
    "toCountry": "KH",
    "rateType": "Calculator rate",
    "sourceUrl": "https://www.sbicosmoney.com/?lang=en",
-   "rate": 0.00074754,
+   "rate": 0.00074775,
    "referenceRate": 0.00074968997,
    "reference": "market",
-   "publishedAt": "2026-12-31T18:37:00Z",
-   "fetchedAt": "2026-12-31T18:37:37Z",
+   "publishedAt": "2026-12-31T19:07:00Z",
+   "fetchedAt": "2026-12-31T19:07:22Z",
    "status": "ok",
    "fee": {
     "kind": "bands",
@@ -5927,7 +6701,7 @@
     ],
     "sourceUrl": "https://www.sbicosmoney.com/?lang=en",
     "note": "Bank transfer fee",
-    "fetchedAt": "2026-12-31T18:37:37Z"
+    "fetchedAt": "2026-12-31T19:07:22Z"
    },
    "rankable": true
   },
@@ -5941,11 +6715,11 @@
    "toCountry": "ID",
    "rateType": "Calculator rate",
    "sourceUrl": "https://www.sbicosmoney.com/?lang=en",
-   "rate": 13.7889097178,
+   "rate": 13.78887739509,
    "referenceRate": 13.868229,
    "reference": "market",
-   "publishedAt": "2026-12-31T18:37:00Z",
-   "fetchedAt": "2026-12-31T18:37:37Z",
+   "publishedAt": "2026-12-31T19:07:00Z",
+   "fetchedAt": "2026-12-31T19:07:22Z",
    "status": "ok",
    "fee": {
     "kind": "bands",
@@ -5958,7 +6732,7 @@
     ],
     "sourceUrl": "https://www.sbicosmoney.com/?lang=en",
     "note": "Bank transfer fee",
-    "fetchedAt": "2026-12-31T18:37:37Z"
+    "fetchedAt": "2026-12-31T19:07:22Z"
    },
    "rankable": true
   },
@@ -5972,11 +6746,11 @@
    "toCountry": "US",
    "rateType": "Calculator rate",
    "sourceUrl": "https://www.sbicosmoney.com/?lang=en",
-   "rate": 0.00074274,
+   "rate": 0.0007429400000000001,
    "referenceRate": 0.00074968997,
    "reference": "market",
-   "publishedAt": "2026-12-31T18:37:00Z",
-   "fetchedAt": "2026-12-31T18:37:37Z",
+   "publishedAt": "2026-12-31T19:07:00Z",
+   "fetchedAt": "2026-12-31T19:07:22Z",
    "status": "ok",
    "fee": {
     "kind": "bands",
@@ -5989,7 +6763,7 @@
     ],
     "sourceUrl": "https://www.sbicosmoney.com/?lang=en",
     "note": "Bank transfer fee",
-    "fetchedAt": "2026-12-31T18:37:37Z"
+    "fetchedAt": "2026-12-31T19:07:22Z"
    },
    "rankable": true
   },
@@ -6003,11 +6777,11 @@
    "toCountry": "CA",
    "rateType": "Calculator rate",
    "sourceUrl": "https://www.sbicosmoney.com/?lang=en",
-   "rate": 0.0010754200000000001,
+   "rate": 0.0010762,
    "referenceRate": 0.001080978,
    "reference": "market",
-   "publishedAt": "2026-12-31T18:37:00Z",
-   "fetchedAt": "2026-12-31T18:37:37Z",
+   "publishedAt": "2026-12-31T19:07:00Z",
+   "fetchedAt": "2026-12-31T19:07:22Z",
    "status": "ok",
    "fee": {
     "kind": "bands",
@@ -6020,7 +6794,7 @@
     ],
     "sourceUrl": "https://www.sbicosmoney.com/?lang=en",
     "note": "Bank transfer fee",
-    "fetchedAt": "2026-12-31T18:37:37Z"
+    "fetchedAt": "2026-12-31T19:07:22Z"
    },
    "rankable": true
   },
@@ -6034,11 +6808,11 @@
    "toCountry": "AU",
    "rateType": "Calculator rate",
    "sourceUrl": "https://www.sbicosmoney.com/?lang=en",
-   "rate": 0.0011467799999999998,
+   "rate": 0.00114722,
    "referenceRate": 0.0011580948,
    "reference": "market",
-   "publishedAt": "2026-12-31T18:37:00Z",
-   "fetchedAt": "2026-12-31T18:37:37Z",
+   "publishedAt": "2026-12-31T19:07:00Z",
+   "fetchedAt": "2026-12-31T19:07:22Z",
    "status": "ok",
    "fee": {
     "kind": "bands",
@@ -6051,7 +6825,7 @@
     ],
     "sourceUrl": "https://www.sbicosmoney.com/?lang=en",
     "note": "Bank transfer fee",
-    "fetchedAt": "2026-12-31T18:37:37Z"
+    "fetchedAt": "2026-12-31T19:07:22Z"
    },
    "rankable": true
   },
@@ -6065,11 +6839,11 @@
    "toCountry": "GB",
    "rateType": "Calculator rate",
    "sourceUrl": "https://www.sbicosmoney.com/?lang=en",
-   "rate": 0.00058607,
+   "rate": 0.00058624,
    "referenceRate": 0.0005899108,
    "reference": "market",
-   "publishedAt": "2026-12-31T18:37:00Z",
-   "fetchedAt": "2026-12-31T18:37:37Z",
+   "publishedAt": "2026-12-31T19:07:00Z",
+   "fetchedAt": "2026-12-31T19:07:22Z",
    "status": "ok",
    "fee": {
     "kind": "bands",
@@ -6082,7 +6856,7 @@
     ],
     "sourceUrl": "https://www.sbicosmoney.com/?lang=en",
     "note": "Bank transfer fee",
-    "fetchedAt": "2026-12-31T18:37:37Z"
+    "fetchedAt": "2026-12-31T19:07:22Z"
    },
    "rankable": true
   },
@@ -6096,11 +6870,11 @@
    "toCountry": "SG",
    "rateType": "Calculator rate",
    "sourceUrl": "https://www.sbicosmoney.com/?lang=en",
-   "rate": 0.00096562,
+   "rate": 0.00096582,
    "referenceRate": 0.0009762133,
    "reference": "market",
-   "publishedAt": "2026-12-31T18:37:00Z",
-   "fetchedAt": "2026-12-31T18:37:37Z",
+   "publishedAt": "2026-12-31T19:07:00Z",
+   "fetchedAt": "2026-12-31T19:07:22Z",
    "status": "ok",
    "fee": {
     "kind": "bands",
@@ -6113,7 +6887,7 @@
     ],
     "sourceUrl": "https://www.sbicosmoney.com/?lang=en",
     "note": "Bank transfer fee",
-    "fetchedAt": "2026-12-31T18:37:37Z"
+    "fetchedAt": "2026-12-31T19:07:22Z"
    },
    "rankable": true
   },
@@ -6127,11 +6901,11 @@
    "toCountry": "MY",
    "rateType": "Calculator rate",
    "sourceUrl": "https://www.sbicosmoney.com/?lang=en",
-   "rate": 0.0031108,
+   "rate": 0.00311167,
    "referenceRate": 0.0031239746,
    "reference": "market",
-   "publishedAt": "2026-12-31T18:37:00Z",
-   "fetchedAt": "2026-12-31T18:37:37Z",
+   "publishedAt": "2026-12-31T19:07:00Z",
+   "fetchedAt": "2026-12-31T19:07:22Z",
    "status": "ok",
    "fee": {
     "kind": "bands",
@@ -6144,7 +6918,7 @@
     ],
     "sourceUrl": "https://www.sbicosmoney.com/?lang=en",
     "note": "Bank transfer fee",
-    "fetchedAt": "2026-12-31T18:37:37Z"
+    "fetchedAt": "2026-12-31T19:07:22Z"
    },
    "rankable": true
   },
@@ -6158,11 +6932,11 @@
    "toCountry": "TH",
    "rateType": "Calculator rate",
    "sourceUrl": "https://www.sbicosmoney.com/?lang=en",
-   "rate": 0.02529228,
+   "rate": 0.02529227,
    "referenceRate": 0.025485358,
    "reference": "market",
-   "publishedAt": "2026-12-31T18:37:00Z",
-   "fetchedAt": "2026-12-31T18:37:37Z",
+   "publishedAt": "2026-12-31T19:07:00Z",
+   "fetchedAt": "2026-12-31T19:07:22Z",
    "status": "ok",
    "fee": {
     "kind": "bands",
@@ -6175,7 +6949,7 @@
     ],
     "sourceUrl": "https://www.sbicosmoney.com/?lang=en",
     "note": "Bank transfer fee",
-    "fetchedAt": "2026-12-31T18:37:37Z"
+    "fetchedAt": "2026-12-31T19:07:22Z"
    },
    "rankable": true
   },
@@ -6189,11 +6963,11 @@
    "toCountry": "LK",
    "rateType": "Calculator rate",
    "sourceUrl": "https://www.sbicosmoney.com/?lang=en",
-   "rate": 0.250852,
+   "rate": 0.25084489011,
    "referenceRate": 0.25026235,
    "reference": "market",
-   "publishedAt": "2026-12-31T18:37:00Z",
-   "fetchedAt": "2026-12-31T18:37:37Z",
+   "publishedAt": "2026-12-31T19:07:00Z",
+   "fetchedAt": "2026-12-31T19:07:22Z",
    "status": "ok",
    "fee": {
     "kind": "bands",
@@ -6206,7 +6980,7 @@
     ],
     "sourceUrl": "https://www.sbicosmoney.com/?lang=en",
     "note": "Bank transfer fee",
-    "fetchedAt": "2026-12-31T18:37:37Z"
+    "fetchedAt": "2026-12-31T19:07:22Z"
    },
    "rankable": true
   },
@@ -6220,11 +6994,11 @@
    "toCountry": "MN",
    "rateType": "Calculator rate",
    "sourceUrl": "https://www.sbicosmoney.com/?lang=en",
-   "rate": 2.70492783482,
+   "rate": 2.70497012563,
    "referenceRate": 2.7066313,
    "reference": "market",
-   "publishedAt": "2026-12-31T18:37:00Z",
-   "fetchedAt": "2026-12-31T18:37:37Z",
+   "publishedAt": "2026-12-31T19:07:00Z",
+   "fetchedAt": "2026-12-31T19:07:22Z",
    "status": "ok",
    "fee": {
     "kind": "bands",
@@ -6237,782 +7011,8 @@
     ],
     "sourceUrl": "https://www.sbicosmoney.com/?lang=en",
     "note": "Bank transfer fee",
-    "fetchedAt": "2026-12-31T18:37:37Z"
+    "fetchedAt": "2026-12-31T19:07:22Z"
    },
-   "rankable": true
-  },
-  {
-   "id": "national-exchange-qa-qa-inr",
-   "sourceId": "national-exchange-qa",
-   "provider": "National Exchange",
-   "country": "QA",
-   "currency": "QAR",
-   "toCurrency": "INR",
-   "rateType": "Transfer rate",
-   "sourceUrl": "https://nationalexchangeqatar.com/",
-   "rate": 25.61,
-   "referenceRate": 25.760068,
-   "reference": "market",
-   "publishedAt": null,
-   "fetchedAt": "2026-12-31T17:48:54Z",
-   "status": "stale",
-   "fee": null,
-   "rankable": true
-  },
-  {
-   "id": "national-exchange-qa-qa-pkr",
-   "sourceId": "national-exchange-qa",
-   "provider": "National Exchange",
-   "country": "QA",
-   "currency": "QAR",
-   "toCurrency": "PKR",
-   "rateType": "Transfer rate",
-   "sourceUrl": "https://nationalexchangeqatar.com/",
-   "rate": 77.52,
-   "referenceRate": 75.954448,
-   "reference": "market",
-   "publishedAt": null,
-   "fetchedAt": "2026-12-31T17:48:54Z",
-   "status": "stale",
-   "fee": null,
-   "rankable": true
-  },
-  {
-   "id": "national-exchange-qa-qa-egp",
-   "sourceId": "national-exchange-qa",
-   "provider": "National Exchange",
-   "country": "QA",
-   "currency": "QAR",
-   "toCurrency": "EGP",
-   "rateType": "Transfer rate",
-   "sourceUrl": "https://nationalexchangeqatar.com/",
-   "rate": 14.64,
-   "referenceRate": 14.683212,
-   "reference": "market",
-   "publishedAt": null,
-   "fetchedAt": "2026-12-31T17:48:54Z",
-   "status": "stale",
-   "fee": null,
-   "rankable": true
-  },
-  {
-   "id": "national-exchange-qa-qa-bdt",
-   "sourceId": "national-exchange-qa",
-   "provider": "National Exchange",
-   "country": "QA",
-   "currency": "QAR",
-   "toCurrency": "BDT",
-   "rateType": "Transfer rate",
-   "sourceUrl": "https://nationalexchangeqatar.com/",
-   "rate": 34.63,
-   "referenceRate": 34.421646,
-   "reference": "market",
-   "publishedAt": null,
-   "fetchedAt": "2026-12-31T17:48:54Z",
-   "status": "stale",
-   "fee": null,
-   "rankable": true
-  },
-  {
-   "id": "national-exchange-qa-qa-kes",
-   "sourceId": "national-exchange-qa",
-   "provider": "National Exchange",
-   "country": "QA",
-   "currency": "QAR",
-   "toCurrency": "KES",
-   "rateType": "Transfer rate",
-   "sourceUrl": "https://nationalexchangeqatar.com/",
-   "rate": 35.58,
-   "referenceRate": 35.693007,
-   "reference": "market",
-   "publishedAt": null,
-   "fetchedAt": "2026-12-31T17:48:54Z",
-   "status": "stale",
-   "fee": null,
-   "rankable": true
-  },
-  {
-   "id": "national-exchange-qa-qa-php",
-   "sourceId": "national-exchange-qa",
-   "provider": "National Exchange",
-   "country": "QA",
-   "currency": "QAR",
-   "toCurrency": "PHP",
-   "rateType": "Transfer rate",
-   "sourceUrl": "https://nationalexchangeqatar.com/",
-   "rate": 17.63,
-   "referenceRate": 17.669599,
-   "reference": "market",
-   "publishedAt": null,
-   "fetchedAt": "2026-12-31T17:48:54Z",
-   "status": "stale",
-   "fee": null,
-   "rankable": true
-  },
-  {
-   "id": "national-exchange-qa-qa-lkr",
-   "sourceId": "national-exchange-qa",
-   "provider": "National Exchange",
-   "country": "QA",
-   "currency": "QAR",
-   "toCurrency": "LKR",
-   "rateType": "Transfer rate",
-   "sourceUrl": "https://nationalexchangeqatar.com/",
-   "rate": 91.53,
-   "referenceRate": 91.7091,
-   "reference": "market",
-   "publishedAt": null,
-   "fetchedAt": "2026-12-31T17:48:54Z",
-   "status": "stale",
-   "fee": null,
-   "rankable": true
-  },
-  {
-   "id": "city-exchange-qa-qa-idr",
-   "sourceId": "city-exchange-qa",
-   "provider": "City Exchange",
-   "country": "QA",
-   "currency": "QAR",
-   "toCurrency": "IDR",
-   "rateType": "Remittance rate",
-   "sourceUrl": "https://cityexchange.qa/currency_rate",
-   "rate": 5030.0,
-   "referenceRate": 5082.0381,
-   "reference": "market",
-   "publishedAt": "2026-12-30T11:08:35Z",
-   "fetchedAt": "2026-12-31T17:48:54Z",
-   "status": "stale",
-   "fee": null,
-   "rankable": true
-  },
-  {
-   "id": "city-exchange-qa-qa-inr",
-   "sourceId": "city-exchange-qa",
-   "provider": "City Exchange",
-   "country": "QA",
-   "currency": "QAR",
-   "toCurrency": "INR",
-   "rateType": "Remittance rate",
-   "sourceUrl": "https://cityexchange.qa/currency_rate",
-   "rate": 25.63,
-   "referenceRate": 25.760068,
-   "reference": "market",
-   "publishedAt": "2026-12-30T11:08:35Z",
-   "fetchedAt": "2026-12-31T17:48:54Z",
-   "status": "stale",
-   "fee": null,
-   "rankable": true
-  },
-  {
-   "id": "city-exchange-qa-qa-tnd",
-   "sourceId": "city-exchange-qa",
-   "provider": "City Exchange",
-   "country": "QA",
-   "currency": "QAR",
-   "toCurrency": "TND",
-   "rateType": "Remittance rate",
-   "sourceUrl": "https://cityexchange.qa/currency_rate",
-   "rate": 0.8433,
-   "referenceRate": 0.86295714,
-   "reference": "market",
-   "publishedAt": "2026-12-30T11:08:35Z",
-   "fetchedAt": "2026-12-31T17:48:54Z",
-   "status": "stale",
-   "fee": null,
-   "rankable": true
-  },
-  {
-   "id": "city-exchange-qa-qa-bdt",
-   "sourceId": "city-exchange-qa",
-   "provider": "City Exchange",
-   "country": "QA",
-   "currency": "QAR",
-   "toCurrency": "BDT",
-   "rateType": "Remittance rate",
-   "sourceUrl": "https://cityexchange.qa/currency_rate",
-   "rate": 34.52,
-   "referenceRate": 34.421646,
-   "reference": "market",
-   "publishedAt": "2026-12-30T11:08:35Z",
-   "fetchedAt": "2026-12-31T17:48:54Z",
-   "status": "stale",
-   "fee": null,
-   "rankable": true
-  },
-  {
-   "id": "city-exchange-qa-qa-php",
-   "sourceId": "city-exchange-qa",
-   "provider": "City Exchange",
-   "country": "QA",
-   "currency": "QAR",
-   "toCurrency": "PHP",
-   "rateType": "Remittance rate",
-   "sourceUrl": "https://cityexchange.qa/currency_rate",
-   "rate": 17.58,
-   "referenceRate": 17.669599,
-   "reference": "market",
-   "publishedAt": "2026-12-30T11:08:35Z",
-   "fetchedAt": "2026-12-31T17:48:54Z",
-   "status": "stale",
-   "fee": null,
-   "rankable": true
-  },
-  {
-   "id": "city-exchange-qa-qa-pkr",
-   "sourceId": "city-exchange-qa",
-   "provider": "City Exchange",
-   "country": "QA",
-   "currency": "QAR",
-   "toCurrency": "PKR",
-   "rateType": "Remittance rate",
-   "sourceUrl": "https://cityexchange.qa/currency_rate",
-   "rate": 77.03,
-   "referenceRate": 75.954448,
-   "reference": "market",
-   "publishedAt": "2026-12-30T11:08:35Z",
-   "fetchedAt": "2026-12-31T17:48:54Z",
-   "status": "stale",
-   "fee": null,
-   "rankable": true
-  },
-  {
-   "id": "city-exchange-qa-qa-lkr",
-   "sourceId": "city-exchange-qa",
-   "provider": "City Exchange",
-   "country": "QA",
-   "currency": "QAR",
-   "toCurrency": "LKR",
-   "rateType": "Remittance rate",
-   "sourceUrl": "https://cityexchange.qa/currency_rate",
-   "rate": 91.5,
-   "referenceRate": 91.7091,
-   "reference": "market",
-   "publishedAt": "2026-12-30T11:08:35Z",
-   "fetchedAt": "2026-12-31T17:48:54Z",
-   "status": "stale",
-   "fee": null,
-   "rankable": true
-  },
-  {
-   "id": "city-exchange-qa-qa-kwd",
-   "sourceId": "city-exchange-qa",
-   "provider": "City Exchange",
-   "country": "QA",
-   "currency": "QAR",
-   "toCurrency": "KWD",
-   "rateType": "Remittance rate",
-   "sourceUrl": "https://cityexchange.qa/currency_rate",
-   "rate": 0.0852,
-   "referenceRate": 0.085729945,
-   "reference": "market",
-   "publishedAt": "2026-12-30T11:08:35Z",
-   "fetchedAt": "2026-12-31T17:48:54Z",
-   "status": "stale",
-   "fee": null,
-   "rankable": true
-  },
-  {
-   "id": "city-exchange-qa-qa-aed",
-   "sourceId": "city-exchange-qa",
-   "provider": "City Exchange",
-   "country": "QA",
-   "currency": "QAR",
-   "toCurrency": "AED",
-   "rateType": "Remittance rate",
-   "sourceUrl": "https://cityexchange.qa/currency_rate",
-   "rate": 1.0,
-   "referenceRate": 1.0089286,
-   "reference": "market",
-   "publishedAt": "2026-12-30T11:08:35Z",
-   "fetchedAt": "2026-12-31T17:48:54Z",
-   "status": "stale",
-   "fee": null,
-   "rankable": true
-  },
-  {
-   "id": "city-exchange-qa-qa-egp",
-   "sourceId": "city-exchange-qa",
-   "provider": "City Exchange",
-   "country": "QA",
-   "currency": "QAR",
-   "toCurrency": "EGP",
-   "rateType": "Remittance rate",
-   "sourceUrl": "https://cityexchange.qa/currency_rate",
-   "rate": 14.758,
-   "referenceRate": 14.683212,
-   "reference": "market",
-   "publishedAt": "2026-12-30T11:08:35Z",
-   "fetchedAt": "2026-12-31T17:48:54Z",
-   "status": "stale",
-   "fee": null,
-   "rankable": true
-  },
-  {
-   "id": "city-exchange-qa-qa-sar",
-   "sourceId": "city-exchange-qa",
-   "provider": "City Exchange",
-   "country": "QA",
-   "currency": "QAR",
-   "toCurrency": "SAR",
-   "rateType": "Remittance rate",
-   "sourceUrl": "https://cityexchange.qa/currency_rate",
-   "rate": 1.0219,
-   "referenceRate": 1.0302198,
-   "reference": "market",
-   "publishedAt": "2026-12-30T11:08:35Z",
-   "fetchedAt": "2026-12-31T17:48:54Z",
-   "status": "stale",
-   "fee": null,
-   "rankable": true
-  },
-  {
-   "id": "city-exchange-qa-qa-jod",
-   "sourceId": "city-exchange-qa",
-   "provider": "City Exchange",
-   "country": "QA",
-   "currency": "QAR",
-   "toCurrency": "JOD",
-   "rateType": "Remittance rate",
-   "sourceUrl": "https://cityexchange.qa/currency_rate",
-   "rate": 0.19379,
-   "referenceRate": 0.19478022,
-   "reference": "market",
-   "publishedAt": "2026-12-30T11:08:35Z",
-   "fetchedAt": "2026-12-31T17:48:54Z",
-   "status": "stale",
-   "fee": null,
-   "rankable": true
-  },
-  {
-   "id": "federal-ae-ae-inr",
-   "sourceId": "federal-ae",
-   "provider": "Federal Exchange",
-   "country": "AE",
-   "currency": "AED",
-   "toCurrency": "INR",
-   "rateType": "Money transfer rate",
-   "sourceUrl": "https://federalexchange.ae/",
-   "rate": 25.5,
-   "referenceRate": 25.532103,
-   "reference": "market",
-   "publishedAt": null,
-   "fetchedAt": "2026-12-31T17:48:54Z",
-   "status": "stale",
-   "fee": null,
-   "rankable": true
-  },
-  {
-   "id": "federal-ae-ae-pkr",
-   "sourceId": "federal-ae",
-   "provider": "Federal Exchange",
-   "country": "AE",
-   "currency": "AED",
-   "toCurrency": "PKR",
-   "rateType": "Money transfer rate",
-   "sourceUrl": "https://federalexchange.ae/",
-   "rate": 76.89,
-   "referenceRate": 75.282285,
-   "reference": "market",
-   "publishedAt": null,
-   "fetchedAt": "2026-12-31T17:48:54Z",
-   "status": "stale",
-   "fee": null,
-   "rankable": true
-  },
-  {
-   "id": "federal-ae-ae-php",
-   "sourceId": "federal-ae",
-   "provider": "Federal Exchange",
-   "country": "AE",
-   "currency": "AED",
-   "toCurrency": "PHP",
-   "rateType": "Money transfer rate",
-   "sourceUrl": "https://federalexchange.ae/",
-   "rate": 17.53,
-   "referenceRate": 17.513231,
-   "reference": "market",
-   "publishedAt": null,
-   "fetchedAt": "2026-12-31T17:48:54Z",
-   "status": "stale",
-   "fee": null,
-   "rankable": true
-  },
-  {
-   "id": "federal-ae-ae-egp",
-   "sourceId": "federal-ae",
-   "provider": "Federal Exchange",
-   "country": "AE",
-   "currency": "AED",
-   "toCurrency": "EGP",
-   "rateType": "Money transfer rate",
-   "sourceUrl": "https://federalexchange.ae/",
-   "rate": 14.6,
-   "referenceRate": 14.553272,
-   "reference": "market",
-   "publishedAt": null,
-   "fetchedAt": "2026-12-31T17:48:54Z",
-   "status": "stale",
-   "fee": null,
-   "rankable": true
-  },
-  {
-   "id": "federal-ae-ae-lkr",
-   "sourceId": "federal-ae",
-   "provider": "Federal Exchange",
-   "country": "AE",
-   "currency": "AED",
-   "toCurrency": "LKR",
-   "rateType": "Money transfer rate",
-   "sourceUrl": "https://federalexchange.ae/",
-   "rate": 90.88,
-   "referenceRate": 90.897515,
-   "reference": "market",
-   "publishedAt": null,
-   "fetchedAt": "2026-12-31T17:48:54Z",
-   "status": "stale",
-   "fee": null,
-   "rankable": true
-  },
-  {
-   "id": "federal-ae-ae-bdt",
-   "sourceId": "federal-ae",
-   "provider": "Federal Exchange",
-   "country": "AE",
-   "currency": "AED",
-   "toCurrency": "BDT",
-   "rateType": "Money transfer rate",
-   "sourceUrl": "https://federalexchange.ae/",
-   "rate": 34.35,
-   "referenceRate": 34.11703,
-   "reference": "market",
-   "publishedAt": null,
-   "fetchedAt": "2026-12-31T17:48:54Z",
-   "status": "stale",
-   "fee": null,
-   "rankable": true
-  },
-  {
-   "id": "federal-ae-ae-idr",
-   "sourceId": "federal-ae",
-   "provider": "Federal Exchange",
-   "country": "AE",
-   "currency": "AED",
-   "toCurrency": "IDR",
-   "rateType": "Money transfer rate",
-   "sourceUrl": "https://federalexchange.ae/",
-   "rate": 5029.0,
-   "referenceRate": 5037.0643,
-   "reference": "market",
-   "publishedAt": null,
-   "fetchedAt": "2026-12-31T17:48:54Z",
-   "status": "stale",
-   "fee": null,
-   "rankable": true
-  },
-  {
-   "id": "eastern-qa-qa-inr",
-   "sourceId": "eastern-qa",
-   "provider": "Eastern Exchange",
-   "country": "QA",
-   "currency": "QAR",
-   "toCurrency": "INR",
-   "rateType": "Today's remittance rate",
-   "sourceUrl": "https://easternexchange.com.qa/",
-   "rate": 25.2,
-   "referenceRate": 25.760068,
-   "reference": "market",
-   "publishedAt": null,
-   "fetchedAt": "2026-12-31T17:48:54Z",
-   "status": "stale",
-   "fee": null,
-   "rankable": true
-  },
-  {
-   "id": "eastern-qa-qa-npr",
-   "sourceId": "eastern-qa",
-   "provider": "Eastern Exchange",
-   "country": "QA",
-   "currency": "QAR",
-   "toCurrency": "NPR",
-   "rateType": "Today's remittance rate",
-   "sourceUrl": "https://easternexchange.com.qa/",
-   "rate": 40.25,
-   "referenceRate": 40.93,
-   "reference": "nrb",
-   "publishedAt": null,
-   "fetchedAt": "2026-12-31T17:48:54Z",
-   "status": "stale",
-   "fee": null,
-   "rankable": true
-  },
-  {
-   "id": "eastern-qa-qa-php",
-   "sourceId": "eastern-qa",
-   "provider": "Eastern Exchange",
-   "country": "QA",
-   "currency": "QAR",
-   "toCurrency": "PHP",
-   "rateType": "Today's remittance rate",
-   "sourceUrl": "https://easternexchange.com.qa/",
-   "rate": 17.55,
-   "referenceRate": 17.669599,
-   "reference": "market",
-   "publishedAt": null,
-   "fetchedAt": "2026-12-31T17:48:54Z",
-   "status": "stale",
-   "fee": null,
-   "rankable": true
-  },
-  {
-   "id": "eastern-qa-qa-lkr",
-   "sourceId": "eastern-qa",
-   "provider": "Eastern Exchange",
-   "country": "QA",
-   "currency": "QAR",
-   "toCurrency": "LKR",
-   "rateType": "Today's remittance rate",
-   "sourceUrl": "https://easternexchange.com.qa/",
-   "rate": 91.32,
-   "referenceRate": 91.7091,
-   "reference": "market",
-   "publishedAt": null,
-   "fetchedAt": "2026-12-31T17:48:54Z",
-   "status": "stale",
-   "fee": null,
-   "rankable": true
-  },
-  {
-   "id": "eastern-qa-qa-bdt",
-   "sourceId": "eastern-qa",
-   "provider": "Eastern Exchange",
-   "country": "QA",
-   "currency": "QAR",
-   "toCurrency": "BDT",
-   "rateType": "Today's remittance rate",
-   "sourceUrl": "https://easternexchange.com.qa/",
-   "rate": 34.3,
-   "referenceRate": 34.421646,
-   "reference": "market",
-   "publishedAt": null,
-   "fetchedAt": "2026-12-31T17:48:54Z",
-   "status": "stale",
-   "fee": null,
-   "rankable": true
-  },
-  {
-   "id": "eastern-qa-qa-sar",
-   "sourceId": "eastern-qa",
-   "provider": "Eastern Exchange",
-   "country": "QA",
-   "currency": "QAR",
-   "toCurrency": "SAR",
-   "rateType": "Today's remittance rate",
-   "sourceUrl": "https://easternexchange.com.qa/",
-   "rate": 0.9931,
-   "referenceRate": 1.0302198,
-   "reference": "market",
-   "publishedAt": null,
-   "fetchedAt": "2026-12-31T17:48:54Z",
-   "status": "stale",
-   "fee": null,
-   "rankable": true
-  },
-  {
-   "id": "eastern-qa-qa-aed",
-   "sourceId": "eastern-qa",
-   "provider": "Eastern Exchange",
-   "country": "QA",
-   "currency": "QAR",
-   "toCurrency": "AED",
-   "rateType": "Today's remittance rate",
-   "sourceUrl": "https://easternexchange.com.qa/",
-   "rate": 0.9999,
-   "referenceRate": 1.0089286,
-   "reference": "market",
-   "publishedAt": null,
-   "fetchedAt": "2026-12-31T17:48:54Z",
-   "status": "stale",
-   "fee": null,
-   "rankable": true
-  },
-  {
-   "id": "eastern-qa-qa-pkr",
-   "sourceId": "eastern-qa",
-   "provider": "Eastern Exchange",
-   "country": "QA",
-   "currency": "QAR",
-   "toCurrency": "PKR",
-   "rateType": "Today's remittance rate",
-   "sourceUrl": "https://easternexchange.com.qa/",
-   "rate": 76.55,
-   "referenceRate": 75.954448,
-   "reference": "market",
-   "publishedAt": null,
-   "fetchedAt": "2026-12-31T17:48:54Z",
-   "status": "stale",
-   "fee": null,
-   "rankable": true
-  },
-  {
-   "id": "eastern-qa-qa-egp",
-   "sourceId": "eastern-qa",
-   "provider": "Eastern Exchange",
-   "country": "QA",
-   "currency": "QAR",
-   "toCurrency": "EGP",
-   "rateType": "Today's remittance rate",
-   "sourceUrl": "https://easternexchange.com.qa/",
-   "rate": 14.76,
-   "referenceRate": 14.683212,
-   "reference": "market",
-   "publishedAt": null,
-   "fetchedAt": "2026-12-31T17:48:54Z",
-   "status": "stale",
-   "fee": null,
-   "rankable": true
-  },
-  {
-   "id": "eastern-qa-qa-usd",
-   "sourceId": "eastern-qa",
-   "provider": "Eastern Exchange",
-   "country": "QA",
-   "currency": "QAR",
-   "toCurrency": "USD",
-   "rateType": "Today's remittance rate",
-   "sourceUrl": "https://easternexchange.com.qa/",
-   "rate": 0.27397,
-   "referenceRate": 0.27472527,
-   "reference": "market",
-   "publishedAt": null,
-   "fetchedAt": "2026-12-31T17:48:54Z",
-   "status": "stale",
-   "fee": null,
-   "rankable": true
-  },
-  {
-   "id": "eastern-qa-qa-myr",
-   "sourceId": "eastern-qa",
-   "provider": "Eastern Exchange",
-   "country": "QA",
-   "currency": "QAR",
-   "toCurrency": "MYR",
-   "rateType": "Today's remittance rate",
-   "sourceUrl": "https://easternexchange.com.qa/",
-   "rate": 1.09462,
-   "referenceRate": 1.1447863,
-   "reference": "market",
-   "publishedAt": null,
-   "fetchedAt": "2026-12-31T17:48:54Z",
-   "status": "stale",
-   "fee": null,
-   "rankable": true
-  },
-  {
-   "id": "biieco-bh-bh-inr",
-   "sourceId": "biieco-bh",
-   "provider": "BIIECO",
-   "country": "BH",
-   "currency": "BHD",
-   "toCurrency": "INR",
-   "rateType": "Credit to account rate",
-   "sourceUrl": "https://biieco.com/",
-   "rate": 246.0,
-   "referenceRate": 249.37939,
-   "reference": "market",
-   "publishedAt": null,
-   "fetchedAt": "2026-12-31T17:48:54Z",
-   "status": "stale",
-   "fee": null,
-   "rankable": true
-  },
-  {
-   "id": "biieco-bh-bh-npr",
-   "sourceId": "biieco-bh",
-   "provider": "BIIECO",
-   "country": "BH",
-   "currency": "BHD",
-   "toCurrency": "NPR",
-   "rateType": "Credit to account rate",
-   "sourceUrl": "https://biieco.com/",
-   "rate": 393.162,
-   "referenceRate": 395.78,
-   "reference": "nrb",
-   "publishedAt": null,
-   "fetchedAt": "2026-12-31T17:48:54Z",
-   "status": "stale",
-   "fee": null,
-   "rankable": true
-  },
-  {
-   "id": "biieco-bh-bh-bdt",
-   "sourceId": "biieco-bh",
-   "provider": "BIIECO",
-   "country": "BH",
-   "currency": "BHD",
-   "toCurrency": "BDT",
-   "rateType": "Credit to account rate",
-   "sourceUrl": "https://biieco.com/",
-   "rate": 334.478,
-   "referenceRate": 333.23083,
-   "reference": "market",
-   "publishedAt": null,
-   "fetchedAt": "2026-12-31T17:48:54Z",
-   "status": "stale",
-   "fee": null,
-   "rankable": true
-  },
-  {
-   "id": "biieco-bh-bh-pkr",
-   "sourceId": "biieco-bh",
-   "provider": "BIIECO",
-   "country": "BH",
-   "currency": "BHD",
-   "toCurrency": "PKR",
-   "rateType": "Credit to account rate",
-   "sourceUrl": "https://biieco.com/",
-   "rate": 744.22,
-   "referenceRate": 735.3037,
-   "reference": "market",
-   "publishedAt": null,
-   "fetchedAt": "2026-12-31T17:48:54Z",
-   "status": "stale",
-   "fee": null,
-   "rankable": true
-  },
-  {
-   "id": "biieco-bh-bh-php",
-   "sourceId": "biieco-bh",
-   "provider": "BIIECO",
-   "country": "BH",
-   "currency": "BHD",
-   "toCurrency": "PHP",
-   "rateType": "Credit to account rate",
-   "sourceUrl": "https://biieco.com/",
-   "rate": 170.0,
-   "referenceRate": 171.05676,
-   "reference": "market",
-   "publishedAt": null,
-   "fetchedAt": "2026-12-31T17:48:54Z",
-   "status": "stale",
-   "fee": null,
-   "rankable": true
-  },
-  {
-   "id": "biieco-bh-bh-lkr",
-   "sourceId": "biieco-bh",
-   "provider": "BIIECO",
-   "country": "BH",
-   "currency": "BHD",
-   "toCurrency": "LKR",
-   "rateType": "Credit to account rate",
-   "sourceUrl": "https://biieco.com/",
-   "rate": 884.964,
-   "referenceRate": 887.82214,
-   "reference": "market",
-   "publishedAt": null,
-   "fetchedAt": "2026-12-31T17:48:54Z",
-   "status": "stale",
-   "fee": null,
    "rankable": true
   },
   {
