@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generatedAt": "2027-01-01T18:07:40Z",
+  "generatedAt": "2027-01-01T18:37:17Z",
   "refreshHours": 0.5,
   "staleAfterHours": 12,
   "hideAfterHours": 48,
@@ -10,49 +10,49 @@
     "basis": "Official buy rate",
     "sourceUrl": "https://www.nrb.org.np/forex/",
     "status": "ok",
-    "fetchedAt": "2027-01-01T18:07:40Z",
+    "fetchedAt": "2027-01-01T18:37:17Z",
     "rates": {
       "SAR": {
-        "rate": 39.75,
-        "buy": 39.75,
-        "sell": 39.91,
-        "date": "2027-01-01",
-        "publishedOn": "2027-01-01 00:00:09"
+        "rate": 39.81,
+        "buy": 39.81,
+        "sell": 39.97,
+        "date": "2027-01-02",
+        "publishedOn": "2027-01-02 00:00:49"
       },
       "QAR": {
-        "rate": 40.93,
-        "buy": 40.93,
-        "sell": 41.09,
-        "date": "2027-01-01",
-        "publishedOn": "2027-01-01 00:00:09"
+        "rate": 40.97,
+        "buy": 40.97,
+        "sell": 41.13,
+        "date": "2027-01-02",
+        "publishedOn": "2027-01-02 00:00:49"
       },
       "AED": {
-        "rate": 40.63,
-        "buy": 40.63,
-        "sell": 40.8,
-        "date": "2027-01-01",
-        "publishedOn": "2027-01-01 00:00:09"
+        "rate": 40.68,
+        "buy": 40.68,
+        "sell": 40.84,
+        "date": "2027-01-02",
+        "publishedOn": "2027-01-02 00:00:49"
       },
       "KWD": {
-        "rate": 480.72,
-        "buy": 480.72,
-        "sell": 482.65,
-        "date": "2027-01-01",
-        "publishedOn": "2027-01-01 00:00:09"
+        "rate": 481.24,
+        "buy": 481.24,
+        "sell": 483.17,
+        "date": "2027-01-02",
+        "publishedOn": "2027-01-02 00:00:49"
       },
       "BHD": {
-        "rate": 395.78,
-        "buy": 395.78,
-        "sell": 397.37,
-        "date": "2027-01-01",
-        "publishedOn": "2027-01-01 00:00:09"
+        "rate": 396.21,
+        "buy": 396.21,
+        "sell": 397.8,
+        "date": "2027-01-02",
+        "publishedOn": "2027-01-02 00:00:49"
       },
       "OMR": {
-        "rate": 387.61,
-        "buy": 387.61,
-        "sell": 389.16,
-        "date": "2027-01-01",
-        "publishedOn": "2027-01-01 00:00:09"
+        "rate": 388.02,
+        "buy": 388.02,
+        "sell": 389.58,
+        "date": "2027-01-02",
+        "publishedOn": "2027-01-02 00:00:49"
       }
     }
   },
@@ -99,7 +99,7 @@
       "fee": null,
       "rate": 40.9,
       "publishedAt": "2026-12-31T05:00:00Z",
-      "fetchedAt": "2027-01-01T18:07:40Z",
+      "fetchedAt": "2027-01-01T18:37:17Z",
       "status": "ok",
       "rankable": true
     },
@@ -113,7 +113,7 @@
       "fee": null,
       "rate": 41.09,
       "publishedAt": null,
-      "fetchedAt": "2027-01-01T18:07:40Z",
+      "fetchedAt": "2027-01-01T18:37:17Z",
       "status": "ok",
       "rankable": true
     },
@@ -127,7 +127,7 @@
       "fee": null,
       "rate": 40.97,
       "publishedAt": "2026-12-30T11:08:35Z",
-      "fetchedAt": "2027-01-01T18:07:40Z",
+      "fetchedAt": "2027-01-01T18:37:17Z",
       "status": "stale",
       "rankable": false
     },
@@ -141,7 +141,7 @@
       "fee": null,
       "rate": 40.92,
       "publishedAt": null,
-      "fetchedAt": "2027-01-01T18:07:40Z",
+      "fetchedAt": "2027-01-01T18:37:17Z",
       "status": "ok",
       "rankable": true
     },
@@ -155,7 +155,7 @@
       "fee": null,
       "rate": 41.02,
       "publishedAt": null,
-      "fetchedAt": "2027-01-01T18:07:40Z",
+      "fetchedAt": "2027-01-01T18:37:17Z",
       "status": "ok",
       "rankable": true
     },
@@ -169,7 +169,7 @@
       "fee": null,
       "rate": 40.68,
       "publishedAt": null,
-      "fetchedAt": "2027-01-01T18:07:40Z",
+      "fetchedAt": "2027-01-01T18:37:17Z",
       "status": "ok",
       "rankable": true
     },
@@ -183,7 +183,7 @@
       "fee": null,
       "rate": 469.96,
       "publishedAt": null,
-      "fetchedAt": "2027-01-01T18:07:40Z",
+      "fetchedAt": "2027-01-01T18:37:17Z",
       "status": "ok",
       "rankable": true
     },
@@ -197,7 +197,7 @@
       "fee": null,
       "rate": 396.31,
       "publishedAt": null,
-      "fetchedAt": "2027-01-01T18:07:40Z",
+      "fetchedAt": "2027-01-01T18:37:17Z",
       "status": "ok",
       "rankable": true
     },
@@ -211,7 +211,7 @@
       "fee": null,
       "rate": 40.8,
       "publishedAt": null,
-      "fetchedAt": "2027-01-01T18:07:40Z",
+      "fetchedAt": "2027-01-01T18:37:17Z",
       "status": "ok",
       "rankable": true
     },
@@ -225,7 +225,7 @@
       "fee": null,
       "rate": 40.66,
       "publishedAt": null,
-      "fetchedAt": "2027-01-01T18:07:40Z",
+      "fetchedAt": "2027-01-01T18:37:17Z",
       "status": "ok",
       "rankable": true
     },
@@ -239,7 +239,7 @@
       "fee": null,
       "rate": 40.77,
       "publishedAt": null,
-      "fetchedAt": "2027-01-01T18:07:40Z",
+      "fetchedAt": "2027-01-01T18:37:17Z",
       "status": "ok",
       "rankable": true
     },
@@ -253,7 +253,7 @@
       "fee": null,
       "rate": 40.48,
       "publishedAt": null,
-      "fetchedAt": "2027-01-01T18:07:40Z",
+      "fetchedAt": "2027-01-01T18:37:17Z",
       "status": "ok",
       "rankable": true
     },
@@ -267,7 +267,7 @@
       "fee": null,
       "rate": 40.35,
       "publishedAt": null,
-      "fetchedAt": "2027-01-01T18:07:40Z",
+      "fetchedAt": "2027-01-01T18:37:17Z",
       "status": "ok",
       "rankable": true
     },
@@ -281,7 +281,7 @@
       "fee": null,
       "rate": 40.65,
       "publishedAt": null,
-      "fetchedAt": "2027-01-01T18:07:40Z",
+      "fetchedAt": "2027-01-01T18:37:17Z",
       "status": "ok",
       "rankable": true
     },
@@ -295,7 +295,7 @@
       "fee": null,
       "rate": 40.68,
       "publishedAt": "2027-01-01T10:27:00Z",
-      "fetchedAt": "2027-01-01T18:07:40Z",
+      "fetchedAt": "2027-01-01T18:37:17Z",
       "status": "ok",
       "rankable": true
     },
@@ -309,7 +309,7 @@
       "fee": null,
       "rate": 40.63,
       "publishedAt": "2026-12-30T08:26:27Z",
-      "fetchedAt": "2027-01-01T18:07:40Z",
+      "fetchedAt": "2027-01-01T18:37:17Z",
       "status": "stale",
       "rankable": false
     },
@@ -323,7 +323,7 @@
       "fee": null,
       "rate": 468.0114,
       "publishedAt": "2027-01-01T18:00:00Z",
-      "fetchedAt": "2027-01-01T18:07:40Z",
+      "fetchedAt": "2027-01-01T18:37:17Z",
       "status": "ok",
       "rankable": true
     },
@@ -337,7 +337,7 @@
       "fee": null,
       "rate": 387.0,
       "publishedAt": "2027-01-01",
-      "fetchedAt": "2027-01-01T18:07:40Z",
+      "fetchedAt": "2027-01-01T18:37:17Z",
       "status": "ok",
       "rankable": true
     },
@@ -351,7 +351,7 @@
       "fee": null,
       "rate": 387.0,
       "publishedAt": "2027-01-01T10:41:55Z",
-      "fetchedAt": "2027-01-01T18:07:40Z",
+      "fetchedAt": "2027-01-01T18:37:17Z",
       "status": "ok",
       "rankable": true
     }
