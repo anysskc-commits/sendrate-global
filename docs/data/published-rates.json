@@ -1,6 +1,6 @@
 {
  "schema": 2,
- "generatedAt": "2027-01-02T11:07:17Z",
+ "generatedAt": "2027-01-02T11:37:17Z",
  "refreshHours": 0.5,
  "staleAfterHours": 12,
  "hideAfterHours": 48,
@@ -10,7 +10,7 @@
   "basis": "Official buy rate",
   "sourceUrl": "https://www.nrb.org.np/forex/",
   "status": "ok",
-  "fetchedAt": "2027-01-02T11:07:17Z",
+  "fetchedAt": "2027-01-02T11:37:17Z",
   "rates": {
    "SAR": {
     "rate": 39.81,
@@ -210,7 +210,101 @@
  "approval": {
   "enforced": true,
   "approvedSourceCount": 30,
-  "quarantined": []
+  "quarantined": [
+   {
+    "id": "omt-gb",
+    "provider": "OnlineMoneyTransfer.co.uk",
+    "status": "pending",
+    "reason": "new_source",
+    "configHash": "739ea26a80f215db"
+   }
+  ]
+ },
+ "collection": {
+  "retries": 0,
+  "sources": {
+   "ajx-om": {
+    "error": "rate 2.21 outside 5% of reference 2.4625576"
+   },
+   "al-zaman-qa": {
+    "error": "rate 4.1 outside 5% of reference 0.26012253"
+   },
+   "biieco-bh": {
+    "ms": 1960
+   },
+   "city-exchange-qa": {
+    "error": "rate 37.139 outside 5% of reference None"
+   },
+   "cross-kr": {
+    "ms": 7519
+   },
+   "dcom-jp": {
+    "error": "rate 27.38262 outside 5% of reference None",
+    "ms": 4347
+   },
+   "eastern-qa": {
+    "error": "rate 5.16 outside 5% of reference 0.19478022",
+    "ms": 4290
+   },
+   "expresslinks-gb": {
+    "error": "rate 16.6 outside 5% of reference None",
+    "ms": 17732
+   },
+   "federal-ae": {
+    "error": "rate 3.68 outside 5% of reference 0.27229408"
+   },
+   "felix-us": {
+    "ms": 2660
+   },
+   "global-exchange-qa": {
+    "error": "rate 9.74 outside 5% of reference 0.1032967"
+   },
+   "kangaroo-au": {
+    "ms": 26048
+   },
+   "kbe-kw": {
+    "error": "rate 0.4444444 outside 5% of reference 2.2713657"
+   },
+   "lotus-my": {
+    "ms": 3299
+   },
+   "multinet-ae": {
+    "error": "rate 3.655 outside 5% of reference 0.27229408"
+   },
+   "musandam-om": {
+    "ms": 14553
+   },
+   "national-exchange-qa": {
+    "error": "rate 3460.0 outside 5% of reference None"
+   },
+   "orient-ae": {
+    "error": "rate 4.4616 outside 5% of reference 4.9065585"
+   },
+   "pk-om": {
+    "error": "rate 1.9 outside 5% of reference 2.0496025"
+   },
+   "sbicosmoney-kr": {
+    "error": "rate 3.36027241325 outside 5% of reference None",
+    "ms": 3461
+   },
+   "sharaf-ae": {
+    "error": "rate 38.25 outside 5% of reference 44.332378"
+   },
+   "smtj-jp": {
+    "ms": 4843
+   },
+   "speedfast-gb": {
+    "error": "rate 1.14 outside 5% of reference 1.2014806",
+    "ms": 1219
+   },
+   "sydneyforex-au": {
+    "ms": 10191
+   },
+   "unitylink-gb": {
+    "error": "rate 1881.0 outside 5% of reference None",
+    "ms": 18348
+   }
+  }
  },
  "countries": {
   "QA": {
@@ -465,7 +559,7 @@
    "referenceRate": 40.97,
    "reference": "nrb",
    "publishedAt": "2027-01-02T05:00:00Z",
-   "fetchedAt": "2027-01-02T11:07:17Z",
+   "fetchedAt": "2027-01-02T11:37:17Z",
    "status": "ok",
    "rankable": true,
    "fee": null
@@ -484,7 +578,7 @@
    "referenceRate": 40.97,
    "reference": "nrb",
    "publishedAt": null,
-   "fetchedAt": "2027-01-02T11:07:17Z",
+   "fetchedAt": "2027-01-02T11:37:17Z",
    "status": "ok",
    "rankable": true,
    "fee": null
@@ -503,7 +597,7 @@
    "referenceRate": 40.97,
    "reference": "nrb",
    "publishedAt": "2027-01-02T08:11:04Z",
-   "fetchedAt": "2027-01-02T11:07:17Z",
+   "fetchedAt": "2027-01-02T11:37:17Z",
    "status": "ok",
    "rankable": true,
    "fee": null
@@ -522,7 +616,7 @@
    "referenceRate": 40.97,
    "reference": "nrb",
    "publishedAt": null,
-   "fetchedAt": "2027-01-02T11:07:17Z",
+   "fetchedAt": "2027-01-02T11:37:17Z",
    "status": "ok",
    "rankable": true,
    "fee": null
@@ -541,14 +635,14 @@
    "referenceRate": 40.97,
    "reference": "nrb",
    "publishedAt": null,
-   "fetchedAt": "2027-01-02T11:07:17Z",
+   "fetchedAt": "2027-01-02T11:37:17Z",
    "status": "ok",
    "rankable": true,
    "fee": {
     "kind": "info",
     "text": "Published fee range 18–22 QAR per transfer",
     "sourceUrl": "https://imeremit.com.np/service-charge/",
-    "fetchedAt": "2027-01-02T11:07:17Z"
+    "fetchedAt": "2027-01-02T11:37:17Z"
    }
   },
   {
@@ -565,14 +659,14 @@
    "referenceRate": 40.68,
    "reference": "nrb",
    "publishedAt": null,
-   "fetchedAt": "2027-01-02T11:07:17Z",
+   "fetchedAt": "2027-01-02T11:37:17Z",
    "status": "ok",
    "rankable": true,
    "fee": {
     "kind": "info",
     "text": "Published fee range 15–22 AED per transfer",
     "sourceUrl": "https://imeremit.com.np/service-charge/",
-    "fetchedAt": "2027-01-02T11:07:17Z"
+    "fetchedAt": "2027-01-02T11:37:17Z"
    }
   },
   {
@@ -589,14 +683,14 @@
    "referenceRate": 481.24,
    "reference": "nrb",
    "publishedAt": null,
-   "fetchedAt": "2027-01-02T11:07:17Z",
+   "fetchedAt": "2027-01-02T11:37:17Z",
    "status": "ok",
    "rankable": true,
    "fee": {
     "kind": "info",
     "text": "Published fee range 0.25–1.25 KWD per transfer",
     "sourceUrl": "https://imeremit.com.np/service-charge/",
-    "fetchedAt": "2027-01-02T11:07:17Z"
+    "fetchedAt": "2027-01-02T11:37:17Z"
    }
   },
   {
@@ -613,14 +707,14 @@
    "referenceRate": 396.21,
    "reference": "nrb",
    "publishedAt": null,
-   "fetchedAt": "2027-01-02T11:07:17Z",
+   "fetchedAt": "2027-01-02T11:37:17Z",
    "status": "ok",
    "rankable": true,
    "fee": {
     "kind": "info",
     "text": "Published fee range 1–1.5 BHD per transfer",
     "sourceUrl": "https://imeremit.com.np/service-charge/",
-    "fetchedAt": "2027-01-02T11:07:17Z"
+    "fetchedAt": "2027-01-02T11:37:17Z"
    }
   },
   {
@@ -637,7 +731,7 @@
    "referenceRate": 40.68,
    "reference": "nrb",
    "publishedAt": null,
-   "fetchedAt": "2027-01-02T11:07:17Z",
+   "fetchedAt": "2027-01-02T11:37:17Z",
    "status": "ok",
    "rankable": true,
    "fee": null
@@ -656,7 +750,7 @@
    "referenceRate": 40.68,
    "reference": "nrb",
    "publishedAt": null,
-   "fetchedAt": "2027-01-02T11:07:17Z",
+   "fetchedAt": "2027-01-02T11:37:17Z",
    "status": "ok",
    "rankable": true,
    "fee": {
@@ -677,7 +771,7 @@
     "note": "Maximum direct-bank fee incl. 5% VAT",
     "maximum": true,
     "vatPercent": 5.0,
-    "fetchedAt": "2027-01-02T11:07:17Z"
+    "fetchedAt": "2027-01-02T11:37:17Z"
    }
   },
   {
@@ -694,7 +788,7 @@
    "referenceRate": 40.68,
    "reference": "nrb",
    "publishedAt": null,
-   "fetchedAt": "2027-01-02T11:07:17Z",
+   "fetchedAt": "2027-01-02T11:37:17Z",
    "status": "ok",
    "rankable": true,
    "fee": null
@@ -713,7 +807,7 @@
    "referenceRate": 40.68,
    "reference": "nrb",
    "publishedAt": null,
-   "fetchedAt": "2027-01-02T11:07:17Z",
+   "fetchedAt": "2027-01-02T11:37:17Z",
    "status": "ok",
    "rankable": true,
    "fee": null
@@ -732,7 +826,7 @@
    "referenceRate": 40.68,
    "reference": "nrb",
    "publishedAt": null,
-   "fetchedAt": "2027-01-02T11:07:17Z",
+   "fetchedAt": "2027-01-02T11:37:17Z",
    "status": "ok",
    "rankable": true,
    "fee": null
@@ -751,7 +845,7 @@
    "referenceRate": 40.68,
    "reference": "nrb",
    "publishedAt": null,
-   "fetchedAt": "2027-01-02T11:07:17Z",
+   "fetchedAt": "2027-01-02T11:37:17Z",
    "status": "ok",
    "rankable": true,
    "fee": null
@@ -770,7 +864,7 @@
    "referenceRate": 40.68,
    "reference": "nrb",
    "publishedAt": "2027-01-02T05:06:00Z",
-   "fetchedAt": "2027-01-02T11:07:17Z",
+   "fetchedAt": "2027-01-02T11:37:17Z",
    "status": "ok",
    "rankable": true,
    "fee": null
@@ -789,7 +883,7 @@
    "referenceRate": 40.68,
    "reference": "nrb",
    "publishedAt": "2026-12-30T08:26:27Z",
-   "fetchedAt": "2027-01-02T11:07:17Z",
+   "fetchedAt": "2027-01-02T11:37:17Z",
    "status": "stale",
    "rankable": false,
    "fee": null
@@ -807,8 +901,8 @@
    "rate": 468.5157,
    "referenceRate": 481.24,
    "reference": "nrb",
-   "publishedAt": "2027-01-02T11:00:00Z",
-   "fetchedAt": "2027-01-02T11:07:17Z",
+   "publishedAt": "2027-01-02T11:30:00Z",
+   "fetchedAt": "2027-01-02T11:37:17Z",
    "status": "ok",
    "rankable": true,
    "fee": null
@@ -827,7 +921,7 @@
    "referenceRate": 388.02,
    "reference": "nrb",
    "publishedAt": "2027-01-02",
-   "fetchedAt": "2027-01-02T11:07:17Z",
+   "fetchedAt": "2027-01-02T11:37:17Z",
    "status": "ok",
    "rankable": true,
    "fee": null
@@ -846,7 +940,7 @@
    "referenceRate": 388.02,
    "reference": "nrb",
    "publishedAt": "2027-01-01T10:41:55Z",
-   "fetchedAt": "2027-01-02T11:07:17Z",
+   "fetchedAt": "2027-01-02T11:37:17Z",
    "status": "ok",
    "rankable": true,
    "fee": null
@@ -864,7 +958,7 @@
    "referenceRate": 1.0089286,
    "reference": "market",
    "publishedAt": "2027-01-02T05:00:00Z",
-   "fetchedAt": "2027-01-02T11:07:17Z",
+   "fetchedAt": "2027-01-02T11:37:17Z",
    "status": "ok",
    "fee": null,
    "rankable": true
@@ -882,7 +976,7 @@
    "referenceRate": 34.40803,
    "reference": "market",
    "publishedAt": "2027-01-02T05:00:00Z",
-   "fetchedAt": "2027-01-02T11:07:17Z",
+   "fetchedAt": "2027-01-02T11:37:17Z",
    "status": "ok",
    "fee": null,
    "rankable": true
@@ -900,7 +994,7 @@
    "referenceRate": 14.65383,
    "reference": "market",
    "publishedAt": "2027-01-02T05:00:00Z",
-   "fetchedAt": "2027-01-02T11:07:17Z",
+   "fetchedAt": "2027-01-02T11:37:17Z",
    "status": "ok",
    "fee": null,
    "rankable": true
@@ -918,7 +1012,7 @@
    "referenceRate": 5083.5924,
    "reference": "market",
    "publishedAt": "2027-01-02T05:00:00Z",
-   "fetchedAt": "2027-01-02T11:07:17Z",
+   "fetchedAt": "2027-01-02T11:37:17Z",
    "status": "ok",
    "fee": null,
    "rankable": true
@@ -936,7 +1030,7 @@
    "referenceRate": 25.733986,
    "reference": "market",
    "publishedAt": "2027-01-02T05:00:00Z",
-   "fetchedAt": "2027-01-02T11:07:17Z",
+   "fetchedAt": "2027-01-02T11:37:17Z",
    "status": "ok",
    "fee": null,
    "rankable": true
@@ -954,7 +1048,7 @@
    "referenceRate": 91.773716,
    "reference": "market",
    "publishedAt": "2027-01-02T05:00:00Z",
-   "fetchedAt": "2027-01-02T11:07:17Z",
+   "fetchedAt": "2027-01-02T11:37:17Z",
    "status": "ok",
    "fee": null,
    "rankable": true
@@ -972,7 +1066,7 @@
    "referenceRate": 17.675329,
    "reference": "market",
    "publishedAt": "2027-01-02T05:00:00Z",
-   "fetchedAt": "2027-01-02T11:07:17Z",
+   "fetchedAt": "2027-01-02T11:37:17Z",
    "status": "ok",
    "fee": null,
    "rankable": true
@@ -990,7 +1084,7 @@
    "referenceRate": 75.886525,
    "reference": "market",
    "publishedAt": "2027-01-02T05:00:00Z",
-   "fetchedAt": "2027-01-02T11:07:17Z",
+   "fetchedAt": "2027-01-02T11:37:17Z",
    "status": "ok",
    "fee": null,
    "rankable": true
@@ -1008,7 +1102,7 @@
    "referenceRate": 1.0302198,
    "reference": "market",
    "publishedAt": "2027-01-02T05:00:00Z",
-   "fetchedAt": "2027-01-02T11:07:17Z",
+   "fetchedAt": "2027-01-02T11:37:17Z",
    "status": "ok",
    "fee": null,
    "rankable": true
@@ -1026,7 +1120,7 @@
    "referenceRate": 9.360553,
    "reference": "market",
    "publishedAt": "2027-01-02T05:00:00Z",
-   "fetchedAt": "2027-01-02T11:07:17Z",
+   "fetchedAt": "2027-01-02T11:37:17Z",
    "status": "ok",
    "fee": null,
    "rankable": true
@@ -1044,7 +1138,7 @@
    "referenceRate": 35.732984,
    "reference": "market",
    "publishedAt": "2027-01-02T05:00:00Z",
-   "fetchedAt": "2027-01-02T11:07:17Z",
+   "fetchedAt": "2027-01-02T11:37:17Z",
    "status": "ok",
    "fee": null,
    "rankable": true
@@ -1062,7 +1156,7 @@
    "referenceRate": 25.733986,
    "reference": "market",
    "publishedAt": null,
-   "fetchedAt": "2027-01-02T11:07:17Z",
+   "fetchedAt": "2027-01-02T11:37:17Z",
    "status": "ok",
    "fee": null,
    "rankable": true
@@ -1080,7 +1174,7 @@
    "referenceRate": 75.886525,
    "reference": "market",
    "publishedAt": null,
-   "fetchedAt": "2027-01-02T11:07:17Z",
+   "fetchedAt": "2027-01-02T11:37:17Z",
    "status": "ok",
    "fee": null,
    "rankable": true
@@ -1098,7 +1192,7 @@
    "referenceRate": 14.65383,
    "reference": "market",
    "publishedAt": null,
-   "fetchedAt": "2027-01-02T11:07:17Z",
+   "fetchedAt": "2027-01-02T11:37:17Z",
    "status": "ok",
    "fee": null,
    "rankable": true
@@ -1116,7 +1210,7 @@
    "referenceRate": 34.40803,
    "reference": "market",
    "publishedAt": null,
-   "fetchedAt": "2027-01-02T11:07:17Z",
+   "fetchedAt": "2027-01-02T11:37:17Z",
    "status": "ok",
    "fee": null,
    "rankable": true
@@ -1134,7 +1228,7 @@
    "referenceRate": 35.732984,
    "reference": "market",
    "publishedAt": null,
-   "fetchedAt": "2027-01-02T11:07:17Z",
+   "fetchedAt": "2027-01-02T11:37:17Z",
    "status": "ok",
    "fee": null,
    "rankable": true
@@ -1152,7 +1246,7 @@
    "referenceRate": 17.675329,
    "reference": "market",
    "publishedAt": null,
-   "fetchedAt": "2027-01-02T11:07:17Z",
+   "fetchedAt": "2027-01-02T11:37:17Z",
    "status": "ok",
    "fee": null,
    "rankable": true
@@ -1170,7 +1264,7 @@
    "referenceRate": 91.773716,
    "reference": "market",
    "publishedAt": null,
-   "fetchedAt": "2027-01-02T11:07:17Z",
+   "fetchedAt": "2027-01-02T11:37:17Z",
    "status": "ok",
    "fee": null,
    "rankable": true
@@ -1188,7 +1282,7 @@
    "referenceRate": 0.08575467,
    "reference": "market",
    "publishedAt": "2027-01-02T08:11:04Z",
-   "fetchedAt": "2027-01-02T11:07:17Z",
+   "fetchedAt": "2027-01-02T11:37:17Z",
    "status": "ok",
    "fee": null,
    "rankable": true
@@ -1206,7 +1300,7 @@
    "referenceRate": 5083.5924,
    "reference": "market",
    "publishedAt": "2027-01-02T08:11:04Z",
-   "fetchedAt": "2027-01-02T11:07:17Z",
+   "fetchedAt": "2027-01-02T11:37:17Z",
    "status": "ok",
    "fee": null,
    "rankable": true
@@ -1224,7 +1318,7 @@
    "referenceRate": 75.886525,
    "reference": "market",
    "publishedAt": "2027-01-02T08:11:04Z",
-   "fetchedAt": "2027-01-02T11:07:17Z",
+   "fetchedAt": "2027-01-02T11:37:17Z",
    "status": "ok",
    "fee": null,
    "rankable": true
@@ -1242,7 +1336,7 @@
    "referenceRate": 25.733986,
    "reference": "market",
    "publishedAt": "2027-01-02T08:11:04Z",
-   "fetchedAt": "2027-01-02T11:07:17Z",
+   "fetchedAt": "2027-01-02T11:37:17Z",
    "status": "ok",
    "fee": null,
    "rankable": true
@@ -1260,7 +1354,7 @@
    "referenceRate": 0.86313462,
    "reference": "market",
    "publishedAt": "2027-01-02T08:11:04Z",
-   "fetchedAt": "2027-01-02T11:07:17Z",
+   "fetchedAt": "2027-01-02T11:37:17Z",
    "status": "ok",
    "fee": null,
    "rankable": true
@@ -1278,7 +1372,7 @@
    "referenceRate": 34.40803,
    "reference": "market",
    "publishedAt": "2027-01-02T08:11:04Z",
-   "fetchedAt": "2027-01-02T11:07:17Z",
+   "fetchedAt": "2027-01-02T11:37:17Z",
    "status": "ok",
    "fee": null,
    "rankable": true
@@ -1296,7 +1390,7 @@
    "referenceRate": 17.675329,
    "reference": "market",
    "publishedAt": "2027-01-02T08:11:04Z",
-   "fetchedAt": "2027-01-02T11:07:17Z",
+   "fetchedAt": "2027-01-02T11:37:17Z",
    "status": "ok",
    "fee": null,
    "rankable": true
@@ -1314,7 +1408,7 @@
    "referenceRate": 91.773716,
    "reference": "market",
    "publishedAt": "2027-01-02T08:11:04Z",
-   "fetchedAt": "2027-01-02T11:07:17Z",
+   "fetchedAt": "2027-01-02T11:37:17Z",
    "status": "ok",
    "fee": null,
    "rankable": true
@@ -1332,7 +1426,7 @@
    "referenceRate": 1.0089286,
    "reference": "market",
    "publishedAt": "2027-01-02T08:11:04Z",
-   "fetchedAt": "2027-01-02T11:07:17Z",
+   "fetchedAt": "2027-01-02T11:37:17Z",
    "status": "ok",
    "fee": null,
    "rankable": true
@@ -1350,7 +1444,7 @@
    "referenceRate": 14.65383,
    "reference": "market",
    "publishedAt": "2027-01-02T08:11:04Z",
-   "fetchedAt": "2027-01-02T11:07:17Z",
+   "fetchedAt": "2027-01-02T11:37:17Z",
    "status": "ok",
    "fee": null,
    "rankable": true
@@ -1368,7 +1462,7 @@
    "referenceRate": 1.0302198,
    "reference": "market",
    "publishedAt": "2027-01-02T08:11:04Z",
-   "fetchedAt": "2027-01-02T11:07:17Z",
+   "fetchedAt": "2027-01-02T11:37:17Z",
    "status": "ok",
    "fee": null,
    "rankable": true
@@ -1386,7 +1480,7 @@
    "referenceRate": 0.19478022,
    "reference": "market",
    "publishedAt": "2027-01-02T08:11:04Z",
-   "fetchedAt": "2027-01-02T11:07:17Z",
+   "fetchedAt": "2027-01-02T11:37:17Z",
    "status": "ok",
    "fee": null,
    "rankable": true
@@ -1404,7 +1498,7 @@
    "referenceRate": 25.733986,
    "reference": "market",
    "publishedAt": null,
-   "fetchedAt": "2027-01-02T11:07:17Z",
+   "fetchedAt": "2027-01-02T11:37:17Z",
    "status": "ok",
    "fee": null,
    "rankable": true
@@ -1422,7 +1516,7 @@
    "referenceRate": 91.773716,
    "reference": "market",
    "publishedAt": null,
-   "fetchedAt": "2027-01-02T11:07:17Z",
+   "fetchedAt": "2027-01-02T11:37:17Z",
    "status": "ok",
    "fee": null,
    "rankable": true
@@ -1440,7 +1534,7 @@
    "referenceRate": 17.675329,
    "reference": "market",
    "publishedAt": null,
-   "fetchedAt": "2027-01-02T11:07:17Z",
+   "fetchedAt": "2027-01-02T11:37:17Z",
    "status": "ok",
    "fee": null,
    "rankable": true
@@ -1458,7 +1552,7 @@
    "referenceRate": 75.886525,
    "reference": "market",
    "publishedAt": null,
-   "fetchedAt": "2027-01-02T11:07:17Z",
+   "fetchedAt": "2027-01-02T11:37:17Z",
    "status": "ok",
    "fee": null,
    "rankable": true
@@ -1476,7 +1570,7 @@
    "referenceRate": 5083.5924,
    "reference": "market",
    "publishedAt": null,
-   "fetchedAt": "2027-01-02T11:07:17Z",
+   "fetchedAt": "2027-01-02T11:37:17Z",
    "status": "ok",
    "fee": null,
    "rankable": true
@@ -1494,7 +1588,7 @@
    "referenceRate": 34.40803,
    "reference": "market",
    "publishedAt": null,
-   "fetchedAt": "2027-01-02T11:07:17Z",
+   "fetchedAt": "2027-01-02T11:37:17Z",
    "status": "ok",
    "fee": null,
    "rankable": true
@@ -1513,13 +1607,13 @@
    "referenceRate": 0.917,
    "reference": "nrb",
    "publishedAt": null,
-   "fetchedAt": "2027-01-02T11:07:17Z",
+   "fetchedAt": "2027-01-02T11:37:17Z",
    "status": "ok",
    "fee": {
     "kind": "info",
     "text": "Published fee range 500–1500 JPY per transfer",
     "sourceUrl": "https://imeremit.com.np/service-charge/",
-    "fetchedAt": "2027-01-02T11:07:17Z"
+    "fetchedAt": "2027-01-02T11:37:17Z"
    },
    "rankable": true
   },
@@ -1536,7 +1630,7 @@
    "referenceRate": 25.506251,
    "reference": "market",
    "publishedAt": null,
-   "fetchedAt": "2027-01-02T11:07:17Z",
+   "fetchedAt": "2027-01-02T11:37:17Z",
    "status": "ok",
    "fee": null,
    "rankable": true
@@ -1554,7 +1648,7 @@
    "referenceRate": 75.214963,
    "reference": "market",
    "publishedAt": null,
-   "fetchedAt": "2027-01-02T11:07:17Z",
+   "fetchedAt": "2027-01-02T11:37:17Z",
    "status": "ok",
    "fee": null,
    "rankable": true
@@ -1572,7 +1666,7 @@
    "referenceRate": 17.518911,
    "reference": "market",
    "publishedAt": null,
-   "fetchedAt": "2027-01-02T11:07:17Z",
+   "fetchedAt": "2027-01-02T11:37:17Z",
    "status": "ok",
    "fee": null,
    "rankable": true
@@ -1590,7 +1684,7 @@
    "referenceRate": 14.52415,
    "reference": "market",
    "publishedAt": null,
-   "fetchedAt": "2027-01-02T11:07:17Z",
+   "fetchedAt": "2027-01-02T11:37:17Z",
    "status": "ok",
    "fee": null,
    "rankable": true
@@ -1608,7 +1702,7 @@
    "referenceRate": 90.96156,
    "reference": "market",
    "publishedAt": null,
-   "fetchedAt": "2027-01-02T11:07:17Z",
+   "fetchedAt": "2027-01-02T11:37:17Z",
    "status": "ok",
    "fee": null,
    "rankable": true
@@ -1626,7 +1720,7 @@
    "referenceRate": 34.103534,
    "reference": "market",
    "publishedAt": null,
-   "fetchedAt": "2027-01-02T11:07:17Z",
+   "fetchedAt": "2027-01-02T11:37:17Z",
    "status": "ok",
    "fee": null,
    "rankable": true
@@ -1644,7 +1738,7 @@
    "referenceRate": 5038.6049,
    "reference": "market",
    "publishedAt": null,
-   "fetchedAt": "2027-01-02T11:07:17Z",
+   "fetchedAt": "2027-01-02T11:37:17Z",
    "status": "ok",
    "fee": null,
    "rankable": true
@@ -1662,7 +1756,7 @@
    "referenceRate": 75.214963,
    "reference": "market",
    "publishedAt": null,
-   "fetchedAt": "2027-01-02T11:07:17Z",
+   "fetchedAt": "2027-01-02T11:37:17Z",
    "status": "ok",
    "fee": {
     "kind": "bands",
@@ -1682,7 +1776,7 @@
     "note": "Maximum direct-bank fee incl. 5% VAT",
     "maximum": true,
     "vatPercent": 5.0,
-    "fetchedAt": "2027-01-02T11:07:17Z"
+    "fetchedAt": "2027-01-02T11:37:17Z"
    },
    "rankable": true
   },
@@ -1699,7 +1793,7 @@
    "referenceRate": 25.506251,
    "reference": "market",
    "publishedAt": null,
-   "fetchedAt": "2027-01-02T11:07:17Z",
+   "fetchedAt": "2027-01-02T11:37:17Z",
    "status": "ok",
    "fee": {
     "kind": "bands",
@@ -1719,7 +1813,7 @@
     "note": "Maximum direct-bank fee incl. 5% VAT",
     "maximum": true,
     "vatPercent": 5.0,
-    "fetchedAt": "2027-01-02T11:07:17Z"
+    "fetchedAt": "2027-01-02T11:37:17Z"
    },
    "rankable": true
   },
@@ -1736,7 +1830,7 @@
    "referenceRate": 34.103534,
    "reference": "market",
    "publishedAt": null,
-   "fetchedAt": "2027-01-02T11:07:17Z",
+   "fetchedAt": "2027-01-02T11:37:17Z",
    "status": "ok",
    "fee": {
     "kind": "bands",
@@ -1756,7 +1850,7 @@
     "note": "Maximum direct-bank fee incl. 5% VAT",
     "maximum": true,
     "vatPercent": 5.0,
-    "fetchedAt": "2027-01-02T11:07:17Z"
+    "fetchedAt": "2027-01-02T11:37:17Z"
    },
    "rankable": true
   },
@@ -1773,7 +1867,7 @@
    "referenceRate": 17.518911,
    "reference": "market",
    "publishedAt": null,
-   "fetchedAt": "2027-01-02T11:07:17Z",
+   "fetchedAt": "2027-01-02T11:37:17Z",
    "status": "ok",
    "fee": {
     "kind": "bands",
@@ -1788,7 +1882,7 @@
     "note": "Maximum direct-bank fee incl. 5% VAT",
     "maximum": true,
     "vatPercent": 5.0,
-    "fetchedAt": "2027-01-02T11:07:17Z"
+    "fetchedAt": "2027-01-02T11:37:17Z"
    },
    "rankable": true
   },
@@ -1805,7 +1899,7 @@
    "referenceRate": 90.96156,
    "reference": "market",
    "publishedAt": null,
-   "fetchedAt": "2027-01-02T11:07:17Z",
+   "fetchedAt": "2027-01-02T11:37:17Z",
    "status": "ok",
    "fee": {
     "kind": "bands",
@@ -1825,7 +1919,7 @@
     "note": "Maximum direct-bank fee incl. 5% VAT",
     "maximum": true,
     "vatPercent": 5.0,
-    "fetchedAt": "2027-01-02T11:07:17Z"
+    "fetchedAt": "2027-01-02T11:37:17Z"
    },
    "rankable": true
   },
@@ -1842,7 +1936,7 @@
    "referenceRate": 5038.6049,
    "reference": "market",
    "publishedAt": null,
-   "fetchedAt": "2027-01-02T11:07:17Z",
+   "fetchedAt": "2027-01-02T11:37:17Z",
    "status": "ok",
    "fee": {
     "kind": "bands",
@@ -1857,7 +1951,7 @@
     "note": "Maximum direct-bank fee incl. 5% VAT",
     "maximum": true,
     "vatPercent": 5.0,
-    "fetchedAt": "2027-01-02T11:07:17Z"
+    "fetchedAt": "2027-01-02T11:37:17Z"
    },
    "rankable": true
   },
@@ -1874,7 +1968,7 @@
    "referenceRate": 1.138021,
    "reference": "market",
    "publishedAt": null,
-   "fetchedAt": "2027-01-02T11:07:17Z",
+   "fetchedAt": "2027-01-02T11:37:17Z",
    "status": "ok",
    "fee": null,
    "rankable": true
@@ -1892,7 +1986,7 @@
    "referenceRate": 1145.7932,
    "reference": "market",
    "publishedAt": null,
-   "fetchedAt": "2027-01-02T11:07:17Z",
+   "fetchedAt": "2027-01-02T11:37:17Z",
    "status": "ok",
    "fee": null,
    "rankable": true
@@ -1910,7 +2004,7 @@
    "referenceRate": 35.416763,
    "reference": "market",
    "publishedAt": null,
-   "fetchedAt": "2027-01-02T11:07:17Z",
+   "fetchedAt": "2027-01-02T11:37:17Z",
    "status": "ok",
    "fee": null,
    "rankable": true
@@ -1928,7 +2022,7 @@
    "referenceRate": 3.2787284,
    "reference": "market",
    "publishedAt": null,
-   "fetchedAt": "2027-01-02T11:07:17Z",
+   "fetchedAt": "2027-01-02T11:37:17Z",
    "status": "ok",
    "fee": null,
    "rankable": true
@@ -1946,7 +2040,7 @@
    "referenceRate": 2.8050151,
    "reference": "market",
    "publishedAt": null,
-   "fetchedAt": "2027-01-02T11:07:17Z",
+   "fetchedAt": "2027-01-02T11:37:17Z",
    "status": "ok",
    "fee": {
     "kind": "bands",
@@ -1976,7 +2070,7 @@
     "note": "Maximum direct-bank fee incl. 5% VAT",
     "maximum": true,
     "vatPercent": 5.0,
-    "fetchedAt": "2027-01-02T11:07:17Z"
+    "fetchedAt": "2027-01-02T11:37:17Z"
    },
    "rankable": true
   },
@@ -1993,7 +2087,7 @@
    "referenceRate": 0.27229408,
    "reference": "market",
    "publishedAt": null,
-   "fetchedAt": "2027-01-02T11:07:17Z",
+   "fetchedAt": "2027-01-02T11:37:17Z",
    "status": "ok",
    "fee": null,
    "rankable": true
@@ -2011,7 +2105,7 @@
    "referenceRate": 0.25782056,
    "reference": "market",
    "publishedAt": null,
-   "fetchedAt": "2027-01-02T11:07:17Z",
+   "fetchedAt": "2027-01-02T11:37:17Z",
    "status": "ok",
    "fee": null,
    "rankable": true
@@ -2029,7 +2123,7 @@
    "referenceRate": 0.2145857,
    "reference": "market",
    "publishedAt": null,
-   "fetchedAt": "2027-01-02T11:07:17Z",
+   "fetchedAt": "2027-01-02T11:37:17Z",
    "status": "ok",
    "fee": null,
    "rankable": true
@@ -2047,7 +2141,7 @@
    "referenceRate": 0.3933887,
    "reference": "market",
    "publishedAt": null,
-   "fetchedAt": "2027-01-02T11:07:17Z",
+   "fetchedAt": "2027-01-02T11:37:17Z",
    "status": "ok",
    "fee": null,
    "rankable": true
@@ -2065,7 +2159,7 @@
    "referenceRate": 0.42025296,
    "reference": "market",
    "publishedAt": null,
-   "fetchedAt": "2027-01-02T11:07:17Z",
+   "fetchedAt": "2027-01-02T11:37:17Z",
    "status": "ok",
    "fee": null,
    "rankable": true
@@ -2083,7 +2177,7 @@
    "referenceRate": 0.35488931,
    "reference": "market",
    "publishedAt": null,
-   "fetchedAt": "2027-01-02T11:07:17Z",
+   "fetchedAt": "2027-01-02T11:37:17Z",
    "status": "ok",
    "fee": null,
    "rankable": true
@@ -2101,7 +2195,7 @@
    "referenceRate": 0.23775357,
    "reference": "market",
    "publishedAt": null,
-   "fetchedAt": "2027-01-02T11:07:17Z",
+   "fetchedAt": "2027-01-02T11:37:17Z",
    "status": "ok",
    "fee": null,
    "rankable": true
@@ -2119,7 +2213,7 @@
    "referenceRate": 0.084995779,
    "reference": "market",
    "publishedAt": null,
-   "fetchedAt": "2027-01-02T11:07:17Z",
+   "fetchedAt": "2027-01-02T11:37:17Z",
    "status": "ok",
    "fee": null,
    "rankable": true
@@ -2137,7 +2231,7 @@
    "referenceRate": 0.10238257,
    "reference": "market",
    "publishedAt": null,
-   "fetchedAt": "2027-01-02T11:07:17Z",
+   "fetchedAt": "2027-01-02T11:37:17Z",
    "status": "ok",
    "fee": null,
    "rankable": true
@@ -2155,7 +2249,7 @@
    "referenceRate": 1.8187856,
    "reference": "market",
    "publishedAt": null,
-   "fetchedAt": "2027-01-02T11:07:17Z",
+   "fetchedAt": "2027-01-02T11:37:17Z",
    "status": "ok",
    "fee": null,
    "rankable": true
@@ -2173,7 +2267,7 @@
    "referenceRate": 9.2777163,
    "reference": "market",
    "publishedAt": null,
-   "fetchedAt": "2027-01-02T11:07:17Z",
+   "fetchedAt": "2027-01-02T11:37:17Z",
    "status": "ok",
    "fee": null,
    "rankable": true
@@ -2191,7 +2285,7 @@
    "referenceRate": 1.0211028,
    "reference": "market",
    "publishedAt": null,
-   "fetchedAt": "2027-01-02T11:07:17Z",
+   "fetchedAt": "2027-01-02T11:37:17Z",
    "status": "ok",
    "fee": null,
    "rankable": true
@@ -2209,7 +2303,7 @@
    "referenceRate": 0.99115044,
    "reference": "market",
    "publishedAt": null,
-   "fetchedAt": "2027-01-02T11:07:17Z",
+   "fetchedAt": "2027-01-02T11:37:17Z",
    "status": "ok",
    "fee": null,
    "rankable": true
@@ -2227,7 +2321,7 @@
    "referenceRate": 0.10469626,
    "reference": "market",
    "publishedAt": null,
-   "fetchedAt": "2027-01-02T11:07:17Z",
+   "fetchedAt": "2027-01-02T11:37:17Z",
    "status": "ok",
    "fee": null,
    "rankable": true
@@ -2245,7 +2339,7 @@
    "referenceRate": 0.1930565,
    "reference": "market",
    "publishedAt": null,
-   "fetchedAt": "2027-01-02T11:07:17Z",
+   "fetchedAt": "2027-01-02T11:37:17Z",
    "status": "ok",
    "fee": {
     "kind": "bands",
@@ -2265,7 +2359,7 @@
     "note": "Maximum direct-bank fee incl. 5% VAT",
     "maximum": true,
     "vatPercent": 5.0,
-    "fetchedAt": "2027-01-02T11:07:17Z"
+    "fetchedAt": "2027-01-02T11:37:17Z"
    },
    "rankable": true
   },
@@ -2282,7 +2376,7 @@
    "referenceRate": 2.1352558,
    "reference": "market",
    "publishedAt": null,
-   "fetchedAt": "2027-01-02T11:07:17Z",
+   "fetchedAt": "2027-01-02T11:37:17Z",
    "status": "ok",
    "fee": null,
    "rankable": true
@@ -2300,7 +2394,7 @@
    "referenceRate": 25.506251,
    "reference": "market",
    "publishedAt": null,
-   "fetchedAt": "2027-01-02T11:07:17Z",
+   "fetchedAt": "2027-01-02T11:37:17Z",
    "status": "ok",
    "fee": null,
    "rankable": true
@@ -2318,7 +2412,7 @@
    "referenceRate": 34.103534,
    "reference": "market",
    "publishedAt": null,
-   "fetchedAt": "2027-01-02T11:07:17Z",
+   "fetchedAt": "2027-01-02T11:37:17Z",
    "status": "ok",
    "fee": null,
    "rankable": true
@@ -2336,7 +2430,7 @@
    "referenceRate": 75.214963,
    "reference": "market",
    "publishedAt": null,
-   "fetchedAt": "2027-01-02T11:07:17Z",
+   "fetchedAt": "2027-01-02T11:37:17Z",
    "status": "ok",
    "fee": null,
    "rankable": true
@@ -2354,7 +2448,7 @@
    "referenceRate": 17.518911,
    "reference": "market",
    "publishedAt": null,
-   "fetchedAt": "2027-01-02T11:07:17Z",
+   "fetchedAt": "2027-01-02T11:37:17Z",
    "status": "ok",
    "fee": null,
    "rankable": true
@@ -2372,7 +2466,7 @@
    "referenceRate": 90.96156,
    "reference": "market",
    "publishedAt": null,
-   "fetchedAt": "2027-01-02T11:07:17Z",
+   "fetchedAt": "2027-01-02T11:37:17Z",
    "status": "ok",
    "fee": null,
    "rankable": true
@@ -2390,7 +2484,7 @@
    "referenceRate": 34.103534,
    "reference": "market",
    "publishedAt": null,
-   "fetchedAt": "2027-01-02T11:07:17Z",
+   "fetchedAt": "2027-01-02T11:37:17Z",
    "status": "ok",
    "fee": null,
    "rankable": true
@@ -2408,7 +2502,7 @@
    "referenceRate": 17.518911,
    "reference": "market",
    "publishedAt": null,
-   "fetchedAt": "2027-01-02T11:07:17Z",
+   "fetchedAt": "2027-01-02T11:37:17Z",
    "status": "ok",
    "fee": null,
    "rankable": true
@@ -2426,7 +2520,7 @@
    "referenceRate": 25.506251,
    "reference": "market",
    "publishedAt": null,
-   "fetchedAt": "2027-01-02T11:07:17Z",
+   "fetchedAt": "2027-01-02T11:37:17Z",
    "status": "ok",
    "fee": null,
    "rankable": true
@@ -2444,7 +2538,7 @@
    "referenceRate": 75.214963,
    "reference": "market",
    "publishedAt": null,
-   "fetchedAt": "2027-01-02T11:07:17Z",
+   "fetchedAt": "2027-01-02T11:37:17Z",
    "status": "ok",
    "fee": null,
    "rankable": true
@@ -2462,7 +2556,7 @@
    "referenceRate": 90.96156,
    "reference": "market",
    "publishedAt": null,
-   "fetchedAt": "2027-01-02T11:07:17Z",
+   "fetchedAt": "2027-01-02T11:37:17Z",
    "status": "ok",
    "fee": null,
    "rankable": true
@@ -2480,7 +2574,7 @@
    "referenceRate": 25.506251,
    "reference": "market",
    "publishedAt": null,
-   "fetchedAt": "2027-01-02T11:07:17Z",
+   "fetchedAt": "2027-01-02T11:37:17Z",
    "status": "ok",
    "fee": null,
    "rankable": true
@@ -2498,7 +2592,7 @@
    "referenceRate": 90.96156,
    "reference": "market",
    "publishedAt": null,
-   "fetchedAt": "2027-01-02T11:07:17Z",
+   "fetchedAt": "2027-01-02T11:37:17Z",
    "status": "ok",
    "fee": null,
    "rankable": true
@@ -2516,7 +2610,7 @@
    "referenceRate": 34.103534,
    "reference": "market",
    "publishedAt": null,
-   "fetchedAt": "2027-01-02T11:07:17Z",
+   "fetchedAt": "2027-01-02T11:37:17Z",
    "status": "ok",
    "fee": null,
    "rankable": true
@@ -2534,7 +2628,7 @@
    "referenceRate": 75.214963,
    "reference": "market",
    "publishedAt": null,
-   "fetchedAt": "2027-01-02T11:07:17Z",
+   "fetchedAt": "2027-01-02T11:37:17Z",
    "status": "ok",
    "fee": null,
    "rankable": true
@@ -2552,7 +2646,7 @@
    "referenceRate": 17.518911,
    "reference": "market",
    "publishedAt": null,
-   "fetchedAt": "2027-01-02T11:07:17Z",
+   "fetchedAt": "2027-01-02T11:37:17Z",
    "status": "ok",
    "fee": null,
    "rankable": true
@@ -2570,7 +2664,7 @@
    "referenceRate": 17.518911,
    "reference": "market",
    "publishedAt": null,
-   "fetchedAt": "2027-01-02T11:07:17Z",
+   "fetchedAt": "2027-01-02T11:37:17Z",
    "status": "ok",
    "fee": null,
    "rankable": true
@@ -2588,7 +2682,7 @@
    "referenceRate": 75.214963,
    "reference": "market",
    "publishedAt": null,
-   "fetchedAt": "2027-01-02T11:07:17Z",
+   "fetchedAt": "2027-01-02T11:37:17Z",
    "status": "ok",
    "fee": null,
    "rankable": true
@@ -2606,7 +2700,7 @@
    "referenceRate": 25.506251,
    "reference": "market",
    "publishedAt": null,
-   "fetchedAt": "2027-01-02T11:07:17Z",
+   "fetchedAt": "2027-01-02T11:37:17Z",
    "status": "ok",
    "fee": null,
    "rankable": true
@@ -2624,7 +2718,7 @@
    "referenceRate": 0.42025296,
    "reference": "market",
    "publishedAt": "2027-01-02T05:06:00Z",
-   "fetchedAt": "2027-01-02T11:07:17Z",
+   "fetchedAt": "2027-01-02T11:37:17Z",
    "status": "ok",
    "fee": null,
    "rankable": true
@@ -2642,7 +2736,7 @@
    "referenceRate": 0.10238257,
    "reference": "market",
    "publishedAt": "2027-01-02T05:06:00Z",
-   "fetchedAt": "2027-01-02T11:07:17Z",
+   "fetchedAt": "2027-01-02T11:37:17Z",
    "status": "ok",
    "fee": null,
    "rankable": true
@@ -2660,7 +2754,7 @@
    "referenceRate": 34.103534,
    "reference": "market",
    "publishedAt": "2027-01-02T05:06:00Z",
-   "fetchedAt": "2027-01-02T11:07:17Z",
+   "fetchedAt": "2027-01-02T11:37:17Z",
    "status": "ok",
    "fee": null,
    "rankable": true
@@ -2678,7 +2772,7 @@
    "referenceRate": 0.3933887,
    "reference": "market",
    "publishedAt": "2027-01-02T05:06:00Z",
-   "fetchedAt": "2027-01-02T11:07:17Z",
+   "fetchedAt": "2027-01-02T11:37:17Z",
    "status": "ok",
    "fee": null,
    "rankable": true
@@ -2696,7 +2790,7 @@
    "referenceRate": 0.25782056,
    "reference": "market",
    "publishedAt": "2027-01-02T05:06:00Z",
-   "fetchedAt": "2027-01-02T11:07:17Z",
+   "fetchedAt": "2027-01-02T11:37:17Z",
    "status": "ok",
    "fee": null,
    "rankable": true
@@ -2714,7 +2808,7 @@
    "referenceRate": 25.506251,
    "reference": "market",
    "publishedAt": "2027-01-02T05:06:00Z",
-   "fetchedAt": "2027-01-02T11:07:17Z",
+   "fetchedAt": "2027-01-02T11:37:17Z",
    "status": "ok",
    "fee": null,
    "rankable": true
@@ -2732,7 +2826,7 @@
    "referenceRate": 5038.6049,
    "reference": "market",
    "publishedAt": "2027-01-02T05:06:00Z",
-   "fetchedAt": "2027-01-02T11:07:17Z",
+   "fetchedAt": "2027-01-02T11:37:17Z",
    "status": "ok",
    "fee": null,
    "rankable": true
@@ -2750,7 +2844,7 @@
    "referenceRate": 0.1930565,
    "reference": "market",
    "publishedAt": "2027-01-02T05:06:00Z",
-   "fetchedAt": "2027-01-02T11:07:17Z",
+   "fetchedAt": "2027-01-02T11:37:17Z",
    "status": "ok",
    "fee": null,
    "rankable": true
@@ -2768,7 +2862,7 @@
    "referenceRate": 0.084995779,
    "reference": "market",
    "publishedAt": "2027-01-02T05:06:00Z",
-   "fetchedAt": "2027-01-02T11:07:17Z",
+   "fetchedAt": "2027-01-02T11:37:17Z",
    "status": "ok",
    "fee": null,
    "rankable": true
@@ -2786,7 +2880,7 @@
    "referenceRate": 0.10469626,
    "reference": "market",
    "publishedAt": "2027-01-02T05:06:00Z",
-   "fetchedAt": "2027-01-02T11:07:17Z",
+   "fetchedAt": "2027-01-02T11:37:17Z",
    "status": "ok",
    "fee": null,
    "rankable": true
@@ -2804,7 +2898,7 @@
    "referenceRate": 75.214963,
    "reference": "market",
    "publishedAt": "2027-01-02T05:06:00Z",
-   "fetchedAt": "2027-01-02T11:07:17Z",
+   "fetchedAt": "2027-01-02T11:37:17Z",
    "status": "ok",
    "fee": null,
    "rankable": true
@@ -2822,7 +2916,7 @@
    "referenceRate": 17.518911,
    "reference": "market",
    "publishedAt": "2027-01-02T05:06:00Z",
-   "fetchedAt": "2027-01-02T11:07:17Z",
+   "fetchedAt": "2027-01-02T11:37:17Z",
    "status": "ok",
    "fee": null,
    "rankable": true
@@ -2840,7 +2934,7 @@
    "referenceRate": 1.0211028,
    "reference": "market",
    "publishedAt": "2027-01-02T05:06:00Z",
-   "fetchedAt": "2027-01-02T11:07:17Z",
+   "fetchedAt": "2027-01-02T11:37:17Z",
    "status": "ok",
    "fee": null,
    "rankable": true
@@ -2858,7 +2952,7 @@
    "referenceRate": 90.96156,
    "reference": "market",
    "publishedAt": "2027-01-02T05:06:00Z",
-   "fetchedAt": "2027-01-02T11:07:17Z",
+   "fetchedAt": "2027-01-02T11:37:17Z",
    "status": "ok",
    "fee": null,
    "rankable": true
@@ -2876,7 +2970,7 @@
    "referenceRate": 0.23775357,
    "reference": "market",
    "publishedAt": "2027-01-02T05:06:00Z",
-   "fetchedAt": "2027-01-02T11:07:17Z",
+   "fetchedAt": "2027-01-02T11:37:17Z",
    "status": "ok",
    "fee": null,
    "rankable": true
@@ -2894,7 +2988,7 @@
    "referenceRate": 0.2145857,
    "reference": "market",
    "publishedAt": "2027-01-02T05:06:00Z",
-   "fetchedAt": "2027-01-02T11:07:17Z",
+   "fetchedAt": "2027-01-02T11:37:17Z",
    "status": "ok",
    "fee": null,
    "rankable": true
@@ -2912,7 +3006,7 @@
    "referenceRate": 0.27229408,
    "reference": "market",
    "publishedAt": "2027-01-02T05:06:00Z",
-   "fetchedAt": "2027-01-02T11:07:17Z",
+   "fetchedAt": "2027-01-02T11:37:17Z",
    "status": "ok",
    "fee": null,
    "rankable": true
@@ -2930,7 +3024,7 @@
    "referenceRate": 5038.6049,
    "reference": "market",
    "publishedAt": "2027-01-02T08:17:46Z",
-   "fetchedAt": "2027-01-02T11:07:17Z",
+   "fetchedAt": "2027-01-02T11:37:17Z",
    "status": "ok",
    "fee": null,
    "rankable": true
@@ -2948,7 +3042,7 @@
    "referenceRate": 17.518911,
    "reference": "market",
    "publishedAt": "2026-12-29T08:00:21Z",
-   "fetchedAt": "2027-01-02T11:07:17Z",
+   "fetchedAt": "2027-01-02T11:37:17Z",
    "status": "stale",
    "fee": null,
    "rankable": false
@@ -2966,7 +3060,7 @@
    "referenceRate": 25.506251,
    "reference": "market",
    "publishedAt": "2026-12-31T10:31:06Z",
-   "fetchedAt": "2027-01-02T11:07:17Z",
+   "fetchedAt": "2027-01-02T11:37:17Z",
    "status": "stale",
    "fee": null,
    "rankable": false
@@ -2984,7 +3078,7 @@
    "referenceRate": 75.214963,
    "reference": "market",
    "publishedAt": "2026-12-31T08:18:54Z",
-   "fetchedAt": "2027-01-02T11:07:17Z",
+   "fetchedAt": "2027-01-02T11:37:17Z",
    "status": "stale",
    "fee": null,
    "rankable": false
@@ -3002,7 +3096,7 @@
    "referenceRate": 90.96156,
    "reference": "market",
    "publishedAt": "2026-12-31T08:28:12Z",
-   "fetchedAt": "2027-01-02T11:07:17Z",
+   "fetchedAt": "2027-01-02T11:37:17Z",
    "status": "stale",
    "fee": null,
    "rankable": false
@@ -3020,7 +3114,7 @@
    "referenceRate": 14.52415,
    "reference": "market",
    "publishedAt": "2026-12-25T13:24:10Z",
-   "fetchedAt": "2027-01-02T11:07:17Z",
+   "fetchedAt": "2027-01-02T11:37:17Z",
    "status": "stale",
    "fee": null,
    "rankable": false
@@ -3038,7 +3132,7 @@
    "referenceRate": 0.1930565,
    "reference": "market",
    "publishedAt": "2026-12-25T13:15:44Z",
-   "fetchedAt": "2027-01-02T11:07:17Z",
+   "fetchedAt": "2027-01-02T11:37:17Z",
    "status": "stale",
    "fee": null,
    "rankable": false
@@ -3056,7 +3150,7 @@
    "referenceRate": 1145.7932,
    "reference": "market",
    "publishedAt": "2027-01-02T08:20:55Z",
-   "fetchedAt": "2027-01-02T11:07:17Z",
+   "fetchedAt": "2027-01-02T11:37:17Z",
    "status": "ok",
    "fee": null,
    "rankable": true
@@ -3074,7 +3168,7 @@
    "referenceRate": 35.416763,
    "reference": "market",
    "publishedAt": "2026-12-29T08:06:22Z",
-   "fetchedAt": "2027-01-02T11:07:17Z",
+   "fetchedAt": "2027-01-02T11:37:17Z",
    "status": "stale",
    "fee": null,
    "rankable": false
@@ -3092,7 +3186,7 @@
    "referenceRate": 34.103534,
    "reference": "market",
    "publishedAt": "2026-12-31T14:18:49Z",
-   "fetchedAt": "2027-01-02T11:07:17Z",
+   "fetchedAt": "2027-01-02T11:37:17Z",
    "status": "ok",
    "fee": null,
    "rankable": true
@@ -3109,8 +3203,8 @@
    "rate": 398.23185,
    "referenceRate": 401.23797,
    "reference": "market",
-   "publishedAt": "2027-01-02T11:00:00Z",
-   "fetchedAt": "2027-01-02T11:07:17Z",
+   "publishedAt": "2027-01-02T11:30:00Z",
+   "fetchedAt": "2027-01-02T11:37:17Z",
    "status": "ok",
    "fee": null,
    "rankable": true
@@ -3127,8 +3221,8 @@
    "rate": 1.182872,
    "referenceRate": 1.2045607,
    "reference": "market",
-   "publishedAt": "2027-01-02T11:00:00Z",
-   "fetchedAt": "2027-01-02T11:07:17Z",
+   "publishedAt": "2027-01-02T11:30:00Z",
+   "fetchedAt": "2027-01-02T11:37:17Z",
    "status": "ok",
    "fee": null,
    "rankable": true
@@ -3145,8 +3239,8 @@
    "rate": 162.33766,
    "referenceRate": 170.88084,
    "reference": "market",
-   "publishedAt": "2027-01-02T11:00:00Z",
-   "fetchedAt": "2027-01-02T11:07:17Z",
+   "publishedAt": "2027-01-02T11:30:00Z",
+   "fetchedAt": "2027-01-02T11:37:17Z",
    "status": "ok",
    "fee": null,
    "rankable": true
@@ -3163,8 +3257,8 @@
    "rate": 2.9291154,
    "referenceRate": 3.0333337,
    "reference": "market",
-   "publishedAt": "2027-01-02T11:00:00Z",
-   "fetchedAt": "2027-01-02T11:07:17Z",
+   "publishedAt": "2027-01-02T11:30:00Z",
+   "fetchedAt": "2027-01-02T11:37:17Z",
    "status": "ok",
    "fee": null,
    "rankable": true
@@ -3181,8 +3275,8 @@
    "rate": 293.00595,
    "referenceRate": 300.08845,
    "reference": "market",
-   "publishedAt": "2027-01-02T11:00:00Z",
-   "fetchedAt": "2027-01-02T11:07:17Z",
+   "publishedAt": "2027-01-02T11:30:00Z",
+   "fetchedAt": "2027-01-02T11:37:17Z",
    "status": "ok",
    "fee": null,
    "rankable": true
@@ -3199,8 +3293,8 @@
    "rate": 59241.706,
    "referenceRate": 59280.648,
    "reference": "market",
-   "publishedAt": "2027-01-02T11:00:00Z",
-   "fetchedAt": "2027-01-02T11:07:17Z",
+   "publishedAt": "2027-01-02T11:30:00Z",
+   "fetchedAt": "2027-01-02T11:37:17Z",
    "status": "ok",
    "fee": null,
    "rankable": true
@@ -3217,8 +3311,8 @@
    "rate": 898.00463,
    "referenceRate": 884.92585,
    "reference": "market",
-   "publishedAt": "2027-01-02T11:00:00Z",
-   "fetchedAt": "2027-01-02T11:07:17Z",
+   "publishedAt": "2027-01-02T11:30:00Z",
+   "fetchedAt": "2027-01-02T11:37:17Z",
    "status": "ok",
    "fee": null,
    "rankable": true
@@ -3235,8 +3329,8 @@
    "rate": 200.04001,
    "referenceRate": 206.11506,
    "reference": "market",
-   "publishedAt": "2027-01-02T11:00:00Z",
-   "fetchedAt": "2027-01-02T11:07:17Z",
+   "publishedAt": "2027-01-02T11:30:00Z",
+   "fetchedAt": "2027-01-02T11:37:17Z",
    "status": "ok",
    "fee": null,
    "rankable": true
@@ -3253,8 +3347,8 @@
    "rate": 2.4554942,
    "referenceRate": 2.5246631,
    "reference": "market",
-   "publishedAt": "2027-01-02T11:00:00Z",
-   "fetchedAt": "2027-01-02T11:07:17Z",
+   "publishedAt": "2027-01-02T11:30:00Z",
+   "fetchedAt": "2027-01-02T11:37:17Z",
    "status": "ok",
    "fee": null,
    "rankable": true
@@ -3271,8 +3365,8 @@
    "rate": 11.723329,
    "referenceRate": 12.013571,
    "reference": "market",
-   "publishedAt": "2027-01-02T11:00:00Z",
-   "fetchedAt": "2027-01-02T11:07:17Z",
+   "publishedAt": "2027-01-02T11:30:00Z",
+   "fetchedAt": "2027-01-02T11:37:17Z",
    "status": "ok",
    "fee": null,
    "rankable": true
@@ -3289,8 +3383,8 @@
    "rate": 1045.0413,
    "referenceRate": 1070.1891,
    "reference": "market",
-   "publishedAt": "2027-01-02T11:00:00Z",
-   "fetchedAt": "2027-01-02T11:07:17Z",
+   "publishedAt": "2027-01-02T11:30:00Z",
+   "fetchedAt": "2027-01-02T11:37:17Z",
    "status": "ok",
    "fee": null,
    "rankable": true
@@ -3307,8 +3401,8 @@
    "rate": 11.500863,
    "referenceRate": 11.76529,
    "reference": "market",
-   "publishedAt": "2027-01-02T11:00:00Z",
-   "fetchedAt": "2027-01-02T11:07:17Z",
+   "publishedAt": "2027-01-02T11:30:00Z",
+   "fetchedAt": "2027-01-02T11:37:17Z",
    "status": "ok",
    "fee": null,
    "rankable": true
@@ -3325,8 +3419,8 @@
    "rate": 3.1308704,
    "referenceRate": 3.2036188,
    "reference": "market",
-   "publishedAt": "2027-01-02T11:00:00Z",
-   "fetchedAt": "2027-01-02T11:07:17Z",
+   "publishedAt": "2027-01-02T11:30:00Z",
+   "fetchedAt": "2027-01-02T11:37:17Z",
    "status": "ok",
    "fee": null,
    "rankable": true
@@ -3344,7 +3438,7 @@
    "referenceRate": 9.753002,
    "reference": "market",
    "publishedAt": "2027-01-02",
-   "fetchedAt": "2027-01-02T11:07:17Z",
+   "fetchedAt": "2027-01-02T11:37:17Z",
    "status": "ok",
    "fee": null,
    "rankable": true
@@ -3362,7 +3456,7 @@
    "referenceRate": 9.5514399,
    "reference": "market",
    "publishedAt": "2027-01-02",
-   "fetchedAt": "2027-01-02T11:07:17Z",
+   "fetchedAt": "2027-01-02T11:37:17Z",
    "status": "ok",
    "fee": null,
    "rankable": true
@@ -3380,7 +3474,7 @@
    "referenceRate": 2.6008005,
    "reference": "market",
    "publishedAt": "2027-01-02",
-   "fetchedAt": "2027-01-02T11:07:17Z",
+   "fetchedAt": "2027-01-02T11:37:17Z",
    "status": "ok",
    "fee": null,
    "rankable": true
@@ -3398,7 +3492,7 @@
    "referenceRate": 243.62143,
    "reference": "market",
    "publishedAt": "2027-01-02",
-   "fetchedAt": "2027-01-02T11:07:17Z",
+   "fetchedAt": "2027-01-02T11:37:17Z",
    "status": "ok",
    "fee": null,
    "rankable": true
@@ -3416,7 +3510,7 @@
    "referenceRate": 325.73786,
    "reference": "market",
    "publishedAt": "2027-01-02",
-   "fetchedAt": "2027-01-02T11:07:17Z",
+   "fetchedAt": "2027-01-02T11:37:17Z",
    "status": "ok",
    "fee": null,
    "rankable": true
@@ -3434,7 +3528,7 @@
    "referenceRate": 718.4112,
    "reference": "market",
    "publishedAt": "2027-01-02",
-   "fetchedAt": "2027-01-02T11:07:17Z",
+   "fetchedAt": "2027-01-02T11:37:17Z",
    "status": "ok",
    "fee": null,
    "rankable": true
@@ -3452,7 +3546,7 @@
    "referenceRate": 167.33082,
    "reference": "market",
    "publishedAt": "2027-01-02",
-   "fetchedAt": "2027-01-02T11:07:17Z",
+   "fetchedAt": "2027-01-02T11:37:17Z",
    "status": "ok",
    "fee": null,
    "rankable": true
@@ -3470,7 +3564,7 @@
    "referenceRate": 868.81387,
    "reference": "market",
    "publishedAt": "2027-01-02",
-   "fetchedAt": "2027-01-02T11:07:17Z",
+   "fetchedAt": "2027-01-02T11:37:17Z",
    "status": "ok",
    "fee": null,
    "rankable": true
@@ -3488,7 +3582,7 @@
    "referenceRate": 88.61555,
    "reference": "market",
    "publishedAt": "2027-01-02",
-   "fetchedAt": "2027-01-02T11:07:17Z",
+   "fetchedAt": "2027-01-02T11:37:17Z",
    "status": "ok",
    "fee": null,
    "rankable": true
@@ -3506,7 +3600,7 @@
    "referenceRate": 10.869739,
    "reference": "market",
    "publishedAt": "2027-01-02",
-   "fetchedAt": "2027-01-02T11:07:17Z",
+   "fetchedAt": "2027-01-02T11:37:17Z",
    "status": "ok",
    "fee": null,
    "rankable": true
@@ -3524,7 +3618,7 @@
    "referenceRate": 0.977901,
    "reference": "market",
    "publishedAt": "2027-01-02",
-   "fetchedAt": "2027-01-02T11:07:17Z",
+   "fetchedAt": "2027-01-02T11:37:17Z",
    "status": "ok",
    "fee": null,
    "rankable": true
@@ -3542,7 +3636,7 @@
    "referenceRate": 7303.7336,
    "reference": "market",
    "publishedAt": "2027-01-02",
-   "fetchedAt": "2027-01-02T11:07:17Z",
+   "fetchedAt": "2027-01-02T11:37:17Z",
    "status": "ok",
    "fee": null,
    "rankable": true
@@ -3560,7 +3654,7 @@
    "referenceRate": 338.28109,
    "reference": "market",
    "publishedAt": "2027-01-02",
-   "fetchedAt": "2027-01-02T11:07:17Z",
+   "fetchedAt": "2027-01-02T11:37:17Z",
    "status": "ok",
    "fee": null,
    "rankable": true
@@ -3578,7 +3672,7 @@
    "referenceRate": 243.62143,
    "reference": "market",
    "publishedAt": "2027-01-01T10:41:36Z",
-   "fetchedAt": "2027-01-02T11:07:17Z",
+   "fetchedAt": "2027-01-02T11:37:17Z",
    "status": "ok",
    "fee": null,
    "rankable": true
@@ -3596,7 +3690,7 @@
    "referenceRate": 718.4112,
    "reference": "market",
    "publishedAt": "2026-12-30T11:25:20Z",
-   "fetchedAt": "2027-01-02T11:07:17Z",
+   "fetchedAt": "2027-01-02T11:37:17Z",
    "status": "stale",
    "fee": null,
    "rankable": false
@@ -3614,7 +3708,7 @@
    "referenceRate": 325.73786,
    "reference": "market",
    "publishedAt": "2026-12-29T05:30:41Z",
-   "fetchedAt": "2027-01-02T11:07:17Z",
+   "fetchedAt": "2027-01-02T11:37:17Z",
    "status": "stale",
    "fee": null,
    "rankable": false
@@ -3632,7 +3726,7 @@
    "referenceRate": 167.33082,
    "reference": "market",
    "publishedAt": "2027-01-01T05:55:26Z",
-   "fetchedAt": "2027-01-02T11:07:17Z",
+   "fetchedAt": "2027-01-02T11:37:17Z",
    "status": "ok",
    "fee": null,
    "rankable": true
@@ -3650,7 +3744,7 @@
    "referenceRate": 868.81387,
    "reference": "market",
    "publishedAt": "2026-12-29T11:06:10Z",
-   "fetchedAt": "2027-01-02T11:07:17Z",
+   "fetchedAt": "2027-01-02T11:37:17Z",
    "status": "stale",
    "fee": null,
    "rankable": false
@@ -3668,7 +3762,7 @@
    "referenceRate": 2.6008005,
    "reference": "market",
    "publishedAt": "2026-11-09T10:10:52Z",
-   "fetchedAt": "2027-01-02T11:07:17Z",
+   "fetchedAt": "2027-01-02T11:37:17Z",
    "status": "stale",
    "fee": null,
    "rankable": false
@@ -3686,7 +3780,7 @@
    "referenceRate": 138.72655,
    "reference": "market",
    "publishedAt": "2027-01-01T05:55:54Z",
-   "fetchedAt": "2027-01-02T11:07:17Z",
+   "fetchedAt": "2027-01-02T11:37:17Z",
    "status": "ok",
    "fee": null,
    "rankable": true
@@ -3704,7 +3798,7 @@
    "referenceRate": 0.0094795944,
    "reference": "market",
    "publishedAt": "2027-01-02T05:02:00Z",
-   "fetchedAt": "2027-01-02T11:07:17Z",
+   "fetchedAt": "2027-01-02T11:37:17Z",
    "status": "ok",
    "fee": {
     "kind": "bands",
@@ -3722,7 +3816,7 @@
     ],
     "sourceUrl": "https://sendmoney.co.jp/en/fee-rate",
     "note": "Account deposit fee",
-    "fetchedAt": "2027-01-02T11:07:17Z"
+    "fetchedAt": "2027-01-02T11:37:17Z"
    },
    "rankable": true
   },
@@ -3739,7 +3833,7 @@
    "referenceRate": 0.76926923,
    "reference": "market",
    "publishedAt": "2027-01-02T05:02:00Z",
-   "fetchedAt": "2027-01-02T11:07:17Z",
+   "fetchedAt": "2027-01-02T11:37:17Z",
    "status": "ok",
    "fee": {
     "kind": "bands",
@@ -3762,7 +3856,7 @@
     ],
     "sourceUrl": "https://sendmoney.co.jp/en/fee-rate",
     "note": "Account deposit fee",
-    "fetchedAt": "2027-01-02T11:07:17Z"
+    "fetchedAt": "2027-01-02T11:37:17Z"
    },
    "rankable": true
   },
@@ -3779,7 +3873,7 @@
    "referenceRate": 0.035116847,
    "reference": "market",
    "publishedAt": "2027-01-02T05:02:00Z",
-   "fetchedAt": "2027-01-02T11:07:17Z",
+   "fetchedAt": "2027-01-02T11:37:17Z",
    "status": "ok",
    "fee": {
     "kind": "bands",
@@ -3797,7 +3891,7 @@
     ],
     "sourceUrl": "https://sendmoney.co.jp/en/fee-rate",
     "note": "Account deposit fee",
-    "fetchedAt": "2027-01-02T11:07:17Z"
+    "fetchedAt": "2027-01-02T11:37:17Z"
    },
    "rankable": true
   },
@@ -3814,7 +3908,7 @@
    "referenceRate": 0.0058156266,
    "reference": "market",
    "publishedAt": "2027-01-02T05:02:00Z",
-   "fetchedAt": "2027-01-02T11:07:17Z",
+   "fetchedAt": "2027-01-02T11:37:17Z",
    "status": "ok",
    "fee": null,
    "rankable": true
@@ -3832,7 +3926,7 @@
    "referenceRate": 113.65519,
    "reference": "market",
    "publishedAt": "2027-01-02T05:02:00Z",
-   "fetchedAt": "2027-01-02T11:07:17Z",
+   "fetchedAt": "2027-01-02T11:37:17Z",
    "status": "ok",
    "fee": {
     "kind": "bands",
@@ -3855,7 +3949,7 @@
     ],
     "sourceUrl": "https://sendmoney.co.jp/en/fee-rate",
     "note": "Account deposit fee",
-    "fetchedAt": "2027-01-02T11:07:17Z"
+    "fetchedAt": "2027-01-02T11:37:17Z"
    },
    "rankable": true
   },
@@ -3872,7 +3966,7 @@
    "referenceRate": 0.57534138,
    "reference": "market",
    "publishedAt": "2027-01-02T05:02:00Z",
-   "fetchedAt": "2027-01-02T11:07:17Z",
+   "fetchedAt": "2027-01-02T11:37:17Z",
    "status": "ok",
    "fee": {
     "kind": "bands",
@@ -3895,7 +3989,7 @@
     ],
     "sourceUrl": "https://sendmoney.co.jp/en/fee-rate",
     "note": "Account deposit fee",
-    "fetchedAt": "2027-01-02T11:07:17Z"
+    "fetchedAt": "2027-01-02T11:37:17Z"
    },
    "rankable": true
   },
@@ -3912,7 +4006,7 @@
    "referenceRate": 25.067912,
    "reference": "market",
    "publishedAt": "2027-01-02T05:02:00Z",
-   "fetchedAt": "2027-01-02T11:07:17Z",
+   "fetchedAt": "2027-01-02T11:37:17Z",
    "status": "ok",
    "fee": {
     "kind": "bands",
@@ -3935,7 +4029,7 @@
     ],
     "sourceUrl": "https://sendmoney.co.jp/en/fee-rate",
     "note": "Account deposit fee",
-    "fetchedAt": "2027-01-02T11:07:17Z"
+    "fetchedAt": "2027-01-02T11:37:17Z"
    },
    "rankable": true
   },
@@ -3952,7 +4046,7 @@
    "referenceRate": 8.1676751,
    "reference": "market",
    "publishedAt": "2027-01-02T05:02:00Z",
-   "fetchedAt": "2027-01-02T11:07:17Z",
+   "fetchedAt": "2027-01-02T11:37:17Z",
    "status": "ok",
    "fee": {
     "kind": "bands",
@@ -3970,7 +4064,7 @@
     ],
     "sourceUrl": "https://sendmoney.co.jp/en/fee-rate",
     "note": "Account deposit fee",
-    "fetchedAt": "2027-01-02T11:07:17Z"
+    "fetchedAt": "2027-01-02T11:37:17Z"
    },
    "rankable": true
   },
@@ -3987,7 +4081,7 @@
    "referenceRate": 2.0518087,
    "reference": "market",
    "publishedAt": "2027-01-02T05:02:00Z",
-   "fetchedAt": "2027-01-02T11:07:17Z",
+   "fetchedAt": "2027-01-02T11:37:17Z",
    "status": "ok",
    "fee": {
     "kind": "bands",
@@ -4010,7 +4104,7 @@
     ],
     "sourceUrl": "https://sendmoney.co.jp/en/fee-rate",
     "note": "Account deposit fee",
-    "fetchedAt": "2027-01-02T11:07:17Z"
+    "fetchedAt": "2027-01-02T11:37:17Z"
    },
    "rankable": true
   },
@@ -4027,7 +4121,7 @@
    "referenceRate": 0.025670199,
    "reference": "market",
    "publishedAt": "2027-01-02T05:02:00Z",
-   "fetchedAt": "2027-01-02T11:07:17Z",
+   "fetchedAt": "2027-01-02T11:37:17Z",
    "status": "ok",
    "fee": {
     "kind": "bands",
@@ -4050,7 +4144,7 @@
     ],
     "sourceUrl": "https://sendmoney.co.jp/en/fee-rate",
     "note": "Account deposit fee",
-    "fetchedAt": "2027-01-02T11:07:17Z"
+    "fetchedAt": "2027-01-02T11:37:17Z"
    },
    "rankable": true
   },
@@ -4067,7 +4161,7 @@
    "referenceRate": 0.917,
    "reference": "nrb",
    "publishedAt": "2027-01-02T05:02:00Z",
-   "fetchedAt": "2027-01-02T11:07:17Z",
+   "fetchedAt": "2027-01-02T11:37:17Z",
    "status": "ok",
    "fee": {
     "kind": "bands",
@@ -4090,7 +4184,7 @@
     ],
     "sourceUrl": "https://sendmoney.co.jp/en/fee-rate",
     "note": "Account deposit fee",
-    "fetchedAt": "2027-01-02T11:07:17Z"
+    "fetchedAt": "2027-01-02T11:37:17Z"
    },
    "rankable": true
   },
@@ -4107,7 +4201,7 @@
    "referenceRate": 0.011529534,
    "reference": "market",
    "publishedAt": "2027-01-02T05:02:00Z",
-   "fetchedAt": "2027-01-02T11:07:17Z",
+   "fetchedAt": "2027-01-02T11:37:17Z",
    "status": "ok",
    "fee": null,
    "rankable": true
@@ -4125,7 +4219,7 @@
    "referenceRate": 0.39517191,
    "reference": "market",
    "publishedAt": "2027-01-02T05:02:00Z",
-   "fetchedAt": "2027-01-02T11:07:17Z",
+   "fetchedAt": "2027-01-02T11:37:17Z",
    "status": "ok",
    "fee": {
     "kind": "bands",
@@ -4158,7 +4252,7 @@
     ],
     "sourceUrl": "https://sendmoney.co.jp/en/fee-rate",
     "note": "Account deposit fee",
-    "fetchedAt": "2027-01-02T11:07:17Z"
+    "fetchedAt": "2027-01-02T11:37:17Z"
    },
    "rankable": true
   },
@@ -4175,7 +4269,7 @@
    "referenceRate": 1.6966147,
    "reference": "market",
    "publishedAt": "2027-01-02T05:02:00Z",
-   "fetchedAt": "2027-01-02T11:07:17Z",
+   "fetchedAt": "2027-01-02T11:37:17Z",
    "status": "ok",
    "fee": {
     "kind": "bands",
@@ -4198,7 +4292,7 @@
     ],
     "sourceUrl": "https://sendmoney.co.jp/en/fee-rate",
     "note": "Account deposit fee",
-    "fetchedAt": "2027-01-02T11:07:17Z"
+    "fetchedAt": "2027-01-02T11:37:17Z"
    },
    "rankable": true
   },
@@ -4215,7 +4309,7 @@
    "referenceRate": 0.0080051946,
    "reference": "market",
    "publishedAt": "2027-01-02T05:02:00Z",
-   "fetchedAt": "2027-01-02T11:07:17Z",
+   "fetchedAt": "2027-01-02T11:37:17Z",
    "status": "ok",
    "fee": {
     "kind": "bands",
@@ -4238,7 +4332,7 @@
     ],
     "sourceUrl": "https://sendmoney.co.jp/en/fee-rate",
     "note": "Account deposit fee",
-    "fetchedAt": "2027-01-02T11:07:17Z"
+    "fetchedAt": "2027-01-02T11:37:17Z"
    },
    "rankable": true
   },
@@ -4255,7 +4349,7 @@
    "referenceRate": 0.20927631,
    "reference": "market",
    "publishedAt": "2027-01-02T05:02:00Z",
-   "fetchedAt": "2027-01-02T11:07:17Z",
+   "fetchedAt": "2027-01-02T11:37:17Z",
    "status": "ok",
    "fee": {
     "kind": "bands",
@@ -4278,7 +4372,7 @@
     ],
     "sourceUrl": "https://sendmoney.co.jp/en/fee-rate",
     "note": "Account deposit fee",
-    "fetchedAt": "2027-01-02T11:07:17Z"
+    "fetchedAt": "2027-01-02T11:37:17Z"
    },
    "rankable": true
   },
@@ -4295,7 +4389,7 @@
    "referenceRate": 0.006142104,
    "reference": "market",
    "publishedAt": "2027-01-02T05:02:00Z",
-   "fetchedAt": "2027-01-02T11:07:17Z",
+   "fetchedAt": "2027-01-02T11:37:17Z",
    "status": "ok",
    "fee": null,
    "rankable": true
@@ -4313,7 +4407,7 @@
    "referenceRate": 159.61422,
    "reference": "market",
    "publishedAt": "2027-01-02T05:02:00Z",
-   "fetchedAt": "2027-01-02T11:07:17Z",
+   "fetchedAt": "2027-01-02T11:37:17Z",
    "status": "ok",
    "fee": {
     "kind": "bands",
@@ -4336,7 +4430,7 @@
     ],
     "sourceUrl": "https://sendmoney.co.jp/en/fee-rate",
     "note": "Account deposit fee",
-    "fetchedAt": "2027-01-02T11:07:17Z"
+    "fetchedAt": "2027-01-02T11:37:17Z"
    },
    "rankable": true
   },
@@ -4353,7 +4447,7 @@
    "referenceRate": 0.39517191,
    "reference": "market",
    "publishedAt": null,
-   "fetchedAt": "2027-01-02T11:07:17Z",
+   "fetchedAt": "2027-01-02T11:37:17Z",
    "status": "ok",
    "fee": {
     "kind": "bands",
@@ -4401,7 +4495,7 @@
     ],
     "sourceUrl": "https://www.smtj.co.jp/services/remittance-fee/",
     "note": "Cash pickup / credit to account fee",
-    "fetchedAt": "2027-01-02T11:07:17Z"
+    "fetchedAt": "2027-01-02T11:37:17Z"
    },
    "rankable": true
   },
@@ -4418,7 +4512,7 @@
    "referenceRate": 159.61422,
    "reference": "market",
    "publishedAt": null,
-   "fetchedAt": "2027-01-02T11:07:17Z",
+   "fetchedAt": "2027-01-02T11:37:17Z",
    "status": "ok",
    "fee": {
     "kind": "bands",
@@ -4446,7 +4540,7 @@
     ],
     "sourceUrl": "https://www.smtj.co.jp/services/remittance-fee/",
     "note": "Cash pickup / credit to account fee",
-    "fetchedAt": "2027-01-02T11:07:17Z"
+    "fetchedAt": "2027-01-02T11:37:17Z"
    },
    "rankable": true
   },
@@ -4463,7 +4557,7 @@
    "referenceRate": 113.65519,
    "reference": "market",
    "publishedAt": null,
-   "fetchedAt": "2027-01-02T11:07:17Z",
+   "fetchedAt": "2027-01-02T11:37:17Z",
    "status": "ok",
    "fee": {
     "kind": "bands",
@@ -4486,7 +4580,7 @@
     ],
     "sourceUrl": "https://www.smtj.co.jp/services/remittance-fee/",
     "note": "Cash pickup / credit to account fee",
-    "fetchedAt": "2027-01-02T11:07:17Z"
+    "fetchedAt": "2027-01-02T11:37:17Z"
    },
    "rankable": true
   },
@@ -4503,7 +4597,7 @@
    "referenceRate": 0.57534138,
    "reference": "market",
    "publishedAt": null,
-   "fetchedAt": "2027-01-02T11:07:17Z",
+   "fetchedAt": "2027-01-02T11:37:17Z",
    "status": "ok",
    "fee": {
     "kind": "bands",
@@ -4521,7 +4615,7 @@
     ],
     "sourceUrl": "https://www.smtj.co.jp/services/remittance-fee/",
     "note": "Cash pickup / credit to account fee",
-    "fetchedAt": "2027-01-02T11:07:17Z"
+    "fetchedAt": "2027-01-02T11:37:17Z"
    },
    "rankable": true
   },
@@ -4538,7 +4632,7 @@
    "referenceRate": 0.917,
    "reference": "nrb",
    "publishedAt": null,
-   "fetchedAt": "2027-01-02T11:07:17Z",
+   "fetchedAt": "2027-01-02T11:37:17Z",
    "status": "ok",
    "fee": {
     "kind": "bands",
@@ -4561,7 +4655,7 @@
     ],
     "sourceUrl": "https://www.smtj.co.jp/services/remittance-fee/",
     "note": "Cash pickup / credit to account fee",
-    "fetchedAt": "2027-01-02T11:07:17Z"
+    "fetchedAt": "2027-01-02T11:37:17Z"
    },
    "rankable": true
   },
@@ -4575,11 +4669,11 @@
    "toCountry": "NP",
    "rateType": "Today's rate",
    "sourceUrl": "https://www.crossenf.com/en/remittance/nepal",
-   "rate": 0.111445,
+   "rate": 0.111442,
    "referenceRate": 0.1123,
    "reference": "nrb",
-   "publishedAt": "2027-01-02T10:38:00Z",
-   "fetchedAt": "2027-01-02T11:07:17Z",
+   "publishedAt": "2027-01-02T11:33:00Z",
+   "fetchedAt": "2027-01-02T11:37:17Z",
    "status": "ok",
    "fee": {
     "kind": "bands",
@@ -4592,7 +4686,7 @@
     ],
     "sourceUrl": "https://www.crossenf.com/en/remittance/nepal",
     "note": "Bank account fee",
-    "fetchedAt": "2027-01-02T11:07:17Z"
+    "fetchedAt": "2027-01-02T11:37:17Z"
    },
    "rankable": true
   },
@@ -4609,8 +4703,8 @@
    "rate": 0.047861,
    "referenceRate": 0.048382423,
    "reference": "market",
-   "publishedAt": "2027-01-02T10:38:00Z",
-   "fetchedAt": "2027-01-02T11:07:17Z",
+   "publishedAt": "2027-01-02T11:08:00Z",
+   "fetchedAt": "2027-01-02T11:37:17Z",
    "status": "ok",
    "fee": {
     "kind": "bands",
@@ -4623,7 +4717,7 @@
     ],
     "sourceUrl": "https://www.crossenf.com/en/remittance/philippines",
     "note": "Bank account fee",
-    "fetchedAt": "2027-01-02T11:07:17Z"
+    "fetchedAt": "2027-01-02T11:37:17Z"
    },
    "rankable": true
   },
@@ -4640,8 +4734,8 @@
    "rate": 0.025252,
    "referenceRate": 0.025622506,
    "reference": "market",
-   "publishedAt": "2027-01-02T10:48:00Z",
-   "fetchedAt": "2027-01-02T11:07:17Z",
+   "publishedAt": "2027-01-02T11:35:00Z",
+   "fetchedAt": "2027-01-02T11:37:17Z",
    "status": "ok",
    "fee": {
     "kind": "bands",
@@ -4654,7 +4748,7 @@
     ],
     "sourceUrl": "https://www.crossenf.com/en/remittance/thailand",
     "note": "Bank account fee",
-    "fetchedAt": "2027-01-02T11:07:17Z"
+    "fetchedAt": "2027-01-02T11:37:17Z"
    },
    "rankable": true
   },
@@ -4668,24 +4762,24 @@
    "toCountry": "VN",
    "rateType": "Today's rate",
    "sourceUrl": "https://www.crossenf.com/en/remittance/vietnam",
-   "rate": 19.3765,
+   "rate": 19.356,
    "referenceRate": 19.542185,
    "reference": "market",
-   "publishedAt": "2027-01-02T10:45:00Z",
-   "fetchedAt": "2027-01-02T11:07:17Z",
+   "publishedAt": "2027-01-02T11:05:00Z",
+   "fetchedAt": "2027-01-02T11:37:17Z",
    "status": "ok",
    "fee": {
     "kind": "bands",
     "bands": [
      {
-      "min": 10322,
-      "max": 5160890,
+      "min": 10333,
+      "max": 5166356,
       "fixed": 5000.0
      }
     ],
     "sourceUrl": "https://www.crossenf.com/en/remittance/vietnam",
     "note": "Bank account fee",
-    "fetchedAt": "2027-01-02T11:07:17Z"
+    "fetchedAt": "2027-01-02T11:37:17Z"
    },
    "rankable": true
   },
@@ -4703,7 +4797,7 @@
    "referenceRate": 22.865263,
    "reference": "market",
    "publishedAt": null,
-   "fetchedAt": "2027-01-02T11:07:17Z",
+   "fetchedAt": "2027-01-02T11:37:17Z",
    "status": "ok",
    "fee": {
     "kind": "bands",
@@ -4716,7 +4810,7 @@
     ],
     "sourceUrl": "https://www.expresslinksintl.com/",
     "note": "Bank delivery fee",
-    "fetchedAt": "2027-01-02T11:07:17Z"
+    "fetchedAt": "2027-01-02T11:37:17Z"
    },
    "rankable": true
   },
@@ -4734,7 +4828,7 @@
    "referenceRate": 1.2689293,
    "reference": "market",
    "publishedAt": null,
-   "fetchedAt": "2027-01-02T11:07:17Z",
+   "fetchedAt": "2027-01-02T11:37:17Z",
    "status": "ok",
    "fee": {
     "kind": "bands",
@@ -4747,7 +4841,7 @@
     ],
     "sourceUrl": "https://www.expresslinksintl.com/",
     "note": "Wallet delivery fee",
-    "fetchedAt": "2027-01-02T11:07:17Z"
+    "fetchedAt": "2027-01-02T11:37:17Z"
    },
    "rankable": true
   },
@@ -4765,7 +4859,7 @@
    "referenceRate": 22.869574,
    "reference": "market",
    "publishedAt": null,
-   "fetchedAt": "2027-01-02T11:07:17Z",
+   "fetchedAt": "2027-01-02T11:37:17Z",
    "status": "ok",
    "fee": {
     "kind": "bands",
@@ -4778,7 +4872,7 @@
     ],
     "sourceUrl": "https://www.expresslinksintl.com/",
     "note": "Bank delivery fee",
-    "fetchedAt": "2027-01-02T11:07:17Z"
+    "fetchedAt": "2027-01-02T11:37:17Z"
    },
    "rankable": true
   },
@@ -4796,7 +4890,7 @@
    "referenceRate": 1.2689293,
    "reference": "market",
    "publishedAt": null,
-   "fetchedAt": "2027-01-02T11:07:17Z",
+   "fetchedAt": "2027-01-02T11:37:17Z",
    "status": "ok",
    "fee": {
     "kind": "bands",
@@ -4809,7 +4903,7 @@
     ],
     "sourceUrl": "https://www.expresslinksintl.com/",
     "note": "Cash Pick-up delivery fee",
-    "fetchedAt": "2027-01-02T11:07:17Z"
+    "fetchedAt": "2027-01-02T11:37:17Z"
    },
    "rankable": true
   },
@@ -4827,7 +4921,7 @@
    "referenceRate": 28.618423,
    "reference": "market",
    "publishedAt": null,
-   "fetchedAt": "2027-01-02T11:07:17Z",
+   "fetchedAt": "2027-01-02T11:37:17Z",
    "status": "ok",
    "fee": {
     "kind": "bands",
@@ -4840,7 +4934,7 @@
     ],
     "sourceUrl": "https://www.expresslinksintl.com/",
     "note": "Bank delivery fee",
-    "fetchedAt": "2027-01-02T11:07:17Z"
+    "fetchedAt": "2027-01-02T11:37:17Z"
    },
    "rankable": true
   },
@@ -4857,7 +4951,7 @@
    "referenceRate": 7.2549723,
    "reference": "market",
    "publishedAt": null,
-   "fetchedAt": "2027-01-02T11:07:17Z",
+   "fetchedAt": "2027-01-02T11:37:17Z",
    "status": "ok",
    "fee": null,
    "rankable": true
@@ -4875,7 +4969,7 @@
    "referenceRate": 5.3282428,
    "reference": "market",
    "publishedAt": null,
-   "fetchedAt": "2027-01-02T11:07:17Z",
+   "fetchedAt": "2027-01-02T11:37:17Z",
    "status": "ok",
    "fee": null,
    "rankable": true
@@ -4894,7 +4988,7 @@
    "referenceRate": 15.279342,
    "reference": "market",
    "publishedAt": null,
-   "fetchedAt": "2027-01-02T11:07:17Z",
+   "fetchedAt": "2027-01-02T11:37:17Z",
    "status": "ok",
    "fee": {
     "kind": "samples",
@@ -4914,7 +5008,7 @@
     ],
     "sourceUrl": "https://unitylink.com/",
     "note": "Calculator fee for this exact amount",
-    "fetchedAt": "2027-01-02T11:07:17Z"
+    "fetchedAt": "2027-01-02T11:37:17Z"
    },
    "rankable": true
   },
@@ -4932,7 +5026,7 @@
    "referenceRate": 165.04717,
    "reference": "market",
    "publishedAt": null,
-   "fetchedAt": "2027-01-02T11:07:17Z",
+   "fetchedAt": "2027-01-02T11:37:17Z",
    "status": "ok",
    "fee": {
     "kind": "samples",
@@ -4952,7 +5046,7 @@
     ],
     "sourceUrl": "https://unitylink.com/",
     "note": "Calculator fee for this exact amount",
-    "fetchedAt": "2027-01-02T11:07:17Z"
+    "fetchedAt": "2027-01-02T11:37:17Z"
    },
    "rankable": true
   },
@@ -4970,7 +5064,7 @@
    "referenceRate": 5339.5597,
    "reference": "market",
    "publishedAt": null,
-   "fetchedAt": "2027-01-02T11:07:17Z",
+   "fetchedAt": "2027-01-02T11:37:17Z",
    "status": "ok",
    "fee": {
     "kind": "samples",
@@ -4990,7 +5084,7 @@
     ],
     "sourceUrl": "https://unitylink.com/",
     "note": "Calculator fee for this exact amount",
-    "fetchedAt": "2027-01-02T11:07:17Z"
+    "fetchedAt": "2027-01-02T11:37:17Z"
    },
    "rankable": true
   },
@@ -5008,7 +5102,7 @@
    "referenceRate": 118.86277,
    "reference": "market",
    "publishedAt": null,
-   "fetchedAt": "2027-01-02T11:07:17Z",
+   "fetchedAt": "2027-01-02T11:37:17Z",
    "status": "ok",
    "fee": {
     "kind": "samples",
@@ -5028,7 +5122,7 @@
     ],
     "sourceUrl": "https://unitylink.com/",
     "note": "Calculator fee for this exact amount",
-    "fetchedAt": "2027-01-02T11:07:17Z"
+    "fetchedAt": "2027-01-02T11:37:17Z"
    },
    "rankable": true
   },
@@ -5046,7 +5140,7 @@
    "referenceRate": 350.51246,
    "reference": "market",
    "publishedAt": null,
-   "fetchedAt": "2027-01-02T11:07:17Z",
+   "fetchedAt": "2027-01-02T11:37:17Z",
    "status": "ok",
    "fee": {
     "kind": "samples",
@@ -5066,7 +5160,7 @@
     ],
     "sourceUrl": "https://unitylink.com/",
     "note": "Calculator fee for this exact amount",
-    "fetchedAt": "2027-01-02T11:07:17Z"
+    "fetchedAt": "2027-01-02T11:37:17Z"
    },
    "rankable": true
   },
@@ -5084,7 +5178,7 @@
    "referenceRate": 178.97545,
    "reference": "market",
    "publishedAt": "2027-01-01T07:23:00Z",
-   "fetchedAt": "2027-01-02T11:07:17Z",
+   "fetchedAt": "2027-01-02T11:37:17Z",
    "status": "ok",
    "fee": {
     "kind": "bands",
@@ -5102,7 +5196,7 @@
     ],
     "sourceUrl": "https://www.sydneyforex.com.au/terms.aspx",
     "note": "Bank deposit fee",
-    "fetchedAt": "2027-01-02T11:07:17Z"
+    "fetchedAt": "2027-01-02T11:37:17Z"
    },
    "rankable": true
   },
@@ -5120,7 +5214,7 @@
    "referenceRate": 11989.457,
    "reference": "market",
    "publishedAt": null,
-   "fetchedAt": "2027-01-02T11:07:17Z",
+   "fetchedAt": "2027-01-02T11:37:17Z",
    "status": "ok",
    "fee": {
     "kind": "bands",
@@ -5133,7 +5227,7 @@
     ],
     "sourceUrl": "https://www.kangaroo-service.com/au/faq",
     "note": "Flat fee per transfer",
-    "fetchedAt": "2027-01-02T11:07:17Z"
+    "fetchedAt": "2027-01-02T11:37:17Z"
    },
    "rankable": true
   },
@@ -5151,7 +5245,7 @@
    "referenceRate": 41.686584,
    "reference": "market",
    "publishedAt": null,
-   "fetchedAt": "2027-01-02T11:07:17Z",
+   "fetchedAt": "2027-01-02T11:37:17Z",
    "status": "ok",
    "fee": {
     "kind": "bands",
@@ -5164,7 +5258,7 @@
     ],
     "sourceUrl": "https://www.kangaroo-service.com/au/faq",
     "note": "Flat fee per transfer",
-    "fetchedAt": "2027-01-02T11:07:17Z"
+    "fetchedAt": "2027-01-02T11:37:17Z"
    },
    "rankable": true
   },
@@ -5182,7 +5276,7 @@
    "referenceRate": 4.3278352,
    "reference": "market",
    "publishedAt": null,
-   "fetchedAt": "2027-01-02T11:07:17Z",
+   "fetchedAt": "2027-01-02T11:37:17Z",
    "status": "ok",
    "fee": {
     "kind": "bands",
@@ -5195,7 +5289,7 @@
     ],
     "sourceUrl": "https://www.kangaroo-service.com/au/faq",
     "note": "Flat fee per transfer",
-    "fetchedAt": "2027-01-02T11:07:17Z"
+    "fetchedAt": "2027-01-02T11:37:17Z"
    },
    "rankable": true
   },
@@ -5213,7 +5307,7 @@
    "referenceRate": 861.60597,
    "reference": "market",
    "publishedAt": null,
-   "fetchedAt": "2027-01-02T11:07:17Z",
+   "fetchedAt": "2027-01-02T11:37:17Z",
    "status": "ok",
    "fee": {
     "kind": "bands",
@@ -5226,7 +5320,7 @@
     ],
     "sourceUrl": "https://www.kangaroo-service.com/au/faq",
     "note": "Flat fee per transfer",
-    "fetchedAt": "2027-01-02T11:07:17Z"
+    "fetchedAt": "2027-01-02T11:37:17Z"
    },
    "rankable": true
   },
@@ -5244,7 +5338,7 @@
    "referenceRate": 60.692615,
    "reference": "market",
    "publishedAt": null,
-   "fetchedAt": "2027-01-02T11:07:17Z",
+   "fetchedAt": "2027-01-02T11:37:17Z",
    "status": "ok",
    "fee": {
     "kind": "bands",
@@ -5257,7 +5351,7 @@
     ],
     "sourceUrl": "https://www.kangaroo-service.com/au/faq",
     "note": "Flat fee per transfer",
-    "fetchedAt": "2027-01-02T11:07:17Z"
+    "fetchedAt": "2027-01-02T11:37:17Z"
    },
    "rankable": true
   },
@@ -5275,7 +5369,7 @@
    "referenceRate": 105.48975,
    "reference": "market",
    "publishedAt": null,
-   "fetchedAt": "2027-01-02T11:07:17Z",
+   "fetchedAt": "2027-01-02T11:37:17Z",
    "status": "ok",
    "fee": {
     "kind": "bands",
@@ -5288,7 +5382,7 @@
     ],
     "sourceUrl": "https://www.kangaroo-service.com/au/faq",
     "note": "Flat fee per transfer",
-    "fetchedAt": "2027-01-02T11:07:17Z"
+    "fetchedAt": "2027-01-02T11:37:17Z"
    },
    "rankable": true
   },
@@ -5306,7 +5400,7 @@
    "referenceRate": 16837.663,
    "reference": "market",
    "publishedAt": null,
-   "fetchedAt": "2027-01-02T11:07:17Z",
+   "fetchedAt": "2027-01-02T11:37:17Z",
    "status": "ok",
    "fee": {
     "kind": "bands",
@@ -5319,7 +5413,7 @@
     ],
     "sourceUrl": "https://www.kangaroo-service.com/au/faq",
     "note": "Flat fee per transfer",
-    "fetchedAt": "2027-01-02T11:07:17Z"
+    "fetchedAt": "2027-01-02T11:37:17Z"
    },
    "rankable": true
   },
@@ -5337,7 +5431,7 @@
    "referenceRate": 2.7079428,
    "reference": "market",
    "publishedAt": null,
-   "fetchedAt": "2027-01-02T11:07:17Z",
+   "fetchedAt": "2027-01-02T11:37:17Z",
    "status": "ok",
    "fee": {
     "kind": "bands",
@@ -5350,7 +5444,7 @@
     ],
     "sourceUrl": "https://www.kangaroo-service.com/au/faq",
     "note": "Flat fee per transfer",
-    "fetchedAt": "2027-01-02T11:07:17Z"
+    "fetchedAt": "2027-01-02T11:37:17Z"
    },
    "rankable": true
   },
@@ -5368,7 +5462,7 @@
    "referenceRate": 22.076504,
    "reference": "market",
    "publishedAt": null,
-   "fetchedAt": "2027-01-02T11:07:17Z",
+   "fetchedAt": "2027-01-02T11:37:17Z",
    "status": "ok",
    "fee": {
     "kind": "bands",
@@ -5381,7 +5475,7 @@
     ],
     "sourceUrl": "https://www.kangaroo-service.com/au/faq",
     "note": "Flat fee per transfer",
-    "fetchedAt": "2027-01-02T11:07:17Z"
+    "fetchedAt": "2027-01-02T11:37:17Z"
    },
    "rankable": true
   },
@@ -5399,7 +5493,7 @@
    "referenceRate": 5.0808823,
    "reference": "market",
    "publishedAt": null,
-   "fetchedAt": "2027-01-02T11:07:17Z",
+   "fetchedAt": "2027-01-02T11:37:17Z",
    "status": "ok",
    "fee": {
     "kind": "bands",
@@ -5412,7 +5506,7 @@
     ],
     "sourceUrl": "https://www.kangaroo-service.com/au/faq",
     "note": "Flat fee per transfer",
-    "fetchedAt": "2027-01-02T11:07:17Z"
+    "fetchedAt": "2027-01-02T11:37:17Z"
    },
    "rankable": true
   },
@@ -5430,7 +5524,7 @@
    "referenceRate": 0.84446594,
    "reference": "market",
    "publishedAt": null,
-   "fetchedAt": "2027-01-02T11:07:17Z",
+   "fetchedAt": "2027-01-02T11:37:17Z",
    "status": "ok",
    "fee": {
     "kind": "bands",
@@ -5443,7 +5537,7 @@
     ],
     "sourceUrl": "https://www.kangaroo-service.com/au/faq",
     "note": "Flat fee per transfer",
-    "fetchedAt": "2027-01-02T11:07:17Z"
+    "fetchedAt": "2027-01-02T11:37:17Z"
    },
    "rankable": true
   },
@@ -5461,7 +5555,7 @@
    "referenceRate": 178.97545,
    "reference": "market",
    "publishedAt": null,
-   "fetchedAt": "2027-01-02T11:07:17Z",
+   "fetchedAt": "2027-01-02T11:37:17Z",
    "status": "ok",
    "fee": {
     "kind": "bands",
@@ -5474,7 +5568,7 @@
     ],
     "sourceUrl": "https://www.kangaroo-service.com/au/faq",
     "note": "Flat fee per transfer",
-    "fetchedAt": "2027-01-02T11:07:17Z"
+    "fetchedAt": "2027-01-02T11:37:17Z"
    },
    "rankable": true
   },
@@ -5492,7 +5586,7 @@
    "referenceRate": 0.61348897,
    "reference": "market",
    "publishedAt": null,
-   "fetchedAt": "2027-01-02T11:07:17Z",
+   "fetchedAt": "2027-01-02T11:37:17Z",
    "status": "ok",
    "fee": {
     "kind": "bands",
@@ -5505,7 +5599,7 @@
     ],
     "sourceUrl": "https://www.kangaroo-service.com/au/faq",
     "note": "Flat fee per transfer",
-    "fetchedAt": "2027-01-02T11:07:17Z"
+    "fetchedAt": "2027-01-02T11:37:17Z"
    },
    "rankable": true
   },
@@ -5523,7 +5617,7 @@
    "referenceRate": 0.61348897,
    "reference": "market",
    "publishedAt": null,
-   "fetchedAt": "2027-01-02T11:07:17Z",
+   "fetchedAt": "2027-01-02T11:37:17Z",
    "status": "ok",
    "fee": {
     "kind": "bands",
@@ -5536,7 +5630,7 @@
     ],
     "sourceUrl": "https://www.kangaroo-service.com/au/faq",
     "note": "Flat fee per transfer",
-    "fetchedAt": "2027-01-02T11:07:17Z"
+    "fetchedAt": "2027-01-02T11:37:17Z"
    },
    "rankable": true
   },
@@ -5554,7 +5648,7 @@
    "referenceRate": 0.61348897,
    "reference": "market",
    "publishedAt": null,
-   "fetchedAt": "2027-01-02T11:07:17Z",
+   "fetchedAt": "2027-01-02T11:37:17Z",
    "status": "ok",
    "fee": {
     "kind": "bands",
@@ -5567,7 +5661,7 @@
     ],
     "sourceUrl": "https://www.kangaroo-service.com/au/faq",
     "note": "Flat fee per transfer",
-    "fetchedAt": "2027-01-02T11:07:17Z"
+    "fetchedAt": "2027-01-02T11:37:17Z"
    },
    "rankable": true
   },
@@ -5585,7 +5679,7 @@
    "referenceRate": 0.61348897,
    "reference": "market",
    "publishedAt": null,
-   "fetchedAt": "2027-01-02T11:07:17Z",
+   "fetchedAt": "2027-01-02T11:37:17Z",
    "status": "ok",
    "fee": {
     "kind": "bands",
@@ -5598,7 +5692,7 @@
     ],
     "sourceUrl": "https://www.kangaroo-service.com/au/faq",
     "note": "Flat fee per transfer",
-    "fetchedAt": "2027-01-02T11:07:17Z"
+    "fetchedAt": "2027-01-02T11:37:17Z"
    },
    "rankable": true
   },
@@ -5616,7 +5710,7 @@
    "referenceRate": 0.61348897,
    "reference": "market",
    "publishedAt": null,
-   "fetchedAt": "2027-01-02T11:07:17Z",
+   "fetchedAt": "2027-01-02T11:37:17Z",
    "status": "ok",
    "fee": {
     "kind": "bands",
@@ -5629,7 +5723,7 @@
     ],
     "sourceUrl": "https://www.kangaroo-service.com/au/faq",
     "note": "Flat fee per transfer",
-    "fetchedAt": "2027-01-02T11:07:17Z"
+    "fetchedAt": "2027-01-02T11:37:17Z"
    },
    "rankable": true
   },
@@ -5647,7 +5741,7 @@
    "referenceRate": 0.61348897,
    "reference": "market",
    "publishedAt": null,
-   "fetchedAt": "2027-01-02T11:07:17Z",
+   "fetchedAt": "2027-01-02T11:37:17Z",
    "status": "ok",
    "fee": {
     "kind": "bands",
@@ -5660,7 +5754,7 @@
     ],
     "sourceUrl": "https://www.kangaroo-service.com/au/faq",
     "note": "Flat fee per transfer",
-    "fetchedAt": "2027-01-02T11:07:17Z"
+    "fetchedAt": "2027-01-02T11:37:17Z"
    },
    "rankable": true
   },
@@ -5678,7 +5772,7 @@
    "referenceRate": 20.028411,
    "reference": "market",
    "publishedAt": null,
-   "fetchedAt": "2027-01-02T11:07:17Z",
+   "fetchedAt": "2027-01-02T11:37:17Z",
    "status": "ok",
    "fee": {
     "kind": "bands",
@@ -5691,7 +5785,7 @@
     ],
     "sourceUrl": "https://www.felixpago.com/en",
     "note": "Bank deposit fee",
-    "fetchedAt": "2027-01-02T11:07:17Z"
+    "fetchedAt": "2027-01-02T11:37:17Z"
    },
    "rankable": true
   },
@@ -5709,7 +5803,7 @@
    "referenceRate": 7.662018,
    "reference": "market",
    "publishedAt": null,
-   "fetchedAt": "2027-01-02T11:07:17Z",
+   "fetchedAt": "2027-01-02T11:37:17Z",
    "status": "ok",
    "fee": {
     "kind": "bands",
@@ -5722,7 +5816,7 @@
     ],
     "sourceUrl": "https://www.felixpago.com/en",
     "note": "Bank deposit fee",
-    "fetchedAt": "2027-01-02T11:07:17Z"
+    "fetchedAt": "2027-01-02T11:37:17Z"
    },
    "rankable": true
   },
@@ -5740,7 +5834,7 @@
    "referenceRate": 26.832015,
    "reference": "market",
    "publishedAt": null,
-   "fetchedAt": "2027-01-02T11:07:17Z",
+   "fetchedAt": "2027-01-02T11:37:17Z",
    "status": "ok",
    "fee": {
     "kind": "bands",
@@ -5783,7 +5877,7 @@
     ],
     "sourceUrl": "https://www.felixpago.com/en",
     "note": "Bank deposit fee",
-    "fetchedAt": "2027-01-02T11:07:17Z"
+    "fetchedAt": "2027-01-02T11:37:17Z"
    },
    "rankable": true
   },
@@ -5801,7 +5895,7 @@
    "referenceRate": 61.307976,
    "reference": "market",
    "publishedAt": null,
-   "fetchedAt": "2027-01-02T11:07:17Z",
+   "fetchedAt": "2027-01-02T11:37:17Z",
    "status": "ok",
    "fee": {
     "kind": "bands",
@@ -5814,7 +5908,7 @@
     ],
     "sourceUrl": "https://www.felixpago.com/en",
     "note": "Bank deposit fee",
-    "fetchedAt": "2027-01-02T11:07:17Z"
+    "fetchedAt": "2027-01-02T11:37:17Z"
    },
    "rankable": true
   },
@@ -5832,7 +5926,7 @@
    "referenceRate": 3460.7091,
    "reference": "market",
    "publishedAt": null,
-   "fetchedAt": "2027-01-02T11:07:17Z",
+   "fetchedAt": "2027-01-02T11:37:17Z",
    "status": "ok",
    "fee": {
     "kind": "bands",
@@ -5845,7 +5939,7 @@
     ],
     "sourceUrl": "https://www.felixpago.com/en",
     "note": "Bank deposit fee",
-    "fetchedAt": "2027-01-02T11:07:17Z"
+    "fetchedAt": "2027-01-02T11:37:17Z"
    },
    "rankable": true
   },
@@ -5863,7 +5957,7 @@
    "referenceRate": 5.717397,
    "reference": "market",
    "publishedAt": null,
-   "fetchedAt": "2027-01-02T11:07:17Z",
+   "fetchedAt": "2027-01-02T11:37:17Z",
    "status": "ok",
    "fee": null,
    "rankable": true
@@ -5882,7 +5976,7 @@
    "referenceRate": 3.50258,
    "reference": "market",
    "publishedAt": null,
-   "fetchedAt": "2027-01-02T11:07:17Z",
+   "fetchedAt": "2027-01-02T11:37:17Z",
    "status": "ok",
    "fee": {
     "kind": "bands",
@@ -5895,7 +5989,7 @@
     ],
     "sourceUrl": "https://www.felixpago.com/en",
     "note": "Bank deposit fee",
-    "fetchedAt": "2027-01-02T11:07:17Z"
+    "fetchedAt": "2027-01-02T11:37:17Z"
    },
    "rankable": true
   },
@@ -5913,7 +6007,7 @@
    "referenceRate": 445.37397,
    "reference": "market",
    "publishedAt": null,
-   "fetchedAt": "2027-01-02T11:07:17Z",
+   "fetchedAt": "2027-01-02T11:37:17Z",
    "status": "ok",
    "fee": {
     "kind": "bands",
@@ -5926,7 +6020,7 @@
     ],
     "sourceUrl": "https://www.felixpago.com/en",
     "note": "Bank deposit fee",
-    "fetchedAt": "2027-01-02T11:07:17Z"
+    "fetchedAt": "2027-01-02T11:37:17Z"
    },
    "rankable": true
   },
@@ -5943,7 +6037,7 @@
    "referenceRate": 25.733986,
    "reference": "market",
    "publishedAt": null,
-   "fetchedAt": "2027-01-02T11:07:17Z",
+   "fetchedAt": "2027-01-02T11:37:17Z",
    "status": "ok",
    "fee": null,
    "rankable": true
@@ -5961,7 +6055,7 @@
    "referenceRate": 40.97,
    "reference": "nrb",
    "publishedAt": null,
-   "fetchedAt": "2027-01-02T11:07:17Z",
+   "fetchedAt": "2027-01-02T11:37:17Z",
    "status": "ok",
    "fee": null,
    "rankable": true
@@ -5979,7 +6073,7 @@
    "referenceRate": 17.675329,
    "reference": "market",
    "publishedAt": null,
-   "fetchedAt": "2027-01-02T11:07:17Z",
+   "fetchedAt": "2027-01-02T11:37:17Z",
    "status": "ok",
    "fee": null,
    "rankable": true
@@ -5997,7 +6091,7 @@
    "referenceRate": 91.773716,
    "reference": "market",
    "publishedAt": null,
-   "fetchedAt": "2027-01-02T11:07:17Z",
+   "fetchedAt": "2027-01-02T11:37:17Z",
    "status": "ok",
    "fee": null,
    "rankable": true
@@ -6015,7 +6109,7 @@
    "referenceRate": 34.40803,
    "reference": "market",
    "publishedAt": null,
-   "fetchedAt": "2027-01-02T11:07:17Z",
+   "fetchedAt": "2027-01-02T11:37:17Z",
    "status": "ok",
    "fee": null,
    "rankable": true
@@ -6033,7 +6127,7 @@
    "referenceRate": 1.0302198,
    "reference": "market",
    "publishedAt": null,
-   "fetchedAt": "2027-01-02T11:07:17Z",
+   "fetchedAt": "2027-01-02T11:37:17Z",
    "status": "ok",
    "fee": null,
    "rankable": true
@@ -6051,7 +6145,7 @@
    "referenceRate": 1.0089286,
    "reference": "market",
    "publishedAt": null,
-   "fetchedAt": "2027-01-02T11:07:17Z",
+   "fetchedAt": "2027-01-02T11:37:17Z",
    "status": "ok",
    "fee": null,
    "rankable": true
@@ -6069,7 +6163,7 @@
    "referenceRate": 75.886525,
    "reference": "market",
    "publishedAt": null,
-   "fetchedAt": "2027-01-02T11:07:17Z",
+   "fetchedAt": "2027-01-02T11:37:17Z",
    "status": "ok",
    "fee": null,
    "rankable": true
@@ -6087,7 +6181,7 @@
    "referenceRate": 14.65383,
    "reference": "market",
    "publishedAt": null,
-   "fetchedAt": "2027-01-02T11:07:17Z",
+   "fetchedAt": "2027-01-02T11:37:17Z",
    "status": "ok",
    "fee": null,
    "rankable": true
@@ -6105,7 +6199,7 @@
    "referenceRate": 0.27472527,
    "reference": "market",
    "publishedAt": null,
-   "fetchedAt": "2027-01-02T11:07:17Z",
+   "fetchedAt": "2027-01-02T11:37:17Z",
    "status": "ok",
    "fee": null,
    "rankable": true
@@ -6123,7 +6217,7 @@
    "referenceRate": 1.1481819,
    "reference": "market",
    "publishedAt": null,
-   "fetchedAt": "2027-01-02T11:07:17Z",
+   "fetchedAt": "2027-01-02T11:37:17Z",
    "status": "ok",
    "fee": null,
    "rankable": true
@@ -6141,7 +6235,7 @@
    "referenceRate": 243.62143,
    "reference": "market",
    "publishedAt": null,
-   "fetchedAt": "2027-01-02T11:07:17Z",
+   "fetchedAt": "2027-01-02T11:37:17Z",
    "status": "ok",
    "fee": null,
    "rankable": true
@@ -6159,7 +6253,7 @@
    "referenceRate": 325.73786,
    "reference": "market",
    "publishedAt": null,
-   "fetchedAt": "2027-01-02T11:07:17Z",
+   "fetchedAt": "2027-01-02T11:37:17Z",
    "status": "ok",
    "fee": null,
    "rankable": true
@@ -6177,7 +6271,7 @@
    "referenceRate": 718.4112,
    "reference": "market",
    "publishedAt": null,
-   "fetchedAt": "2027-01-02T11:07:17Z",
+   "fetchedAt": "2027-01-02T11:37:17Z",
    "status": "ok",
    "fee": null,
    "rankable": true
@@ -6195,7 +6289,7 @@
    "referenceRate": 868.81387,
    "reference": "market",
    "publishedAt": null,
-   "fetchedAt": "2027-01-02T11:07:17Z",
+   "fetchedAt": "2027-01-02T11:37:17Z",
    "status": "ok",
    "fee": null,
    "rankable": true
@@ -6213,7 +6307,7 @@
    "referenceRate": 167.33082,
    "reference": "market",
    "publishedAt": null,
-   "fetchedAt": "2027-01-02T11:07:17Z",
+   "fetchedAt": "2027-01-02T11:37:17Z",
    "status": "ok",
    "fee": null,
    "rankable": true
@@ -6231,7 +6325,7 @@
    "referenceRate": 249.12688,
    "reference": "market",
    "publishedAt": null,
-   "fetchedAt": "2027-01-02T11:07:17Z",
+   "fetchedAt": "2027-01-02T11:37:17Z",
    "status": "ok",
    "fee": null,
    "rankable": true
@@ -6249,7 +6343,7 @@
    "referenceRate": 396.21,
    "reference": "nrb",
    "publishedAt": null,
-   "fetchedAt": "2027-01-02T11:07:17Z",
+   "fetchedAt": "2027-01-02T11:37:17Z",
    "status": "ok",
    "fee": null,
    "rankable": true
@@ -6267,7 +6361,7 @@
    "referenceRate": 333.09902,
    "reference": "market",
    "publishedAt": null,
-   "fetchedAt": "2027-01-02T11:07:17Z",
+   "fetchedAt": "2027-01-02T11:37:17Z",
    "status": "ok",
    "fee": null,
    "rankable": true
@@ -6285,7 +6379,7 @@
    "referenceRate": 734.64614,
    "reference": "market",
    "publishedAt": null,
-   "fetchedAt": "2027-01-02T11:07:17Z",
+   "fetchedAt": "2027-01-02T11:37:17Z",
    "status": "ok",
    "fee": null,
    "rankable": true
@@ -6303,7 +6397,7 @@
    "referenceRate": 171.11223,
    "reference": "market",
    "publishedAt": null,
-   "fetchedAt": "2027-01-02T11:07:17Z",
+   "fetchedAt": "2027-01-02T11:37:17Z",
    "status": "ok",
    "fee": null,
    "rankable": true
@@ -6321,7 +6415,7 @@
    "referenceRate": 888.44768,
    "reference": "market",
    "publishedAt": null,
-   "fetchedAt": "2027-01-02T11:07:17Z",
+   "fetchedAt": "2027-01-02T11:37:17Z",
    "status": "ok",
    "fee": null,
    "rankable": true
@@ -6340,7 +6434,7 @@
    "referenceRate": 35.74,
    "reference": "nrb",
    "publishedAt": null,
-   "fetchedAt": "2027-01-02T11:07:17Z",
+   "fetchedAt": "2027-01-02T11:37:17Z",
    "status": "ok",
    "fee": {
     "kind": "bands",
@@ -6353,7 +6447,7 @@
     ],
     "sourceUrl": "https://www.lotusremit.com/transaction-fees",
     "note": "Published per-transfer transaction fee",
-    "fetchedAt": "2027-01-02T11:07:17Z"
+    "fetchedAt": "2027-01-02T11:37:17Z"
    },
    "rankable": true
   },
@@ -6371,7 +6465,7 @@
    "referenceRate": 22.412813,
    "reference": "market",
    "publishedAt": null,
-   "fetchedAt": "2027-01-02T11:07:17Z",
+   "fetchedAt": "2027-01-02T11:37:17Z",
    "status": "ok",
    "fee": {
     "kind": "bands",
@@ -6384,7 +6478,7 @@
     ],
     "sourceUrl": "https://www.lotusremit.com/transaction-fees",
     "note": "Published per-transfer transaction fee",
-    "fetchedAt": "2027-01-02T11:07:17Z"
+    "fetchedAt": "2027-01-02T11:37:17Z"
    },
    "rankable": true
   },
@@ -6402,7 +6496,7 @@
    "referenceRate": 29.967404,
    "reference": "market",
    "publishedAt": null,
-   "fetchedAt": "2027-01-02T11:07:17Z",
+   "fetchedAt": "2027-01-02T11:37:17Z",
    "status": "ok",
    "fee": {
     "kind": "bands",
@@ -6415,7 +6509,7 @@
     ],
     "sourceUrl": "https://www.lotusremit.com/transaction-fees",
     "note": "Published per-transfer transaction fee",
-    "fetchedAt": "2027-01-02T11:07:17Z"
+    "fetchedAt": "2027-01-02T11:37:17Z"
    },
    "rankable": true
   },
@@ -6433,7 +6527,7 @@
    "referenceRate": 4427.515,
    "reference": "market",
    "publishedAt": null,
-   "fetchedAt": "2027-01-02T11:07:17Z",
+   "fetchedAt": "2027-01-02T11:37:17Z",
    "status": "ok",
    "fee": {
     "kind": "bands",
@@ -6446,7 +6540,7 @@
     ],
     "sourceUrl": "https://www.lotusremit.com/transaction-fees",
     "note": "Published per-transfer transaction fee",
-    "fetchedAt": "2027-01-02T11:07:17Z"
+    "fetchedAt": "2027-01-02T11:37:17Z"
    },
    "rankable": true
   },
@@ -6464,7 +6558,7 @@
    "referenceRate": 66.092774,
    "reference": "market",
    "publishedAt": null,
-   "fetchedAt": "2027-01-02T11:07:17Z",
+   "fetchedAt": "2027-01-02T11:37:17Z",
    "status": "ok",
    "fee": {
     "kind": "bands",
@@ -6482,7 +6576,7 @@
     ],
     "sourceUrl": "https://www.lotusremit.com/transaction-fees",
     "note": "No service charge for Pakistan transfers above RM850",
-    "fetchedAt": "2027-01-02T11:07:17Z"
+    "fetchedAt": "2027-01-02T11:37:17Z"
    },
    "rankable": true
   },
@@ -6500,7 +6594,7 @@
    "referenceRate": 15.39419,
    "reference": "market",
    "publishedAt": null,
-   "fetchedAt": "2027-01-02T11:07:17Z",
+   "fetchedAt": "2027-01-02T11:37:17Z",
    "status": "ok",
    "fee": {
     "kind": "bands",
@@ -6513,7 +6607,7 @@
     ],
     "sourceUrl": "https://www.lotusremit.com/transaction-fees",
     "note": "Published per-transfer transaction fee",
-    "fetchedAt": "2027-01-02T11:07:17Z"
+    "fetchedAt": "2027-01-02T11:37:17Z"
    },
    "rankable": true
   },
@@ -6531,7 +6625,7 @@
    "referenceRate": 79.929599,
    "reference": "market",
    "publishedAt": null,
-   "fetchedAt": "2027-01-02T11:07:17Z",
+   "fetchedAt": "2027-01-02T11:37:17Z",
    "status": "ok",
    "fee": {
     "kind": "bands",
@@ -6544,7 +6638,7 @@
     ],
     "sourceUrl": "https://www.lotusremit.com/transaction-fees",
     "note": "Published per-transfer transaction fee",
-    "fetchedAt": "2027-01-02T11:07:17Z"
+    "fetchedAt": "2027-01-02T11:37:17Z"
    },
    "rankable": true
   },
@@ -6562,7 +6656,7 @@
    "referenceRate": 19.542185,
    "reference": "market",
    "publishedAt": "2027-01-02T10:32:00Z",
-   "fetchedAt": "2027-01-02T11:07:17Z",
+   "fetchedAt": "2027-01-02T11:37:17Z",
    "status": "ok",
    "fee": {
     "kind": "bands",
@@ -6575,7 +6669,7 @@
     ],
     "sourceUrl": "https://www.sbicosmoney.com/?lang=en",
     "note": "Bank transfer fee",
-    "fetchedAt": "2027-01-02T11:07:17Z"
+    "fetchedAt": "2027-01-02T11:37:17Z"
    },
    "rankable": true
   },
@@ -6593,7 +6687,7 @@
    "referenceRate": 0.0050229866,
    "reference": "market",
    "publishedAt": "2027-01-02T10:32:00Z",
-   "fetchedAt": "2027-01-02T11:07:17Z",
+   "fetchedAt": "2027-01-02T11:37:17Z",
    "status": "ok",
    "fee": {
     "kind": "bands",
@@ -6612,7 +6706,7 @@
     ],
     "sourceUrl": "https://www.sbicosmoney.com/?lang=en",
     "note": "Cupcard transfer fee",
-    "fetchedAt": "2027-01-02T11:07:17Z"
+    "fetchedAt": "2027-01-02T11:37:17Z"
    },
    "rankable": true
   },
@@ -6630,7 +6724,7 @@
    "referenceRate": 0.048382423,
    "reference": "market",
    "publishedAt": "2027-01-02T10:32:00Z",
-   "fetchedAt": "2027-01-02T11:07:17Z",
+   "fetchedAt": "2027-01-02T11:37:17Z",
    "status": "ok",
    "fee": {
     "kind": "bands",
@@ -6643,7 +6737,7 @@
     ],
     "sourceUrl": "https://www.sbicosmoney.com/?lang=en",
     "note": "Bank transfer fee",
-    "fetchedAt": "2027-01-02T11:07:17Z"
+    "fetchedAt": "2027-01-02T11:37:17Z"
    },
    "rankable": true
   },
@@ -6661,7 +6755,7 @@
    "referenceRate": 0.1123,
    "reference": "nrb",
    "publishedAt": "2027-01-02T10:32:00Z",
-   "fetchedAt": "2027-01-02T11:07:17Z",
+   "fetchedAt": "2027-01-02T11:37:17Z",
    "status": "ok",
    "fee": {
     "kind": "bands",
@@ -6674,7 +6768,7 @@
     ],
     "sourceUrl": "https://www.sbicosmoney.com/?lang=en",
     "note": "Bank transfer fee",
-    "fetchedAt": "2027-01-02T11:07:17Z"
+    "fetchedAt": "2027-01-02T11:37:17Z"
    },
    "rankable": true
   },
@@ -6692,7 +6786,7 @@
    "referenceRate": 0.00075200151,
    "reference": "market",
    "publishedAt": "2027-01-02T10:32:00Z",
-   "fetchedAt": "2027-01-02T11:07:17Z",
+   "fetchedAt": "2027-01-02T11:37:17Z",
    "status": "ok",
    "fee": {
     "kind": "bands",
@@ -6705,7 +6799,7 @@
     ],
     "sourceUrl": "https://www.sbicosmoney.com/?lang=en",
     "note": "Bank transfer fee",
-    "fetchedAt": "2027-01-02T11:07:17Z"
+    "fetchedAt": "2027-01-02T11:37:17Z"
    },
    "rankable": true
   },
@@ -6723,7 +6817,7 @@
    "referenceRate": 13.915244,
    "reference": "market",
    "publishedAt": "2027-01-02T10:32:00Z",
-   "fetchedAt": "2027-01-02T11:07:17Z",
+   "fetchedAt": "2027-01-02T11:37:17Z",
    "status": "ok",
    "fee": {
     "kind": "bands",
@@ -6736,7 +6830,7 @@
     ],
     "sourceUrl": "https://www.sbicosmoney.com/?lang=en",
     "note": "Bank transfer fee",
-    "fetchedAt": "2027-01-02T11:07:17Z"
+    "fetchedAt": "2027-01-02T11:37:17Z"
    },
    "rankable": true
   },
@@ -6754,7 +6848,7 @@
    "referenceRate": 0.00075200151,
    "reference": "market",
    "publishedAt": "2027-01-02T10:32:00Z",
-   "fetchedAt": "2027-01-02T11:07:17Z",
+   "fetchedAt": "2027-01-02T11:37:17Z",
    "status": "ok",
    "fee": {
     "kind": "bands",
@@ -6767,7 +6861,7 @@
     ],
     "sourceUrl": "https://www.sbicosmoney.com/?lang=en",
     "note": "Bank transfer fee",
-    "fetchedAt": "2027-01-02T11:07:17Z"
+    "fetchedAt": "2027-01-02T11:37:17Z"
    },
    "rankable": true
   },
@@ -6785,7 +6879,7 @@
    "referenceRate": 0.0010864316,
    "reference": "market",
    "publishedAt": "2027-01-02T10:32:00Z",
-   "fetchedAt": "2027-01-02T11:07:17Z",
+   "fetchedAt": "2027-01-02T11:37:17Z",
    "status": "ok",
    "fee": {
     "kind": "bands",
@@ -6798,7 +6892,7 @@
     ],
     "sourceUrl": "https://www.sbicosmoney.com/?lang=en",
     "note": "Bank transfer fee",
-    "fetchedAt": "2027-01-02T11:07:17Z"
+    "fetchedAt": "2027-01-02T11:37:17Z"
    },
    "rankable": true
   },
@@ -6816,7 +6910,7 @@
    "referenceRate": 0.0011606233,
    "reference": "market",
    "publishedAt": "2027-01-02T10:32:00Z",
-   "fetchedAt": "2027-01-02T11:07:17Z",
+   "fetchedAt": "2027-01-02T11:37:17Z",
    "status": "ok",
    "fee": {
     "kind": "bands",
@@ -6829,7 +6923,7 @@
     ],
     "sourceUrl": "https://www.sbicosmoney.com/?lang=en",
     "note": "Bank transfer fee",
-    "fetchedAt": "2027-01-02T11:07:17Z"
+    "fetchedAt": "2027-01-02T11:37:17Z"
    },
    "rankable": true
   },
@@ -6847,7 +6941,7 @@
    "referenceRate": 0.00059262682,
    "reference": "market",
    "publishedAt": "2027-01-02T10:32:00Z",
-   "fetchedAt": "2027-01-02T11:07:17Z",
+   "fetchedAt": "2027-01-02T11:37:17Z",
    "status": "ok",
    "fee": {
     "kind": "bands",
@@ -6860,7 +6954,7 @@
     ],
     "sourceUrl": "https://www.sbicosmoney.com/?lang=en",
     "note": "Bank transfer fee",
-    "fetchedAt": "2027-01-02T11:07:17Z"
+    "fetchedAt": "2027-01-02T11:37:17Z"
    },
    "rankable": true
   },
@@ -6878,7 +6972,7 @@
    "referenceRate": 0.00098010688,
    "reference": "market",
    "publishedAt": "2027-01-02T10:32:00Z",
-   "fetchedAt": "2027-01-02T11:07:17Z",
+   "fetchedAt": "2027-01-02T11:37:17Z",
    "status": "ok",
    "fee": {
     "kind": "bands",
@@ -6891,7 +6985,7 @@
     ],
     "sourceUrl": "https://www.sbicosmoney.com/?lang=en",
     "note": "Bank transfer fee",
-    "fetchedAt": "2027-01-02T11:07:17Z"
+    "fetchedAt": "2027-01-02T11:37:17Z"
    },
    "rankable": true
   },
@@ -6909,7 +7003,7 @@
    "referenceRate": 0.0031429016,
    "reference": "market",
    "publishedAt": "2027-01-02T10:32:00Z",
-   "fetchedAt": "2027-01-02T11:07:17Z",
+   "fetchedAt": "2027-01-02T11:37:17Z",
    "status": "ok",
    "fee": {
     "kind": "bands",
@@ -6922,7 +7016,7 @@
     ],
     "sourceUrl": "https://www.sbicosmoney.com/?lang=en",
     "note": "Bank transfer fee",
-    "fetchedAt": "2027-01-02T11:07:17Z"
+    "fetchedAt": "2027-01-02T11:37:17Z"
    },
    "rankable": true
   },
@@ -6940,7 +7034,7 @@
    "referenceRate": 0.025622506,
    "reference": "market",
    "publishedAt": "2027-01-02T10:32:00Z",
-   "fetchedAt": "2027-01-02T11:07:17Z",
+   "fetchedAt": "2027-01-02T11:37:17Z",
    "status": "ok",
    "fee": {
     "kind": "bands",
@@ -6953,7 +7047,7 @@
     ],
     "sourceUrl": "https://www.sbicosmoney.com/?lang=en",
     "note": "Bank transfer fee",
-    "fetchedAt": "2027-01-02T11:07:17Z"
+    "fetchedAt": "2027-01-02T11:37:17Z"
    },
    "rankable": true
   },
@@ -6971,7 +7065,7 @@
    "referenceRate": 0.25121086,
    "reference": "market",
    "publishedAt": "2027-01-02T10:32:00Z",
-   "fetchedAt": "2027-01-02T11:07:17Z",
+   "fetchedAt": "2027-01-02T11:37:17Z",
    "status": "ok",
    "fee": {
     "kind": "bands",
@@ -6984,7 +7078,7 @@
     ],
     "sourceUrl": "https://www.sbicosmoney.com/?lang=en",
     "note": "Bank transfer fee",
-    "fetchedAt": "2027-01-02T11:07:17Z"
+    "fetchedAt": "2027-01-02T11:37:17Z"
    },
    "rankable": true
   },
@@ -7002,7 +7096,7 @@
    "referenceRate": 2.7110758,
    "reference": "market",
    "publishedAt": "2027-01-02T10:32:00Z",
-   "fetchedAt": "2027-01-02T11:07:17Z",
+   "fetchedAt": "2027-01-02T11:37:17Z",
    "status": "ok",
    "fee": {
     "kind": "bands",
@@ -7015,7 +7109,7 @@
     ],
     "sourceUrl": "https://www.sbicosmoney.com/?lang=en",
     "note": "Bank transfer fee",
-    "fetchedAt": "2027-01-02T11:07:17Z"
+    "fetchedAt": "2027-01-02T11:37:17Z"
    },
    "rankable": true
   },

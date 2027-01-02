@@ -1,7 +1,7 @@
 {
  "schema": 1,
- "generatedAt": "2027-01-02T11:11:33Z",
- "refreshAt": "2027-01-02T11:07:17Z",
+ "generatedAt": "2027-01-02T11:41:02Z",
+ "refreshAt": "2027-01-02T11:37:17Z",
  "counts": {
   "ok": 30,
   "failing": 0,
@@ -18,107 +18,121 @@
    "state": "ok",
    "rates": 8,
    "consecutiveFailures": 0,
-   "lastSuccess": "2027-01-02T11:07:17Z",
-   "runs": 5,
-   "failures": 0
+   "lastSuccess": "2027-01-02T11:37:17Z",
+   "runs": 6,
+   "failures": 0,
+   "lastError": "rate 2.21 outside 5% of reference 2.4625576"
   },
   "al-zaman-qa": {
    "provider": "Al Zaman Exchange",
    "state": "ok",
    "rates": 7,
    "consecutiveFailures": 0,
-   "lastSuccess": "2027-01-02T11:07:17Z",
-   "runs": 5,
-   "failures": 0
+   "lastSuccess": "2027-01-02T11:37:17Z",
+   "runs": 6,
+   "failures": 0,
+   "lastError": "rate 4.1 outside 5% of reference 0.26012253"
   },
   "biieco-bh": {
    "provider": "BIIECO",
    "state": "ok",
    "rates": 6,
    "consecutiveFailures": 0,
-   "lastSuccess": "2027-01-02T11:07:17Z",
-   "runs": 5,
-   "failures": 0
+   "lastSuccess": "2027-01-02T11:37:17Z",
+   "runs": 6,
+   "failures": 0,
+   "ms": 1960
   },
   "city-exchange-qa": {
    "provider": "City Exchange",
    "state": "ok",
    "rates": 13,
    "consecutiveFailures": 0,
-   "lastSuccess": "2027-01-02T11:07:17Z",
-   "runs": 5,
-   "failures": 0
+   "lastSuccess": "2027-01-02T11:37:17Z",
+   "runs": 6,
+   "failures": 0,
+   "lastError": "rate 37.139 outside 5% of reference None"
   },
   "cross-kr": {
    "provider": "CROSS",
    "state": "ok",
    "rates": 4,
    "consecutiveFailures": 0,
-   "lastSuccess": "2027-01-02T11:07:17Z",
-   "runs": 5,
-   "failures": 0
+   "lastSuccess": "2027-01-02T11:37:17Z",
+   "runs": 6,
+   "failures": 0,
+   "ms": 7519
   },
   "dcom-jp": {
    "provider": "DCOM Money Express",
    "state": "ok",
    "rates": 18,
    "consecutiveFailures": 0,
-   "lastSuccess": "2027-01-02T11:07:17Z",
-   "runs": 5,
-   "failures": 0
+   "lastSuccess": "2027-01-02T11:37:17Z",
+   "runs": 6,
+   "failures": 0,
+   "lastError": "rate 27.38262 outside 5% of reference None",
+   "ms": 4347
   },
   "eastern-qa": {
    "provider": "Eastern Exchange",
    "state": "ok",
    "rates": 11,
    "consecutiveFailures": 0,
-   "lastSuccess": "2027-01-02T11:07:17Z",
-   "runs": 5,
-   "failures": 0
+   "lastSuccess": "2027-01-02T11:37:17Z",
+   "runs": 6,
+   "failures": 0,
+   "lastError": "rate 5.16 outside 5% of reference 0.19478022",
+   "ms": 4290
   },
   "expresslinks-gb": {
    "provider": "Express Links",
    "state": "ok",
    "rates": 5,
    "consecutiveFailures": 0,
-   "lastSuccess": "2027-01-02T11:07:17Z",
-   "runs": 5,
-   "failures": 0
+   "lastSuccess": "2027-01-02T11:37:17Z",
+   "runs": 6,
+   "failures": 0,
+   "lastError": "rate 16.6 outside 5% of reference None",
+   "ms": 17732
   },
   "federal-ae": {
    "provider": "Federal Exchange",
    "state": "ok",
    "rates": 8,
    "consecutiveFailures": 0,
-   "lastSuccess": "2027-01-02T11:07:17Z",
-   "runs": 5,
-   "failures": 0
+   "lastSuccess": "2027-01-02T11:37:17Z",
+   "runs": 6,
+   "failures": 0,
+   "lastError": "rate 3.68 outside 5% of reference 0.27229408"
   },
   "felix-us": {
    "provider": "Félix",
    "state": "ok",
    "rates": 8,
    "consecutiveFailures": 0,
-   "lastSuccess": "2027-01-02T11:07:17Z",
-   "runs": 5,
-   "failures": 0
+   "lastSuccess": "2027-01-02T11:37:17Z",
+   "runs": 6,
+   "failures": 0,
+   "ms": 2660
   },
   "global-exchange-qa": {
    "provider": "Global Exchange",
    "state": "ok",
    "rates": 12,
    "consecutiveFailures": 0,
-   "lastSuccess": "2027-01-02T11:07:17Z",
-   "runs": 5,
-   "failures": 0
+   "lastSuccess": "2027-01-02T11:37:17Z",
+   "runs": 6,
+   "failures": 0,
+   "lastError": "rate 9.74 outside 5% of reference 0.1032967"
   },
   "hadi-ae": {
    "provider": "Hadi Express Exchange",
    "state": "ok",
    "rates": 6,
    "consecutiveFailures": 0,
-   "lastSuccess": "2027-01-02T11:07:17Z",
-   "runs": 5,
+   "lastSuccess": "2027-01-02T11:37:17Z",
+   "runs": 6,
    "failures": 0
   },
   "ime": {
@@ -126,8 +140,8 @@
    "state": "ok",
    "rates": 5,
    "consecutiveFailures": 0,
-   "lastSuccess": "2027-01-02T11:07:17Z",
-   "runs": 5,
+   "lastSuccess": "2027-01-02T11:37:17Z",
+   "runs": 6,
    "failures": 0
   },
   "kangaroo-au": {
@@ -135,54 +149,60 @@
    "state": "ok",
    "rates": 18,
    "consecutiveFailures": 0,
-   "lastSuccess": "2027-01-02T11:07:17Z",
-   "runs": 5,
-   "failures": 0
+   "lastSuccess": "2027-01-02T11:37:17Z",
+   "runs": 6,
+   "failures": 0,
+   "ms": 26048
   },
   "kbe-kw": {
    "provider": "Kuwait Bahrain Exchange (KBE)",
    "state": "ok",
    "rates": 14,
    "consecutiveFailures": 0,
-   "lastSuccess": "2027-01-02T11:07:17Z",
-   "runs": 5,
-   "failures": 0
+   "lastSuccess": "2027-01-02T11:37:17Z",
+   "runs": 6,
+   "failures": 0,
+   "lastError": "rate 0.4444444 outside 5% of reference 2.2713657"
   },
   "lotus-my": {
    "provider": "Lotus Remit",
    "state": "ok",
    "rates": 7,
    "consecutiveFailures": 0,
-   "lastSuccess": "2027-01-02T11:07:17Z",
-   "runs": 5,
-   "failures": 0
+   "lastSuccess": "2027-01-02T11:37:17Z",
+   "runs": 6,
+   "failures": 0,
+   "ms": 3299
   },
   "multinet-ae": {
    "provider": "Multinet Trust Exchange",
    "state": "ok",
    "rates": 6,
    "consecutiveFailures": 0,
-   "lastSuccess": "2027-01-02T11:07:17Z",
-   "runs": 5,
-   "failures": 0
+   "lastSuccess": "2027-01-02T11:37:17Z",
+   "runs": 6,
+   "failures": 0,
+   "lastError": "rate 3.655 outside 5% of reference 0.27229408"
   },
   "musandam-om": {
    "provider": "Musandam Exchange",
    "state": "ok",
    "rates": 5,
    "consecutiveFailures": 0,
-   "lastSuccess": "2027-01-02T11:07:17Z",
-   "runs": 5,
-   "failures": 0
+   "lastSuccess": "2027-01-02T11:37:17Z",
+   "runs": 6,
+   "failures": 0,
+   "ms": 14553
   },
   "national-exchange-qa": {
    "provider": "National Exchange",
    "state": "ok",
    "rates": 8,
    "consecutiveFailures": 0,
-   "lastSuccess": "2027-01-02T11:07:17Z",
-   "runs": 5,
-   "failures": 0
+   "lastSuccess": "2027-01-02T11:37:17Z",
+   "runs": 6,
+   "failures": 0,
+   "lastError": "rate 3460.0 outside 5% of reference None"
   },
   "omt-gb": {
    "provider": "OnlineMoneyTransfer.co.uk",
@@ -199,8 +219,8 @@
    "state": "ok",
    "rates": 4,
    "consecutiveFailures": 0,
-   "lastSuccess": "2027-01-02T11:07:17Z",
-   "runs": 5,
+   "lastSuccess": "2027-01-02T11:37:17Z",
+   "runs": 6,
    "failures": 0
   },
   "orient-ae": {
@@ -208,26 +228,28 @@
    "state": "ok",
    "rates": 18,
    "consecutiveFailures": 0,
-   "lastSuccess": "2027-01-02T11:07:17Z",
-   "runs": 5,
-   "failures": 0
+   "lastSuccess": "2027-01-02T11:37:17Z",
+   "runs": 6,
+   "failures": 0,
+   "lastError": "rate 4.4616 outside 5% of reference 4.9065585"
   },
   "pk-om": {
    "provider": "Purshottam Kanji Exchange",
    "state": "ok",
    "rates": 14,
    "consecutiveFailures": 0,
-   "lastSuccess": "2027-01-02T11:07:17Z",
-   "runs": 5,
-   "failures": 0
+   "lastSuccess": "2027-01-02T11:37:17Z",
+   "runs": 6,
+   "failures": 0,
+   "lastError": "rate 1.9 outside 5% of reference 2.0496025"
   },
   "progoti-ae": {
    "provider": "Progoti Exchange",
    "state": "ok",
    "rates": 6,
    "consecutiveFailures": 0,
-   "lastSuccess": "2027-01-02T11:07:17Z",
-   "runs": 5,
+   "lastSuccess": "2027-01-02T11:37:17Z",
+   "runs": 6,
    "failures": 0
   },
   "sbicosmoney-kr": {
@@ -235,62 +257,71 @@
    "state": "ok",
    "rates": 15,
    "consecutiveFailures": 0,
-   "lastSuccess": "2027-01-02T11:07:17Z",
-   "runs": 5,
-   "failures": 0
+   "lastSuccess": "2027-01-02T11:37:17Z",
+   "runs": 6,
+   "failures": 0,
+   "lastError": "rate 3.36027241325 outside 5% of reference None",
+   "ms": 3461
   },
   "sharaf-ae": {
    "provider": "Sharaf Exchange",
    "state": "ok",
    "rates": 28,
    "consecutiveFailures": 0,
-   "lastSuccess": "2027-01-02T11:07:17Z",
-   "runs": 5,
-   "failures": 0
+   "lastSuccess": "2027-01-02T11:37:17Z",
+   "runs": 6,
+   "failures": 0,
+   "lastError": "rate 38.25 outside 5% of reference 44.332378"
   },
   "smtj-jp": {
    "provider": "Speed Money Transfer Japan",
    "state": "ok",
    "rates": 5,
    "consecutiveFailures": 0,
-   "lastSuccess": "2027-01-02T11:07:17Z",
-   "runs": 5,
-   "failures": 0
+   "lastSuccess": "2027-01-02T11:37:17Z",
+   "runs": 6,
+   "failures": 0,
+   "ms": 4843
   },
   "speedfast-gb": {
    "provider": "SpeedFast",
    "state": "ok",
    "rates": 2,
    "consecutiveFailures": 0,
-   "lastSuccess": "2027-01-02T11:07:17Z",
-   "runs": 5,
-   "failures": 0
+   "lastSuccess": "2027-01-02T11:37:17Z",
+   "runs": 6,
+   "failures": 0,
+   "lastError": "rate 1.14 outside 5% of reference 1.2014806",
+   "ms": 1219
   },
   "sydneyforex-au": {
    "provider": "Sydney Forex",
    "state": "ok",
    "rates": 1,
    "consecutiveFailures": 0,
-   "lastSuccess": "2027-01-02T11:07:17Z",
-   "runs": 5,
-   "failures": 0
+   "lastSuccess": "2027-01-02T11:37:17Z",
+   "runs": 6,
+   "failures": 0,
+   "ms": 10191
   },
   "unitylink-gb": {
    "provider": "UnityLink",
    "state": "ok",
    "rates": 5,
    "consecutiveFailures": 0,
-   "lastSuccess": "2027-01-02T11:07:17Z",
-   "runs": 5,
-   "failures": 0
+   "lastSuccess": "2027-01-02T11:37:17Z",
+   "runs": 6,
+   "failures": 0,
+   "lastError": "rate 1881.0 outside 5% of reference None",
+   "ms": 18348
   },
   "universal-ae": {
    "provider": "Universal Exchange Center",
    "state": "ok",
    "rates": 11,
    "consecutiveFailures": 0,
-   "lastSuccess": "2027-01-02T11:07:17Z",
-   "runs": 5,
+   "lastSuccess": "2027-01-02T11:37:17Z",
+   "runs": 6,
    "failures": 0
   }
  },
