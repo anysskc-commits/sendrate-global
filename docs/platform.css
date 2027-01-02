@@ -85,7 +85,7 @@
 .alert-item.is-reached { border-color: var(--emerald); background: var(--gain-bg); }
 .dash .num { text-align: right; font-variant-numeric: tabular-nums; }
 .section-actions { display: flex; flex-wrap: wrap; gap: 8px; }
-button.view-all-link { font-family: inherit; cursor: pointer; }
+button.view-all-link { padding: 0; border: 0; background: none; font-family: inherit; cursor: pointer; }
 
 /* Keep room for data that is still loading, so the page does not jump when it arrives */
 #rates-view { min-height: 440px; }
