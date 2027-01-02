@@ -338,12 +338,17 @@ def prune_published(registry=None, files=None, log=print):
 
 
 def parse_command(body):
-    # First non-empty line: /sources | /approve <id> [note] | /reject <id> [note]
+    # First non-empty line: /sources | /approve <id> [note] | /reject <id> [note] | /provider <id> field=value ...
     import re
     for line in (body or "").splitlines():
         line = line.strip()
         if not line:
             continue
+        if re.match(r"/provider(\s|$)", line):
+            parts = line[:600].split()
+            if len(parts) < 3:
+                return ("invalid", None, "Use /provider <provider-id> website=https://... send=GB,US reason=terms_restrict")
+            return ("provider", parts[1], parts[2:])
         m = re.fullmatch(r"/(sources|approve|reject)(?:\s+([A-Za-z0-9._-]{1,64}))?(?:\s+(.{0,200}))?", line)
         if not m:
             return None
@@ -354,6 +359,40 @@ def parse_command(body):
             return ("invalid", None, "Use /sources on its own.")
         return (action, sid, note)
     return None
+
+
+RESEARCH_PATH = ROOT / "config" / "provider-research.json"
+REASON_CODES = ("terms_restrict", "access_blocked", "robots_or_access", "no_public_rate", "partner_only", "not_reviewed")
+
+
+def correct_provider(pid, pairs, path=RESEARCH_PATH, now=None):
+    """Change a directory-only provider's website, sending countries or reason. Raises ValueError with a message for the owner."""
+    import re
+    path = Path(path)
+    raw = path.read_text(encoding="utf-8")
+    data = json.loads(raw)
+    rec = next((r for r in data["providers"] if r["id"] == pid), None)
+    if rec is None:
+        raise ValueError("Unknown provider. Use the id shown in web/data/providers.json. Providers with collected rates are not edited here.")
+    for pair in pairs:
+        field, _, value = pair.partition("=")
+        if field == "website":
+            if not re.fullmatch(r"https://[a-z0-9.-]+\.[a-z]{2,}(/[\w./~%-]*)?", value) or len(value) > 200:
+                raise ValueError("website needs a plain https address.")
+            rec["website"] = value
+        elif field == "send":
+            codes = sorted(set(value.upper().split(",")))
+            if not all(re.fullmatch(r"[A-Z]{2}", c) for c in codes):
+                raise ValueError("send needs two-letter country codes, such as send=GB,US.")
+            rec["sendCountries"] = codes
+        elif field == "reason":
+            if value not in REASON_CODES:
+                raise ValueError("reason must be one of: " + ", ".join(REASON_CODES))
+            rec.update(reasonCode=value, reviewedOn=_iso(now)[:10], reviewSource="Repository owner")
+        else:
+            raise ValueError("Only website, send and reason can be changed.")
+    path.write_text(json.dumps(data, indent=1 if '\n "' in raw else 2, ensure_ascii=False) + "\n", encoding="utf-8")
+    return rec
 
 
 def summary_markdown(registry=None):
@@ -395,11 +434,19 @@ def cmd_comment(args):
     parsed = parse_command(body)
     changed = False
     if parsed is None:
-        reply = "Sorry, I did not understand that command. Use /sources, /approve <source-id> or /reject <source-id>."
+        reply = "Sorry, I did not understand that command. Use /sources, /approve <source-id>, /reject <source-id> or /provider <provider-id> field=value."
     elif parsed[0] == "invalid":
         reply = parsed[2]
     elif parsed[0] == "sources":
         reply = summary_markdown()
+    elif parsed[0] == "provider":
+        before = RESEARCH_PATH.read_text(encoding="utf-8")
+        try:
+            rec = correct_provider(parsed[1], parsed[2])
+            reply = f"{rec['name']} is updated. The directory shows it after the next 30-minute refresh."
+            changed = RESEARCH_PATH.read_text(encoding="utf-8") != before
+        except ValueError as exc:
+            reply = str(exc)
     else:
         action, sid, note = parsed
         ns = argparse.Namespace(registry=args.registry, by=args.by, note=note, no_mirror=args.no_mirror, source_id=sid)

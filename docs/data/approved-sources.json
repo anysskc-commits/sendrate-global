@@ -396,10 +396,23 @@
       "url": "https://www.universalexchange.net/transfer-rates"
     }
   },
-  "pending": {},
+  "pending": {
+    "omt-gb": {
+      "configHash": "739ea26a80f215db",
+      "country": "GB",
+      "id": "omt-gb",
+      "kind": "Third-party check",
+      "note": "new_source",
+      "provider": "OnlineMoneyTransfer.co.uk",
+      "status": "pending",
+      "updatedAt": "2027-01-02T10:54:27Z",
+      "updatedBy": "anysskc-commits",
+      "url": "https://onlinemoneytransfer.co.uk/api"
+    }
+  },
   "policy": "New provider sources and changes to existing source URLs or configurations require administrator approval before appearing publicly. Routine 30-minute refreshes from already-approved sources run automatically.",
   "rejected": {},
   "schema": 1,
-  "updatedAt": "2026-12-30T23:23:22Z",
+  "updatedAt": "2027-01-02T10:54:27Z",
   "updatedBy": "anysskc-commits"
 }

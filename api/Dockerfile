@@ -12,6 +12,7 @@ RUN groupadd --system --gid 10001 app \
 
 WORKDIR /app
 COPY api ./api
+COPY scripts/quote_model.py ./scripts/quote_model.py
 # A starting copy of the public data. The worker downloads newer files to /data.
 COPY web/data ./web/data
 

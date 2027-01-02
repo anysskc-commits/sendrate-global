@@ -1,0 +1,39 @@
+name: World Bank price survey
+
+# The survey is published every quarter. A monthly look is enough, and nothing changes when there is no new file.
+on:
+  schedule:
+    - cron: "23 4 5 * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+
+# Share the refresh job's concurrency group so two jobs never push to main at the same time.
+concurrency:
+  group: gulf-rate-refresh
+  cancel-in-progress: false
+
+jobs:
+  benchmarks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6.3.0
+        with: { python-version: "3.12" }
+      - run: python scripts/build_benchmarks.py
+      - name: Commit only when there is a new survey
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          diff -r web/data docs/data
+          git add web/data docs/data
+          if git diff --cached --quiet; then echo "No new survey."; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Update World Bank price survey"
+          git pull --rebase origin "${GITHUB_REF_NAME}"
+          git push origin "HEAD:${GITHUB_REF_NAME}"
+          if [ "$GITHUB_REF_NAME" = "main" ]; then gh api -X POST "repos/${GITHUB_REPOSITORY}/pages/builds" --silent; fi

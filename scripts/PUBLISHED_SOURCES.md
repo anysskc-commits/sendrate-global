@@ -10,7 +10,8 @@ Source exception: the open ExchangeRate-API endpoint (open.er-api.com), used as 
 
 - Only rates and fees the provider publishes on its own site or public calculator.
 - robots.txt is checked before every request. Sites whose terms restrict reuse are excluded.
-- No aggregators, no partner-only providers, no paid APIs.
+- No partner-only providers and no paid APIs. A comparison site is used only when its written terms allow republishing;
+  each rate then names it, links to it and keeps its capture time.
 - Each rate must be within 5% of a reference: Nepal Rastra Bank for NPR, otherwise ExchangeRate-API
   (Frankfurter, then Bank of Canada, as fallbacks). Rates quoted in the reverse direction are dropped, not inverted.
 - Fees are never estimated. Ranges and "from" prices are shown as information only and are not ranked.
@@ -68,6 +69,14 @@ Source exception: the open ExchangeRate-API endpoint (open.er-api.com), used as 
     errors); KFH/Joyalukkas/National Exchange KW/UAE Exchange KW (no public NPR rate).
   - **Qatar (QA)**: Al Mana Exchange (prints NEPALI RUPEE 0); Al Mirqab Exchange (no public remittance NPR rate on
     homepage); Arabian Exchange (no NPR); Al Dar/Islamic/Habib/Trust/Al Fardan/Unimoni (TLS/cert errors).
+
+## Added 2 Jan 2027
+
+- **OnlineMoneyTransfer.co.uk** (`omt-gb`): **pending, not read until the owner approves it.** Its
+  [API terms](https://onlinemoneytransfer.co.uk/api/terms) allow commercial use with a link beside the figures, the capture time
+  and the evidence status. The connector covers 8 UK routes and skips promotions, mid-market rows, copies of Wise's feed, old rows
+  and Taptap Send. When checked it had no current rates, so approve it only once it does.
+- All sources and the reasons for refusing others: [RATE_ACQUISITION.md](../architecture/RATE_ACQUISITION.md).
 
 ## Gulf fees
 

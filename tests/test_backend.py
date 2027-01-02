@@ -52,7 +52,7 @@ class Stub:
         return []
 
     def compare(self, req, bypass_cache=False):
-        return {"ok": True, "sourceStatuses": [{"adapterId": "x", "status": "error", "detail": "down"}]}
+        return {"corridor": req.to_dict(), "quotes": [], "referenceRates": [], "sourceStatuses": [{"adapterId": "x", "status": "error", "detail": "down"}]}
 
 
 def serve(cls, handler):
@@ -217,6 +217,41 @@ class ApiTest(Base):
         self.assertEqual(self.call(self.web, "GET", "/api/v1/published?send=A'")[0], 400)
         self.assertEqual(self.call(self.web, "GET", "/api/v1/published?send=AE&tc=INR")[0], 200)
 
+    def suggest(self, **kw):
+        body = {k: v for k, v in {**RATE, "send_amount": 1000, "fee": 10, **kw}.items() if v is not None}
+        return self.call(self.web, "POST", "/api/v1/submissions", json.dumps(body), {"Content-Type": "application/json"})[0]
+
+    def test_visitor_submission_stays_unverified(self):
+        self.assertEqual(self.suggest(), 202)
+        row = self.store.one("SELECT * FROM manual_rates")
+        self.assertEqual((row["origin"], row["state"]), ("visitor", "pending"))
+        self.assertEqual(json.loads(self.call(self.web, "GET", "/api/v1/manual-rates")[1])["rates"], [])
+        q = json.loads(self.call(self.web, "GET", "/api/v1/compare?send=SA&receive=IN&sc=SAR&tc=INR&amount=1000")[1])
+        self.assertEqual([q[k] for k in ("best", "verified", "observed", "unranked")], [None, [], [], []])
+        with self.store.db() as db:
+            db.execute("UPDATE manual_rates SET created_at='2020-01-01T00:00:00Z'")
+        self.store.purge()
+        self.assertEqual(self.store.rows("SELECT * FROM manual_rates"), [])
+
+    def test_bad_submissions_and_limit(self):
+        for bad in ({"send_amount": None}, {"rate": [1]}, {"rate": True}, {"source_url": "javascript:x"}, {"rate": "99"}, {"provider": "x"}):
+            self.assertEqual(self.suggest(**bad), 400, bad)
+        self.assertEqual(self.call(self.web, "POST", "/api/v1/submissions", "{}", {"Content-Type": "text/plain"})[0], 415)
+        self.assertEqual([self.suggest() for _ in range(6)], [202] * 5 + [429])
+
+    def test_old_database_gains_the_new_columns(self):
+        path = self.tmp.name + "/old.db"
+        import sqlite3
+        con = sqlite3.connect(path)
+        con.execute("""CREATE TABLE manual_rates(id INTEGER PRIMARY KEY AUTOINCREMENT, provider TEXT NOT NULL, country TEXT NOT NULL, currency TEXT NOT NULL, to_currency TEXT NOT NULL, to_country TEXT,
+          rate REAL NOT NULL, fee REAL, source_url TEXT NOT NULL, observed_at TEXT NOT NULL, expires_at TEXT NOT NULL, state TEXT NOT NULL DEFAULT 'pending', submitted_by TEXT NOT NULL, reviewed_by TEXT,
+          reviewed_at TEXT, created_at TEXT NOT NULL)""")
+        con.execute("INSERT INTO manual_rates(provider,country,currency,to_currency,rate,fee,source_url,observed_at,expires_at,state,submitted_by,created_at) VALUES('A','SA','SAR','INR',24,5,'https://a.example/',?,?,'approved','x',?)", (iso(), iso(now() + timedelta(hours=1)), iso()))
+        con.commit()
+        con.close()
+        r = Store(path).public_rates()[0]
+        self.assertEqual((r["fee"]["kind"], r["quotedPayout"]), ("bands", None))
+
     def test_forwarded_address_needs_opt_in(self):
         codes = [self.call(self.web, "GET", "/api/v1/quotes", None, {"X-Forwarded-For": f"10.0.0.{i}"})[0] for i in range(31)]
         self.assertEqual(codes[-1], 429)
@@ -276,6 +311,39 @@ class AdminTest(Base):
         with self.store.db() as db:
             db.execute("UPDATE manual_rates SET expires_at='2020-01-01T00:00:00Z'")
         self.assertEqual(self.store.public_rates(), [])
+
+    def test_full_manual_quote(self):
+        ad, ac = self.login("admin")
+        full = {**RATE, "send_amount": "1000", "fee": "10", "recipient_gets": "23859", "payout_method": "cash_pickup", "delivery": "Minutes", "evidence": "shot-1.png"}
+        self.assertEqual(self.form(self.adm, "/rates", {**full, "csrf": ac}, ad)[0], 200)
+        text = self.form(self.adm, "/rates/review", {"id": 1, "do": "approved", "csrf": ac}, ad)[1]
+        self.assertIn("1000 SAR gives 23859 INR", text)
+        r = self.store.public_rates()[0]
+        self.assertEqual((r["fee"]["samples"], r["quotedPayout"]["recipientGets"], r["payoutMethod"], r["deliveryEstimate"]), ([{"amount": 1000, "fee": 10}], 23859, "cash_pickup", "Minutes"))
+        q = json.loads(self.call(self.web, "GET", "/api/v1/compare?send=SA&receive=IN&sc=SAR&tc=INR&amount=1000")[1])
+        self.assertEqual((q["best"], [x["recipient_receives"] for x in q["observed"]]), (None, [23859]), "a hand-checked rate is never the best deal")
+        q = json.loads(self.call(self.web, "GET", "/api/v1/compare?send=SA&receive=IN&sc=SAR&tc=INR&amount=500")[1])
+        self.assertEqual((q["observed"], q["unranked"][0]["recipient_receives"]), ([], None), "a payout is only used for its own amount")
+        for bad in ({"recipient_gets": "25000"}, {"fee": "1000"}, {"payout_method": "pigeon"}, {"send_amount": ""}, {"rate": "30", "recipient_gets": ""}, {"observed_at": "2020-01-01T00:00"}):
+            self.assertEqual(self.form(self.adm, "/rates", {**full, **bad, "csrf": ac}, ad)[0], 400, bad)
+
+    def test_collection_page_refresh_and_corrections(self):
+        ad, ac = self.login("admin")
+        v, vc = self.login("viewer")
+        page = self.call(self.adm, "GET", "/monitoring", None, ad)[1]
+        for text in ("with published rates", "collections failed", "Last error", "Refresh now", "Taptap Send"):
+            self.assertIn(text, page)
+        self.assertNotIn("Refresh now", self.call(self.adm, "GET", "/monitoring", None, v)[1])
+        self.assertEqual(self.form(self.adm, "/refresh", {"csrf": vc}, v)[0], 403)
+        self.assertIn("Run workflow", self.form(self.adm, "/refresh", {"csrf": ac}, ad)[1])
+        sent = []
+        with mock.patch.object(admin, "github_post", lambda *a: sent.append(a)), mock.patch.dict(os.environ, {"SENDRATE_GITHUB_ISSUE": "7"}):
+            self.assertEqual(self.form(self.adm, "/refresh", {"csrf": ac}, ad)[0], 200)
+            self.assertEqual(self.form(self.adm, "/refresh", {"csrf": ac}, ad)[0], 400, "not twice in ten minutes")
+            self.assertEqual(self.form(self.adm, "/providers", {"id": "taptap-send", "website": "https://www.taptapsend.com/", "send": "", "reason": "", "csrf": ac}, ad)[0], 200)
+            self.assertEqual(self.form(self.adm, "/providers", {"id": "taptap-send", "website": "https://a.example/\n/approve x", "csrf": ac}, ad)[0], 400)
+        self.assertEqual(sent, [("actions/workflows/gulf-rates.yml/dispatches", {"ref": "main"}, 204),
+                                ("issues/7/comments", {"body": "/provider taptap-send website=https://www.taptapsend.com/"}, 201)])
 
     def test_bad_manual_rates(self):
         h, c = self.login("editor")

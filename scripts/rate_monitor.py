@@ -6,7 +6,8 @@ Writes (to web/data/ and docs/data/)
   providers.json       every known provider with its integration and verification status
   coverage.json        sending country -> receiving country matrix
   history-XX.json      one rate per provider corridor per UTC day, by sending country
-  source-health.json   per-source success, consecutive failures and rate discrepancies
+  source-health.json   per-source success, last error, consecutive failures and rate discrepancies
+  acquisition.json     how each provider's prices are, or could be, obtained
 
 Run after scripts/fetch_published_rates.py. With --alert-file it also writes a
 Markdown report when a source has newly crossed the failure limit.
@@ -21,6 +22,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import acquisition_matrix as M  # noqa: E402
 import admin_approval as A  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -100,15 +102,19 @@ def has_fee(entry):
 # ---------------------------------------------------------------- provider directory
 
 def build_directory(published, research, feed, now):
-    out = {}
+    out, listed = {}, {r["id"]: r for r in research["providers"]}
     for e in published["providers"]:
         pid = re.sub(r"[^a-z0-9]+", "-", e["provider"].lower().replace("é", "e")).strip("-")
         p = out.setdefault(pid, {
             "id": pid, "name": e["provider"], "category": "exchange_house" if "exchange" in e["provider"].lower() or "biieco" in pid else "money_transfer",
             "website": e["sourceUrl"], "sendCountries": set(), "receiveCountries": set(), "currencies": set(), "payoutMethods": set(),
             "integration": "published_rates", "verification": "automated_checks", "method": "Automated read of the provider's public rate page",
-            "sourceUrl": e["sourceUrl"], "sourceIds": set(), "corridors": set(), "rateCorridors": set(), "feeCorridors": set(), "lastUpdated": None,
+            "sourceUrl": e["sourceUrl"], "via": e.get("via"), "sourceIds": set(), "corridors": set(), "rateCorridors": set(), "feeCorridors": set(), "lastUpdated": None,
         })
+        if p["via"] and not e.get("via"):          # the provider's own page beats a third party
+            p.update(via=None, website=e["sourceUrl"], sourceUrl=e["sourceUrl"], method="Automated read of the provider's public rate page")
+        elif e.get("via") and p["via"]:
+            p.update(website=(listed.get(pid) or {}).get("website"), method=f"Checked by {e['via']}, which allows reuse with a link")
         cc, cur = destination(e)
         p["sendCountries"].add(e["country"])
         if cc:
@@ -123,8 +129,11 @@ def build_directory(published, research, feed, now):
             p["feeCorridors"].add(key)
         if BANK_KINDS.search(e.get("rateType") or ""):
             p["payoutMethods"].add("bank_deposit")
+        if e.get("payoutMethod"):
+            p["payoutMethods"].add(e["payoutMethod"])
         p["lastUpdated"] = max(filter(None, (p["lastUpdated"], e.get("fetchedAt"))), default=None)
     for p in out.values():
+        p.pop("via")
         p["corridorCount"] = len(p["rateCorridors"])
         p["feeCorridorCount"] = len(p.pop("feeCorridors"))
         p.pop("corridors")
@@ -140,7 +149,7 @@ def build_directory(published, research, feed, now):
             "id": f["id"], "name": r.get("name") or f["name"], "category": r.get("category") or ("bank" if f["institutionType"] == "bank" else "money_transfer"),
             "website": r.get("website"), "sendCountries": set(f["sendingCountries"]) | set(r.get("sendCountries", [])),
             "receiveCountries": set(f["receivingCountries"]), "currencies": set(f["sendingCurrencies"]) | set(f["receivingCurrencies"]),
-            "payoutMethods": set(f.get("payoutMethods") or []), "integration": "live_quotes", "verification": "seen_in_live_feed",
+            "payoutMethods": set(f.get("payoutMethods") or []) | {"bank_deposit"}, "integration": "live_quotes", "verification": "seen_in_live_feed",
             "method": "Wise Comparison API, requested when a visitor compares", "sourceUrl": "https://wise.com/",
             "sourceIds": set(), "corridorCount": len(f["verifiedCorridors"]), "feeCorridorCount": len(f["verifiedCorridors"]),
             "lastUpdated": f["lastVerifiedAt"],
@@ -194,7 +203,8 @@ def build_coverage(published, directory, feed, now):
             if m:
                 c = get(m[1], None if m[4] == "EUR" and (m[1], m[2], "EUR") not in cor else m[2], m[4])
                 c["live"].add(f["name"])
-                c["payouts"].update(f.get("payoutMethods") or [])
+                # The feed's documentation: bank transfer in and bank transfer out only.
+                c["payouts"].update(f.get("payoutMethods") or ["bank_deposit"])
     known = {}
     for p in directory["providers"]:
         if p["integration"] == "directory_only":
@@ -295,12 +305,13 @@ def find_discrepancies(published, hist):
 
 # ---------------------------------------------------------------- source health
 
-def update_health(prev, published, sources, now):
-    """Returns (health, newly failing sources)."""
+def update_health(prev, published, sources, now, unapproved=None):
+    """Returns (health, newly failing sources). `unapproved` is {source id: status} from the approval registry."""
     prev = prev or {}
     stamp, old = published["generatedAt"], prev.get("sources") or {}
     repeat = prev.get("refreshAt") == stamp      # same refresh processed twice: do not count it again
-    quarantined = {q["id"]: q["status"] for q in (published.get("approval") or {}).get("quarantined") or []}
+    notes = (published.get("collection") or {}).get("sources") or {}
+    quarantined = {q["id"]: q["status"] for q in (published.get("approval") or {}).get("quarantined") or []} | (unapproved or {})
     rows, newly, events = {}, [], list(prev.get("events") or [])
     for sid, s in sorted(sources.items()):
         mine = [e for e in published["providers"] if e["sourceId"] == sid]
@@ -316,6 +327,10 @@ def update_health(prev, published, sources, now):
         rows[sid] = {"provider": s["provider"], "state": state, "rates": len(fresh), "consecutiveFailures": fails, "lastSuccess": last_ok,
                      "runs": was.get("runs", 0) + (0 if repeat or state == "disabled" else 1),
                      "failures": was.get("failures", 0) + (1 if state == "failing" and not repeat else 0)}
+        seen = notes.get(sid) or {}
+        # A source can answer and still have single rates rejected, so the error is kept next to the state.
+        rows[sid].update({k: v for k, v in (("lastError", seen.get("error") or (was.get("lastError") if state == "failing" else None)),
+                                            ("ms", seen.get("ms")), ("approval", quarantined.get(sid))) if v is not None})
         if was.get("state") and was["state"] != state:
             events.append({"at": stamp, "source": sid, "from": was["state"], "to": state})
         if fails >= FAIL_LIMIT and was.get("consecutiveFailures", 0) < FAIL_LIMIT:
@@ -330,7 +345,7 @@ def alert_text(newly, health):
     lines = ["These rate sources have failed " + str(FAIL_LIMIT) + " refreshes in a row:", ""]
     for sid in newly:
         r = health["sources"][sid]
-        lines.append(f"- **{r['provider']}** (`{sid}`), last success {r['lastSuccess'] or 'never'}")
+        lines.append(f"- **{r['provider']}** (`{sid}`), last success {r['lastSuccess'] or 'never'}" + (f": {r['lastError']}" if r.get("lastError") else ""))
     lines += ["", "Their rates are marked stale after 12 hours and hidden after 48 hours. To switch a source off, comment `/reject <id>` on an issue."]
     return "\n".join(lines) + "\n"
 
@@ -370,11 +385,14 @@ def main(argv=None):
     hist = update_history(backfill() if args.backfill else read_history(), published, refreshed)
     directory = build_directory(published, research, feed, refreshed)
     coverage = build_coverage(published, directory, feed, refreshed)
-    health, newly = update_health(load(WEB / "source-health.json"), published, A.all_code_sources(), now)
+    sources, registry = A.all_code_sources(), A.load_registry()
+    unapproved = {i: A.check_source(s, registry)[0] for i, s in sources.items()}
+    health, newly = update_health(load(WEB / "source-health.json"), published, sources, now, {i: s for i, s in unapproved.items() if s != "approved"})
     health["discrepancies"] = find_discrepancies(published, hist)
     save("providers.json", directory)
     save("coverage.json", coverage)
     save("source-health.json", health)
+    save("acquisition.json", M.build(directory, coverage, health, published, load(WEB / "benchmarks.json"), research), compact=True)
     for cc, h in hist.items():
         save(f"history-{cc}.json", h, compact=True)
     if args.alert_file and newly:

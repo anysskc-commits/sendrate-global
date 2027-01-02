@@ -36,7 +36,9 @@
     "PKR",
     "THB"
    ],
-   "payoutMethods": [],
+   "payoutMethods": [
+    "bank_deposit"
+   ],
    "integration": "live_quotes",
    "verification": "seen_in_live_feed",
    "method": "Wise Comparison API, requested when a visitor compares",
@@ -71,7 +73,9 @@
     "PHP",
     "THB"
    ],
-   "payoutMethods": [],
+   "payoutMethods": [
+    "bank_deposit"
+   ],
    "integration": "live_quotes",
    "verification": "seen_in_live_feed",
    "method": "Wise Comparison API, requested when a visitor compares",
@@ -100,7 +104,9 @@
     "PHP",
     "THB"
    ],
-   "payoutMethods": [],
+   "payoutMethods": [
+    "bank_deposit"
+   ],
    "integration": "live_quotes",
    "verification": "seen_in_live_feed",
    "method": "Wise Comparison API, requested when a visitor compares",
@@ -127,7 +133,9 @@
     "HKD",
     "THB"
    ],
-   "payoutMethods": [],
+   "payoutMethods": [
+    "bank_deposit"
+   ],
    "integration": "live_quotes",
    "verification": "seen_in_live_feed",
    "method": "Wise Comparison API, requested when a visitor compares",
@@ -162,7 +170,9 @@
     "PHP",
     "THB"
    ],
-   "payoutMethods": [],
+   "payoutMethods": [
+    "bank_deposit"
+   ],
    "integration": "live_quotes",
    "verification": "seen_in_live_feed",
    "method": "Wise Comparison API, requested when a visitor compares",
@@ -215,7 +225,9 @@
     "THB",
     "VND"
    ],
-   "payoutMethods": [],
+   "payoutMethods": [
+    "bank_deposit"
+   ],
    "integration": "live_quotes",
    "verification": "seen_in_live_feed",
    "method": "Wise Comparison API, requested when a visitor compares",
@@ -246,7 +258,9 @@
     "PKR",
     "THB"
    ],
-   "payoutMethods": [],
+   "payoutMethods": [
+    "bank_deposit"
+   ],
    "integration": "live_quotes",
    "verification": "seen_in_live_feed",
    "method": "Wise Comparison API, requested when a visitor compares",
@@ -275,7 +289,9 @@
     "PKR",
     "USD"
    ],
-   "payoutMethods": [],
+   "payoutMethods": [
+    "bank_deposit"
+   ],
    "integration": "live_quotes",
    "verification": "seen_in_live_feed",
    "method": "Wise Comparison API, requested when a visitor compares",
@@ -300,7 +316,9 @@
     "CNY",
     "HKD"
    ],
-   "payoutMethods": [],
+   "payoutMethods": [
+    "bank_deposit"
+   ],
    "integration": "live_quotes",
    "verification": "seen_in_live_feed",
    "method": "Wise Comparison API, requested when a visitor compares",
@@ -333,7 +351,9 @@
     "THB",
     "USD"
    ],
-   "payoutMethods": [],
+   "payoutMethods": [
+    "bank_deposit"
+   ],
    "integration": "live_quotes",
    "verification": "seen_in_live_feed",
    "method": "Wise Comparison API, requested when a visitor compares",
@@ -368,7 +388,9 @@
     "THB",
     "VND"
    ],
-   "payoutMethods": [],
+   "payoutMethods": [
+    "bank_deposit"
+   ],
    "integration": "live_quotes",
    "verification": "seen_in_live_feed",
    "method": "Wise Comparison API, requested when a visitor compares",
@@ -407,7 +429,9 @@
     "THB",
     "USD"
    ],
-   "payoutMethods": [],
+   "payoutMethods": [
+    "bank_deposit"
+   ],
    "integration": "live_quotes",
    "verification": "seen_in_live_feed",
    "method": "Wise Comparison API, requested when a visitor compares",
@@ -434,7 +458,9 @@
     "HKD",
     "THB"
    ],
-   "payoutMethods": [],
+   "payoutMethods": [
+    "bank_deposit"
+   ],
    "integration": "live_quotes",
    "verification": "seen_in_live_feed",
    "method": "Wise Comparison API, requested when a visitor compares",
@@ -469,7 +495,9 @@
     "PHP",
     "THB"
    ],
-   "payoutMethods": [],
+   "payoutMethods": [
+    "bank_deposit"
+   ],
    "integration": "live_quotes",
    "verification": "seen_in_live_feed",
    "method": "Wise Comparison API, requested when a visitor compares",
@@ -498,7 +526,9 @@
     "PHP",
     "THB"
    ],
-   "payoutMethods": [],
+   "payoutMethods": [
+    "bank_deposit"
+   ],
    "integration": "live_quotes",
    "verification": "seen_in_live_feed",
    "method": "Wise Comparison API, requested when a visitor compares",
@@ -533,7 +563,9 @@
     "PHP",
     "THB"
    ],
-   "payoutMethods": [],
+   "payoutMethods": [
+    "bank_deposit"
+   ],
    "integration": "live_quotes",
    "verification": "seen_in_live_feed",
    "method": "Wise Comparison API, requested when a visitor compares",
@@ -568,7 +600,9 @@
     "THB",
     "VND"
    ],
-   "payoutMethods": [],
+   "payoutMethods": [
+    "bank_deposit"
+   ],
    "integration": "live_quotes",
    "verification": "seen_in_live_feed",
    "method": "Wise Comparison API, requested when a visitor compares",
@@ -595,7 +629,9 @@
     "THB",
     "USD"
    ],
-   "payoutMethods": [],
+   "payoutMethods": [
+    "bank_deposit"
+   ],
    "integration": "live_quotes",
    "verification": "seen_in_live_feed",
    "method": "Wise Comparison API, requested when a visitor compares",
@@ -630,7 +666,9 @@
     "PKR",
     "THB"
    ],
-   "payoutMethods": [],
+   "payoutMethods": [
+    "bank_deposit"
+   ],
    "integration": "live_quotes",
    "verification": "seen_in_live_feed",
    "method": "Wise Comparison API, requested when a visitor compares",
@@ -661,7 +699,9 @@
     "MAD",
     "THB"
    ],
-   "payoutMethods": [],
+   "payoutMethods": [
+    "bank_deposit"
+   ],
    "integration": "live_quotes",
    "verification": "seen_in_live_feed",
    "method": "Wise Comparison API, requested when a visitor compares",
@@ -694,7 +734,9 @@
     "MXN",
     "THB"
    ],
-   "payoutMethods": [],
+   "payoutMethods": [
+    "bank_deposit"
+   ],
    "integration": "live_quotes",
    "verification": "seen_in_live_feed",
    "method": "Wise Comparison API, requested when a visitor compares",
@@ -723,7 +765,9 @@
     "MXN",
     "THB"
    ],
-   "payoutMethods": [],
+   "payoutMethods": [
+    "bank_deposit"
+   ],
    "integration": "live_quotes",
    "verification": "seen_in_live_feed",
    "method": "Wise Comparison API, requested when a visitor compares",
@@ -762,7 +806,9 @@
     "PKR",
     "THB"
    ],
-   "payoutMethods": [],
+   "payoutMethods": [
+    "bank_deposit"
+   ],
    "integration": "live_quotes",
    "verification": "seen_in_live_feed",
    "method": "Wise Comparison API, requested when a visitor compares",
@@ -787,7 +833,9 @@
     "CHF",
     "THB"
    ],
-   "payoutMethods": [],
+   "payoutMethods": [
+    "bank_deposit"
+   ],
    "integration": "live_quotes",
    "verification": "seen_in_live_feed",
    "method": "Wise Comparison API, requested when a visitor compares",
@@ -834,7 +882,9 @@
     "USD",
     "VND"
    ],
-   "payoutMethods": [],
+   "payoutMethods": [
+    "bank_deposit"
+   ],
    "integration": "live_quotes",
    "verification": "seen_in_live_feed",
    "method": "Wise Comparison API, requested when a visitor compares",
@@ -877,7 +927,9 @@
     "PKR",
     "THB"
    ],
-   "payoutMethods": [],
+   "payoutMethods": [
+    "bank_deposit"
+   ],
    "integration": "live_quotes",
    "verification": "seen_in_live_feed",
    "method": "Wise Comparison API, requested when a visitor compares",
@@ -912,7 +964,9 @@
     "PKR",
     "THB"
    ],
-   "payoutMethods": [],
+   "payoutMethods": [
+    "bank_deposit"
+   ],
    "integration": "live_quotes",
    "verification": "seen_in_live_feed",
    "method": "Wise Comparison API, requested when a visitor compares",
@@ -945,7 +999,9 @@
     "MXN",
     "THB"
    ],
-   "payoutMethods": [],
+   "payoutMethods": [
+    "bank_deposit"
+   ],
    "integration": "live_quotes",
    "verification": "seen_in_live_feed",
    "method": "Wise Comparison API, requested when a visitor compares",
@@ -980,7 +1036,9 @@
     "SGD",
     "THB"
    ],
-   "payoutMethods": [],
+   "payoutMethods": [
+    "bank_deposit"
+   ],
    "integration": "live_quotes",
    "verification": "seen_in_live_feed",
    "method": "Wise Comparison API, requested when a visitor compares",
@@ -1046,7 +1104,9 @@
     "USD",
     "VND"
    ],
-   "payoutMethods": [],
+   "payoutMethods": [
+    "bank_deposit"
+   ],
    "integration": "live_quotes",
    "verification": "seen_in_live_feed",
    "method": "Wise Comparison API, requested when a visitor compares",
@@ -1113,7 +1173,9 @@
     "USD",
     "VND"
    ],
-   "payoutMethods": [],
+   "payoutMethods": [
+    "bank_deposit"
+   ],
    "integration": "live_quotes",
    "verification": "seen_in_live_feed",
    "method": "Wise Comparison API, requested when a visitor compares",
@@ -1150,7 +1212,9 @@
     "MXN",
     "THB"
    ],
-   "payoutMethods": [],
+   "payoutMethods": [
+    "bank_deposit"
+   ],
    "integration": "live_quotes",
    "verification": "seen_in_live_feed",
    "method": "Wise Comparison API, requested when a visitor compares",
@@ -1183,7 +1247,9 @@
     "MXN",
     "THB"
    ],
-   "payoutMethods": [],
+   "payoutMethods": [
+    "bank_deposit"
+   ],
    "integration": "live_quotes",
    "verification": "seen_in_live_feed",
    "method": "Wise Comparison API, requested when a visitor compares",
@@ -1249,7 +1315,9 @@
     "USD",
     "VND"
    ],
-   "payoutMethods": [],
+   "payoutMethods": [
+    "bank_deposit"
+   ],
    "integration": "live_quotes",
    "verification": "seen_in_live_feed",
    "method": "Wise Comparison API, requested when a visitor compares",
@@ -1282,7 +1350,9 @@
     "MXN",
     "PHP"
    ],
-   "payoutMethods": [],
+   "payoutMethods": [
+    "bank_deposit"
+   ],
    "integration": "live_quotes",
    "verification": "seen_in_live_feed",
    "method": "Wise Comparison API, requested when a visitor compares",
@@ -1313,7 +1383,9 @@
     "PHP",
     "THB"
    ],
-   "payoutMethods": [],
+   "payoutMethods": [
+    "bank_deposit"
+   ],
    "integration": "live_quotes",
    "verification": "seen_in_live_feed",
    "method": "Wise Comparison API, requested when a visitor compares",
@@ -1363,7 +1435,9 @@
     "USD",
     "VND"
    ],
-   "payoutMethods": [],
+   "payoutMethods": [
+    "bank_deposit"
+   ],
    "integration": "live_quotes",
    "verification": "seen_in_live_feed",
    "method": "Wise Comparison API, requested when a visitor compares",
@@ -1400,7 +1474,9 @@
     "THB",
     "USD"
    ],
-   "payoutMethods": [],
+   "payoutMethods": [
+    "bank_deposit"
+   ],
    "integration": "live_quotes",
    "verification": "seen_in_live_feed",
    "method": "Wise Comparison API, requested when a visitor compares",
@@ -1433,7 +1509,9 @@
     "THB",
     "USD"
    ],
-   "payoutMethods": [],
+   "payoutMethods": [
+    "bank_deposit"
+   ],
    "integration": "live_quotes",
    "verification": "seen_in_live_feed",
    "method": "Wise Comparison API, requested when a visitor compares",
@@ -1464,7 +1542,9 @@
     "SEK",
     "THB"
    ],
-   "payoutMethods": [],
+   "payoutMethods": [
+    "bank_deposit"
+   ],
    "integration": "live_quotes",
    "verification": "seen_in_live_feed",
    "method": "Wise Comparison API, requested when a visitor compares",
@@ -1495,7 +1575,9 @@
     "MXN",
     "THB"
    ],
-   "payoutMethods": [],
+   "payoutMethods": [
+    "bank_deposit"
+   ],
    "integration": "live_quotes",
    "verification": "seen_in_live_feed",
    "method": "Wise Comparison API, requested when a visitor compares",
@@ -1526,7 +1608,9 @@
     "PHP",
     "THB"
    ],
-   "payoutMethods": [],
+   "payoutMethods": [
+    "bank_deposit"
+   ],
    "integration": "live_quotes",
    "verification": "seen_in_live_feed",
    "method": "Wise Comparison API, requested when a visitor compares",
@@ -1559,7 +1643,9 @@
     "THB",
     "USD"
    ],
-   "payoutMethods": [],
+   "payoutMethods": [
+    "bank_deposit"
+   ],
    "integration": "live_quotes",
    "verification": "seen_in_live_feed",
    "method": "Wise Comparison API, requested when a visitor compares",
@@ -1629,7 +1715,9 @@
     "USD",
     "VND"
    ],
-   "payoutMethods": [],
+   "payoutMethods": [
+    "bank_deposit"
+   ],
    "integration": "live_quotes",
    "verification": "seen_in_live_feed",
    "method": "Wise Comparison API, requested when a visitor compares",
@@ -1660,7 +1748,9 @@
     "PKR",
     "THB"
    ],
-   "payoutMethods": [],
+   "payoutMethods": [
+    "bank_deposit"
+   ],
    "integration": "live_quotes",
    "verification": "seen_in_live_feed",
    "method": "Wise Comparison API, requested when a visitor compares",
@@ -1691,7 +1781,9 @@
     "PKR",
     "THB"
    ],
-   "payoutMethods": [],
+   "payoutMethods": [
+    "bank_deposit"
+   ],
    "integration": "live_quotes",
    "verification": "seen_in_live_feed",
    "method": "Wise Comparison API, requested when a visitor compares",
@@ -1787,7 +1879,9 @@
     "USD",
     "VND"
    ],
-   "payoutMethods": [],
+   "payoutMethods": [
+    "bank_deposit"
+   ],
    "integration": "live_quotes",
    "verification": "seen_in_live_feed",
    "method": "Wise Comparison API, requested when a visitor compares",
@@ -1832,7 +1926,9 @@
     "THB",
     "USD"
    ],
-   "payoutMethods": [],
+   "payoutMethods": [
+    "bank_deposit"
+   ],
    "integration": "live_quotes",
    "verification": "seen_in_live_feed",
    "method": "Wise Comparison API, requested when a visitor compares",
@@ -1899,7 +1995,9 @@
     "USD",
     "VND"
    ],
-   "payoutMethods": [],
+   "payoutMethods": [
+    "bank_deposit"
+   ],
    "integration": "live_quotes",
    "verification": "seen_in_live_feed",
    "method": "Wise Comparison API, requested when a visitor compares",
@@ -5888,7 +5986,45 @@
    "name": "Taptap Send",
    "category": "money_transfer",
    "website": "https://www.taptapsend.com/",
-   "sendCountries": [],
+   "sendCountries": [
+    "AE",
+    "AT",
+    "AU",
+    "BE",
+    "BG",
+    "BH",
+    "BR",
+    "CA",
+    "CY",
+    "CZ",
+    "DE",
+    "DK",
+    "EE",
+    "ES",
+    "FI",
+    "FR",
+    "GB",
+    "GR",
+    "HR",
+    "HU",
+    "IE",
+    "IT",
+    "LT",
+    "LU",
+    "LV",
+    "MT",
+    "NL",
+    "NO",
+    "PL",
+    "PT",
+    "RE",
+    "RO",
+    "SE",
+    "SI",
+    "SK",
+    "US",
+    "YT"
+   ],
    "receiveCountries": [],
    "currencies": [],
    "payoutMethods": [],
@@ -5900,9 +6036,9 @@
    "corridorCount": 0,
    "feeCorridorCount": 0,
    "lastUpdated": null,
-   "reviewedOn": "2026-12-29",
-   "reasonCode": "partner_only",
-   "reason": "Rates need a partner agreement with the provider"
+   "reviewedOn": "2027-01-02",
+   "reasonCode": "terms_restrict",
+   "reason": "The provider's terms restrict republishing its rates"
   },
   {
    "id": "thamel-remit",

@@ -1,4 +1,49 @@
-# Project report: platform expansion
+# Project report
+
+## Independent rate acquisition, 2 January 2027
+
+The site now collects, checks and labels rates without waiting for providers to reply. Live coverage did not grow: no further source both allows reuse and has current prices. Details: [RATE_ACQUISITION.md](architecture/RATE_ACQUISITION.md).
+
+| | Providers |
+|---|---|
+| Listed | 210 |
+| Quotes through the Wise feed | 49 |
+| Own published rate, every 30 minutes | 30 |
+| Estimated rates | 0 |
+| No usable current price | 131 |
+| With a dated World Bank survey price | 69 |
+
+**Implemented and tested**
+
+- Class and next step for all 210 providers, rebuilt on every refresh
+- Shared quote shape, checks, duplicates and ranking by category
+- One retry for outages, separate failures per connector, held-back sudden moves, and the last error recorded
+- Past prices from the World Bank: 46 sending countries
+- Labels that separate Wise's own price from prices Wise collected, and a reason for every provider without a rate
+
+**Implemented, awaiting real-world verification**
+
+- Admin Collection page, hand-entered quotes with evidence, provider corrections, manual refresh, visitor submissions: tested locally, not hosted
+- OnlineMoneyTransfer.co.uk connector: tested with mock data, waiting for approval, and the source had no current rates
+- The monthly survey job and the `/provider` command have not yet run on GitHub
+
+**Blocked by provider restrictions**
+
+- Taptap Send ([report](architecture/TAPTAP_SEND.md)), Profeco, Remitly's calculator, and the class D and E providers in the matrix
+- The Wise feed's documentation requires authentication, and the site has none. If Wise stops this use, all 49 go
+
+**Requires paid third-party data**
+
+- FXC Intelligence (price on request). MoneyTransfers.com is by agreement
+
+**Requires further development**
+
+- Payments, premium history and analytics, business reports: only the plan list and the data exist
+- Affiliate links: none approved, none active
+
+**Test results, 2 January 2027:** 141 Python tests, 4 Node suites and 230 repository checks pass. All eight browser suites pass in Chromium at phone and desktop width. Not tested: Docker images, physical phones, Safari, Firefox.
+
+## Platform expansion
 
 2 January 2027. The expansion was merged to `main` and is live. A follow-up on verifying Priority 1 is described below.
 

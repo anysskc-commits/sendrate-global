@@ -122,5 +122,39 @@ class Health(unittest.TestCase):
         self.assertEqual(h["sources"]["b"]["state"], "disabled")
 
 
+class Acquisition(unittest.TestCase):
+    def build(self, rows, **kw):
+        pub = data(rows, **kw)
+        d = M.build_directory(pub, RESEARCH, FEED, NOW)
+        h, _ = M.update_health(None, pub, {r["sourceId"]: {"provider": r["provider"]} for r in rows}, NOW)
+        bench = {"providers": {"zed": {"name": "Zed", "from": ["AE", "SA"]}}}
+        return M.M.build(d, M.build_coverage(pub, d, FEED, NOW), h, pub, bench, RESEARCH), h
+
+    def test_classes_and_totals(self):
+        a, _ = self.build([row("a", 25.0), row("old", 24.0, rankable=False, status="stale", fetchedAt="2026-12-30T08:00:00Z")])
+        by = {r["id"]: r for r in a["providers"]}
+        self.assertEqual((by["wise"]["class"], by["a"]["class"], by["zed"]["class"]), ("A", "C", "D"))
+        self.assertEqual((by["a"]["category"], by["zed"]["category"], by["zed"]["liveNow"]), ("observed_rate", None, False))
+        t = a["totals"]
+        self.assertEqual((t["verifiedQuotes"], t["observedRates"], t["noUsableData"], t["staleRates"], t["withPastSurvey"]), (1, 1, 2, 1, 1))
+        self.assertEqual(sum(t["byClass"].values()), t["providers"])
+
+    def test_last_error_and_approval_are_kept(self):
+        pub = data([row("a", 25.0, fetchedAt="2027-01-02T07:30:00Z")], collection={"sources": {"a": {"error": "TimeoutError: down", "ms": 5}}})
+        h, _ = M.update_health(None, pub, {"a": {"provider": "A"}, "b": {"provider": "B"}}, NOW, {"b": "pending"})
+        self.assertEqual((h["sources"]["a"]["state"], h["sources"]["a"]["lastError"]), ("failing", "TimeoutError: down"))
+        self.assertEqual((h["sources"]["b"]["state"], h["sources"]["b"]["approval"]), ("disabled", "pending"))
+
+    def test_third_party_row_keeps_the_providers_own_site(self):
+        pub = data([row("t", 25.0, provider="Zed", via="Other.example")])
+        zed = next(p for p in M.build_directory(pub, RESEARCH, FEED, NOW)["providers"] if p["id"] == "zed")
+        self.assertEqual((zed["website"], "Other.example" in zed["method"]), ("https://zed.example/", True))
+
+    def test_committed_matrix_has_every_provider(self):
+        a, d = M.load(M.WEB / "acquisition.json"), M.load(M.WEB / "providers.json")
+        self.assertEqual([p["id"] for p in a["providers"]], [p["id"] for p in d["providers"]])
+        self.assertEqual(next(p for p in a["providers"] if p["id"] == "taptap-send")["category"], None)
+
+
 if __name__ == "__main__":
     unittest.main()

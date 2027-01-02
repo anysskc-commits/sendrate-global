@@ -104,6 +104,7 @@ def corridor_page(frm, to, cur, rows, others, provider_pages):
       <h2>{src} to {cur} by provider</h2>
       <div id="rv-chart"></div>
     </section>
+    <section id="past-prices" class="card past-prices" aria-label="Past prices" hidden></section>
     <section class="card">
       <h2>Before you send</h2>
       <p>{fee}</p>
@@ -117,7 +118,7 @@ def corridor_page(frm, to, cur, rows, others, provider_pages):
     title = f"{short(frm)} to {short(to)} money transfer rates ({src} to {cur}) | SendRate"
     desc = f"Today's {src} to {cur} rates from {len(providers)} providers in {a}, with fees where they publish them and the amount your recipient in {b} gets."
     ld = breadcrumb([("Compare transfers", ""), ("Coverage", "coverage.html"), (f"{short(frm)} to {short(to)}", name)])
-    return name, shell(name, title, desc, main, ["cost-model.js", "line-chart.js", "rates-view.js"], ld, "index.html")
+    return name, shell(name, title, desc, main, ["cost-model.js", "line-chart.js", "rates-view.js", "benchmarks.js"], ld, "index.html")
 
 
 def pid(name):
