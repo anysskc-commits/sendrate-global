@@ -14,6 +14,6 @@ description: Develop original movie-style stories with a strong hook, suspense a
 
 Give three concepts when asked for ideas: logline, hook frame, ending.
 Comic-book shapes that work: origin with a price, rival becomes ally, alternate-reality double, the villain who is right.
-Keep recurring characters and their powers consistent with `studio/universe.md`.
+Keep recurring characters and their powers consistent with the character database (`MARVEL_CHARACTER_DATABASE.md`).
 
 For "inspired by" requests, take the feeling (heist, deep-sea dread, last stand), then invent names, faces, world and plot.

@@ -2,7 +2,7 @@
 import contextlib, io, json, shutil, subprocess, sys, tempfile, unittest
 from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).parent))
+sys.path.insert(0, str(Path(__file__).parent / "plugin/skills/video-editing"))
 import film
 
 PROJECT = json.loads((Path(__file__).parent / "example.project.json").read_text())

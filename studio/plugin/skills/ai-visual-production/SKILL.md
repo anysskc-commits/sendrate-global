@@ -9,7 +9,7 @@ Method: character reference sheet, then one start frame per scene using it, then
 All generation uses the ElevenLabs connector (`creative_*` tools). Keep one flow per video.
 
 ## Comic-book design, original characters
-- Record each character in `studio/universe.md`: silhouette, 2-3 colours, mask or helmet, physique, signature accessory, powers, flaw.
+- Record each character in the character database (`MARVEL_CHARACTER_DATABASE.md`): silhouette, 2-3 colours, mask or helmet, physique, signature accessory, powers, flaw.
 - A design must read from its black silhouette alone. No generic suits.
 - Translate drawn shapes into real materials: forged metal, stitched leather, scratches, wet cloth, practical light.
 - Do not design or prompt Marvel, DC or other owned characters, logos or costumes, or close lookalikes.

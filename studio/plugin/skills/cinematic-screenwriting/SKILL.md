@@ -5,7 +5,7 @@ description: Turn a story into a timed scene-by-scene script and project.json wi
 
 # Screenwriting
 
-Output is `project.json` (shape: `studio/example.project.json`) and nothing that contradicts it.
+Output is `project.json` (shape: the template in the new-video skill's `knowledge/SCRIPT_AND_STORYBOARD_TEMPLATES.md`) and nothing that contradicts it.
 
 - 30 to 60 s total. Scenes of 4 to 6 s; default 5, which the budget video model produces.
 - Speech runs about 2.3 words a second, starting 0.3 s in: a 5 s scene holds about 9 words. `assemble` refuses overruns.

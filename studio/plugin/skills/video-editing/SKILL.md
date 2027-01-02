@@ -5,7 +5,7 @@ description: Assemble clips, voices, effects and music into a 9:16 Facebook Reel
 
 # Editing
 
-`python3 studio/film.py assemble <folder>` builds `final.mp4`: 1080x1920, 30 fps, dialogue captions, effects under voice,
+`python3 film.py assemble <folder>` (the script beside this file) builds `final.mp4`: 1080x1920, 30 fps, dialogue captions, effects under voice,
 music ducked under both, loudness -14 LUFS. Order is the order of `scenes`; cuts are hard cuts.
 
 Then check, and fix before delivering:

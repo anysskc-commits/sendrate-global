@@ -1,0 +1,4 @@
+# Production log
+- 2027-01-02: Studio built. Marvel designs excluded; original characters Brinewarden and the Keeper.
+- 2027-01-02: Test: Brinewarden image (1,218) and voice line (65). Owner stopped before the video clip.
+- 2027-01-02: Skills packaged as the wtwih-studio plugin. Download of generated files confirmed.
