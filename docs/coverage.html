@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0d7c75">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://dq8dwmysp7hk1.cloudfront.net https://wise.com; connect-src 'self' https://api.frankfurter.dev https://api.wise.com https://www.bankofcanada.ca https://open.er-api.com; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self';">
+  <title>Route coverage and data sources | SendRate Global</title>
+  <meta name="description" content="Which countries SendRate can compare transfers between, how many providers have rates on each route, and when each source last answered.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230d7c75'/%3E%3Cpath d='M8 20l6-6 4 4 6-8' stroke='%235eead4' stroke-width='3' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css?v=20261231qf7">
+  <link rel="stylesheet" href="theme.css?v=20261231qf7">
+  <link rel="stylesheet" href="redesign.css?v=20261231qf7">
+  <link rel="stylesheet" href="platform.css?v=20270102a">
+  <script src="redesign.js?v=20261231qf7" defer></script>
+  <link rel="preconnect" href="https://api.frankfurter.dev" crossorigin>
+  <link rel="canonical" href="https://anysskc-commits.github.io/sendrate-global/coverage.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Route coverage and data sources | SendRate Global">
+  <meta property="og:description" content="Which countries SendRate can compare transfers between, how many providers have rates on each route, and when each source last answered.">
+  <meta property="og:url" content="https://anysskc-commits.github.io/sendrate-global/coverage.html">
+  <script src="theme.js?v=20261231qf7"></script>
+  <script src="data.js?v=20261231qf7" defer></script>
+  <script src="published-data.js?v=20270102a" defer></script>
+  <script src="coverage.js?v=20270102a" defer></script>
+</head>
+<body>
+  <a class="sr-only" href="#main-content">Skip to main content</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html" aria-label="SendRate Global home">
+        <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 16l5-5 4 4 7-8"/><path d="M15 7h5v5"/></svg></span> Send<span>Rate</span>
+      </a>
+      <nav class="nav" aria-label="Main">
+        <a href="index.html">Compare</a>
+        <a href="convert.html">Converter</a>
+        <a href="markets.html">Markets</a>
+        <a href="analytics.html">Charts</a>
+        <a href="insights.html">Insights</a>
+        <a href="providers.html">Providers</a>
+        <a href="about.html">About</a>
+      </nav>
+    </div>
+  </header>
+  <main class="container main-stack" id="main-content">
+    <section class="card">
+      <h1>Route coverage</h1>
+      <p>The sending and receiving countries SendRate has real rates for, and the gaps.</p>
+      <div id="cov-kpis" class="kpi-grid"></div>
+      <div class="pf-filters">
+        <label for="cov-from">From<select id="cov-from"><option value="">Any country</option></select></label>
+        <label for="cov-to">To<select id="cov-to"><option value="">Any country</option></select></label>
+        <label for="cov-min">Providers<select id="cov-min"><option value="1">One or more</option><option value="2">Two or more</option><option value="3">Three or more</option><option value="5">Five or more</option></select></label>
+      </div>
+      <p id="cov-count" class="pf-count" role="status">Loading routes…</p>
+      <div class="dash-scroll" tabindex="0" role="region" aria-label="Route coverage table">
+        <table class="dash cov-table">
+          <thead><tr><th scope="col">Route</th><th scope="col">Providers</th><th scope="col">With a known fee</th><th scope="col">Names</th><th scope="col">Payout methods</th><th scope="col">Rates updated</th></tr></thead>
+          <tbody id="cov-rows"></tbody>
+        </table>
+      </div>
+      <button type="button" id="cov-more" class="btn-secondary" hidden>Show more routes</button>
+      <p class="fine">Includes providers whose rate page SendRate reads, and providers seen in the live comparison feed when it was last surveyed. Live quotes are fetched again for every comparison, so a route can have more or fewer.</p>
+    </section>
+    <section class="card">
+      <h2>What is missing</h2>
+      <p id="cov-missing"></p>
+      <p class="fine">Why a provider is missing is shown in the <a href="providers.html">provider directory</a>.</p>
+    </section>
+    <section class="card">
+      <h2>Rate pages by route</h2>
+      <p id="cov-pages"><a class="corridor-chip" href="jpy-to-npr.html">Japan to Nepal</a> <a class="corridor-chip" href="omr-to-bdt.html">Oman to Bangladesh</a> <a class="corridor-chip" href="omr-to-inr.html">Oman to India</a> <a class="corridor-chip" href="omr-to-pkr.html">Oman to Pakistan</a> <a class="corridor-chip" href="omr-to-php.html">Oman to Philippines</a> <a class="corridor-chip" href="omr-to-lkr.html">Oman to Sri Lanka</a> <a class="corridor-chip" href="qar-to-bdt.html">Qatar to Bangladesh</a> <a class="corridor-chip" href="qar-to-egp.html">Qatar to Egypt</a> <a class="corridor-chip" href="qar-to-inr.html">Qatar to India</a> <a class="corridor-chip" href="qar-to-idr.html">Qatar to Indonesia</a> <a class="corridor-chip" href="qar-to-npr.html">Qatar to Nepal</a> <a class="corridor-chip" href="qar-to-pkr.html">Qatar to Pakistan</a> <a class="corridor-chip" href="qar-to-php.html">Qatar to Philippines</a> <a class="corridor-chip" href="qar-to-lkr.html">Qatar to Sri Lanka</a> <a class="corridor-chip" href="aed-to-bdt.html">UAE to Bangladesh</a> <a class="corridor-chip" href="aed-to-inr.html">UAE to India</a> <a class="corridor-chip" href="aed-to-idr.html">UAE to Indonesia</a> <a class="corridor-chip" href="aed-to-npr.html">UAE to Nepal</a> <a class="corridor-chip" href="aed-to-pkr.html">UAE to Pakistan</a> <a class="corridor-chip" href="aed-to-php.html">UAE to Philippines</a> <a class="corridor-chip" href="aed-to-lkr.html">UAE to Sri Lanka</a> </p>
+    </section>
+    <section class="card">
+      <h2>Source status</h2>
+      <p id="health-line">Loading source status…</p>
+      <div class="dash-scroll" tabindex="0" role="region" aria-label="Source status table">
+        <table class="dash cov-table">
+          <thead><tr><th scope="col">Source</th><th scope="col">Status</th><th scope="col">Rates collected</th><th scope="col">Last success</th></tr></thead>
+          <tbody id="health-rows"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="container">
+      <p><strong>Market reference rate (not a transfer quote)</strong> — Source: Frankfurter Central Bank Blend (Frankfurter API v2). <strong>Provider &amp; bank transfer quotes</strong> — Source: Wise Comparison API v4; confirm final checkout terms with the provider or bank. SendRate is a free, read-only financial information platform: it never holds, sends, or exchanges money.</p>
+      <div class="trust-note">
+        <p><strong>Data separation:</strong> Live verified provider/bank quotes, indicative reference rates, and information-only directory entries are always labelled separately.</p>
+        <p><strong>Contact / Feedback:</strong> <a href="https://github.com/anysskc-commits/sendrate-global/issues" target="_blank" rel="noopener noreferrer">Report a rate discrepancy or ask a question</a></p>
+      </div>
+      <nav class="footer-links" aria-label="Footer">
+        <a href="index.html">Compare transfers</a>
+        <a href="convert.html">Currency converter</a>
+        <a href="markets.html">Markets</a>
+        <a href="analytics.html">Historical charts</a>
+        <a href="dashboard.html">Your dashboard</a>
+        <a href="alerts.html">Rate alerts</a>
+        <a href="insights.html">Insights</a>
+        <a href="providers.html">Provider directory</a>
+        <a href="coverage.html" aria-current="page">Coverage</a>
+        <a href="currencies.html">Currencies</a>
+        <a href="countries.html">Countries</a>
+        <a href="methodology.html">Methodology</a>
+        <a href="about.html">About</a>
+        <a href="privacy.html">Privacy</a>
+        <a href="disclosure.html">Affiliate disclosure</a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>

@@ -121,7 +121,7 @@ def main():
     threading.Thread(target=server.serve_forever, daemon=True).start()
     base = f"http://127.0.0.1:{server.server_port}/"
     pages = sorted(p.name for p in SITE.glob("*.html"))
-    check("44 pages present", len(pages) == 44, str(len(pages)))
+    check("every page in web/ is visited", len(pages) >= 45 and set(pages) >= {"index.html", "coverage.html", "aed-to-pkr.html"}, str(len(pages)))
     with sync_playwright() as p:
         exe = os.environ.get("CHROME_PATH")
         browser = p.chromium.launch(**({"executable_path": exe} if exe else {}))
@@ -203,7 +203,7 @@ def main():
         ctx.close()
         ctx, page, errors, _ = visit(browser, base + "providers.html")
         both = page.locator("#provider-list article").count()
-        page.select_option("#dest-pick", "INR")
+        page.select_option("#dest-pick", "IN")
         india = page.inner_text("#provider-list")
         check("providers: destination filter", both > 0 and "Taptap" not in india and "Wise" in india and not errors)
         ctx.close()

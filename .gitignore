@@ -15,3 +15,4 @@ bot/data/
 *.log
 preview-*.png
 .DS_Store
+data-private/

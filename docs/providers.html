@@ -7,24 +7,25 @@
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://dq8dwmysp7hk1.cloudfront.net https://wise.com; connect-src 'self' https://api.frankfurter.dev https://api.wise.com https://www.bankofcanada.ca https://open.er-api.com; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self';">
   <title>Transfer Providers &amp; Banks Directory | SendRate Global</title>
-  <meta name="description" content="Explore international money transfer providers and banks including Wise, TapTap Send, Remitly, Western Union, WorldRemit, Chase, Wells Fargo, Barclays, SBI, HDFC, Nabil Bank and more.">
+  <meta name="description" content="Search money transfer companies, exchange houses and banks by country and destination, and see which ones have live or published rates.">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230d7c75'/%3E%3Cpath d='M8 20l6-6 4 4 6-8' stroke='%235eead4' stroke-width='3' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="styles.css?v=20261231qf7">
   <link rel="stylesheet" href="theme.css?v=20261231qf7">
   <link rel="stylesheet" href="redesign.css?v=20261231qf7">
+  <link rel="stylesheet" href="platform.css?v=20270102a">
   <script src="redesign.js?v=20261231qf7" defer></script>
   <link rel="preconnect" href="https://api.frankfurter.dev" crossorigin>
   <link rel="canonical" href="https://anysskc-commits.github.io/sendrate-global/providers.html">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Transfer Providers &amp; Banks Directory | SendRate Global">
-  <meta property="og:description" content="Explore international money transfer providers and banks including Wise, TapTap Send, Remitly, Western Union, WorldRemit, Chase, Wells Fargo, Barclays, SBI, HDFC, Nabil Bank and more.">
+  <meta property="og:description" content="Search money transfer companies, exchange houses and banks by country and destination, and see which ones have live or published rates.">
   <meta property="og:url" content="https://anysskc-commits.github.io/sendrate-global/providers.html">
   <script src="theme.js?v=20261231qf7"></script>
-  <script src="config.js?v=20261231qf7" defer></script>
   <script src="data.js?v=20261231qf7" defer></script>
-  <script src="providers.js?v=20261231qf7" defer></script>
+  <script src="published-data.js?v=20270102a" defer></script>
+  <script src="providers.js?v=20270102a" defer></script>
 </head>
-<body>
+<body data-provider-pages="al-jadeed-exchange al-zaman-exchange biieco city-exchange cross dcom-money-express eastern-exchange express-links federal-exchange felix global-exchange hadi-express-exchange ime-remit kangaroo-service kuwait-bahrain-exchange-kbe lotus-remit multinet-trust-exchange musandam-exchange national-exchange onyx-exchange orient-exchange progoti-exchange purshottam-kanji-exchange sbi-cosmoney sharaf-exchange speed-money-transfer-japan speedfast unitylink universal-exchange-center">
   <a class="sr-only" href="#main-content">Skip to main content</a>
   <header class="site-header">
     <div class="container header-inner">
@@ -44,30 +45,21 @@
   </header>
   <main class="container main-stack" id="main-content">
     <section class="card">
-      <div class="section-head">
-        <h1>Transfer providers &amp; international banks</h1>
-        <span class="qbadge qbadge-dir">Verified directory · No fabricated quotes</span>
+      <h1>Transfer providers &amp; international banks</h1>
+      <p>Every money transfer company, exchange house and bank SendRate knows about, and whether it has usable rate data. A provider with no rate data is listed for information only and never appears in a ranking.</p>
+      <div class="pf-filters">
+        <label for="dir-search">Provider name<input id="dir-search" type="search" autocomplete="off"></label>
+        <label for="dir-from">Sends from<select id="dir-from"><option value="">Any country</option></select></label>
+        <label for="dest-pick">Sends to<select id="dest-pick"><option value="">Any country</option></select></label>
+        <label for="type-pick">Type<select id="type-pick"><option value="">All types</option><option value="money_transfer">Transfer services</option><option value="exchange_house">Exchange houses</option><option value="bank">Banks</option><option value="digital_wallet">Digital wallets</option></select></label>
+        <label for="dir-status">Rate data<select id="dir-status"><option value="">All providers</option><option value="rates">With rate data</option><option value="live_quotes">Live quotes</option><option value="published_rates">Published rates</option><option value="directory_only">No rate data</option></select></label>
+        <label for="dir-payout">Payout<select id="dir-payout"><option value="">Any method</option></select></label>
       </div>
-      <p>SendRate compares live country-verified quotes from both money transfer services and banks via the Wise Comparison API v4, and maintains an honest information-only directory for institutions without a connected live quote feed (including <strong>TapTap Send</strong> and regional banks). Instarem is excluded due to its planned consumer shutdown on January 31, 2027.</p>
-      <div class="provider-filters">
-        <label for="dest-pick">Destination corridor
-          <select id="dest-pick">
-            <option value="">All supported corridors (Nepal &amp; India)</option>
-            <option value="NPR">Nepal (NPR)</option>
-            <option value="INR">India (INR)</option>
-          </select>
-        </label>
-        <label for="type-pick">Institution type
-          <select id="type-pick">
-            <option value="">All (Transfer services &amp; Banks)</option>
-            <option value="moneyTransferProvider">Money transfer services</option>
-            <option value="bank">Banks</option>
-          </select>
-        </label>
-        <a href="index.html#compare" class="btn-secondary">Compare live quotes →</a>
-      </div>
+      <p id="dir-note" class="fine" hidden>Destinations and payout methods are only recorded for providers with rate data, so this filter hides providers that may still serve the route.</p>
     </section>
+    <p id="dir-count" class="pf-count" role="status">Loading providers…</p>
     <div id="provider-list" class="dir-grid"></div>
+    <button type="button" id="dir-more" class="btn-secondary pf-more" hidden>Show more</button>
   </main>
   <footer class="site-footer">
     <div class="container">
@@ -77,7 +69,15 @@
         <p><strong>Contact / Feedback:</strong> <a href="https://github.com/anysskc-commits/sendrate-global/issues" target="_blank" rel="noopener noreferrer">Report a rate discrepancy or ask a question</a></p>
       </div>
       <nav class="footer-links" aria-label="Footer">
-        <a href="providers.html">Providers &amp; Banks</a>
+        <a href="index.html">Compare transfers</a>
+        <a href="convert.html">Currency converter</a>
+        <a href="markets.html">Markets</a>
+        <a href="analytics.html">Historical charts</a>
+        <a href="dashboard.html">Your dashboard</a>
+        <a href="alerts.html">Rate alerts</a>
+        <a href="insights.html">Insights</a>
+        <a href="providers.html" aria-current="page">Provider directory</a>
+        <a href="coverage.html">Coverage</a>
         <a href="currencies.html">Currencies</a>
         <a href="countries.html">Countries</a>
         <a href="methodology.html">Methodology</a>

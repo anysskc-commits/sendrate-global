@@ -1,0 +1,354 @@
+{
+ "schema": 1,
+ "generatedAt": "2027-01-02T09:07:44Z",
+ "refreshAt": "2027-01-02T08:22:12Z",
+ "counts": {
+  "ok": 30,
+  "failing": 0,
+  "disabled": 0
+ },
+ "failureLimit": 6,
+ "referenceStatus": {
+  "nrb": "ok",
+  "market": "ok"
+ },
+ "sources": {
+  "ajx-om": {
+   "provider": "Al Jadeed Exchange",
+   "state": "ok",
+   "rates": 8,
+   "consecutiveFailures": 0,
+   "lastSuccess": "2027-01-02T08:22:12Z",
+   "runs": 1,
+   "failures": 0
+  },
+  "al-zaman-qa": {
+   "provider": "Al Zaman Exchange",
+   "state": "ok",
+   "rates": 7,
+   "consecutiveFailures": 0,
+   "lastSuccess": "2027-01-02T08:22:12Z",
+   "runs": 1,
+   "failures": 0
+  },
+  "biieco-bh": {
+   "provider": "BIIECO",
+   "state": "ok",
+   "rates": 6,
+   "consecutiveFailures": 0,
+   "lastSuccess": "2027-01-02T08:22:12Z",
+   "runs": 1,
+   "failures": 0
+  },
+  "city-exchange-qa": {
+   "provider": "City Exchange",
+   "state": "ok",
+   "rates": 12,
+   "consecutiveFailures": 0,
+   "lastSuccess": "2027-01-02T08:22:12Z",
+   "runs": 1,
+   "failures": 0
+  },
+  "cross-kr": {
+   "provider": "CROSS",
+   "state": "ok",
+   "rates": 4,
+   "consecutiveFailures": 0,
+   "lastSuccess": "2027-01-02T08:22:12Z",
+   "runs": 1,
+   "failures": 0
+  },
+  "dcom-jp": {
+   "provider": "DCOM Money Express",
+   "state": "ok",
+   "rates": 18,
+   "consecutiveFailures": 0,
+   "lastSuccess": "2027-01-02T08:22:12Z",
+   "runs": 1,
+   "failures": 0
+  },
+  "eastern-qa": {
+   "provider": "Eastern Exchange",
+   "state": "ok",
+   "rates": 11,
+   "consecutiveFailures": 0,
+   "lastSuccess": "2027-01-02T08:22:12Z",
+   "runs": 1,
+   "failures": 0
+  },
+  "expresslinks-gb": {
+   "provider": "Express Links",
+   "state": "ok",
+   "rates": 5,
+   "consecutiveFailures": 0,
+   "lastSuccess": "2027-01-02T08:22:12Z",
+   "runs": 1,
+   "failures": 0
+  },
+  "federal-ae": {
+   "provider": "Federal Exchange",
+   "state": "ok",
+   "rates": 8,
+   "consecutiveFailures": 0,
+   "lastSuccess": "2027-01-02T08:22:12Z",
+   "runs": 1,
+   "failures": 0
+  },
+  "felix-us": {
+   "provider": "Félix",
+   "state": "ok",
+   "rates": 8,
+   "consecutiveFailures": 0,
+   "lastSuccess": "2027-01-02T08:22:12Z",
+   "runs": 1,
+   "failures": 0
+  },
+  "global-exchange-qa": {
+   "provider": "Global Exchange",
+   "state": "ok",
+   "rates": 12,
+   "consecutiveFailures": 0,
+   "lastSuccess": "2027-01-02T08:22:12Z",
+   "runs": 1,
+   "failures": 0
+  },
+  "hadi-ae": {
+   "provider": "Hadi Express Exchange",
+   "state": "ok",
+   "rates": 6,
+   "consecutiveFailures": 0,
+   "lastSuccess": "2027-01-02T08:22:12Z",
+   "runs": 1,
+   "failures": 0
+  },
+  "ime": {
+   "provider": "IME Remit",
+   "state": "ok",
+   "rates": 5,
+   "consecutiveFailures": 0,
+   "lastSuccess": "2027-01-02T08:22:12Z",
+   "runs": 1,
+   "failures": 0
+  },
+  "kangaroo-au": {
+   "provider": "Kangaroo Service",
+   "state": "ok",
+   "rates": 18,
+   "consecutiveFailures": 0,
+   "lastSuccess": "2027-01-02T08:22:12Z",
+   "runs": 1,
+   "failures": 0
+  },
+  "kbe-kw": {
+   "provider": "Kuwait Bahrain Exchange (KBE)",
+   "state": "ok",
+   "rates": 14,
+   "consecutiveFailures": 0,
+   "lastSuccess": "2027-01-02T08:22:12Z",
+   "runs": 1,
+   "failures": 0
+  },
+  "lotus-my": {
+   "provider": "Lotus Remit",
+   "state": "ok",
+   "rates": 7,
+   "consecutiveFailures": 0,
+   "lastSuccess": "2027-01-02T08:22:12Z",
+   "runs": 1,
+   "failures": 0
+  },
+  "multinet-ae": {
+   "provider": "Multinet Trust Exchange",
+   "state": "ok",
+   "rates": 6,
+   "consecutiveFailures": 0,
+   "lastSuccess": "2027-01-02T08:22:12Z",
+   "runs": 1,
+   "failures": 0
+  },
+  "musandam-om": {
+   "provider": "Musandam Exchange",
+   "state": "ok",
+   "rates": 5,
+   "consecutiveFailures": 0,
+   "lastSuccess": "2027-01-02T08:22:12Z",
+   "runs": 1,
+   "failures": 0
+  },
+  "national-exchange-qa": {
+   "provider": "National Exchange",
+   "state": "ok",
+   "rates": 8,
+   "consecutiveFailures": 0,
+   "lastSuccess": "2027-01-02T08:22:12Z",
+   "runs": 1,
+   "failures": 0
+  },
+  "onyx-ae": {
+   "provider": "Onyx Exchange",
+   "state": "ok",
+   "rates": 4,
+   "consecutiveFailures": 0,
+   "lastSuccess": "2027-01-02T08:22:12Z",
+   "runs": 1,
+   "failures": 0
+  },
+  "orient-ae": {
+   "provider": "Orient Exchange",
+   "state": "ok",
+   "rates": 18,
+   "consecutiveFailures": 0,
+   "lastSuccess": "2027-01-02T08:22:12Z",
+   "runs": 1,
+   "failures": 0
+  },
+  "pk-om": {
+   "provider": "Purshottam Kanji Exchange",
+   "state": "ok",
+   "rates": 14,
+   "consecutiveFailures": 0,
+   "lastSuccess": "2027-01-02T08:22:12Z",
+   "runs": 1,
+   "failures": 0
+  },
+  "progoti-ae": {
+   "provider": "Progoti Exchange",
+   "state": "ok",
+   "rates": 6,
+   "consecutiveFailures": 0,
+   "lastSuccess": "2027-01-02T08:22:12Z",
+   "runs": 1,
+   "failures": 0
+  },
+  "sbicosmoney-kr": {
+   "provider": "SBI Cosmoney",
+   "state": "ok",
+   "rates": 15,
+   "consecutiveFailures": 0,
+   "lastSuccess": "2027-01-02T08:22:12Z",
+   "runs": 1,
+   "failures": 0
+  },
+  "sharaf-ae": {
+   "provider": "Sharaf Exchange",
+   "state": "ok",
+   "rates": 28,
+   "consecutiveFailures": 0,
+   "lastSuccess": "2027-01-02T08:22:12Z",
+   "runs": 1,
+   "failures": 0
+  },
+  "smtj-jp": {
+   "provider": "Speed Money Transfer Japan",
+   "state": "ok",
+   "rates": 5,
+   "consecutiveFailures": 0,
+   "lastSuccess": "2027-01-02T08:22:12Z",
+   "runs": 1,
+   "failures": 0
+  },
+  "speedfast-gb": {
+   "provider": "SpeedFast",
+   "state": "ok",
+   "rates": 2,
+   "consecutiveFailures": 0,
+   "lastSuccess": "2027-01-02T08:22:12Z",
+   "runs": 1,
+   "failures": 0
+  },
+  "sydneyforex-au": {
+   "provider": "Sydney Forex",
+   "state": "ok",
+   "rates": 1,
+   "consecutiveFailures": 0,
+   "lastSuccess": "2027-01-02T08:22:12Z",
+   "runs": 1,
+   "failures": 0
+  },
+  "unitylink-gb": {
+   "provider": "UnityLink",
+   "state": "ok",
+   "rates": 5,
+   "consecutiveFailures": 0,
+   "lastSuccess": "2027-01-02T08:22:12Z",
+   "runs": 1,
+   "failures": 0
+  },
+  "universal-ae": {
+   "provider": "Universal Exchange Center",
+   "state": "ok",
+   "rates": 11,
+   "consecutiveFailures": 0,
+   "lastSuccess": "2027-01-02T08:22:12Z",
+   "runs": 1,
+   "failures": 0
+  }
+ },
+ "events": [],
+ "discrepancies": [
+  {
+   "type": "outlier",
+   "id": "sharaf-ae-ae-idr",
+   "provider": "Sharaf Exchange",
+   "rate": 4837.7024,
+   "median": 5014.42565,
+   "percent": -3.52
+  },
+  {
+   "type": "outlier",
+   "id": "hadi-ae-ae-bdt",
+   "provider": "Hadi Express Exchange",
+   "rate": 33.3,
+   "median": 34.32,
+   "percent": -2.97
+  },
+  {
+   "type": "outlier",
+   "id": "city-exchange-qa-qa-sar",
+   "provider": "City Exchange",
+   "rate": 1.0219,
+   "median": 1.0,
+   "percent": 2.19
+  },
+  {
+   "type": "jump",
+   "id": "city-exchange-qa-qa-kwd",
+   "provider": "City Exchange",
+   "rate": 0.0866,
+   "previous": 0.0852,
+   "percent": 1.71
+  },
+  {
+   "type": "jump",
+   "id": "kbe-kw-kw-egp",
+   "provider": "Kuwait Bahrain Exchange (KBE)",
+   "rate": 162.33766,
+   "previous": 165.09823,
+   "percent": -1.69
+  },
+  {
+   "type": "outlier",
+   "id": "eastern-qa-qa-npr",
+   "provider": "Eastern Exchange",
+   "rate": 40.25,
+   "median": 40.93,
+   "percent": -1.66
+  },
+  {
+   "type": "outlier",
+   "id": "eastern-qa-qa-inr",
+   "provider": "Eastern Exchange",
+   "rate": 25.2,
+   "median": 25.61,
+   "percent": -1.6
+  },
+  {
+   "type": "outlier",
+   "id": "global-exchange-qa-qa-idr",
+   "provider": "Global Exchange",
+   "rate": 4951.0,
+   "median": 5030.0,
+   "percent": -1.57
+  }
+ ]
+}

@@ -1,0 +1,1914 @@
+{
+ "schema": 1,
+ "note": "Hand-maintained. One record per provider whose rates SendRate does not collect directly. Country lists hold only countries recorded during review.",
+ "providers": [
+  {
+   "id": "ace-money-transfer",
+   "name": "ACE Money Transfer",
+   "category": "money_transfer",
+   "website": "https://acemoneytransfer.com/",
+   "sendCountries": [
+    "GB"
+   ],
+   "decision": "excluded",
+   "reasonCode": "terms_restrict",
+   "reason": "Terms restrict reuse, scraping or commercial use.",
+   "reviewedOn": "2026-12-29",
+   "reviewSource": "scripts/PUBLISHED_SOURCES.md"
+  },
+  {
+   "id": "akbar-money-changer",
+   "name": "Akbar Money Changer",
+   "category": "exchange_house",
+   "website": "https://www.akbarmc.com.my/",
+   "sendCountries": [
+    "MY"
+   ],
+   "decision": "excluded",
+   "reasonCode": "no_public_rate",
+   "reason": "No usable public provider rate found on the site.",
+   "reviewedOn": "2026-12-29",
+   "reviewSource": "scripts/PUBLISHED_SOURCES.md"
+  },
+  {
+   "id": "al-ansari-exchange",
+   "name": "Al Ansari Exchange",
+   "category": "exchange_house",
+   "website": "https://alansariexchange.com/",
+   "sendCountries": [
+    "AE"
+   ],
+   "decision": "excluded",
+   "reasonCode": "robots_or_access",
+   "reason": "No NPR figure on a public page; only an interactive converter. Robots disallows /*?From=* and /*?amount=*.",
+   "reviewedOn": "2026-12-29",
+   "reviewSource": "scripts/GULF_SOURCES.md"
+  },
+  {
+   "id": "al-ansari-exchange-kuwait",
+   "name": "Al Ansari Exchange Kuwait",
+   "category": "exchange_house",
+   "website": "https://alansariexchange.com.kw/",
+   "sendCountries": [
+    "KW"
+   ],
+   "decision": "excluded",
+   "reasonCode": "no_public_rate",
+   "reason": "No NPR figure on a public page; only an interactive converter.",
+   "reviewedOn": "2026-12-29",
+   "reviewSource": "scripts/GULF_SOURCES.md"
+  },
+  {
+   "id": "al-dahab-exchange",
+   "name": "Al Dahab Exchange",
+   "category": "exchange_house",
+   "website": "https://aldahabexchange.ae/",
+   "sendCountries": [
+    "AE"
+   ],
+   "decision": "excluded",
+   "reasonCode": "terms_restrict",
+   "reason": "Website T&C (https://aldahabexchange.ae/website-t-and-c/) prohibits publishing website material and data mining/extraction.",
+   "reviewedOn": "2026-12-29",
+   "reviewSource": "scripts/GULF_SOURCES.md"
+  },
+  {
+   "id": "al-fardan-exchange",
+   "name": "Al Fardan Exchange",
+   "category": "exchange_house",
+   "website": "https://alfardanexchange.com/foreign-exchange",
+   "sendCountries": [
+    "AE"
+   ],
+   "decision": "excluded",
+   "reasonCode": "access_blocked",
+   "reason": "NPR shown only as AED per NPR rounded to 0.02, too coarse; site also returns a redirect challenge to the fetcher.",
+   "reviewedOn": "2026-12-29",
+   "reviewSource": "scripts/GULF_SOURCES.md"
+  },
+  {
+   "id": "al-mulla-exchange",
+   "name": "Al Mulla Exchange",
+   "category": "exchange_house",
+   "website": "https://www.almullaexchange.com/en/",
+   "sendCountries": [
+    "KW"
+   ],
+   "decision": "excluded",
+   "reasonCode": "robots_or_access",
+   "reason": "Rate exists (472.01) but the data host app-kwt.almullaexchange.com drops the robots.txt request, so permission to crawl could not be confirmed.",
+   "reviewedOn": "2026-12-29",
+   "reviewSource": "scripts/GULF_SOURCES.md"
+  },
+  {
+   "id": "al-muzaini-exchange",
+   "name": "Al Muzaini Exchange",
+   "category": "exchange_house",
+   "website": "https://www.muzaini.com/",
+   "sendCountries": [
+    "KW"
+   ],
+   "decision": "excluded",
+   "reasonCode": "access_blocked",
+   "reason": "Site did not respond from this environment.",
+   "reviewedOn": "2026-12-29",
+   "reviewSource": "scripts/GULF_SOURCES.md"
+  },
+  {
+   "id": "amal-express",
+   "name": "Amal Express",
+   "category": "money_transfer",
+   "website": "https://amalexpress.com/",
+   "sendCountries": [
+    "GB"
+   ],
+   "decision": "excluded",
+   "reasonCode": "no_public_rate",
+   "reason": "Uses a third-party market reference, not its own rate.",
+   "reviewedOn": "2026-12-29",
+   "reviewSource": "scripts/PUBLISHED_SOURCES.md"
+  },
+  {
+   "id": "ample-transfers",
+   "name": "Ample Transfers",
+   "category": "money_transfer",
+   "website": "https://ampletransfers.com/",
+   "sendCountries": [
+    "SG"
+   ],
+   "decision": "excluded",
+   "reasonCode": "terms_restrict",
+   "reason": "Terms restrict reuse, scraping or commercial use.",
+   "reviewedOn": "2026-12-29",
+   "reviewSource": "scripts/PUBLISHED_SOURCES.md"
+  },
+  {
+   "id": "atlantic-money",
+   "name": "Atlantic Money",
+   "category": "money_transfer",
+   "website": "https://atlantic.money/",
+   "sendCountries": [
+    "EU"
+   ],
+   "decision": "excluded",
+   "reasonCode": "terms_restrict",
+   "reason": "Terms restrict reuse, scraping or commercial use.",
+   "reviewedOn": "2026-12-29",
+   "reviewSource": "scripts/PUBLISHED_SOURCES.md"
+  },
+  {
+   "id": "bahrain-exchange-company-bec",
+   "name": "Bahrain Exchange Company (BEC)",
+   "category": "exchange_house",
+   "website": "https://www.bec.com.kw/",
+   "sendCountries": [
+    "KW"
+   ],
+   "decision": "excluded",
+   "reasonCode": "access_blocked",
+   "reason": "Publishes NPR rates, but a Sucuri firewall returns 403 to the fetcher.",
+   "reviewedOn": "2026-12-29",
+   "reviewSource": "scripts/GULF_SOURCES.md"
+  },
+  {
+   "id": "barq",
+   "name": "Barq",
+   "category": "digital_wallet",
+   "website": "https://barq.com/international-transfer/",
+   "sendCountries": [
+    "SA"
+   ],
+   "decision": "excluded",
+   "reasonCode": "access_blocked",
+   "reason": "Cloudflare returns 403.",
+   "reviewedOn": "2026-12-29",
+   "reviewSource": "scripts/GULF_SOURCES.md"
+  },
+  {
+   "id": "barri",
+   "name": "Barri",
+   "category": "money_transfer",
+   "website": "https://www.barri.com/",
+   "sendCountries": [
+    "US"
+   ],
+   "decision": "excluded",
+   "reasonCode": "no_public_rate",
+   "reason": "No usable public provider rate found on the site.",
+   "reviewedOn": "2026-12-29",
+   "reviewSource": "scripts/PUBLISHED_SOURCES.md"
+  },
+  {
+   "id": "bfc-bahrain-financing-company",
+   "name": "BFC (Bahrain Financing Company)",
+   "category": "exchange_house",
+   "website": "https://www.bfc.com.bh/",
+   "sendCountries": [
+    "BH"
+   ],
+   "decision": "excluded",
+   "reasonCode": "access_blocked",
+   "reason": "Sucuri firewall returns 403 to the fetcher.",
+   "reviewedOn": "2026-12-29",
+   "reviewSource": "scripts/GULF_SOURCES.md"
+  },
+  {
+   "id": "bkk-forex",
+   "name": "BKK Forex",
+   "category": "exchange_house",
+   "website": "https://bkkforex.com/",
+   "sendCountries": [
+    "SG"
+   ],
+   "decision": "excluded",
+   "reasonCode": "no_public_rate",
+   "reason": "No usable public provider rate found on the site.",
+   "reviewedOn": "2026-12-29",
+   "reviewSource": "scripts/PUBLISHED_SOURCES.md"
+  },
+  {
+   "id": "boss-money",
+   "name": "Boss Money",
+   "category": "money_transfer",
+   "website": "https://www.bossmoney.com/",
+   "sendCountries": [
+    "US"
+   ],
+   "decision": "excluded",
+   "reasonCode": "no_public_rate",
+   "reason": "No usable public provider rate found on the site.",
+   "reviewedOn": "2026-12-29",
+   "reviewSource": "scripts/PUBLISHED_SOURCES.md"
+  },
+  {
+   "id": "brastel-remit",
+   "name": "Brastel Remit",
+   "category": "money_transfer",
+   "website": "https://www.brastelremit.jp/eng/",
+   "sendCountries": [
+    "JP"
+   ],
+   "decision": "excluded",
+   "reasonCode": "access_blocked",
+   "reason": "HTTP 503.",
+   "reviewedOn": "2026-12-29",
+   "reviewSource": "scripts/PUBLISHED_SOURCES.md"
+  },
+  {
+   "id": "cashminute",
+   "name": "CashMinute",
+   "category": "money_transfer",
+   "website": "https://www.cashminute.com/",
+   "sendCountries": [
+    "GB"
+   ],
+   "decision": "excluded",
+   "reasonCode": "no_public_rate",
+   "reason": "No usable public provider rate found on the site.",
+   "reviewedOn": "2026-12-29",
+   "reviewSource": "scripts/PUBLISHED_SOURCES.md"
+  },
+  {
+   "id": "cassava-remit",
+   "name": "Cassava Remit",
+   "category": "money_transfer",
+   "website": "https://www.cassavaremit.com/",
+   "sendCountries": [
+    "GB"
+   ],
+   "decision": "excluded",
+   "reasonCode": "no_public_rate",
+   "reason": "No usable public provider rate found on the site.",
+   "reviewedOn": "2026-12-29",
+   "reviewSource": "scripts/PUBLISHED_SOURCES.md"
+  },
+  {
+   "id": "cbl-money-transfer",
+   "name": "CBL Money Transfer",
+   "category": "money_transfer",
+   "website": "https://www.cblmoneytransfer.com/",
+   "sendCountries": [
+    "MY"
+   ],
+   "decision": "excluded",
+   "reasonCode": "no_public_rate",
+   "reason": "No usable public provider rate found on the site.",
+   "reviewedOn": "2026-12-29",
+   "reviewSource": "scripts/PUBLISHED_SOURCES.md"
+  },
+  {
+   "id": "ceylon-exchange",
+   "name": "Ceylon Exchange",
+   "category": "exchange_house",
+   "website": "https://ceylonexchange.com.au/",
+   "sendCountries": [
+    "AU"
+   ],
+   "decision": "excluded",
+   "reasonCode": "terms_restrict",
+   "reason": "Terms restrict reuse, scraping or commercial use.",
+   "reviewedOn": "2026-12-29",
+   "reviewSource": "scripts/PUBLISHED_SOURCES.md"
+  },
+  {
+   "id": "city-express",
+   "name": "City Express",
+   "category": "money_transfer",
+   "website": "https://ctxpress.com/Forex-Rates",
+   "sendCountries": [
+    "NP"
+   ],
+   "decision": "excluded",
+   "reasonCode": "no_public_rate",
+   "reason": "Only a stale USD rate is published.",
+   "reviewedOn": "2026-12-29",
+   "reviewSource": "scripts/GULF_SOURCES.md"
+  },
+  {
+   "id": "currencyfair",
+   "name": "CurrencyFair",
+   "category": "money_transfer",
+   "website": "https://www.currencyfair.com/",
+   "sendCountries": [
+    "CA"
+   ],
+   "decision": "excluded",
+   "reasonCode": "terms_restrict",
+   "reason": "Terms restrict reuse, scraping or commercial use.",
+   "reviewedOn": "2026-12-29",
+   "reviewSource": "scripts/PUBLISHED_SOURCES.md"
+  },
+  {
+   "id": "dahabshiil",
+   "name": "Dahabshiil",
+   "category": "money_transfer",
+   "website": "https://www.dahabshiil.com/",
+   "sendCountries": [
+    "GB"
+   ],
+   "decision": "excluded",
+   "reasonCode": "no_public_rate",
+   "reason": "No usable public provider rate found on the site.",
+   "reviewedOn": "2026-12-29",
+   "reviewSource": "scripts/PUBLISHED_SOURCES.md"
+  },
+  {
+   "id": "deemoney",
+   "name": "DeeMoney",
+   "category": "money_transfer",
+   "website": "https://www.deemoney.com/",
+   "sendCountries": [
+    "TH"
+   ],
+   "decision": "excluded",
+   "reasonCode": "terms_restrict",
+   "reason": "Terms restrict reuse, scraping or commercial use.",
+   "reviewedOn": "2026-12-29",
+   "reviewSource": "scripts/PUBLISHED_SOURCES.md"
+  },
+  {
+   "id": "dolex",
+   "name": "DolEx",
+   "category": "money_transfer",
+   "website": "https://www.dolex.com/",
+   "sendCountries": [
+    "US"
+   ],
+   "decision": "excluded",
+   "reasonCode": "no_public_rate",
+   "reason": "No usable public provider rate found on the site.",
+   "reviewedOn": "2026-12-29",
+   "reviewSource": "scripts/PUBLISHED_SOURCES.md"
+  },
+  {
+   "id": "e9pay",
+   "name": "E9pay",
+   "category": "money_transfer",
+   "website": "https://www.e9pay.co.kr/",
+   "sendCountries": [
+    "KR"
+   ],
+   "decision": "excluded",
+   "reasonCode": "terms_restrict",
+   "reason": "Opaque calculator response and terms could not be reviewed.",
+   "reviewedOn": "2026-12-29",
+   "reviewSource": "scripts/PUBLISHED_SOURCES.md"
+  },
+  {
+   "id": "earthremit",
+   "name": "EarthRemit",
+   "category": "money_transfer",
+   "website": "https://www.earthremit.com/",
+   "sendCountries": [
+    "HK"
+   ],
+   "decision": "excluded",
+   "reasonCode": "no_public_rate",
+   "reason": "No usable public provider rate found on the site.",
+   "reviewedOn": "2026-12-29",
+   "reviewSource": "scripts/PUBLISHED_SOURCES.md"
+  },
+  {
+   "id": "enjaz-bank-albilad",
+   "name": "Enjaz (Bank Albilad)",
+   "category": "bank",
+   "website": "https://www.bankalbilad.com.sa/en/personal/enjaz/Pages/kumari-bank-limited-with-enjaz.aspx",
+   "sendCountries": [
+    "SA"
+   ],
+   "decision": "excluded",
+   "reasonCode": "access_blocked",
+   "reason": "No public NPR rate on the page; direct fetch timed out.",
+   "reviewedOn": "2026-12-29",
+   "reviewSource": "scripts/GULF_SOURCES.md"
+  },
+  {
+   "id": "eremit",
+   "name": "eRemit",
+   "category": "money_transfer",
+   "website": "https://www.eremit.com.my/",
+   "sendCountries": [
+    "MY"
+   ],
+   "decision": "excluded",
+   "reasonCode": "access_blocked",
+   "reason": "HTTP 403 to the fetcher.",
+   "reviewedOn": "2026-12-29",
+   "reviewSource": "scripts/PUBLISHED_SOURCES.md"
+  },
+  {
+   "id": "esewa-money-transfer",
+   "name": "eSewa Money Transfer",
+   "category": "money_transfer",
+   "website": "https://esewamoneytransfer.com/exchange-rates",
+   "sendCountries": [
+    "NP"
+   ],
+   "decision": "excluded",
+   "reasonCode": "terms_restrict",
+   "reason": "Terms prohibit republishing and reproduction.",
+   "reviewedOn": "2026-12-29",
+   "reviewSource": "scripts/GULF_SOURCES.md"
+  },
+  {
+   "id": "ezremit",
+   "name": "EZRemit",
+   "category": "money_transfer",
+   "website": "https://www.ezremit.com.au/",
+   "sendCountries": [
+    "AU"
+   ],
+   "decision": "excluded",
+   "reasonCode": "robots_or_access",
+   "reason": "Blocked by robots.txt.",
+   "reviewedOn": "2026-12-29",
+   "reviewSource": "scripts/PUBLISHED_SOURCES.md"
+  },
+  {
+   "id": "first-exchange",
+   "name": "First Exchange",
+   "category": "exchange_house",
+   "website": "https://firstexchangeoman.com/",
+   "sendCountries": [
+    "OM"
+   ],
+   "decision": "excluded",
+   "reasonCode": "no_public_rate",
+   "reason": "No NPR rate published on the site.",
+   "reviewedOn": "2026-12-29",
+   "reviewSource": "scripts/GULF_SOURCES.md"
+  },
+  {
+   "id": "flyworld-money",
+   "name": "FlyWorld Money",
+   "category": "money_transfer",
+   "website": "https://flyworldmoney.au/",
+   "sendCountries": [
+    "AU"
+   ],
+   "decision": "excluded",
+   "reasonCode": "no_public_rate",
+   "reason": "No usable public provider rate found on the site.",
+   "reviewedOn": "2026-12-29",
+   "reviewSource": "scripts/PUBLISHED_SOURCES.md"
+  },
+  {
+   "id": "forex-world",
+   "name": "Forex World",
+   "category": "exchange_house",
+   "website": "https://www.forexworld.com.au/",
+   "sendCountries": [
+    "AU"
+   ],
+   "decision": "excluded",
+   "reasonCode": "no_public_rate",
+   "reason": "No usable public provider rate found on the site.",
+   "reviewedOn": "2026-12-29",
+   "reviewSource": "scripts/PUBLISHED_SOURCES.md"
+  },
+  {
+   "id": "gcc-exchange",
+   "name": "GCC Exchange",
+   "category": "exchange_house",
+   "website": "https://gccexchange.com/uae-currency-exchange-rates",
+   "sendCountries": [
+    "AE"
+   ],
+   "decision": "excluded",
+   "reasonCode": "robots_or_access",
+   "reason": "Ambiguous robots.txt (Disallow: / and Allow: /), and the page labels the figure 'Market Rate' rather than a transfer rate.",
+   "reviewedOn": "2026-12-29",
+   "reviewSource": "scripts/GULF_SOURCES.md"
+  },
+  {
+   "id": "global-money-exchange",
+   "name": "Global Money Exchange",
+   "category": "exchange_house",
+   "website": "https://globalmoneyexchange.om/rate",
+   "sendCountries": [
+    "OM"
+   ],
+   "decision": "excluded",
+   "reasonCode": "no_public_rate",
+   "reason": "No NPR rate published on the rate page.",
+   "reviewedOn": "2026-12-29",
+   "reviewSource": "scripts/GULF_SOURCES.md"
+  },
+  {
+   "id": "gme-remit",
+   "name": "GME Remit",
+   "category": "money_transfer",
+   "website": "https://www.gmeremit.com/",
+   "sendCountries": [
+    "KR"
+   ],
+   "decision": "excluded",
+   "reasonCode": "no_public_rate",
+   "reason": "No usable public provider rate found on the site.",
+   "reviewedOn": "2026-12-29",
+   "reviewSource": "scripts/PUBLISHED_SOURCES.md"
+  },
+  {
+   "id": "gpl-remittance",
+   "name": "GPL Remittance",
+   "category": "money_transfer",
+   "website": "https://gplremittance.com.my/",
+   "sendCountries": [
+    "MY"
+   ],
+   "decision": "excluded",
+   "reasonCode": "no_public_rate",
+   "reason": "No usable public provider rate found on the site.",
+   "reviewedOn": "2026-12-29",
+   "reviewSource": "scripts/PUBLISHED_SOURCES.md"
+  },
+  {
+   "id": "grey",
+   "name": "Grey",
+   "category": "money_transfer",
+   "website": "https://grey.co/send-money/uk-to-bangladesh",
+   "sendCountries": [
+    "GB"
+   ],
+   "decision": "excluded",
+   "reasonCode": "terms_restrict",
+   "reason": "Terms restrict reuse, scraping or commercial use.",
+   "reviewedOn": "2026-12-29",
+   "reviewSource": "scripts/PUBLISHED_SOURCES.md"
+  },
+  {
+   "id": "gulf-exchange",
+   "name": "Gulf Exchange",
+   "category": "exchange_house",
+   "website": "https://gulfexchange.com.qa/currency-rates/",
+   "sendCountries": [
+    "QA"
+   ],
+   "decision": "excluded",
+   "reasonCode": "terms_restrict",
+   "reason": "Terms forbid republishing without written permission.",
+   "reviewedOn": "2026-12-29",
+   "reviewSource": "scripts/GULF_SOURCES.md"
+  },
+  {
+   "id": "hai-ha-money-transfer",
+   "name": "Hai Ha Money Transfer",
+   "category": "money_transfer",
+   "website": "https://www.hhmt.com.au/",
+   "sendCountries": [
+    "AU"
+   ],
+   "decision": "excluded",
+   "reasonCode": "terms_restrict",
+   "reason": "Terms restrict reuse, scraping or commercial use.",
+   "reviewedOn": "2026-12-29",
+   "reviewSource": "scripts/PUBLISHED_SOURCES.md"
+  },
+  {
+   "id": "hanpass",
+   "name": "Hanpass",
+   "category": "money_transfer",
+   "website": "https://www.hanpass.com/",
+   "sendCountries": [
+    "KR"
+   ],
+   "decision": "excluded",
+   "reasonCode": "no_public_rate",
+   "reason": "Calculator sends a placeholder member id and shows a promotional zero fee.",
+   "reviewedOn": "2026-12-29",
+   "reviewSource": "scripts/PUBLISHED_SOURCES.md"
+  },
+  {
+   "id": "hello-paisa",
+   "name": "Hello Paisa",
+   "category": "money_transfer",
+   "website": "https://hellopaisa.co.za/",
+   "sendCountries": [
+    "ZA"
+   ],
+   "decision": "excluded",
+   "reasonCode": "no_public_rate",
+   "reason": "No usable public provider rate found on the site.",
+   "reviewedOn": "2026-12-29",
+   "reviewSource": "scripts/PUBLISHED_SOURCES.md"
+  },
+  {
+   "id": "i-transfer",
+   "name": "i-transfer",
+   "category": "money_transfer",
+   "website": "https://www.itransfer.es/en/",
+   "sendCountries": [
+    "ES"
+   ],
+   "decision": "excluded",
+   "reasonCode": "no_public_rate",
+   "reason": "No usable public provider rate found on the site.",
+   "reviewedOn": "2026-12-29",
+   "reviewSource": "scripts/PUBLISHED_SOURCES.md"
+  },
+  {
+   "id": "icici-bank-singapore",
+   "name": "ICICI Bank (Money2India Singapore)",
+   "category": "bank",
+   "website": "https://www.icicibank.com.sg/retail-banking/remittances/money2india/exchange-rate",
+   "sendCountries": [
+    "SG"
+   ],
+   "decision": "excluded",
+   "reasonCode": "terms_restrict",
+   "reason": "Terms restrict reuse, scraping or commercial use.",
+   "reviewedOn": "2026-12-29",
+   "reviewSource": "scripts/PUBLISHED_SOURCES.md"
+  },
+  {
+   "id": "ific-uk",
+   "name": "IFIC UK",
+   "category": "bank",
+   "website": "https://ificuk.co.uk/",
+   "sendCountries": [
+    "GB"
+   ],
+   "decision": "excluded",
+   "reasonCode": "no_public_rate",
+   "reason": "No usable public provider rate found on the site.",
+   "reviewedOn": "2026-12-29",
+   "reviewSource": "scripts/PUBLISHED_SOURCES.md"
+  },
+  {
+   "id": "index-exchange",
+   "name": "Index Exchange",
+   "category": "exchange_house",
+   "website": "https://www.indexexchange.ae/exchange_rates",
+   "sendCountries": [
+    "AE"
+   ],
+   "decision": "excluded",
+   "reasonCode": "terms_restrict",
+   "reason": "Copyright page (https://www.indexexchange.ae/copyright) prohibits unauthorized use or reproduction.",
+   "reviewedOn": "2026-12-29",
+   "reviewSource": "scripts/GULF_SOURCES.md"
+  },
+  {
+   "id": "intermex",
+   "name": "Intermex",
+   "category": "money_transfer",
+   "website": "https://www.intermexonline.com/",
+   "sendCountries": [
+    "US"
+   ],
+   "decision": "excluded",
+   "reasonCode": "no_public_rate",
+   "reason": "No usable public provider rate found on the site.",
+   "reviewedOn": "2026-12-29",
+   "reviewSource": "scripts/PUBLISHED_SOURCES.md"
+  },
+  {
+   "id": "isratransfer",
+   "name": "IsraTransfer",
+   "category": "money_transfer",
+   "website": "https://www.isratransfer.com/transfer-money-israel/",
+   "sendCountries": [
+    "IL"
+   ],
+   "decision": "excluded",
+   "reasonCode": "no_public_rate",
+   "reason": "Indicative mid-market rate only.",
+   "reviewedOn": "2026-12-29",
+   "reviewSource": "scripts/PUBLISHED_SOURCES.md"
+  },
+  {
+   "id": "japan-remit",
+   "name": "Japan Remit",
+   "category": "money_transfer",
+   "website": "https://japanremit.com/",
+   "sendCountries": [
+    "JP"
+   ],
+   "decision": "excluded",
+   "reasonCode": "access_blocked",
+   "reason": "Rates endpoint unavailable.",
+   "reviewedOn": "2026-12-29",
+   "reviewSource": "scripts/PUBLISHED_SOURCES.md"
+  },
+  {
+   "id": "japan-remit-finance",
+   "name": "Japan Remit Finance",
+   "category": "money_transfer",
+   "website": "https://www.jpremit.com/today-rates",
+   "sendCountries": [
+    "JP"
+   ],
+   "decision": "excluded",
+   "reasonCode": "terms_restrict",
+   "reason": "Terms restrict reuse, scraping or commercial use.",
+   "reviewedOn": "2026-12-29",
+   "reviewSource": "scripts/PUBLISHED_SOURCES.md"
+  },
+  {
+   "id": "joyalukkas-exchange",
+   "name": "Joyalukkas Exchange",
+   "category": "exchange_house",
+   "website": "https://www.joyalukkasexchange.com/uae",
+   "sendCountries": [
+    "AE"
+   ],
+   "decision": "excluded",
+   "reasonCode": "robots_or_access",
+   "reason": "No NPR rate in the page; robots disallows /api/; terms warn against unauthorized use.",
+   "reviewedOn": "2026-12-29",
+   "reviewSource": "scripts/GULF_SOURCES.md"
+  },
+  {
+   "id": "kabayan-remit",
+   "name": "Kabayan Remit",
+   "category": "money_transfer",
+   "website": "https://www.kabayanremit.com/",
+   "sendCountries": [
+    "SG"
+   ],
+   "decision": "excluded",
+   "reasonCode": "access_blocked",
+   "reason": "HTTP 403 to the fetcher.",
+   "reviewedOn": "2026-12-29",
+   "reviewSource": "scripts/PUBLISHED_SOURCES.md"
+  },
+  {
+   "id": "kapook",
+   "name": "Kapook",
+   "category": "money_transfer",
+   "website": "https://kapookuk.com/",
+   "sendCountries": [
+    "GB"
+   ],
+   "decision": "excluded",
+   "reasonCode": "terms_restrict",
+   "reason": "Terms restrict reuse, scraping or commercial use.",
+   "reviewedOn": "2026-12-29",
+   "reviewSource": "scripts/PUBLISHED_SOURCES.md"
+  },
+  {
+   "id": "klickex",
+   "name": "KlickEx",
+   "category": "money_transfer",
+   "website": "https://www.klickex.com/",
+   "sendCountries": [
+    "AU"
+   ],
+   "decision": "excluded",
+   "reasonCode": "no_public_rate",
+   "reason": "Embedded rates were dated 16 Dec 2026 (stale).",
+   "reviewedOn": "2026-12-29",
+   "reviewSource": "scripts/PUBLISHED_SOURCES.md"
+  },
+  {
+   "id": "knightsbridge-fx",
+   "name": "Knightsbridge FX",
+   "category": "money_transfer",
+   "website": "https://www.knightsbridgefx.com/",
+   "sendCountries": [
+    "CA"
+   ],
+   "decision": "excluded",
+   "reasonCode": "no_public_rate",
+   "reason": "Page shows bank comparison rates, not its own transfer rate.",
+   "reviewedOn": "2026-12-29",
+   "reviewSource": "scripts/PUBLISHED_SOURCES.md"
+  },
+  {
+   "id": "koronapay",
+   "name": "KoronaPay",
+   "category": "money_transfer",
+   "website": "https://koronapay.com/",
+   "sendCountries": [
+    "EU"
+   ],
+   "decision": "excluded",
+   "reasonCode": "no_public_rate",
+   "reason": "No usable public provider rate found on the site.",
+   "reviewedOn": "2026-12-29",
+   "reviewSource": "scripts/PUBLISHED_SOURCES.md"
+  },
+  {
+   "id": "kyodai-remittance",
+   "name": "Kyodai Remittance",
+   "category": "money_transfer",
+   "website": "https://www.kyodairemittance.com/",
+   "sendCountries": [
+    "JP"
+   ],
+   "decision": "excluded",
+   "reasonCode": "access_blocked",
+   "reason": "HTTP 403 to the fetcher.",
+   "reviewedOn": "2026-12-29",
+   "reviewSource": "scripts/PUBLISHED_SOURCES.md"
+  },
+  {
+   "id": "la-nacional",
+   "name": "La Nacional",
+   "category": "money_transfer",
+   "website": "https://www.lanacional.com/",
+   "sendCountries": [
+    "US"
+   ],
+   "decision": "excluded",
+   "reasonCode": "no_public_rate",
+   "reason": "No usable public provider rate found on the site.",
+   "reviewedOn": "2026-12-29",
+   "reviewSource": "scripts/PUBLISHED_SOURCES.md"
+  },
+  {
+   "id": "lari-exchange",
+   "name": "Lari Exchange",
+   "category": "exchange_house",
+   "website": "https://www.lariexchange.com/",
+   "sendCountries": [
+    "AE"
+   ],
+   "decision": "excluded",
+   "reasonCode": "access_blocked",
+   "reason": "Site did not respond from this environment.",
+   "reviewedOn": "2026-12-29",
+   "reviewSource": "scripts/GULF_SOURCES.md"
+  },
+  {
+   "id": "lemfi",
+   "name": "LemFi",
+   "category": "money_transfer",
+   "website": "https://lemfi.com/en-gb",
+   "sendCountries": [
+    "GB"
+   ],
+   "decision": "excluded",
+   "reasonCode": "terms_restrict",
+   "reason": "Terms restrict reuse, scraping or commercial use.",
+   "reviewedOn": "2026-12-29",
+   "reviewSource": "scripts/PUBLISHED_SOURCES.md"
+  },
+  {
+   "id": "lulu-exchange",
+   "name": "LuLu Exchange",
+   "category": "exchange_house",
+   "website": "https://luluexchange.com.qa/",
+   "sendCountries": [
+    "QA",
+    "AE",
+    "KW",
+    "OM",
+    "BH"
+   ],
+   "decision": "excluded",
+   "reasonCode": "terms_restrict",
+   "reason": "Terms prohibit reproduction.",
+   "reviewedOn": "2026-12-29",
+   "reviewSource": "scripts/GULF_SOURCES.md"
+  },
+  {
+   "id": "mama-money",
+   "name": "Mama Money",
+   "category": "money_transfer",
+   "website": "https://www.mamamoney.co.za/",
+   "sendCountries": [
+    "ZA"
+   ],
+   "decision": "excluded",
+   "reasonCode": "terms_restrict",
+   "reason": "Terms restrict reuse, scraping or commercial use.",
+   "reviewedOn": "2026-12-29",
+   "reviewSource": "scripts/PUBLISHED_SOURCES.md"
+  },
+  {
+   "id": "max-money",
+   "name": "Max Money",
+   "category": "money_transfer",
+   "website": "https://maxmoney.com.my/",
+   "sendCountries": [
+    "MY"
+   ],
+   "decision": "excluded",
+   "reasonCode": "access_blocked",
+   "reason": "HTTP 403 to the fetcher.",
+   "reviewedOn": "2026-12-29",
+   "reviewSource": "scripts/PUBLISHED_SOURCES.md"
+  },
+  {
+   "id": "merchantrade",
+   "name": "Merchantrade",
+   "category": "money_transfer",
+   "website": "https://www.merchantrademoney.com/",
+   "sendCountries": [
+    "MY"
+   ],
+   "decision": "excluded",
+   "reasonCode": "access_blocked",
+   "reason": "HTTP 403 to the fetcher.",
+   "reviewedOn": "2026-12-29",
+   "reviewSource": "scripts/PUBLISHED_SOURCES.md"
+  },
+  {
+   "id": "mobily-pay",
+   "name": "Mobily Pay",
+   "category": "digital_wallet",
+   "website": "https://mobilypay.sa/en/index.html",
+   "sendCountries": [
+    "SA"
+   ],
+   "decision": "excluded",
+   "reasonCode": "terms_restrict",
+   "reason": "No public NPR rate; terms restrict republishing the app/service.",
+   "reviewedOn": "2026-12-29",
+   "reviewSource": "scripts/GULF_SOURCES.md"
+  },
+  {
+   "id": "money-exchange-italia",
+   "name": "Money Exchange Italia",
+   "category": "exchange_house",
+   "website": "https://moneyexchangeitalia.it/en/",
+   "sendCountries": [
+    "IT"
+   ],
+   "decision": "excluded",
+   "reasonCode": "no_public_rate",
+   "reason": "Cash buy/sell rates only.",
+   "reviewedOn": "2026-12-29",
+   "reviewSource": "scripts/PUBLISHED_SOURCES.md"
+  },
+  {
+   "id": "moneygram",
+   "name": "MoneyGram",
+   "category": "money_transfer",
+   "website": "https://www.moneygram.com/",
+   "sendCountries": [],
+   "decision": "excluded",
+   "reasonCode": "partner_only",
+   "reason": "Direct quotes need a partner API agreement. Some quotes appear through the Wise comparison feed.",
+   "reviewedOn": "2026-12-29",
+   "reviewSource": "scripts/PUBLISHED_SOURCES.md"
+  },
+  {
+   "id": "moneymatch",
+   "name": "MoneyMatch",
+   "category": "money_transfer",
+   "website": "https://moneymatch.co/",
+   "sendCountries": [
+    "MY"
+   ],
+   "decision": "excluded",
+   "reasonCode": "access_blocked",
+   "reason": "Terms pages unavailable (robots.txt / HTTP 503).",
+   "reviewedOn": "2026-12-29",
+   "reviewSource": "scripts/PUBLISHED_SOURCES.md"
+  },
+  {
+   "id": "moneyto",
+   "name": "MoneyTO",
+   "category": "money_transfer",
+   "website": "https://moneyto.co.uk/",
+   "sendCountries": [
+    "GB"
+   ],
+   "decision": "excluded",
+   "reasonCode": "no_public_rate",
+   "reason": "No usable public provider rate found on the site.",
+   "reviewedOn": "2026-12-29",
+   "reviewSource": "scripts/PUBLISHED_SOURCES.md"
+  },
+  {
+   "id": "moneytrans",
+   "name": "Moneytrans",
+   "category": "money_transfer",
+   "website": "https://www.moneytrans.eu/",
+   "sendCountries": [
+    "EU"
+   ],
+   "decision": "excluded",
+   "reasonCode": "no_public_rate",
+   "reason": "No usable public provider rate found on the site.",
+   "reviewedOn": "2026-12-29",
+   "reviewSource": "scripts/PUBLISHED_SOURCES.md"
+  },
+  {
+   "id": "mukuru",
+   "name": "Mukuru",
+   "category": "money_transfer",
+   "website": "https://www.mukuru.com/",
+   "sendCountries": [
+    "GB"
+   ],
+   "decision": "excluded",
+   "reasonCode": "access_blocked",
+   "reason": "HTTP 403 to the fetcher.",
+   "reviewedOn": "2026-12-29",
+   "reviewSource": "scripts/PUBLISHED_SOURCES.md"
+  },
+  {
+   "id": "mustafa-sultan-exchange",
+   "name": "Mustafa Sultan Exchange",
+   "category": "exchange_house",
+   "website": "https://www.mustafasultanexchange.om/",
+   "sendCountries": [
+    "OM"
+   ],
+   "decision": "excluded",
+   "reasonCode": "access_blocked",
+   "reason": "Site returned HTTP 503.",
+   "reviewedOn": "2026-12-29",
+   "reviewSource": "scripts/GULF_SOURCES.md"
+  },
+  {
+   "id": "nala",
+   "name": "NALA",
+   "category": "money_transfer",
+   "website": "https://www.nala.com/",
+   "sendCountries": [
+    "GB"
+   ],
+   "decision": "excluded",
+   "reasonCode": "terms_restrict",
+   "reason": "Terms restrict reuse, scraping or commercial use.",
+   "reviewedOn": "2026-12-29",
+   "reviewSource": "scripts/PUBLISHED_SOURCES.md"
+  },
+  {
+   "id": "national-bank-of-bahrain",
+   "name": "National Bank of Bahrain",
+   "category": "bank",
+   "website": "https://www.nbbonline.com/",
+   "sendCountries": [
+    "BH"
+   ],
+   "decision": "excluded",
+   "reasonCode": "access_blocked",
+   "reason": "Request blocked (HTTP 500).",
+   "reviewedOn": "2026-12-29",
+   "reviewSource": "scripts/GULF_SOURCES.md"
+  },
+  {
+   "id": "national-bank-of-oman",
+   "name": "National Bank of Oman",
+   "category": "bank",
+   "website": "https://www.nbo.om/en/Pages/Tools/Currency-Converter.aspx",
+   "sendCountries": [
+    "OM"
+   ],
+   "decision": "excluded",
+   "reasonCode": "no_public_rate",
+   "reason": "No NPR in the published table.",
+   "reviewedOn": "2026-12-29",
+   "reviewSource": "scripts/GULF_SOURCES.md"
+  },
+  {
+   "id": "nbk",
+   "name": "National Bank of Kuwait (NBK)",
+   "category": "bank",
+   "website": "https://www.nbk.com/kuwait/personal/investments/currency-rates.html",
+   "sendCountries": [
+    "KW"
+   ],
+   "decision": "excluded",
+   "reasonCode": "no_public_rate",
+   "reason": "No NPR in the published table.",
+   "reviewedOn": "2026-12-29",
+   "reviewSource": "scripts/GULF_SOURCES.md"
+  },
+  {
+   "id": "neema",
+   "name": "Neema",
+   "category": "money_transfer",
+   "website": "https://www.getneema.com/",
+   "sendCountries": [
+    "IL"
+   ],
+   "decision": "excluded",
+   "reasonCode": "no_public_rate",
+   "reason": "No usable public provider rate found on the site.",
+   "reviewedOn": "2026-12-29",
+   "reviewSource": "scripts/PUBLISHED_SOURCES.md"
+  },
+  {
+   "id": "ofx",
+   "name": "OFX",
+   "category": "money_transfer",
+   "website": "https://www.ofx.com/en-ca/",
+   "sendCountries": [
+    "CA"
+   ],
+   "decision": "excluded",
+   "reasonCode": "terms_restrict",
+   "reason": "Terms restrict reuse, scraping or commercial use.",
+   "reviewedOn": "2026-12-29",
+   "reviewSource": "scripts/PUBLISHED_SOURCES.md"
+  },
+  {
+   "id": "oman-exchange",
+   "name": "Oman Exchange",
+   "category": "exchange_house",
+   "website": "https://www.omanexchange.com.om/",
+   "sendCountries": [
+    "OM"
+   ],
+   "decision": "excluded",
+   "reasonCode": "terms_restrict",
+   "reason": "No NPR rate found, and terms prohibit reproduction.",
+   "reviewedOn": "2026-12-29",
+   "reviewSource": "scripts/GULF_SOURCES.md"
+  },
+  {
+   "id": "omlah-exchange-center",
+   "name": "Omlah Exchange Center",
+   "category": "exchange_house",
+   "website": "https://www.omlah.com.sa/",
+   "sendCountries": [
+    "SA"
+   ],
+   "decision": "excluded",
+   "reasonCode": "no_public_rate",
+   "reason": "Cash buy/sell only; NPR rate is 0 and last updated May 2026.",
+   "reviewedOn": "2026-12-29",
+   "reviewSource": "scripts/GULF_SOURCES.md"
+  },
+  {
+   "id": "ooredoo-money",
+   "name": "Ooredoo Money",
+   "category": "digital_wallet",
+   "website": "https://www.ooredoo.qa/",
+   "sendCountries": [
+    "QA"
+   ],
+   "decision": "pending_review",
+   "reasonCode": "not_reviewed",
+   "reason": "Requested for research; its site has not been reviewed yet.",
+   "reviewedOn": null,
+   "reviewSource": null
+  },
+  {
+   "id": "opal-transfer",
+   "name": "Opal Transfer",
+   "category": "money_transfer",
+   "website": "https://www.opaltransfer.com/en",
+   "sendCountries": [
+    "GB"
+   ],
+   "decision": "excluded",
+   "reasonCode": "no_public_rate",
+   "reason": "No usable public provider rate found on the site.",
+   "reviewedOn": "2026-12-29",
+   "reviewSource": "scripts/PUBLISHED_SOURCES.md"
+  },
+  {
+   "id": "orbitremit",
+   "name": "OrbitRemit",
+   "category": "money_transfer",
+   "website": "https://www.orbitremit.com/",
+   "sendCountries": [
+    "AU"
+   ],
+   "decision": "excluded",
+   "reasonCode": "terms_restrict",
+   "reason": "Terms restrict reuse, scraping or commercial use.",
+   "reviewedOn": "2026-12-29",
+   "reviewSource": "scripts/PUBLISHED_SOURCES.md"
+  },
+  {
+   "id": "orient-exchange-hong-kong",
+   "name": "Orient Exchange Hong Kong",
+   "category": "exchange_house",
+   "website": "https://orientexchange.com.hk/services/remittance/",
+   "sendCountries": [
+    "HK"
+   ],
+   "decision": "excluded",
+   "reasonCode": "access_blocked",
+   "reason": "HTTP 503.",
+   "reviewedOn": "2026-12-29",
+   "reviewSource": "scripts/PUBLISHED_SOURCES.md"
+  },
+  {
+   "id": "pacific-ezy",
+   "name": "Pacific Ezy",
+   "category": "money_transfer",
+   "website": "https://www.pacificezy.com/money-transfer-services/",
+   "sendCountries": [
+    "NZ"
+   ],
+   "decision": "excluded",
+   "reasonCode": "no_public_rate",
+   "reason": "No usable public provider rate found on the site.",
+   "reviewedOn": "2026-12-29",
+   "reviewSource": "scripts/PUBLISHED_SOURCES.md"
+  },
+  {
+   "id": "panda-remit",
+   "name": "Panda Remit",
+   "category": "money_transfer",
+   "website": "https://www.pandaremit.com/",
+   "sendCountries": [
+    "SG"
+   ],
+   "decision": "excluded",
+   "reasonCode": "terms_restrict",
+   "reason": "Terms could not be reviewed.",
+   "reviewedOn": "2026-12-29",
+   "reviewSource": "scripts/PUBLISHED_SOURCES.md"
+  },
+  {
+   "id": "pangea",
+   "name": "Pangea",
+   "category": "money_transfer",
+   "website": "https://www.gopangea.com/",
+   "sendCountries": [
+    "US"
+   ],
+   "decision": "excluded",
+   "reasonCode": "no_public_rate",
+   "reason": "No usable public provider rate found on the site.",
+   "reviewedOn": "2026-12-29",
+   "reviewSource": "scripts/PUBLISHED_SOURCES.md"
+  },
+  {
+   "id": "payangel",
+   "name": "PayAngel",
+   "category": "money_transfer",
+   "website": "https://www.payangel.com/",
+   "sendCountries": [
+    "AU"
+   ],
+   "decision": "excluded",
+   "reasonCode": "terms_restrict",
+   "reason": "Terms restrict reuse, scraping or commercial use.",
+   "reviewedOn": "2026-12-29",
+   "reviewSource": "scripts/PUBLISHED_SOURCES.md"
+  },
+  {
+   "id": "payforex",
+   "name": "PayForex",
+   "category": "exchange_house",
+   "website": "https://www.payforex.net/",
+   "sendCountries": [
+    "JP"
+   ],
+   "decision": "excluded",
+   "reasonCode": "terms_restrict",
+   "reason": "Terms restrict reuse.",
+   "reviewedOn": "2026-12-29",
+   "reviewSource": "scripts/PUBLISHED_SOURCES.md"
+  },
+  {
+   "id": "paysend",
+   "name": "Paysend",
+   "category": "money_transfer",
+   "website": "https://paysend.com/en-gb",
+   "sendCountries": [
+    "GB"
+   ],
+   "decision": "excluded",
+   "reasonCode": "no_public_rate",
+   "reason": "No usable public provider rate found on the site.",
+   "reviewedOn": "2026-12-29",
+   "reviewSource": "scripts/PUBLISHED_SOURCES.md"
+  },
+  {
+   "id": "placid",
+   "name": "Placid",
+   "category": "money_transfer",
+   "website": "https://www.placid.net/",
+   "sendCountries": [
+    "US"
+   ],
+   "decision": "excluded",
+   "reasonCode": "access_blocked",
+   "reason": "HTTP 403 to the fetcher.",
+   "reviewedOn": "2026-12-29",
+   "reviewSource": "scripts/PUBLISHED_SOURCES.md"
+  },
+  {
+   "id": "prabhu-money-transfer",
+   "name": "Prabhu Money Transfer",
+   "category": "money_transfer",
+   "website": "https://www.prabhumoneytransfer.com.np/",
+   "sendCountries": [
+    "NP"
+   ],
+   "decision": "excluded",
+   "reasonCode": "access_blocked",
+   "reason": "Site did not respond.",
+   "reviewedOn": "2026-12-29",
+   "reviewSource": "scripts/GULF_SOURCES.md"
+  },
+  {
+   "id": "profee",
+   "name": "Profee",
+   "category": "money_transfer",
+   "website": "https://www.profee.com/",
+   "sendCountries": [
+    "GB"
+   ],
+   "decision": "excluded",
+   "reasonCode": "terms_restrict",
+   "reason": "Terms restrict reuse, scraping or commercial use.",
+   "reviewedOn": "2026-12-29",
+   "reviewSource": "scripts/PUBLISHED_SOURCES.md"
+  },
+  {
+   "id": "redha-al-ansari-exchange",
+   "name": "Redha Al Ansari Exchange",
+   "category": "exchange_house",
+   "website": "https://www.redhaalansari.com/en",
+   "sendCountries": [
+    "AE"
+   ],
+   "decision": "excluded",
+   "reasonCode": "robots_or_access",
+   "reason": "robots.txt returns HTTP 500, which RFC 9309 treats as disallow.",
+   "reviewedOn": "2026-12-29",
+   "reviewSource": "scripts/GULF_SOURCES.md"
+  },
+  {
+   "id": "relianz",
+   "name": "Relianz",
+   "category": "money_transfer",
+   "website": "https://www.relianzforex.com",
+   "sendCountries": [
+    "NZ"
+   ],
+   "decision": "excluded",
+   "reasonCode": "no_public_rate",
+   "reason": "No usable public provider rate found on the site.",
+   "reviewedOn": "2026-12-29",
+   "reviewSource": "scripts/PUBLISHED_SOURCES.md"
+  },
+  {
+   "id": "remitbee",
+   "name": "Remitbee",
+   "category": "money_transfer",
+   "website": "https://www.remitbee.com/",
+   "sendCountries": [
+    "CA"
+   ],
+   "decision": "excluded",
+   "reasonCode": "terms_restrict",
+   "reason": "Terms restrict reuse, scraping or commercial use.",
+   "reviewedOn": "2026-12-29",
+   "reviewSource": "scripts/PUBLISHED_SOURCES.md"
+  },
+  {
+   "id": "remitly",
+   "name": "Remitly",
+   "category": "money_transfer",
+   "website": "https://www.remitly.com/",
+   "sendCountries": [],
+   "decision": "excluded",
+   "reasonCode": "partner_only",
+   "reason": "Shown through the Wise comparison feed; direct reuse needs an agreement.",
+   "reviewedOn": "2026-12-29",
+   "reviewSource": "scripts/PUBLISHED_SOURCES.md"
+  },
+  {
+   "id": "revolut",
+   "name": "Revolut",
+   "category": "money_transfer",
+   "website": "https://www.revolut.com/",
+   "sendCountries": [],
+   "decision": "excluded",
+   "reasonCode": "partner_only",
+   "reason": "Customer rates are only shown in the app.",
+   "reviewedOn": "2026-12-29",
+   "reviewSource": "scripts/PUBLISHED_SOURCES.md"
+  },
+  {
+   "id": "rewire",
+   "name": "Rewire",
+   "category": "money_transfer",
+   "website": "https://www.rewire.co.il/send-money-to-asia-from-israel/",
+   "sendCountries": [
+    "IL"
+   ],
+   "decision": "excluded",
+   "reasonCode": "partner_only",
+   "reason": "Remitly brand; partner-only.",
+   "reviewedOn": "2026-12-29",
+   "reviewSource": "scripts/PUBLISHED_SOURCES.md"
+  },
+  {
+   "id": "ria",
+   "name": "Ria Money Transfer",
+   "category": "money_transfer",
+   "website": "https://www.riamoneytransfer.com/",
+   "sendCountries": [],
+   "decision": "excluded",
+   "reasonCode": "partner_only",
+   "reason": "Quotes need a partner API agreement.",
+   "reviewedOn": "2026-12-29",
+   "reviewSource": "scripts/PUBLISHED_SOURCES.md"
+  },
+  {
+   "id": "rocket-remit",
+   "name": "Rocket Remit",
+   "category": "money_transfer",
+   "website": "https://www.rocketremit.com/",
+   "sendCountries": [
+    "AU"
+   ],
+   "decision": "excluded",
+   "reasonCode": "no_public_rate",
+   "reason": "No usable public provider rate found on the site.",
+   "reviewedOn": "2026-12-29",
+   "reviewSource": "scripts/PUBLISHED_SOURCES.md"
+  },
+  {
+   "id": "sbi-canada",
+   "name": "SBI Canada",
+   "category": "money_transfer",
+   "website": "https://www.sbicanada.com/",
+   "sendCountries": [
+    "CA"
+   ],
+   "decision": "excluded",
+   "reasonCode": "access_blocked",
+   "reason": "HTTP 403 to the fetcher.",
+   "reviewedOn": "2026-12-29",
+   "reviewSource": "scripts/PUBLISHED_SOURCES.md"
+  },
+  {
+   "id": "sbi-remit",
+   "name": "SBI Remit",
+   "category": "money_transfer",
+   "website": "https://www.remit.co.jp/en/",
+   "sendCountries": [
+    "JP"
+   ],
+   "decision": "excluded",
+   "reasonCode": "access_blocked",
+   "reason": "HTTP 403 to the fetcher.",
+   "reviewedOn": "2026-12-29",
+   "reviewSource": "scripts/PUBLISHED_SOURCES.md"
+  },
+  {
+   "id": "sendwave",
+   "name": "Sendwave",
+   "category": "money_transfer",
+   "website": "https://www.sendwave.com/en-gb",
+   "sendCountries": [
+    "GB"
+   ],
+   "decision": "excluded",
+   "reasonCode": "partner_only",
+   "reason": "WorldRemit brand; partner-only.",
+   "reviewedOn": "2026-12-29",
+   "reviewSource": "scripts/PUBLISHED_SOURCES.md"
+  },
+  {
+   "id": "sentbe",
+   "name": "SentBe",
+   "category": "money_transfer",
+   "website": "https://www.sentbe.com/en",
+   "sendCountries": [
+    "KR"
+   ],
+   "decision": "excluded",
+   "reasonCode": "no_public_rate",
+   "reason": "No usable public provider rate found on the site.",
+   "reviewedOn": "2026-12-29",
+   "reviewSource": "scripts/PUBLISHED_SOURCES.md"
+  },
+  {
+   "id": "seven-bank",
+   "name": "Seven Bank",
+   "category": "bank",
+   "website": "https://www.sevenbank.co.jp/intl/en/",
+   "sendCountries": [
+    "JP"
+   ],
+   "decision": "excluded",
+   "reasonCode": "no_public_rate",
+   "reason": "No usable public provider rate found on the site.",
+   "reviewedOn": "2026-12-29",
+   "reviewSource": "scripts/PUBLISHED_SOURCES.md"
+  },
+  {
+   "id": "sharemoney",
+   "name": "ShareMoney",
+   "category": "money_transfer",
+   "website": "https://www.sharemoney.com/us/en",
+   "sendCountries": [
+    "US"
+   ],
+   "decision": "excluded",
+   "reasonCode": "no_public_rate",
+   "reason": "No usable public provider rate found on the site.",
+   "reviewedOn": "2026-12-29",
+   "reviewSource": "scripts/PUBLISHED_SOURCES.md"
+  },
+  {
+   "id": "sikhona",
+   "name": "Sikhona",
+   "category": "money_transfer",
+   "website": "https://www.sikhona.co.za/",
+   "sendCountries": [
+    "ZA"
+   ],
+   "decision": "excluded",
+   "reasonCode": "partner_only",
+   "reason": "Ria brand; partner-only.",
+   "reviewedOn": "2026-12-29",
+   "reviewSource": "scripts/PUBLISHED_SOURCES.md"
+  },
+  {
+   "id": "singx",
+   "name": "SingX",
+   "category": "money_transfer",
+   "website": "https://www.singx.co/",
+   "sendCountries": [
+    "SG"
+   ],
+   "decision": "excluded",
+   "reasonCode": "terms_restrict",
+   "reason": "Terms restrict reuse, scraping or commercial use.",
+   "reviewedOn": "2026-12-29",
+   "reviewSource": "scripts/PUBLISHED_SOURCES.md"
+  },
+  {
+   "id": "small-world",
+   "name": "Small World",
+   "category": "money_transfer",
+   "website": "https://www.smallworldfs.com/",
+   "sendCountries": [
+    "HK"
+   ],
+   "decision": "excluded",
+   "reasonCode": "no_public_rate",
+   "reason": "No usable public provider rate found on the site.",
+   "reviewedOn": "2026-12-29",
+   "reviewSource": "scripts/PUBLISHED_SOURCES.md"
+  },
+  {
+   "id": "smiles",
+   "name": "Smiles",
+   "category": "money_transfer",
+   "website": "https://www.smileswallet.com/singapore/",
+   "sendCountries": [
+    "SG"
+   ],
+   "decision": "excluded",
+   "reasonCode": "terms_restrict",
+   "reason": "Terms restrict reuse, scraping or commercial use.",
+   "reviewedOn": "2026-12-29",
+   "reviewSource": "scripts/PUBLISHED_SOURCES.md"
+  },
+  {
+   "id": "stb-union",
+   "name": "STB Union",
+   "category": "money_transfer",
+   "website": "https://stbunion.com/transfers/",
+   "sendCountries": [
+    "IL"
+   ],
+   "decision": "excluded",
+   "reasonCode": "access_blocked",
+   "reason": "HTTP 403 to the fetcher.",
+   "reviewedOn": "2026-12-29",
+   "reviewSource": "scripts/PUBLISHED_SOURCES.md"
+  },
+  {
+   "id": "stc-bank",
+   "name": "STC Bank",
+   "category": "bank",
+   "website": "https://stcbank.com.sa/remittance-international",
+   "sendCountries": [
+    "SA"
+   ],
+   "decision": "excluded",
+   "reasonCode": "access_blocked",
+   "reason": "Site did not respond from this environment.",
+   "reviewedOn": "2026-12-29",
+   "reviewSource": "scripts/GULF_SOURCES.md"
+  },
+  {
+   "id": "steadfast-money",
+   "name": "Steadfast Money",
+   "category": "money_transfer",
+   "website": "https://www.steadfastmoney.com/",
+   "sendCountries": [
+    "SG"
+   ],
+   "decision": "excluded",
+   "reasonCode": "no_public_rate",
+   "reason": "No usable public provider rate found on the site.",
+   "reviewedOn": "2026-12-29",
+   "reviewSource": "scripts/PUBLISHED_SOURCES.md"
+  },
+  {
+   "id": "tahweel-al-rajhi",
+   "name": "Tahweel Al Rajhi",
+   "category": "money_transfer",
+   "website": "https://www.alrajhibank.com.sa/en/Tahweel",
+   "sendCountries": [
+    "SA"
+   ],
+   "decision": "excluded",
+   "reasonCode": "access_blocked",
+   "reason": "No public NPR rate on the page; direct fetch timed out.",
+   "reviewedOn": "2026-12-29",
+   "reviewSource": "scripts/GULF_SOURCES.md"
+  },
+  {
+   "id": "talkremit",
+   "name": "TalkRemit",
+   "category": "money_transfer",
+   "website": "https://talkremit.com/",
+   "sendCountries": [
+    "GB"
+   ],
+   "decision": "excluded",
+   "reasonCode": "no_public_rate",
+   "reason": "No usable public provider rate found on the site.",
+   "reviewedOn": "2026-12-29",
+   "reviewSource": "scripts/PUBLISHED_SOURCES.md"
+  },
+  {
+   "id": "taptap-send",
+   "name": "Taptap Send",
+   "category": "money_transfer",
+   "website": "https://www.taptapsend.com/",
+   "sendCountries": [],
+   "decision": "excluded",
+   "reasonCode": "partner_only",
+   "reason": "No public quote feed; rates need the mobile app.",
+   "reviewedOn": "2026-12-29",
+   "reviewSource": "scripts/PUBLISHED_SOURCES.md"
+  },
+  {
+   "id": "thamel-remit",
+   "name": "Thamel Remit",
+   "category": "money_transfer",
+   "website": "https://www.thamelremit.com/",
+   "sendCountries": [
+    "US"
+   ],
+   "decision": "excluded",
+   "reasonCode": "no_public_rate",
+   "reason": "No usable public provider rate found on the site.",
+   "reviewedOn": "2026-12-29",
+   "reviewSource": "scripts/PUBLISHED_SOURCES.md"
+  },
+  {
+   "id": "tonio",
+   "name": "Tonio",
+   "category": "money_transfer",
+   "website": "https://www.tonio.co.uk/",
+   "sendCountries": [
+    "GB"
+   ],
+   "decision": "excluded",
+   "reasonCode": "access_blocked",
+   "reason": "HTTP 403 to the fetcher.",
+   "reviewedOn": "2026-12-29",
+   "reviewSource": "scripts/PUBLISHED_SOURCES.md"
+  },
+  {
+   "id": "torfx",
+   "name": "TorFX",
+   "category": "money_transfer",
+   "website": "https://www.torfx.com/",
+   "sendCountries": [
+    "CA"
+   ],
+   "decision": "excluded",
+   "reasonCode": "access_blocked",
+   "reason": "HTTP 403 to the fetcher.",
+   "reviewedOn": "2026-12-29",
+   "reviewSource": "scripts/PUBLISHED_SOURCES.md"
+  },
+  {
+   "id": "transfer-galaxy",
+   "name": "Transfer Galaxy",
+   "category": "money_transfer",
+   "website": "https://transfergalaxy.com/en/home/",
+   "sendCountries": [
+    "GB"
+   ],
+   "decision": "excluded",
+   "reasonCode": "access_blocked",
+   "reason": "HTTP 403 to the fetcher.",
+   "reviewedOn": "2026-12-29",
+   "reviewSource": "scripts/PUBLISHED_SOURCES.md"
+  },
+  {
+   "id": "transfergo",
+   "name": "TransferGo",
+   "category": "money_transfer",
+   "website": "https://www.transfergo.com/",
+   "sendCountries": [
+    "GB"
+   ],
+   "decision": "excluded",
+   "reasonCode": "terms_restrict",
+   "reason": "Terms restrict reuse, scraping or commercial use.",
+   "reviewedOn": "2026-12-29",
+   "reviewSource": "scripts/PUBLISHED_SOURCES.md"
+  },
+  {
+   "id": "unistream",
+   "name": "Unistream",
+   "category": "money_transfer",
+   "website": "https://unistream.com/",
+   "sendCountries": [
+    "EU"
+   ],
+   "decision": "excluded",
+   "reasonCode": "robots_or_access",
+   "reason": "Blocked by robots.txt.",
+   "reviewedOn": "2026-12-29",
+   "reviewSource": "scripts/PUBLISHED_SOURCES.md"
+  },
+  {
+   "id": "valyou",
+   "name": "Valyou",
+   "category": "money_transfer",
+   "website": "https://www.valyou.com.my/",
+   "sendCountries": [
+    "MY"
+   ],
+   "decision": "excluded",
+   "reasonCode": "no_public_rate",
+   "reason": "No usable public provider rate found on the site.",
+   "reviewedOn": "2026-12-29",
+   "reviewSource": "scripts/PUBLISHED_SOURCES.md"
+  },
+  {
+   "id": "viamericas",
+   "name": "Viamericas",
+   "category": "money_transfer",
+   "website": "https://www.viamericas.com/",
+   "sendCountries": [
+    "US"
+   ],
+   "decision": "excluded",
+   "reasonCode": "no_public_rate",
+   "reason": "No usable public provider rate found on the site.",
+   "reviewedOn": "2026-12-29",
+   "reviewSource": "scripts/PUBLISHED_SOURCES.md"
+  },
+  {
+   "id": "vianex",
+   "name": "Vianex",
+   "category": "money_transfer",
+   "website": "https://www.govianex.com/",
+   "sendCountries": [
+    "US"
+   ],
+   "decision": "excluded",
+   "reasonCode": "access_blocked",
+   "reason": "HTTP 403 to the fetcher.",
+   "reviewedOn": "2026-12-29",
+   "reviewSource": "scripts/PUBLISHED_SOURCES.md"
+  },
+  {
+   "id": "western-union",
+   "name": "Western Union",
+   "category": "money_transfer",
+   "website": "https://www.westernunion.com/",
+   "sendCountries": [
+    "SA"
+   ],
+   "decision": "excluded",
+   "reasonCode": "partner_only",
+   "reason": "Site terms restrict reuse; direct quotes need an agreement. Some quotes appear through the Wise comparison feed.",
+   "reviewedOn": "2026-12-29",
+   "reviewSource": "scripts/PUBLISHED_SOURCES.md"
+  },
+  {
+   "id": "wirebarley",
+   "name": "WireBarley",
+   "category": "money_transfer",
+   "website": "https://www.wirebarley.com/",
+   "sendCountries": [
+    "KR"
+   ],
+   "decision": "excluded",
+   "reasonCode": "access_blocked",
+   "reason": "HTTP 403 to the fetcher.",
+   "reviewedOn": "2026-12-29",
+   "reviewSource": "scripts/PUBLISHED_SOURCES.md"
+  },
+  {
+   "id": "world-remit",
+   "name": "WorldRemit",
+   "category": "money_transfer",
+   "website": "https://www.worldremit.com/",
+   "sendCountries": [],
+   "decision": "excluded",
+   "reasonCode": "partner_only",
+   "reason": "Shown through the Wise comparison feed; direct reuse needs an agreement.",
+   "reviewedOn": "2026-12-29",
+   "reviewSource": "scripts/PUBLISHED_SOURCES.md"
+  },
+  {
+   "id": "xe",
+   "name": "Xe",
+   "category": "money_transfer",
+   "website": "https://www.xe.com/",
+   "sendCountries": [],
+   "decision": "excluded",
+   "reasonCode": "partner_only",
+   "reason": "Quotes need a partner API agreement.",
+   "reviewedOn": "2026-12-29",
+   "reviewSource": "scripts/PUBLISHED_SOURCES.md"
+  },
+  {
+   "id": "xoom",
+   "name": "Xoom (PayPal)",
+   "category": "money_transfer",
+   "website": "https://www.xoom.com/",
+   "sendCountries": [
+    "US"
+   ],
+   "decision": "excluded",
+   "reasonCode": "no_public_rate",
+   "reason": "No usable public provider rate found on the site.",
+   "reviewedOn": "2026-12-29",
+   "reviewSource": "scripts/PUBLISHED_SOURCES.md"
+  },
+  {
+   "id": "yehey-remit",
+   "name": "Yehey Remit",
+   "category": "money_transfer",
+   "website": "https://www.yeheyremit.jp/",
+   "sendCountries": [
+    "JP"
+   ],
+   "decision": "excluded",
+   "reasonCode": "no_public_rate",
+   "reason": "Labels its figure 'Reference rate' and says to confirm the final rate in the app.",
+   "reviewedOn": "2026-12-29",
+   "reviewSource": "scripts/PUBLISHED_SOURCES.md"
+  },
+  {
+   "id": "zenj-exchange",
+   "name": "Zenj Exchange",
+   "category": "exchange_house",
+   "website": "https://www.zenjex.com/Rates.aspx",
+   "sendCountries": [
+    "BH"
+   ],
+   "decision": "excluded",
+   "reasonCode": "access_blocked",
+   "reason": "Site did not respond from this environment.",
+   "reviewedOn": "2026-12-29",
+   "reviewSource": "scripts/GULF_SOURCES.md"
+  },
+  {
+   "id": "zoltmoney",
+   "name": "ZoltMoney",
+   "category": "money_transfer",
+   "website": "https://zoltmoney.com/en",
+   "sendCountries": [
+    "KR"
+   ],
+   "decision": "excluded",
+   "reasonCode": "terms_restrict",
+   "reason": "Terms restrict reuse, scraping or commercial use.",
+   "reviewedOn": "2026-12-29",
+   "reviewSource": "scripts/PUBLISHED_SOURCES.md"
+  }
+ ]
+}

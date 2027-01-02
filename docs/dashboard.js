@@ -102,7 +102,7 @@
       if (!items.length) {
         var p = document.createElement("p");
         p.className = "fine";
-        p.textContent = "No saved transfer comparisons yet. Run a comparison on the homepage and click “Save comparison” to pin it here.";
+        p.textContent = "No saved transfer comparisons yet. Run a comparison on the homepage and press Save next to the results to keep it here.";
         box.appendChild(p);
         return;
       }
@@ -115,7 +115,9 @@
         h.textContent = it.sc + " (" + it.s + ") → " + it.tc + " (" + it.t + ")";
         card.appendChild(h);
         var p1 = document.createElement("p");
-        p1.textContent = "Sent " + Number(it.amt).toLocaleString("en-US") + " " + it.s + " · Best quote: " + it.bestProvider + " (" + Number(it.bestReceived).toLocaleString("en-US", { maximumFractionDigits: 2 }) + " " + it.t + ")";
+        p1.textContent = "Sent " + Number(it.amt).toLocaleString("en-US") + " " + it.s + (it.bestReceived > 0
+          ? ". Best with a known fee: " + it.bestProvider + " (" + Number(it.bestReceived).toLocaleString("en-US", { maximumFractionDigits: 2 }) + " " + it.t + ")"
+          : ". No provider had a known fee.");
         card.appendChild(p1);
         var p2 = document.createElement("p");
         p2.textContent = "Saved " + new Date(it.at).toLocaleString();
@@ -123,7 +125,7 @@
         if (it.url && it.url.charAt(0) === "?") {
           var a = document.createElement("a");
           a.href = "index.html" + it.url;
-          a.textContent = "Re-check live quotes →";
+          a.textContent = "Compare again →";
           card.appendChild(a);
         }
         grid.appendChild(card);

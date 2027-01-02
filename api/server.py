@@ -10,8 +10,11 @@ import time
 from typing import Optional
 import urllib.parse
 
+from api import feeds, settings
 from api.engine import QuoteEngine
 from api.models import CorridorRequest, utc_now_iso
+from api.public_alerts import AlertRoutes
+from api.store import Store
 
 MAX_AMOUNT = 1_000_000_000.0
 ISO2_RE = re.compile(r"^[A-Z]{2}$")
@@ -58,8 +61,10 @@ def _allowed_origin(req_origin: str) -> Optional[str]:
     return None
 
 
-def make_handler(engine: QuoteEngine):
+def make_handler(engine: QuoteEngine, store: Optional[Store] = None):
+    """Request handler. Without a store only quotes, sources, published rates and health are served."""
     limiter = ClientLimiter()
+    alerts = AlertRoutes(store, ClientLimiter(limit=5, window=3600.0)) if store else None
     slots = threading.BoundedSemaphore(MAX_CONCURRENT)
 
     class QuoteAPIHandler(BaseHTTPRequestHandler):
@@ -90,7 +95,7 @@ def make_handler(engine: QuoteEngine):
             cors = _allowed_origin(origin) if origin else None
             if cors:
                 self.send_header("Access-Control-Allow-Origin", cors)
-                self.send_header("Access-Control-Allow-Methods", "GET, OPTIONS")
+                self.send_header("Access-Control-Allow-Methods", "GET, POST, OPTIONS")
                 self.send_header("Access-Control-Allow-Headers", "Content-Type")
             self.end_headers()
 
@@ -100,6 +105,22 @@ def make_handler(engine: QuoteEngine):
 
             if path == "/api/v1/health":
                 self._send_json(200, {"status": "ok", "service": "sendrate-quote-engine", "time": utc_now_iso()})
+                return
+
+            if path == "/api/v1/openapi.json":
+                self._send_json(200, json.loads((settings.ROOT / "api" / "openapi.json").read_text(encoding="utf-8")))
+                return
+
+            if path == "/api/v1/manual-rates":
+                self._send_json(200, {"rates": store.public_rates() if store else []})
+                return
+
+            if path == "/api/v1/published":
+                self._published(urllib.parse.parse_qs(parsed.query))
+                return
+
+            if path.startswith("/api/v1/alerts") and alerts:
+                alerts.get(self, path, urllib.parse.parse_qs(parsed.query))
                 return
 
             if path == "/api/v1/sources":
@@ -146,7 +167,7 @@ def make_handler(engine: QuoteEngine):
                     send_amount=amt,
                     payment_method=pay,
                 )
-                if not limiter.allow(self.client_address[0]):
+                if not limiter.allow(settings.client_address(self)):
                     self._send_json(429, {"error": "Too many requests. Try again in a minute."})
                     return
                 if not slots.acquire(blocking=False):
@@ -156,17 +177,43 @@ def make_handler(engine: QuoteEngine):
                     result = engine.compare(req, bypass_cache=bypass)
                 finally:
                     slots.release()
+                if store:
+                    store.count(f"{sc}-{tc}")
+                    for src in result.get("sourceStatuses", []):
+                        if src.get("status") == "error":
+                            store.failure("quote source", f"{src.get('adapterId')}: {src.get('detail', '')}")
                 self._send_json(200, result)
                 return
 
-            self._send_json(404, {"error": "Endpoint not found. Use /api/v1/quotes, /api/v1/sources, or /api/v1/health."})
+            self._send_json(404, {"error": "Endpoint not found. See /api/v1/openapi.json."})
+
+        def do_POST(self) -> None:
+            path = urllib.parse.urlparse(self.path).path.rstrip("/")
+            if path.startswith("/api/v1/alerts") and alerts:
+                alerts.post(self, path)
+                return
+            self._send_json(404, {"error": "Endpoint not found. See /api/v1/openapi.json."})
+
+        def _published(self, qs: dict) -> None:
+            want = {k: (qs.get(k, [""])[0] or "").upper() for k in ("send", "receive", "sc", "tc")}
+            if any(v and not (ISO2_RE if k in ("send", "receive") else ISO3_RE).match(v) for k, v in want.items()):
+                self._send_json(400, {"error": "send and receive are 2-letter country codes; sc and tc are 3-letter currency codes."})
+                return
+            if not limiter.allow(settings.client_address(self)):
+                self._send_json(429, {"error": "Too many requests. Try again in a minute."})
+                return
+            rows = [e for e in feeds.current_rates() + (store.public_rates() if store else [])
+                    if (not want["send"] or e["country"] == want["send"]) and (not want["receive"] or e.get("toCountry") in (None, want["receive"]))
+                    and (not want["sc"] or e["currency"] == want["sc"]) and (not want["tc"] or e["toCurrency"] == want["tc"])]
+            self._send_json(200, {"dataType": "published_indicative_rate", "note": "Published rates, not checkout quotes. fee is null when the provider does not publish it.",
+                                  "generatedAt": feeds.load("published-rates.json").get("generatedAt"), "rates": rows})
 
     return QuoteAPIHandler
 
 
 def run_server(host: str = "127.0.0.1", port: int = 8787) -> None:
     engine = QuoteEngine()
-    server = ThreadingHTTPServer((host, port), make_handler(engine))
+    server = ThreadingHTTPServer((host, port), make_handler(engine, Store(settings.db_path())))
     print(f"SendRate Quote API listening on http://{host}:{port}")
     try:
         server.serve_forever()
