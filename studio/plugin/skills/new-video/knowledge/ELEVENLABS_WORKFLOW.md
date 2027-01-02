@@ -9,3 +9,5 @@
 
 Seen on 2027-01-02: 63-character line 65 credits; 30 s music about 750; sound effect about 200 (estimates).
 Never clone a real person's voice.
+
+Before any generation here, follow the paid generation gate in MASTER_PROJECT_INSTRUCTIONS.md.

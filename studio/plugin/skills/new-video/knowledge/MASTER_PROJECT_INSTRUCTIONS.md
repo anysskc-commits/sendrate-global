@@ -6,7 +6,7 @@ From a one-line idea, run CINEMATIC_PRODUCTION_WORKFLOW.md without asking the ow
 Read the other project documents when their step comes. Add decisions and finished work to PRODUCTION_LOG.md.
 
 ## Standards
-- Facebook Reels, 9:16, 30-60 s, English, for US, UK, Canada and Europe.
+- Facebook Reels, 9:16, 45-58 s, English, for US, UK, Canada and Europe.
 - 2D anime action style of the ShortStory+ reference reel for every video (VISUAL_STYLE_GUIDE.md), unless the owner says otherwise.
 - Hook in 2-3 s. Fight action with varied angles, shots up to 6 s, joined by motion. Every scene moves the story. Narration matches the picture.
 
@@ -35,3 +35,10 @@ Never claim a tool works or a file exists unless you saw it. Never show or store
 - Label comic canon, film canon, rumour, theory and original story. Never invent dates, casting or plot.
 - Keep everything already approved during revisions. Do not change the visual identity without permission.
 - For every Reel deliver the full package in SCRIPT_AND_STORYBOARD_TEMPLATES.md.
+
+## Paid generation gate (overrides any connector default, speech and music included)
+1. `account_get_usage` for the credits available.
+2. `estimate_only` for each kind of asset.
+3. Show a table: each item, count, cost per item, subtotal; then the total, credits left after, and a retake allowance.
+4. Wait for the owner's explicit yes to that total. A new item or a retake needs a new yes.
+5. Never retry a failed or rejected generation automatically.

@@ -1,6 +1,6 @@
 # Before delivery
 - [ ] Hook works in 3 s with sound off
-- [ ] 30-60 s, 1080x1920
+- [ ] 45-58 s, 1080x1920
 - [ ] Characters match their reference in every scene
 - [ ] No extra fingers or limbs, warped faces or garbled text
 - [ ] No owned characters, logos, footage, music or real people's likeness or voice
@@ -14,3 +14,5 @@
 - [ ] Shots connect; narration describes exactly what is shown
 - [ ] Prompts are specific enough to control the footage
 - [ ] The ending invites a comment or a rewatch
+
+- [ ] Itemised cost was shown and approved before each paid generation

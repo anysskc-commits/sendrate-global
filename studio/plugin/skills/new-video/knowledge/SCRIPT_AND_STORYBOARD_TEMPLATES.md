@@ -36,3 +36,6 @@ D. Video prompt per shot: character and costume, position and movement, backgrou
 E. Audio and edit: narration and dialogue timing, music mood and level, effect per action, impacts, highlighted caption words,
    rhythm, export (1080x1920, H.264, AAC).
 Before the prompts, write a continuity guide: characters, costumes, colours, power effects, battlefield map, light direction.
+
+## Research sheet (before the concept)
+| Claim | Comic, film, rumour, theory or original | Source link |

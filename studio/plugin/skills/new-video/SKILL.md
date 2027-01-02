@@ -12,11 +12,11 @@ Work folder: `studio/projects/<slug>/` (never commit it).
 
 Load each skill when its step starts. Stop at every **Gate** and wait for the owner.
 
-1. **Research** the idea and what is trending around it (`facebook-growth`).
+1. **Research** the idea and what is trending around it (`facebook-growth`); for a Marvel topic also run `marvel-comics-research`.
 2. **Story** (`cinematic-story`): logline, hook, three beats, ending. Gate: owner picks or edits.
 3. **Script and scenes** (`cinematic-screenwriting`, `cinematic-director`): write `project.json`, shaped like the template in `knowledge/SCRIPT_AND_STORYBOARD_TEMPLATES.md`.
 4. **Prompts** (`ai-visual-production`): fill `look`, `image_prompt`, `video_prompt`.
-5. **Budget**: `account_get_usage`, then `estimate_only` for one of each kind and total the video. Gate: show the total and remaining credits; no generation before an explicit yes.
+5. **Budget**: follow the paid generation gate in the master instructions: itemised costs, total, credits left. Gate: no generation before an explicit yes.
 6. **References and frames**: `creative_create_flow`, then `creative_generate_image`. Save to `refs/<name>.png` and `frames/<scene>.png`, and look at each. Gate: owner approves the look.
 7. **Test clip**: one scene with `creative_generate_video`, image connected as the start frame. Gate: owner approves.
 8. **Clips**: the rest, saved to `clips/<scene>.mp4`.

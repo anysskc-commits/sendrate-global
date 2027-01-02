@@ -29,3 +29,6 @@ Per character: comics source (series, issue, year), powers, history, with a link
 ## New character template
 Name / Source / Costume / Physical appearance / Armour and accessories / Powers / Personality / Voice (ElevenLabs voice_id)
 / Reference images / Consistency requirements
+
+## Marvel research entry (facts for narration)
+Name / Storyline and issues / Universe / Powers and limits / Appearance in that run / Later changes / Canon label / Sources

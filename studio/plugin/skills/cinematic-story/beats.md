@@ -1,6 +1,6 @@
 # Beat sheets (seconds)
 
-| Shape | 0-5 | 5-17 | 17-30 | 30-45 |
+| Shape | 0-5 | 5-17 | 17-30 | 30-55 |
 |---|---|---|---|---|
 | Mystery | impossible image | follow it in | personal twist | reveal, choice left open |
 | Reversal | hero seems to win | cost appears | villain was right | quiet final image |

@@ -3,3 +3,6 @@
 - 2027-01-02: Test: Brinewarden image (1,218) and voice line (65). Owner stopped before the video clip.
 - 2027-01-02: Skills packaged as the wtwih-studio plugin. Download of generated files confirmed.
 - 2027-01-02: Owner set the ShortStory+ reel's anime style as the house style for all videos.
+
+- 2027-01-02: Added marvel-comics-research skill, itemised paid gate, one length (45-58 s).
+  Owner asked to allow generating Marvel characters; Claude declined. The copyright rule is unchanged.

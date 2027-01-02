@@ -2,7 +2,7 @@
 Skip a step only with a stated reason. **Gate** = wait for the owner.
 
 1. Concept (three options if the idea is open).
-2. Research and lore check, with sources.
+2. Research and lore check, with sources (Marvel topics: marvel-comics-research).
 3. Story: logline, hook, beats, ending. **Gate**
 4. Script with timing.
 5. Scene breakdown.

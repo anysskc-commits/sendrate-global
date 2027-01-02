@@ -15,3 +15,5 @@ Always `estimate_only` first. Estimates on 2027-01-02:
 Video prompts describe motion only: one camera move, one action, "one continuous shot".
 Check every clip for hands, extra limbs, face and armour drift.
 The Runway Dev connector manages accounts and cannot generate; its account has no project or credits.
+
+Before any generation here, follow the paid generation gate in MASTER_PROJECT_INSTRUCTIONS.md.
