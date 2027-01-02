@@ -589,7 +589,7 @@
     return '<div class="best-ref"><span class="badge' + (latest.cached ? " badge-cached" : "") + '">' +
       (latest.cached ? "Cached reference" : "Market rate (not a transfer quote)") + "</span>" +
       "<span>Mid-market: <strong>1 " + state.source + " = " + fmtRate(latest.rates[state.dest]) + " " + state.dest + "</strong></span>" +
-      "<span>Frankfurter v2 · " + esc(fmtDate(latest.date)) + "</span>" +
+      "<span>Frankfurter · " + esc(fmtDate(latest.date)) + "</span>" +
       (amountOk() ? "<span>≈ " + esc(destInfo().symbol) + " " + fmtAmount(state.amount * latest.rates[state.dest]) + " at mid-market (before fees)</span>" : "") +
       "</div>";
   }
@@ -944,7 +944,7 @@
           (!opts.rateMode && quoteAgeLabel(q) ? ' <span class="chip quote-age">' + esc(quoteAgeLabel(q)) + "</span>" : "") + "</dd></div>" +
       "</dl>" + countryNote +
       (opts.rateMode ? "" : '<label class="pick"><input type="checkbox" data-cmp="' + esc(p.alias + "|" + (p.sendCountry || "")) + '"> Compare</label>') +
-      '<details class="more"><summary>About this quote</summary><p>Estimate from the Wise Comparison API, not an offer. Intermediary or receiving-bank charges and the final checkout rate may change what arrives. Delivery times are not guaranteed.</p></details>' +
+      '<details class="more"><summary>About this quote</summary><p>Estimate from the Wise price comparison, not an offer. Intermediary or receiving-bank charges and the final checkout rate may change what arrives. Delivery times are not guaranteed.</p></details>' +
       btn + "</li>";
   }
 
@@ -1039,7 +1039,7 @@
           : "It is the only recent quote, so there is nothing to compare it with.";
         copyText = p.name + ": " + fmtPlain(state.amount) + " " + state.source + " → about " + money(q.receivedAmount) +
           ". Rate " + fmtRate(q.rate) + ", fee " + fee + ". " + fmtCollected(q.dateCollected) +
-          " (Wise Comparison API). Estimate only; confirm at checkout.";
+          " (Wise price comparison). Estimate only; confirm at checkout.";
         head = '<div class="best-value" data-received="' + q.receivedAmount + '" data-fee="' + (typeof q.fee === "number" && q.fee >= 0 ? q.fee : "") + '"><p class="bv-label">Best value · highest recipient payout</p>' +
           '<div class="quote-name">' + logoBadge(p.name, p.logo) + "<h3>" + esc(p.name) + "</h3></div>" +
           '<strong class="bv-amount">' + esc(money(q.receivedAmount)) + "</strong>" +
@@ -1381,7 +1381,7 @@
       '<p class="trend ' + cls + '">' + rel + " (" + fmtRate(avg) + " " + state.dest + "). Dashed line = average.</p>" +
       '<div class="chart-wrap">' + chartSvg(pts) + '<div class="chart-tip" hidden></div></div>' +
       '<div class="spark-axis"><span>' + esc(fmtDate(pts[0].date)) + "</span><span>" + esc(fmtDate(pts[pts.length - 1].date)) + "</span></div>" +
-      '<p class="fine">Market rate (not a transfer quote) · Source: ' + esc(CFG.rateSourceLabel) + " (Frankfurter v2) · " + label + " window: " + esc(pts[0].date) + " to " + esc(pts[pts.length - 1].date) + ". Hover or tap the chart to see each day.</p>";
+      '<p class="fine">Market rate (not a transfer quote) · Source: ' + esc(CFG.rateSourceLabel) + " · " + label + " window: " + esc(pts[0].date) + " to " + esc(pts[pts.length - 1].date) + ". Hover or tap the chart to see each day.</p>";
     bindChartHover(pts);
   }
 
@@ -1401,7 +1401,7 @@
         fmtRate(d.rates[state.dest]) + "</strong> " + state.dest + (d.cached ? ' <span class="badge badge-cached">cached</span>' : "") + "</td><td>" + esc(fmtDate(d.date)) + "</td></tr>";
     });
     body.innerHTML = rows.join("");
-    $("table-source").textContent = "Market rate (not a transfer quote) · Source: " + CFG.rateSourceLabel + " (Frankfurter v2). Tap a corridor to load it in the calculator.";
+    $("table-source").textContent = "Market rate (not a transfer quote) · Source: " + CFG.rateSourceLabel + ". Tap a corridor to load it in the calculator.";
   }
 
   /* ---------- NRB (reference link only) ---------- */

@@ -63,6 +63,7 @@
 .target-row button { min-height: 44px; }
 .provider-search { display: grid; gap: 4px; max-width: 320px; margin-bottom: 12px; font-size: .9rem; font-weight: 600; color: var(--slate); }
 .btn-tray {
+  white-space: nowrap;
   min-height: 44px; padding: 8px 12px; font: inherit; font-size: .88rem; font-weight: 600; cursor: pointer;
   color: var(--emerald-dark); background: transparent; border: 1px solid var(--line-strong); border-radius: 10px;
 }

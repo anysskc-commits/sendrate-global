@@ -40,7 +40,9 @@ Describes the site as it is today. The CSS variables in `web/theme.css` are the 
 
 ## Overview
 
-A calm financial tool: pale mint ground, white cards, deep teal for action, and one gold button for the best deal. The numbers are the visual focus.
+**Creative North Star: "The Clear Receipt"**
+
+Calm and factual, with every number explained, like a good receipt. Pale mint ground, white cards, deep teal for action, and one gold button for the best deal. The numbers are the visual focus.
 
 ## Colors
 
@@ -58,7 +60,7 @@ One column on phones. The homepage changes layout at 768 px and 1001 px. Wide ta
 
 ## Elevation & Depth
 
-Cards use a thin border and the soft `--shadow`. Nothing glows.
+Cards use a thin border and the soft `--shadow`. Only the homepage globe and the gold button have a colored glow.
 
 ## Shapes
 

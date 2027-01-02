@@ -1,0 +1,91 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2027-01-02T12:01:40Z",
+  "title": "Design System: SendRate Global",
+  "extensions": {
+    "shadows": [
+      {
+        "name": "shadow",
+        "value": "0 12px 32px rgba(13, 110, 104, 0.09)",
+        "purpose": "Cards"
+      },
+      {
+        "name": "shadow-sm",
+        "value": "0 2px 12px rgba(13, 110, 104, 0.05)",
+        "purpose": "Small raised controls"
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "tablet",
+        "value": "768px"
+      },
+      {
+        "name": "desktop",
+        "value": "1001px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Best-deal button",
+      "kind": "button",
+      "refersTo": "btn-gold-cta",
+      "description": "The one gold action: continue to the best provider.",
+      "html": "<a class=\"ds-gold\" href=\"#\">Continue to provider</a>",
+      "css": ".ds-gold{display:inline-flex;align-items:center;min-height:48px;padding:12px 26px;border-radius:999px;background:linear-gradient(135deg,#fde047 0%,#fbbf24 52%,#f59e0b 100%);color:#112226;font-weight:800;text-decoration:none;box-shadow:0 10px 24px rgba(245,158,11,.46)}.ds-gold:hover{filter:brightness(1.03)}.ds-gold:focus-visible{outline:3px solid #06b6d4;outline-offset:2px}"
+    },
+    {
+      "name": "Primary button",
+      "kind": "button",
+      "refersTo": "btn-primary",
+      "description": "Main form action.",
+      "html": "<button class=\"ds-primary\">Compare Transfers</button>",
+      "css": ".ds-primary{min-height:44px;padding:8px 18px;border:1px solid #0a6560;border-radius:12px;background:linear-gradient(135deg,#0d7c75,#0a6560);color:#fff;font-weight:700}.ds-primary:hover{background:linear-gradient(135deg,#0b6d67,#085652)}.ds-primary:focus-visible{outline:3px solid #06b6d4;outline-offset:2px}"
+    },
+    {
+      "name": "Secondary button",
+      "kind": "button",
+      "refersTo": "btn-secondary",
+      "description": "Every other action.",
+      "html": "<button class=\"ds-secondary\">Try again</button>",
+      "css": ".ds-secondary{min-height:44px;padding:8px 14px;border:1px solid #b6ddd1;border-radius:12px;background:#eaf7f2;color:#112226;font-weight:600}.ds-secondary:focus-visible{outline:3px solid #06b6d4;outline-offset:2px}"
+    },
+    {
+      "name": "Rate badge",
+      "kind": "chip",
+      "refersTo": "qbadge",
+      "description": "Says what kind of rate a number is.",
+      "html": "<span class=\"ds-badge\">Live provider quote</span>",
+      "css": ".ds-badge{display:inline-flex;padding:3px 10px;border:1px solid rgba(16,165,140,.35);border-radius:999px;background:#e6f8f3;color:#0a6e5c;font-size:.76rem;font-weight:700}"
+    },
+    {
+      "name": "Card",
+      "kind": "card",
+      "refersTo": "card",
+      "description": "The standard container.",
+      "html": "<div class=\"ds-card\">Card</div>",
+      "css": ".ds-card{padding:22px;border:1px solid #d8efe7;border-radius:18px;background:#fff;box-shadow:0 12px 32px rgba(13,110,104,.09)}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Clear Receipt",
+    "overview": "Calm and factual, with every number explained, like a good receipt. Pale mint ground, white cards, deep teal for action, and one gold button for the best deal. The numbers are the visual focus.",
+    "keyCharacteristics": [],
+    "rules": [],
+    "dos": [
+      "**Do** keep touch targets at 44 px, focus visible, and text at 11 px or larger.",
+      "**Do** put the amount received before the rate and the fee.",
+      "**Do** check 360 px and desktop widths in both themes."
+    ],
+    "donts": [
+      "**Don't** add a font, color or component when an existing one works.",
+      "**Don't** add to the known debt: two layers of overrides in `styles.css`, many dark-mode selectors, and inline styles in `convert.html`."
+    ]
+  },
+  "designMdFingerprint": {
+    "algorithm": "sha256",
+    "normalization": "lf-v1",
+    "digest": "a9c7d5a428eaf9df790be4729219fd17e3694c21d647826e1cc1cc03eefa6caa"
+  }
+}
