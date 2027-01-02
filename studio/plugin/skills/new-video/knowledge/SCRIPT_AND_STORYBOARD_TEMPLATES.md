@@ -39,3 +39,7 @@ Before the prompts, write a continuity guide: characters, costumes, colours, pow
 
 ## Research sheet (before the concept)
 | Claim | Comic, film, rumour, theory or original | Source link |
+
+## Character check (before storyboard and prompts)
+| Character | Status: original, public domain, owned | Source | Consistency anchors |
+An owned character gets no visual row or prompt.

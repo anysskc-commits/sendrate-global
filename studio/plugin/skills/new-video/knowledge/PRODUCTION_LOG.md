@@ -7,3 +7,5 @@
 - 2027-01-02: Added marvel-comics-research skill, itemised paid gate, one length (45-58 s).
   Owner asked to allow generating Marvel characters; Claude declined. The copyright rule is unchanged.
 - 2027-01-02: Owner restated the Marvel character direction; recorded in the master instructions as theirs. Claude's limit is unchanged.
+
+- 2027-01-02: Universal character standard recorded, with its limit on owned characters.

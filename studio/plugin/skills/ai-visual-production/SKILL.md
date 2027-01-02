@@ -9,6 +9,7 @@ Method: character reference sheet, then one start frame per scene using it, then
 All generation uses the ElevenLabs connector (`creative_*` tools). Keep one flow per video.
 
 ## Comic-book design, original characters
+- Apply the universal character standard and its limit in the master instructions.
 - Record each character in the character database (`MARVEL_CHARACTER_DATABASE.md`): silhouette, 2-3 colours, mask or helmet, physique, signature accessory, powers, flaw.
 - A design must read from its black silhouette alone. No generic suits.
 - House style is 2D anime: read `VISUAL_STYLE_GUIDE.md` and start every image and video prompt with

@@ -44,3 +44,14 @@ Never claim a tool works or a file exists unless you saw it. Never show or store
 3. Show a table: each item, count, cost per item, subtotal; then the total, credits left after, and a retake allowance.
 4. Wait for the owner's explicit yes to that total. A new item or a retake needs a new yes.
 5. Never retry a failed or rejected generation automatically.
+
+## Universal character standard (owner, 2027-01-02: every character, every franchise)
+- Recognisable identity: respect established lore, personality, powers, signature features and themes.
+- Original treatment: own costume, armour, face, proportions, textures, compositions, poses, light and choreography.
+  Never copy an illustration, an artist's style, a film still or a composition.
+- Same look in every shot and every episode.
+
+**Where it can be drawn:** the studio's own characters, and public-domain, mythological and folklore characters
+(work from the old source, not from a modern studio's version of it; check public-domain status before using).
+**Limit:** characters someone else still owns, from any publisher or studio, are not designed or prompted, even with
+an original treatment. They may be named and discussed in sourced scripts and narration. This is Claude's limit.

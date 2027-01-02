@@ -32,3 +32,7 @@ Name / Source / Costume / Physical appearance / Armour and accessories / Powers 
 
 ## Marvel research entry (facts for narration)
 Name / Storyline and issues / Universe / Powers and limits / Appearance in that run / Later changes / Canon label / Sources
+
+## Every recurring character records
+Status (original, public domain with its source, or owned: facts only) / Identity and lore / Powers / Signature features
+/ Original design choices / What must stay identical across episodes

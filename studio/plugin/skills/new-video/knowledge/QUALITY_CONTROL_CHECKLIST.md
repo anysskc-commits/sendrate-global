@@ -16,3 +16,5 @@
 - [ ] The ending invites a comment or a rewatch
 
 - [ ] Itemised cost was shown and approved before each paid generation
+
+- [ ] Each character meets the universal character standard, and none drawn is owned by someone else
