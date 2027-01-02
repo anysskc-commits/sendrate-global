@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generatedAt": "2027-01-02T11:37:17Z",
+ "generatedAt": "2027-01-02T12:07:18Z",
  "note": "Only providers marked live_quotes or published_rates have rate data. directory_only providers are listed for information and are never ranked. Empty lists mean not recorded, not unsupported.",
  "counts": {
   "total": 210,
@@ -2044,7 +2044,7 @@
    "sourceIds": [
     "ajx-om"
    ],
-   "lastUpdated": "2027-01-02T11:37:17Z",
+   "lastUpdated": "2027-01-02T12:07:18Z",
    "corridorCount": 4,
    "feeCorridorCount": 0
   },
@@ -2083,7 +2083,7 @@
    "sourceIds": [
     "al-zaman-qa"
    ],
-   "lastUpdated": "2027-01-02T11:37:17Z",
+   "lastUpdated": "2027-01-02T12:07:18Z",
    "corridorCount": 7,
    "feeCorridorCount": 0
   },
@@ -2122,7 +2122,7 @@
    "sourceIds": [
     "biieco-bh"
    ],
-   "lastUpdated": "2027-01-02T11:37:17Z",
+   "lastUpdated": "2027-01-02T12:07:18Z",
    "corridorCount": 6,
    "feeCorridorCount": 0
   },
@@ -2172,7 +2172,7 @@
    "sourceIds": [
     "city-exchange-qa"
    ],
-   "lastUpdated": "2027-01-02T11:37:17Z",
+   "lastUpdated": "2027-01-02T12:07:18Z",
    "corridorCount": 13,
    "feeCorridorCount": 0
   },
@@ -2205,7 +2205,7 @@
    "sourceIds": [
     "cross-kr"
    ],
-   "lastUpdated": "2027-01-02T11:37:17Z",
+   "lastUpdated": "2027-01-02T12:07:18Z",
    "corridorCount": 4,
    "feeCorridorCount": 4
   },
@@ -2265,7 +2265,7 @@
    "sourceIds": [
     "dcom-jp"
    ],
-   "lastUpdated": "2027-01-02T11:37:17Z",
+   "lastUpdated": "2027-01-02T12:07:18Z",
    "corridorCount": 18,
    "feeCorridorCount": 15
   },
@@ -2312,7 +2312,7 @@
    "sourceIds": [
     "eastern-qa"
    ],
-   "lastUpdated": "2027-01-02T11:37:17Z",
+   "lastUpdated": "2027-01-02T12:07:18Z",
    "corridorCount": 11,
    "feeCorridorCount": 0
   },
@@ -2345,7 +2345,7 @@
    "sourceIds": [
     "expresslinks-gb"
    ],
-   "lastUpdated": "2027-01-02T11:37:17Z",
+   "lastUpdated": "2027-01-02T12:07:18Z",
    "corridorCount": 5,
    "feeCorridorCount": 5
   },
@@ -2386,7 +2386,7 @@
    "sourceIds": [
     "federal-ae"
    ],
-   "lastUpdated": "2027-01-02T11:37:17Z",
+   "lastUpdated": "2027-01-02T12:07:18Z",
    "corridorCount": 8,
    "feeCorridorCount": 0
   },
@@ -2427,7 +2427,7 @@
    "sourceIds": [
     "felix-us"
    ],
-   "lastUpdated": "2027-01-02T11:37:17Z",
+   "lastUpdated": "2027-01-02T12:07:18Z",
    "corridorCount": 8,
    "feeCorridorCount": 7
   },
@@ -2476,7 +2476,7 @@
    "sourceIds": [
     "global-exchange-qa"
    ],
-   "lastUpdated": "2027-01-02T11:37:17Z",
+   "lastUpdated": "2027-01-02T12:07:18Z",
    "corridorCount": 12,
    "feeCorridorCount": 0
   },
@@ -2513,7 +2513,7 @@
    "sourceIds": [
     "hadi-ae"
    ],
-   "lastUpdated": "2027-01-02T11:37:17Z",
+   "lastUpdated": "2027-01-02T12:07:18Z",
    "corridorCount": 6,
    "feeCorridorCount": 0
   },
@@ -2548,7 +2548,7 @@
    "sourceIds": [
     "ime"
    ],
-   "lastUpdated": "2027-01-02T11:37:17Z",
+   "lastUpdated": "2027-01-02T12:07:18Z",
    "corridorCount": 5,
    "feeCorridorCount": 0
   },
@@ -2604,7 +2604,7 @@
    "sourceIds": [
     "kangaroo-au"
    ],
-   "lastUpdated": "2027-01-02T11:37:17Z",
+   "lastUpdated": "2027-01-02T12:07:18Z",
    "corridorCount": 18,
    "feeCorridorCount": 18
   },
@@ -2656,7 +2656,7 @@
    "sourceIds": [
     "kbe-kw"
    ],
-   "lastUpdated": "2027-01-02T11:37:17Z",
+   "lastUpdated": "2027-01-02T12:07:18Z",
    "corridorCount": 14,
    "feeCorridorCount": 0
   },
@@ -2695,7 +2695,7 @@
    "sourceIds": [
     "lotus-my"
    ],
-   "lastUpdated": "2027-01-02T11:37:17Z",
+   "lastUpdated": "2027-01-02T12:07:18Z",
    "corridorCount": 7,
    "feeCorridorCount": 7
   },
@@ -2732,7 +2732,7 @@
    "sourceIds": [
     "multinet-ae"
    ],
-   "lastUpdated": "2027-01-02T11:37:17Z",
+   "lastUpdated": "2027-01-02T12:07:18Z",
    "corridorCount": 6,
    "feeCorridorCount": 0
   },
@@ -2769,7 +2769,7 @@
    "sourceIds": [
     "musandam-om"
    ],
-   "lastUpdated": "2027-01-02T11:37:17Z",
+   "lastUpdated": "2027-01-02T12:07:18Z",
    "corridorCount": 5,
    "feeCorridorCount": 0
   },
@@ -2810,7 +2810,7 @@
    "sourceIds": [
     "national-exchange-qa"
    ],
-   "lastUpdated": "2027-01-02T11:37:17Z",
+   "lastUpdated": "2027-01-02T12:07:18Z",
    "corridorCount": 8,
    "feeCorridorCount": 0
   },
@@ -2843,7 +2843,7 @@
    "sourceIds": [
     "onyx-ae"
    ],
-   "lastUpdated": "2027-01-02T11:37:17Z",
+   "lastUpdated": "2027-01-02T12:07:18Z",
    "corridorCount": 4,
    "feeCorridorCount": 0
   },
@@ -2903,7 +2903,7 @@
    "sourceIds": [
     "orient-ae"
    ],
-   "lastUpdated": "2027-01-02T11:37:17Z",
+   "lastUpdated": "2027-01-02T12:07:18Z",
    "corridorCount": 18,
    "feeCorridorCount": 0
   },
@@ -2942,7 +2942,7 @@
    "sourceIds": [
     "progoti-ae"
    ],
-   "lastUpdated": "2027-01-02T11:37:17Z",
+   "lastUpdated": "2027-01-02T12:07:18Z",
    "corridorCount": 6,
    "feeCorridorCount": 0
   },
@@ -2995,7 +2995,7 @@
    "sourceIds": [
     "pk-om"
    ],
-   "lastUpdated": "2027-01-02T11:37:17Z",
+   "lastUpdated": "2027-01-02T12:07:18Z",
    "corridorCount": 14,
    "feeCorridorCount": 0
   },
@@ -3049,7 +3049,7 @@
    "sourceIds": [
     "sbicosmoney-kr"
    ],
-   "lastUpdated": "2027-01-02T11:37:17Z",
+   "lastUpdated": "2027-01-02T12:07:18Z",
    "corridorCount": 15,
    "feeCorridorCount": 15
   },
@@ -3129,7 +3129,7 @@
    "sourceIds": [
     "sharaf-ae"
    ],
-   "lastUpdated": "2027-01-02T11:37:17Z",
+   "lastUpdated": "2027-01-02T12:07:18Z",
    "corridorCount": 28,
    "feeCorridorCount": 9
   },
@@ -3166,7 +3166,7 @@
    "sourceIds": [
     "smtj-jp"
    ],
-   "lastUpdated": "2027-01-02T11:37:17Z",
+   "lastUpdated": "2027-01-02T12:07:18Z",
    "corridorCount": 5,
    "feeCorridorCount": 5
   },
@@ -3196,7 +3196,7 @@
    "sourceIds": [
     "speedfast-gb"
    ],
-   "lastUpdated": "2027-01-02T11:37:17Z",
+   "lastUpdated": "2027-01-02T12:07:18Z",
    "corridorCount": 3,
    "feeCorridorCount": 0
   },
@@ -3225,7 +3225,7 @@
    "sourceIds": [
     "sydneyforex-au"
    ],
-   "lastUpdated": "2027-01-02T11:37:17Z",
+   "lastUpdated": "2027-01-02T12:07:18Z",
    "corridorCount": 1,
    "feeCorridorCount": 1
   },
@@ -3260,7 +3260,7 @@
    "sourceIds": [
     "unitylink-gb"
    ],
-   "lastUpdated": "2027-01-02T11:37:17Z",
+   "lastUpdated": "2027-01-02T12:07:18Z",
    "corridorCount": 5,
    "feeCorridorCount": 5
   },
@@ -3309,7 +3309,7 @@
    "sourceIds": [
     "universal-ae"
    ],
-   "lastUpdated": "2027-01-02T11:37:17Z",
+   "lastUpdated": "2027-01-02T12:07:18Z",
    "corridorCount": 3,
    "feeCorridorCount": 0
   },
