@@ -217,11 +217,47 @@
         var el = document.createElement("button");
         el.type = "button";
         el.textContent = flag(c[0]) + " " + c[0] + " → " + c[1];
-        el.onclick = function () { setCode("from", c[0]); setCode("to", c[1]); update(); };
+        el.onclick = function () { setCode("from", c[0]); setCode("to", c[1]); update(); multi(); };
         box.appendChild(el);
       });
     });
     syncSaveLabel(code("from"), code("to"));
+  }
+
+  /* ---- one amount in several currencies ---- */
+  var multiSeq = 0;
+  function multiList() {
+    var l = store("sr-multi");
+    return (Array.isArray(l) ? l : ["USD", "EUR", "GBP", "INR", "PHP"]).filter(function (c) { return names[c]; });
+  }
+  function multi() {
+    var a = code("from"), amt = parseAmount($("amount").value), id = ++multiSeq;
+    var list = multiList().filter(function (c) { return c !== a; }), body = $("multi-rows");
+    if (!a || !(amt > 0) || !list.length) { body.textContent = ""; $("multi-head").textContent = "Choose an amount and a currency above, then add currencies here."; return; }
+    get(API + "/rates?base=" + a + "&quotes=" + list.join(","), 3600000).then(function (e) {
+      if (id !== multiSeq) return;
+      var found = {};
+      (Array.isArray(e.data) ? e.data : []).forEach(function (r) { if (r && r.rate > 0 && Number.isFinite(r.rate)) found[r.quote] = r; });
+      $("multi-head").textContent = num(amt) + " " + a + " at reference rates" + (e.stale ? " (saved copy: the service could not be reached)" : "") + ". Not transfer quotes.";
+      body.textContent = "";
+      list.forEach(function (c) {
+        var tr = document.createElement("tr"), r = found[c], btn = document.createElement("button");
+        [[flag(c) + " " + c + " " + names[c]], [r ? num(amt * r.rate) : "Unavailable", "num"], [r ? num(r.rate) : "—", "num"], [r ? r.date : "—"]].forEach(function (x, i) {
+          var cell = document.createElement(i ? "td" : "th");
+          if (!i) cell.scope = "row";
+          cell.textContent = x[0];
+          if (x[1]) cell.className = x[1];
+          tr.appendChild(cell);
+        });
+        btn.type = "button"; btn.className = "cv-btn"; btn.textContent = "Remove";
+        btn.setAttribute("aria-label", "Remove " + c);
+        btn.onclick = function () { store("sr-multi", multiList().filter(function (y) { return y !== c; })); multi(); };
+        tr.appendChild(document.createElement("td")).appendChild(btn);
+        body.appendChild(tr);
+      });
+    }).catch(function () {
+      if (id === multiSeq) { body.textContent = ""; $("multi-head").textContent = "Rates could not be loaded. Check your connection and try again."; }
+    });
   }
 
   function isFiatCurrency(c) {
@@ -259,6 +295,12 @@
       $(i).addEventListener("change", update);
     });
     $("amount").addEventListener("input", update);
+    ["from", "amount"].forEach(function (i) { $(i).addEventListener(i === "from" ? "change" : "input", multi); });
+    $("multi-add").addEventListener("change", function () {
+      var c = code("multi-add"), l = multiList();
+      $("multi-msg").textContent = !c ? "Choose a currency from the list." : l.indexOf(c) > -1 ? c + " is already in the table." : l.length >= 12 ? "You can compare up to 12 currencies." : "";
+      if (c && l.indexOf(c) === -1 && l.length < 12) { store("sr-multi", l.concat(c)); this.value = ""; multi(); }
+    });
     $("precision").addEventListener("change", update);
     $("clear-recent").onclick = function () { clearTimeout(rememberTimer); store("sr-history", []); showRecent(); };
     showRecent();
@@ -267,6 +309,7 @@
       $("from").value = $("to").value;
       $("to").value = x;
       update();
+      multi();
     };
     $("save").onclick = function () {
       var curA = code("from"), curB = code("to");
@@ -284,6 +327,7 @@
     };
     pairs();
     update();
+    multi();
   }).catch(function () {
     fail("The currency list could not be loaded. Reload to try again.");
   });

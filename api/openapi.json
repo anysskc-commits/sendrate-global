@@ -1,0 +1,273 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "SendRate Global API",
+    "version": "1.1.0",
+    "description": "Read-only comparison data plus opt-in email alerts. Every entry says whether it is a live quote, a published rate or a market reference. A fee of null means the fee is unknown, never zero."
+  },
+  "paths": {
+    "/api/v1/health": {
+      "get": {
+        "summary": "Is the service up",
+        "responses": {
+          "200": {
+            "description": "Status and time"
+          }
+        }
+      }
+    },
+    "/api/v1/sources": {
+      "get": {
+        "summary": "Live quote sources and their limits",
+        "responses": {
+          "200": {
+            "description": "Sources"
+          }
+        }
+      }
+    },
+    "/api/v1/quotes": {
+      "get": {
+        "summary": "Compare live quotes for a route",
+        "parameters": [
+          {
+            "name": "send",
+            "in": "query",
+            "required": false,
+            "description": "Sending country, such as US",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "receive",
+            "in": "query",
+            "required": false,
+            "description": "Receiving country, such as IN",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "sc",
+            "in": "query",
+            "required": false,
+            "description": "Sending currency",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "tc",
+            "in": "query",
+            "required": false,
+            "description": "Receiving currency",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "amount",
+            "in": "query",
+            "schema": {
+              "type": "number",
+              "exclusiveMinimum": 0,
+              "maximum": 1000000000.0
+            }
+          },
+          {
+            "name": "paymentMethod",
+            "in": "query",
+            "required": false,
+            "description": "How the sender pays",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "bank",
+                "debit",
+                "debit_card",
+                "credit",
+                "credit_card",
+                "cash",
+                "wallet"
+              ]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Ranked quotes, reference rates and the status of each source"
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "429": {
+            "description": "Too many requests"
+          },
+          "503": {
+            "description": "Busy"
+          }
+        }
+      }
+    },
+    "/api/v1/published": {
+      "get": {
+        "summary": "Current rates published by approved providers",
+        "parameters": [
+          {
+            "name": "send",
+            "in": "query",
+            "required": false,
+            "description": "Sending country",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "receive",
+            "in": "query",
+            "required": false,
+            "description": "Receiving country",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "sc",
+            "in": "query",
+            "required": false,
+            "description": "Sending currency",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "tc",
+            "in": "query",
+            "required": false,
+            "description": "Receiving currency",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Rates at most 48 hours old"
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "429": {
+            "description": "Too many requests"
+          }
+        }
+      }
+    },
+    "/api/v1/manual-rates": {
+      "get": {
+        "summary": "Rates checked by hand and approved by an administrator",
+        "responses": {
+          "200": {
+            "description": "Unexpired approved rates"
+          }
+        }
+      }
+    },
+    "/api/v1/alerts/status": {
+      "get": {
+        "summary": "Whether email alerts are switched on",
+        "responses": {
+          "200": {
+            "description": "emailAlerts is true or false"
+          }
+        }
+      }
+    },
+    "/api/v1/alerts": {
+      "post": {
+        "summary": "Ask for an email alert. Nothing is sent until the confirmation link is used.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "email",
+                  "base",
+                  "quote",
+                  "target"
+                ],
+                "properties": {
+                  "email": {
+                    "type": "string",
+                    "format": "email"
+                  },
+                  "kind": {
+                    "enum": [
+                      "reference",
+                      "provider"
+                    ],
+                    "default": "reference"
+                  },
+                  "sendCountry": {
+                    "type": "string",
+                    "description": "Needed when kind is provider"
+                  },
+                  "base": {
+                    "type": "string"
+                  },
+                  "quote": {
+                    "type": "string"
+                  },
+                  "target": {
+                    "type": "number",
+                    "exclusiveMinimum": 0
+                  },
+                  "direction": {
+                    "enum": [
+                      "above",
+                      "below"
+                    ],
+                    "default": "above"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "202": {
+            "description": "Check email. The same answer whether or not the address is known."
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "415": {
+            "description": "Not JSON"
+          },
+          "429": {
+            "description": "Too many requests"
+          },
+          "502": {
+            "description": "Mail server refused"
+          },
+          "503": {
+            "description": "Email alerts are not switched on"
+          }
+        }
+      }
+    },
+    "/api/v1/openapi.json": {
+      "get": {
+        "summary": "This description",
+        "responses": {
+          "200": {
+            "description": "OpenAPI document"
+          }
+        }
+      }
+    }
+  }
+}

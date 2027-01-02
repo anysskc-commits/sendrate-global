@@ -49,6 +49,14 @@ const CORRIDORS = [
   { from: "AU", to: "NP", sc: "AUD", tc: "NPR", amt: 1000 },
 ];
 
+// Every main sending market against the main receiving countries.
+const SEND = { US: "USD", GB: "GBP", AU: "AUD", CA: "CAD", NZ: "NZD", SG: "SGD", HK: "HKD", JP: "JPY", AE: "AED", MY: "MYR", CH: "CHF", SE: "SEK", NO: "NOK", DK: "DKK", PL: "PLN", DE: "EUR", FR: "EUR", ES: "EUR", IT: "EUR", NL: "EUR", IE: "EUR" };
+const RECEIVE = { IN: "INR", PH: "PHP", NP: "NPR", PK: "PKR", BD: "BDT", LK: "LKR", MX: "MXN", NG: "NGN", KE: "KES", VN: "VND", ID: "IDR", TH: "THB", CN: "CNY", EG: "EGP", MA: "MAD" };
+const seen = new Set(CORRIDORS.map(c => `${c.from}-${c.to}-${c.tc}`));
+for (const [from, sc] of Object.entries(SEND)) for (const [to, tc] of Object.entries(RECEIVE)) {
+  if (!seen.has(`${from}-${to}-${tc}`)) CORRIDORS.push({ from, to, sc, tc, amt: sc === "JPY" ? 100000 : 1000 });
+}
+
 const EXCLUDED = new Set(["instarem"]);
 const XOOM_SEND = new Set(["US", "CA", "GB", "DE", "FR", "ES", "IT", "NL", "IE", "BE", "AT", "PT"]);
 const OFX_SEND = new Set(["US", "GB", "CA", "AU", "NZ", "SG", "HK", "DE", "FR", "ES", "IT", "NL", "IE"]);
@@ -99,11 +107,15 @@ async function probeCorridor(c) {
 
 const verifiedAt = new Date().toISOString();
 const provMap = new Map();
+let answered = 0;
 
-// Run in batches of 6
-for (let i = 0; i < CORRIDORS.length; i += 6) {
-  const batch = CORRIDORS.slice(i, i + 6);
+// Four at a time with a pause in between, to stay light on the source.
+for (let i = 0; i < CORRIDORS.length; i += 4) {
+  const batch = CORRIDORS.slice(i, i + 4);
   const results = await Promise.all(batch.map(probeCorridor));
+  answered += results.filter(r => r.ok).length;
+  if (results.some(r => r.status === 429)) throw new Error("The source asked us to slow down. Nothing was written.");
+  await new Promise(done => setTimeout(done, 250));
   for (const r of results) {
     const c = r.corridor;
     const key = `${c.from}->${c.to}:${c.sc}->${c.tc}`;
@@ -138,6 +150,9 @@ for (let i = 0; i < CORRIDORS.length; i += 6) {
     }
   }
 }
+
+// A partial survey would silently drop providers, so it is never written.
+if (answered < CORRIDORS.length * 0.95) throw new Error(`Only ${answered} of ${CORRIDORS.length} routes answered. Nothing was written.`);
 
 // Explicitly record major providers that have no open unauthenticated public quote API
 const PARTNER_ONLY = [
@@ -207,7 +222,7 @@ const js = `/*
  */
 (function (root) {
   "use strict";
-  var DB = ${JSON.stringify(payload, null, 2)};
+  var DB = ${JSON.stringify(payload)};
   if (root) root.SENDRATE_PROVIDERS_DB = DB;
   if (typeof module !== "undefined" && module.exports) module.exports = DB;
 })(typeof window !== "undefined" ? window : globalThis);

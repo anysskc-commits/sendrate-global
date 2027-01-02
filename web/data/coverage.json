@@ -1,0 +1,7440 @@
+{
+ "schema": 1,
+ "generatedAt": "2027-01-02T09:07:19Z",
+ "feedCheckedAt": "2027-01-02T09:33:40.507Z",
+ "note": "published: providers whose own rate page is read every 30 minutes. liveSeen: providers returned by the live comparison feed when it was last surveyed; quotes are fetched again for every comparison.",
+ "summary": {
+  "corridors": 443,
+  "withThreeOrMore": 203,
+  "singleProvider": 164,
+  "sendingCountries": 29
+ },
+ "corridors": [
+  {
+   "from": "GB",
+   "to": "IN",
+   "toCurrency": "INR",
+   "providers": 15,
+   "published": [
+    "UnityLink"
+   ],
+   "liveSeen": [
+    "Barclays",
+    "HSBC",
+    "Lloyds",
+    "NatWest",
+    "Nationwide",
+    "OFX",
+    "PayPal",
+    "RBS",
+    "Remitly",
+    "Santander UK",
+    "Skrill",
+    "Wise",
+    "WorldRemit",
+    "Xoom"
+   ],
+   "withFee": 15,
+   "payouts": [],
+   "bestPublishedRate": 119.84,
+   "lastUpdated": "2027-01-02T09:07:19Z"
+  },
+  {
+   "from": "GB",
+   "to": "TH",
+   "toCurrency": "THB",
+   "providers": 15,
+   "published": [],
+   "liveSeen": [
+    "Barclays",
+    "HSBC",
+    "Lloyds",
+    "Moneygram",
+    "NatWest",
+    "Nationwide",
+    "OFX",
+    "PayPal",
+    "RBS",
+    "Remitly",
+    "Santander UK",
+    "Skrill",
+    "Wise",
+    "WorldRemit",
+    "Xoom"
+   ],
+   "withFee": 15,
+   "payouts": [],
+   "bestPublishedRate": null,
+   "lastUpdated": null
+  },
+  {
+   "from": "GB",
+   "to": "MX",
+   "toCurrency": "MXN",
+   "providers": 13,
+   "published": [],
+   "liveSeen": [
+    "Barclays",
+    "HSBC",
+    "Lloyds",
+    "NatWest",
+    "Nationwide",
+    "OFX",
+    "PayPal",
+    "RBS",
+    "Remitly",
+    "Santander UK",
+    "Skrill",
+    "Wise",
+    "Xoom"
+   ],
+   "withFee": 13,
+   "payouts": [],
+   "bestPublishedRate": null,
+   "lastUpdated": null
+  },
+  {
+   "from": "DE",
+   "to": "TH",
+   "toCurrency": "THB",
+   "providers": 12,
+   "published": [],
+   "liveSeen": [
+    "Commerzbank",
+    "Deutsche Bank",
+    "ING Germany",
+    "Moneygram",
+    "OFX",
+    "PayPal",
+    "Remitly",
+    "Skrill",
+    "Sparkasse",
+    "Western Union",
+    "Wise",
+    "Xoom"
+   ],
+   "withFee": 12,
+   "payouts": [],
+   "bestPublishedRate": null,
+   "lastUpdated": null
+  },
+  {
+   "from": "DE",
+   "to": "US",
+   "toCurrency": "USD",
+   "providers": 12,
+   "published": [],
+   "liveSeen": [
+    "Commerzbank",
+    "Deutsche Bank",
+    "ING Germany",
+    "Moneygram",
+    "OFX",
+    "PayPal",
+    "Remitly",
+    "Skrill",
+    "Sparkasse",
+    "Western Union",
+    "Wise",
+    "Xoom"
+   ],
+   "withFee": 12,
+   "payouts": [],
+   "bestPublishedRate": null,
+   "lastUpdated": null
+  },
+  {
+   "from": "GB",
+   "to": "PH",
+   "toCurrency": "PHP",
+   "providers": 12,
+   "published": [],
+   "liveSeen": [
+    "Barclays",
+    "HSBC",
+    "Moneygram",
+    "Nationwide",
+    "OFX",
+    "PayPal",
+    "Remitly",
+    "Santander UK",
+    "Skrill",
+    "Wise",
+    "WorldRemit",
+    "Xoom"
+   ],
+   "withFee": 12,
+   "payouts": [],
+   "bestPublishedRate": null,
+   "lastUpdated": null
+  },
+  {
+   "from": "AU",
+   "to": "IN",
+   "toCurrency": "INR",
+   "providers": 11,
+   "published": [
+    "Kangaroo Service"
+   ],
+   "liveSeen": [
+    "ANZ",
+    "Commonwealth Bank of Australia",
+    "National Australia Bank",
+    "OFX",
+    "PayPal",
+    "Remitly",
+    "Western Union",
+    "Westpac",
+    "Wise",
+    "WorldRemit"
+   ],
+   "withFee": 11,
+   "payouts": [],
+   "bestPublishedRate": 60.405003,
+   "lastUpdated": "2027-01-02T09:07:19Z"
+  },
+  {
+   "from": "AU",
+   "to": "PH",
+   "toCurrency": "PHP",
+   "providers": 11,
+   "published": [
+    "Kangaroo Service"
+   ],
+   "liveSeen": [
+    "ANZ",
+    "Commonwealth Bank of Australia",
+    "National Australia Bank",
+    "OFX",
+    "PayPal",
+    "Remitly",
+    "Western Union",
+    "Westpac",
+    "Wise",
+    "WorldRemit"
+   ],
+   "withFee": 11,
+   "payouts": [],
+   "bestPublishedRate": 41.539468,
+   "lastUpdated": "2027-01-02T09:07:19Z"
+  },
+  {
+   "from": "AU",
+   "to": "TH",
+   "toCurrency": "THB",
+   "providers": 11,
+   "published": [
+    "Kangaroo Service"
+   ],
+   "liveSeen": [
+    "ANZ",
+    "Commonwealth Bank of Australia",
+    "National Australia Bank",
+    "OFX",
+    "PayPal",
+    "Remitly",
+    "Western Union",
+    "Westpac",
+    "Wise",
+    "WorldRemit"
+   ],
+   "withFee": 11,
+   "payouts": [],
+   "bestPublishedRate": 21.937652,
+   "lastUpdated": "2027-01-02T09:07:19Z"
+  },
+  {
+   "from": "DE",
+   "to": "MX",
+   "toCurrency": "MXN",
+   "providers": 10,
+   "published": [],
+   "liveSeen": [
+    "Commerzbank",
+    "Deutsche Bank",
+    "Moneygram",
+    "OFX",
+    "PayPal",
+    "Remitly",
+    "Skrill",
+    "Western Union",
+    "Wise",
+    "Xoom"
+   ],
+   "withFee": 10,
+   "payouts": [],
+   "bestPublishedRate": null,
+   "lastUpdated": null
+  },
+  {
+   "from": "AE",
+   "to": "IN",
+   "toCurrency": "INR",
+   "providers": 9,
+   "published": [
+    "Federal Exchange",
+    "Hadi Express Exchange",
+    "Multinet Trust Exchange",
+    "Onyx Exchange",
+    "Orient Exchange",
+    "Progoti Exchange",
+    "Sharaf Exchange",
+    "Universal Exchange Center"
+   ],
+   "liveSeen": [
+    "Wise"
+   ],
+   "withFee": 2,
+   "payouts": [
+    "bank_deposit"
+   ],
+   "bestPublishedRate": 25.43,
+   "lastUpdated": "2027-01-02T09:07:19Z"
+  },
+  {
+   "from": "AE",
+   "to": "NP",
+   "toCurrency": "NPR",
+   "providers": 9,
+   "published": [
+    "Federal Exchange",
+    "Hadi Express Exchange",
+    "IME Remit",
+    "Multinet Trust Exchange",
+    "Onyx Exchange",
+    "Orient Exchange",
+    "Progoti Exchange",
+    "Sharaf Exchange"
+   ],
+   "liveSeen": [
+    "Wise"
+   ],
+   "withFee": 2,
+   "payouts": [
+    "bank_deposit"
+   ],
+   "bestPublishedRate": 40.75,
+   "lastUpdated": "2027-01-02T09:07:19Z"
+  },
+  {
+   "from": "AU",
+   "to": "ID",
+   "toCurrency": "IDR",
+   "providers": 9,
+   "published": [
+    "Kangaroo Service"
+   ],
+   "liveSeen": [
+    "Commonwealth Bank of Australia",
+    "National Australia Bank",
+    "OFX",
+    "PayPal",
+    "Remitly",
+    "Western Union",
+    "Wise",
+    "WorldRemit"
+   ],
+   "withFee": 9,
+   "payouts": [],
+   "bestPublishedRate": 11809.025,
+   "lastUpdated": "2027-01-02T09:07:19Z"
+  },
+  {
+   "from": "AU",
+   "to": "PK",
+   "toCurrency": "PKR",
+   "providers": 9,
+   "published": [
+    "Kangaroo Service",
+    "Sydney Forex"
+   ],
+   "liveSeen": [
+    "National Australia Bank",
+    "OFX",
+    "Remitly",
+    "Western Union",
+    "Westpac",
+    "Wise",
+    "WorldRemit"
+   ],
+   "withFee": 9,
+   "payouts": [
+    "bank_deposit"
+   ],
+   "bestPublishedRate": 179.3,
+   "lastUpdated": "2027-01-02T09:07:19Z"
+  },
+  {
+   "from": "CA",
+   "to": "MX",
+   "toCurrency": "MXN",
+   "providers": 9,
+   "published": [],
+   "liveSeen": [
+    "OFX",
+    "PayPal",
+    "Remitly",
+    "Royal Bank of Canada",
+    "TD Bank",
+    "Western Union",
+    "Wise",
+    "WorldRemit",
+    "Xoom"
+   ],
+   "withFee": 9,
+   "payouts": [],
+   "bestPublishedRate": null,
+   "lastUpdated": null
+  },
+  {
+   "from": "GB",
+   "to": "PK",
+   "toCurrency": "PKR",
+   "providers": 9,
+   "published": [
+    "UnityLink"
+   ],
+   "liveSeen": [
+    "Moneygram",
+    "Nationwide",
+    "OFX",
+    "Remitly",
+    "Skrill",
+    "Wise",
+    "WorldRemit",
+    "Xoom"
+   ],
+   "withFee": 9,
+   "payouts": [],
+   "bestPublishedRate": 350.87,
+   "lastUpdated": "2027-01-02T09:07:19Z"
+  },
+  {
+   "from": "US",
+   "to": "MX",
+   "toCurrency": "MXN",
+   "providers": 9,
+   "published": [
+    "Félix"
+   ],
+   "liveSeen": [
+    "Chase (US)",
+    "OFX",
+    "PayPal",
+    "Wells Fargo",
+    "Western Union",
+    "Wise",
+    "WorldRemit",
+    "Xoom"
+   ],
+   "withFee": 9,
+   "payouts": [],
+   "bestPublishedRate": 19.72,
+   "lastUpdated": "2027-01-02T09:07:19Z"
+  },
+  {
+   "from": "AE",
+   "to": "BD",
+   "toCurrency": "BDT",
+   "providers": 8,
+   "published": [
+    "Federal Exchange",
+    "Hadi Express Exchange",
+    "Multinet Trust Exchange",
+    "Orient Exchange",
+    "Progoti Exchange",
+    "Sharaf Exchange",
+    "Universal Exchange Center"
+   ],
+   "liveSeen": [
+    "Wise"
+   ],
+   "withFee": 2,
+   "payouts": [
+    "bank_deposit"
+   ],
+   "bestPublishedRate": 34.36,
+   "lastUpdated": "2027-01-02T09:07:19Z"
+  },
+  {
+   "from": "AE",
+   "to": "PH",
+   "toCurrency": "PHP",
+   "providers": 8,
+   "published": [
+    "Federal Exchange",
+    "Hadi Express Exchange",
+    "Multinet Trust Exchange",
+    "Onyx Exchange",
+    "Orient Exchange",
+    "Progoti Exchange",
+    "Sharaf Exchange"
+   ],
+   "liveSeen": [
+    "Wise"
+   ],
+   "withFee": 2,
+   "payouts": [
+    "bank_deposit"
+   ],
+   "bestPublishedRate": 17.54,
+   "lastUpdated": "2027-01-02T09:07:19Z"
+  },
+  {
+   "from": "AE",
+   "to": "PK",
+   "toCurrency": "PKR",
+   "providers": 8,
+   "published": [
+    "Federal Exchange",
+    "Hadi Express Exchange",
+    "Multinet Trust Exchange",
+    "Onyx Exchange",
+    "Orient Exchange",
+    "Progoti Exchange",
+    "Sharaf Exchange"
+   ],
+   "liveSeen": [
+    "Wise"
+   ],
+   "withFee": 2,
+   "payouts": [
+    "bank_deposit"
+   ],
+   "bestPublishedRate": 77.1,
+   "lastUpdated": "2027-01-02T09:07:19Z"
+  },
+  {
+   "from": "CA",
+   "to": "AU",
+   "toCurrency": "AUD",
+   "providers": 8,
+   "published": [],
+   "liveSeen": [
+    "OFX",
+    "PayPal",
+    "Remitly",
+    "Royal Bank of Canada",
+    "TD Bank",
+    "Western Union",
+    "Wise",
+    "Xoom"
+   ],
+   "withFee": 8,
+   "payouts": [],
+   "bestPublishedRate": null,
+   "lastUpdated": null
+  },
+  {
+   "from": "CA",
+   "to": "IN",
+   "toCurrency": "INR",
+   "providers": 8,
+   "published": [],
+   "liveSeen": [
+    "OFX",
+    "Remitly",
+    "Royal Bank of Canada",
+    "TD Bank",
+    "Western Union",
+    "Wise",
+    "WorldRemit",
+    "Xoom"
+   ],
+   "withFee": 8,
+   "payouts": [],
+   "bestPublishedRate": null,
+   "lastUpdated": null
+  },
+  {
+   "from": "CA",
+   "to": "PH",
+   "toCurrency": "PHP",
+   "providers": 8,
+   "published": [],
+   "liveSeen": [
+    "OFX",
+    "PayPal",
+    "Remitly",
+    "Royal Bank of Canada",
+    "Western Union",
+    "Wise",
+    "WorldRemit",
+    "Xoom"
+   ],
+   "withFee": 8,
+   "payouts": [],
+   "bestPublishedRate": null,
+   "lastUpdated": null
+  },
+  {
+   "from": "CA",
+   "to": "TH",
+   "toCurrency": "THB",
+   "providers": 8,
+   "published": [],
+   "liveSeen": [
+    "OFX",
+    "PayPal",
+    "Remitly",
+    "TD Bank",
+    "Western Union",
+    "Wise",
+    "WorldRemit",
+    "Xoom"
+   ],
+   "withFee": 8,
+   "payouts": [],
+   "bestPublishedRate": null,
+   "lastUpdated": null
+  },
+  {
+   "from": "DE",
+   "to": "ID",
+   "toCurrency": "IDR",
+   "providers": 8,
+   "published": [],
+   "liveSeen": [
+    "Moneygram",
+    "OFX",
+    "Remitly",
+    "Skrill",
+    "Sparkasse",
+    "Western Union",
+    "Wise",
+    "Xoom"
+   ],
+   "withFee": 8,
+   "payouts": [],
+   "bestPublishedRate": null,
+   "lastUpdated": null
+  },
+  {
+   "from": "DE",
+   "to": "IN",
+   "toCurrency": "INR",
+   "providers": 8,
+   "published": [],
+   "liveSeen": [
+    "Deutsche Bank",
+    "OFX",
+    "Remitly",
+    "Skrill",
+    "Sparkasse",
+    "Western Union",
+    "Wise",
+    "Xoom"
+   ],
+   "withFee": 8,
+   "payouts": [],
+   "bestPublishedRate": null,
+   "lastUpdated": null
+  },
+  {
+   "from": "DE",
+   "to": "LK",
+   "toCurrency": "LKR",
+   "providers": 8,
+   "published": [],
+   "liveSeen": [
+    "Commerzbank",
+    "Deutsche Bank",
+    "OFX",
+    "Remitly",
+    "Skrill",
+    "Western Union",
+    "Wise",
+    "Xoom"
+   ],
+   "withFee": 8,
+   "payouts": [],
+   "bestPublishedRate": null,
+   "lastUpdated": null
+  },
+  {
+   "from": "DE",
+   "to": "PK",
+   "toCurrency": "PKR",
+   "providers": 8,
+   "published": [],
+   "liveSeen": [
+    "Deutsche Bank",
+    "Moneygram",
+    "OFX",
+    "Remitly",
+    "Skrill",
+    "Western Union",
+    "Wise",
+    "Xoom"
+   ],
+   "withFee": 8,
+   "payouts": [],
+   "bestPublishedRate": null,
+   "lastUpdated": null
+  },
+  {
+   "from": "FR",
+   "to": "TH",
+   "toCurrency": "THB",
+   "providers": 8,
+   "published": [],
+   "liveSeen": [
+    "BNP Paribas",
+    "La Banque Postale",
+    "Moneygram",
+    "OFX",
+    "PayPal",
+    "Remitly",
+    "Wise",
+    "Xoom"
+   ],
+   "withFee": 8,
+   "payouts": [],
+   "bestPublishedRate": null,
+   "lastUpdated": null
+  },
+  {
+   "from": "GB",
+   "to": "KE",
+   "toCurrency": "KES",
+   "providers": 8,
+   "published": [
+    "UnityLink"
+   ],
+   "liveSeen": [
+    "Barclays",
+    "HSBC",
+    "NatWest",
+    "RBS",
+    "Remitly",
+    "Skrill",
+    "Wise"
+   ],
+   "withFee": 8,
+   "payouts": [],
+   "bestPublishedRate": 164.85,
+   "lastUpdated": "2027-01-02T09:07:19Z"
+  },
+  {
+   "from": "GB",
+   "to": "MA",
+   "toCurrency": "MAD",
+   "providers": 8,
+   "published": [],
+   "liveSeen": [
+    "Barclays",
+    "HSBC",
+    "NatWest",
+    "OFX",
+    "RBS",
+    "Remitly",
+    "Wise",
+    "Xoom"
+   ],
+   "withFee": 8,
+   "payouts": [],
+   "bestPublishedRate": null,
+   "lastUpdated": null
+  },
+  {
+   "from": "NZ",
+   "to": "IN",
+   "toCurrency": "INR",
+   "providers": 8,
+   "published": [],
+   "liveSeen": [
+    "ASB NZ",
+    "BNZ",
+    "KiwiBank",
+    "OFX",
+    "PayPal",
+    "Western Union",
+    "Westpac NZ",
+    "Wise"
+   ],
+   "withFee": 8,
+   "payouts": [],
+   "bestPublishedRate": null,
+   "lastUpdated": null
+  },
+  {
+   "from": "NZ",
+   "to": "PH",
+   "toCurrency": "PHP",
+   "providers": 8,
+   "published": [],
+   "liveSeen": [
+    "ASB NZ",
+    "BNZ",
+    "KiwiBank",
+    "OFX",
+    "PayPal",
+    "Western Union",
+    "Westpac NZ",
+    "Wise"
+   ],
+   "withFee": 8,
+   "payouts": [],
+   "bestPublishedRate": null,
+   "lastUpdated": null
+  },
+  {
+   "from": "NZ",
+   "to": "TH",
+   "toCurrency": "THB",
+   "providers": 8,
+   "published": [],
+   "liveSeen": [
+    "ASB NZ",
+    "BNZ",
+    "KiwiBank",
+    "OFX",
+    "PayPal",
+    "Western Union",
+    "Westpac NZ",
+    "Wise"
+   ],
+   "withFee": 8,
+   "payouts": [],
+   "bestPublishedRate": null,
+   "lastUpdated": null
+  },
+  {
+   "from": "US",
+   "to": "IN",
+   "toCurrency": "INR",
+   "providers": 8,
+   "published": [],
+   "liveSeen": [
+    "Chase (US)",
+    "OFX",
+    "Remitly",
+    "Wells Fargo",
+    "Western Union",
+    "Wise",
+    "WorldRemit",
+    "Xoom"
+   ],
+   "withFee": 8,
+   "payouts": [],
+   "bestPublishedRate": null,
+   "lastUpdated": null
+  },
+  {
+   "from": "US",
+   "to": "PH",
+   "toCurrency": "PHP",
+   "providers": 8,
+   "published": [],
+   "liveSeen": [
+    "OFX",
+    "PayPal",
+    "Remitly",
+    "Wells Fargo",
+    "Western Union",
+    "Wise",
+    "WorldRemit",
+    "Xoom"
+   ],
+   "withFee": 8,
+   "payouts": [],
+   "bestPublishedRate": null,
+   "lastUpdated": null
+  },
+  {
+   "from": "US",
+   "to": "TH",
+   "toCurrency": "THB",
+   "providers": 8,
+   "published": [],
+   "liveSeen": [
+    "OFX",
+    "PayPal",
+    "Remitly",
+    "Wells Fargo",
+    "Western Union",
+    "Wise",
+    "WorldRemit",
+    "Xoom"
+   ],
+   "withFee": 8,
+   "payouts": [],
+   "bestPublishedRate": null,
+   "lastUpdated": null
+  },
+  {
+   "from": "AE",
+   "to": "LK",
+   "toCurrency": "LKR",
+   "providers": 7,
+   "published": [
+    "Federal Exchange",
+    "Hadi Express Exchange",
+    "Multinet Trust Exchange",
+    "Orient Exchange",
+    "Progoti Exchange",
+    "Sharaf Exchange"
+   ],
+   "liveSeen": [
+    "Wise"
+   ],
+   "withFee": 2,
+   "payouts": [
+    "bank_deposit"
+   ],
+   "bestPublishedRate": 90.95,
+   "lastUpdated": "2027-01-02T09:07:19Z"
+  },
+  {
+   "from": "AU",
+   "to": "LK",
+   "toCurrency": "LKR",
+   "providers": 7,
+   "published": [],
+   "liveSeen": [
+    "ANZ",
+    "Commonwealth Bank of Australia",
+    "National Australia Bank",
+    "OFX",
+    "Remitly",
+    "Western Union",
+    "Wise"
+   ],
+   "withFee": 7,
+   "payouts": [],
+   "bestPublishedRate": null,
+   "lastUpdated": null
+  },
+  {
+   "from": "AU",
+   "to": "MX",
+   "toCurrency": "MXN",
+   "providers": 7,
+   "published": [],
+   "liveSeen": [
+    "ANZ",
+    "National Australia Bank",
+    "OFX",
+    "PayPal",
+    "Remitly",
+    "Western Union",
+    "Wise"
+   ],
+   "withFee": 7,
+   "payouts": [],
+   "bestPublishedRate": null,
+   "lastUpdated": null
+  },
+  {
+   "from": "DE",
+   "to": "PH",
+   "toCurrency": "PHP",
+   "providers": 7,
+   "published": [],
+   "liveSeen": [
+    "Moneygram",
+    "OFX",
+    "PayPal",
+    "Sparkasse",
+    "Western Union",
+    "Wise",
+    "Xoom"
+   ],
+   "withFee": 7,
+   "payouts": [],
+   "bestPublishedRate": null,
+   "lastUpdated": null
+  },
+  {
+   "from": "FR",
+   "to": "IN",
+   "toCurrency": "INR",
+   "providers": 7,
+   "published": [],
+   "liveSeen": [
+    "BNP Paribas",
+    "La Banque Postale",
+    "Moneygram",
+    "OFX",
+    "Remitly",
+    "Wise",
+    "Xoom"
+   ],
+   "withFee": 7,
+   "payouts": [],
+   "bestPublishedRate": null,
+   "lastUpdated": null
+  },
+  {
+   "from": "NL",
+   "to": "IN",
+   "toCurrency": "INR",
+   "providers": 7,
+   "published": [],
+   "liveSeen": [
+    "ABN AMRO Bank",
+    "Moneygram",
+    "OFX",
+    "Rabobank",
+    "Skrill",
+    "Wise",
+    "Xoom"
+   ],
+   "withFee": 7,
+   "payouts": [],
+   "bestPublishedRate": null,
+   "lastUpdated": null
+  },
+  {
+   "from": "NL",
+   "to": "TH",
+   "toCurrency": "THB",
+   "providers": 7,
+   "published": [],
+   "liveSeen": [
+    "ABN AMRO Bank",
+    "Moneygram",
+    "OFX",
+    "Rabobank",
+    "Skrill",
+    "Wise",
+    "Xoom"
+   ],
+   "withFee": 7,
+   "payouts": [],
+   "bestPublishedRate": null,
+   "lastUpdated": null
+  },
+  {
+   "from": "US",
+   "to": "JP",
+   "toCurrency": "JPY",
+   "providers": 7,
+   "published": [],
+   "liveSeen": [
+    "OFX",
+    "PayPal",
+    "Remitly",
+    "Wells Fargo",
+    "Western Union",
+    "Wise",
+    "Xoom"
+   ],
+   "withFee": 7,
+   "payouts": [],
+   "bestPublishedRate": null,
+   "lastUpdated": null
+  },
+  {
+   "from": "US",
+   "to": "PK",
+   "toCurrency": "PKR",
+   "providers": 7,
+   "published": [],
+   "liveSeen": [
+    "Chase (US)",
+    "OFX",
+    "Remitly",
+    "Western Union",
+    "Wise",
+    "WorldRemit",
+    "Xoom"
+   ],
+   "withFee": 7,
+   "payouts": [],
+   "bestPublishedRate": null,
+   "lastUpdated": null
+  },
+  {
+   "from": "AU",
+   "to": "CN",
+   "toCurrency": "CNY",
+   "providers": 6,
+   "published": [
+    "Kangaroo Service"
+   ],
+   "liveSeen": [
+    "National Australia Bank",
+    "OFX",
+    "Remitly",
+    "Western Union",
+    "Wise"
+   ],
+   "withFee": 6,
+   "payouts": [],
+   "bestPublishedRate": 4.2996383,
+   "lastUpdated": "2027-01-02T09:07:19Z"
+  },
+  {
+   "from": "AU",
+   "to": "VN",
+   "toCurrency": "VND",
+   "providers": 6,
+   "published": [
+    "Kangaroo Service"
+   ],
+   "liveSeen": [
+    "Commonwealth Bank of Australia",
+    "OFX",
+    "Remitly",
+    "Western Union",
+    "Wise"
+   ],
+   "withFee": 6,
+   "payouts": [],
+   "bestPublishedRate": 16740.396,
+   "lastUpdated": "2027-01-02T09:07:19Z"
+  },
+  {
+   "from": "CA",
+   "to": "PK",
+   "toCurrency": "PKR",
+   "providers": 6,
+   "published": [],
+   "liveSeen": [
+    "OFX",
+    "Remitly",
+    "Western Union",
+    "Wise",
+    "WorldRemit",
+    "Xoom"
+   ],
+   "withFee": 6,
+   "payouts": [],
+   "bestPublishedRate": null,
+   "lastUpdated": null
+  },
+  {
+   "from": "DE",
+   "to": "MA",
+   "toCurrency": "MAD",
+   "providers": 6,
+   "published": [],
+   "liveSeen": [
+    "Commerzbank",
+    "Deutsche Bank",
+    "OFX",
+    "Western Union",
+    "Wise",
+    "Xoom"
+   ],
+   "withFee": 6,
+   "payouts": [],
+   "bestPublishedRate": null,
+   "lastUpdated": null
+  },
+  {
+   "from": "DE",
+   "to": "VN",
+   "toCurrency": "VND",
+   "providers": 6,
+   "published": [],
+   "liveSeen": [
+    "OFX",
+    "Remitly",
+    "Skrill",
+    "Western Union",
+    "Wise",
+    "Xoom"
+   ],
+   "withFee": 6,
+   "payouts": [],
+   "bestPublishedRate": null,
+   "lastUpdated": null
+  },
+  {
+   "from": "ES",
+   "to": "MX",
+   "toCurrency": "MXN",
+   "providers": 6,
+   "published": [],
+   "liveSeen": [
+    "LaCaixa",
+    "OFX",
+    "PayPal",
+    "Remitly",
+    "Wise",
+    "Xoom"
+   ],
+   "withFee": 6,
+   "payouts": [],
+   "bestPublishedRate": null,
+   "lastUpdated": null
+  },
+  {
+   "from": "ES",
+   "to": "TH",
+   "toCurrency": "THB",
+   "providers": 6,
+   "published": [],
+   "liveSeen": [
+    "LaCaixa",
+    "OFX",
+    "PayPal",
+    "Remitly",
+    "Wise",
+    "Xoom"
+   ],
+   "withFee": 6,
+   "payouts": [],
+   "bestPublishedRate": null,
+   "lastUpdated": null
+  },
+  {
+   "from": "FR",
+   "to": "ID",
+   "toCurrency": "IDR",
+   "providers": 6,
+   "published": [],
+   "liveSeen": [
+    "BNP Paribas",
+    "La Banque Postale",
+    "OFX",
+    "Remitly",
+    "Wise",
+    "Xoom"
+   ],
+   "withFee": 6,
+   "payouts": [],
+   "bestPublishedRate": null,
+   "lastUpdated": null
+  },
+  {
+   "from": "FR",
+   "to": "MA",
+   "toCurrency": "MAD",
+   "providers": 6,
+   "published": [],
+   "liveSeen": [
+    "BNP Paribas",
+    "La Banque Postale",
+    "OFX",
+    "Remitly",
+    "Wise",
+    "Xoom"
+   ],
+   "withFee": 6,
+   "payouts": [],
+   "bestPublishedRate": null,
+   "lastUpdated": null
+  },
+  {
+   "from": "FR",
+   "to": "MX",
+   "toCurrency": "MXN",
+   "providers": 6,
+   "published": [],
+   "liveSeen": [
+    "BNP Paribas",
+    "OFX",
+    "PayPal",
+    "Remitly",
+    "Wise",
+    "Xoom"
+   ],
+   "withFee": 6,
+   "payouts": [],
+   "bestPublishedRate": null,
+   "lastUpdated": null
+  },
+  {
+   "from": "FR",
+   "to": "PH",
+   "toCurrency": "PHP",
+   "providers": 6,
+   "published": [],
+   "liveSeen": [
+    "BNP Paribas",
+    "OFX",
+    "PayPal",
+    "Remitly",
+    "Wise",
+    "Xoom"
+   ],
+   "withFee": 6,
+   "payouts": [],
+   "bestPublishedRate": null,
+   "lastUpdated": null
+  },
+  {
+   "from": "FR",
+   "to": "PK",
+   "toCurrency": "PKR",
+   "providers": 6,
+   "published": [],
+   "liveSeen": [
+    "BNP Paribas",
+    "Moneygram",
+    "OFX",
+    "Remitly",
+    "Wise",
+    "Xoom"
+   ],
+   "withFee": 6,
+   "payouts": [],
+   "bestPublishedRate": null,
+   "lastUpdated": null
+  },
+  {
+   "from": "FR",
+   "to": "VN",
+   "toCurrency": "VND",
+   "providers": 6,
+   "published": [],
+   "liveSeen": [
+    "BNP Paribas",
+    "Moneygram",
+    "OFX",
+    "Remitly",
+    "Wise",
+    "Xoom"
+   ],
+   "withFee": 6,
+   "payouts": [],
+   "bestPublishedRate": null,
+   "lastUpdated": null
+  },
+  {
+   "from": "GB",
+   "to": "ID",
+   "toCurrency": "IDR",
+   "providers": 6,
+   "published": [],
+   "liveSeen": [
+    "OFX",
+    "Remitly",
+    "Skrill",
+    "Wise",
+    "WorldRemit",
+    "Xoom"
+   ],
+   "withFee": 6,
+   "payouts": [],
+   "bestPublishedRate": null,
+   "lastUpdated": null
+  },
+  {
+   "from": "IT",
+   "to": "MX",
+   "toCurrency": "MXN",
+   "providers": 6,
+   "published": [],
+   "liveSeen": [
+    "OFX",
+    "PayPal",
+    "Remitly",
+    "UniCredit",
+    "Wise",
+    "Xoom"
+   ],
+   "withFee": 6,
+   "payouts": [],
+   "bestPublishedRate": null,
+   "lastUpdated": null
+  },
+  {
+   "from": "IT",
+   "to": "TH",
+   "toCurrency": "THB",
+   "providers": 6,
+   "published": [],
+   "liveSeen": [
+    "OFX",
+    "PayPal",
+    "Remitly",
+    "UniCredit",
+    "Wise",
+    "Xoom"
+   ],
+   "withFee": 6,
+   "payouts": [],
+   "bestPublishedRate": null,
+   "lastUpdated": null
+  },
+  {
+   "from": "NL",
+   "to": "ID",
+   "toCurrency": "IDR",
+   "providers": 6,
+   "published": [],
+   "liveSeen": [
+    "Moneygram",
+    "OFX",
+    "Rabobank",
+    "Skrill",
+    "Wise",
+    "Xoom"
+   ],
+   "withFee": 6,
+   "payouts": [],
+   "bestPublishedRate": null,
+   "lastUpdated": null
+  },
+  {
+   "from": "NL",
+   "to": "MX",
+   "toCurrency": "MXN",
+   "providers": 6,
+   "published": [],
+   "liveSeen": [
+    "ABN AMRO Bank",
+    "OFX",
+    "Rabobank",
+    "Skrill",
+    "Wise",
+    "Xoom"
+   ],
+   "withFee": 6,
+   "payouts": [],
+   "bestPublishedRate": null,
+   "lastUpdated": null
+  },
+  {
+   "from": "NL",
+   "to": "PK",
+   "toCurrency": "PKR",
+   "providers": 6,
+   "published": [],
+   "liveSeen": [
+    "ABN AMRO Bank",
+    "Moneygram",
+    "OFX",
+    "Skrill",
+    "Wise",
+    "Xoom"
+   ],
+   "withFee": 6,
+   "payouts": [],
+   "bestPublishedRate": null,
+   "lastUpdated": null
+  },
+  {
+   "from": "NZ",
+   "to": "PK",
+   "toCurrency": "PKR",
+   "providers": 6,
+   "published": [],
+   "liveSeen": [
+    "BNZ",
+    "KiwiBank",
+    "OFX",
+    "Western Union",
+    "Westpac NZ",
+    "Wise"
+   ],
+   "withFee": 6,
+   "payouts": [],
+   "bestPublishedRate": null,
+   "lastUpdated": null
+  },
+  {
+   "from": "QA",
+   "to": "NP",
+   "toCurrency": "NPR",
+   "providers": 6,
+   "published": [
+    "Al Zaman Exchange",
+    "City Exchange",
+    "Eastern Exchange",
+    "Global Exchange",
+    "IME Remit",
+    "National Exchange"
+   ],
+   "liveSeen": [],
+   "withFee": 0,
+   "payouts": [],
+   "bestPublishedRate": 41.02,
+   "lastUpdated": "2027-01-02T09:07:19Z"
+  },
+  {
+   "from": "SG",
+   "to": "ID",
+   "toCurrency": "IDR",
+   "providers": 6,
+   "published": [],
+   "liveSeen": [
+    "HSBC Singapore",
+    "OCBC",
+    "OFX",
+    "PayPal",
+    "Western Union",
+    "Wise"
+   ],
+   "withFee": 6,
+   "payouts": [],
+   "bestPublishedRate": null,
+   "lastUpdated": null
+  },
+  {
+   "from": "SG",
+   "to": "IN",
+   "toCurrency": "INR",
+   "providers": 6,
+   "published": [],
+   "liveSeen": [
+    "HSBC Singapore",
+    "OCBC",
+    "OFX",
+    "PayPal",
+    "Western Union",
+    "Wise"
+   ],
+   "withFee": 6,
+   "payouts": [],
+   "bestPublishedRate": null,
+   "lastUpdated": null
+  },
+  {
+   "from": "SG",
+   "to": "PH",
+   "toCurrency": "PHP",
+   "providers": 6,
+   "published": [],
+   "liveSeen": [
+    "HSBC Singapore",
+    "OCBC",
+    "OFX",
+    "PayPal",
+    "Western Union",
+    "Wise"
+   ],
+   "withFee": 6,
+   "payouts": [],
+   "bestPublishedRate": null,
+   "lastUpdated": null
+  },
+  {
+   "from": "SG",
+   "to": "TH",
+   "toCurrency": "THB",
+   "providers": 6,
+   "published": [],
+   "liveSeen": [
+    "HSBC Singapore",
+    "OCBC",
+    "OFX",
+    "PayPal",
+    "Western Union",
+    "Wise"
+   ],
+   "withFee": 6,
+   "payouts": [],
+   "bestPublishedRate": null,
+   "lastUpdated": null
+  },
+  {
+   "from": "US",
+   "to": "ID",
+   "toCurrency": "IDR",
+   "providers": 6,
+   "published": [],
+   "liveSeen": [
+    "OFX",
+    "Remitly",
+    "Western Union",
+    "Wise",
+    "WorldRemit",
+    "Xoom"
+   ],
+   "withFee": 6,
+   "payouts": [],
+   "bestPublishedRate": null,
+   "lastUpdated": null
+  },
+  {
+   "from": "AE",
+   "to": "ID",
+   "toCurrency": "IDR",
+   "providers": 5,
+   "published": [
+    "Federal Exchange",
+    "Orient Exchange",
+    "Sharaf Exchange",
+    "Universal Exchange Center"
+   ],
+   "liveSeen": [
+    "Wise"
+   ],
+   "withFee": 2,
+   "payouts": [
+    "bank_deposit"
+   ],
+   "bestPublishedRate": 5030.0,
+   "lastUpdated": "2027-01-02T09:07:19Z"
+  },
+  {
+   "from": "AU",
+   "to": "BD",
+   "toCurrency": "BDT",
+   "providers": 5,
+   "published": [],
+   "liveSeen": [
+    "ANZ",
+    "National Australia Bank",
+    "Remitly",
+    "Western Union",
+    "Wise"
+   ],
+   "withFee": 5,
+   "payouts": [],
+   "bestPublishedRate": null,
+   "lastUpdated": null
+  },
+  {
+   "from": "CA",
+   "to": "CN",
+   "toCurrency": "CNY",
+   "providers": 5,
+   "published": [],
+   "liveSeen": [
+    "OFX",
+    "Remitly",
+    "Western Union",
+    "Wise",
+    "Xoom"
+   ],
+   "withFee": 5,
+   "payouts": [],
+   "bestPublishedRate": null,
+   "lastUpdated": null
+  },
+  {
+   "from": "CA",
+   "to": "EG",
+   "toCurrency": "EGP",
+   "providers": 5,
+   "published": [],
+   "liveSeen": [
+    "OFX",
+    "Remitly",
+    "Western Union",
+    "Wise",
+    "Xoom"
+   ],
+   "withFee": 5,
+   "payouts": [],
+   "bestPublishedRate": null,
+   "lastUpdated": null
+  },
+  {
+   "from": "CA",
+   "to": "ID",
+   "toCurrency": "IDR",
+   "providers": 5,
+   "published": [],
+   "liveSeen": [
+    "OFX",
+    "Remitly",
+    "Western Union",
+    "Wise",
+    "Xoom"
+   ],
+   "withFee": 5,
+   "payouts": [],
+   "bestPublishedRate": null,
+   "lastUpdated": null
+  },
+  {
+   "from": "CA",
+   "to": "LK",
+   "toCurrency": "LKR",
+   "providers": 5,
+   "published": [],
+   "liveSeen": [
+    "OFX",
+    "Remitly",
+    "Western Union",
+    "Wise",
+    "Xoom"
+   ],
+   "withFee": 5,
+   "payouts": [],
+   "bestPublishedRate": null,
+   "lastUpdated": null
+  },
+  {
+   "from": "CA",
+   "to": "MA",
+   "toCurrency": "MAD",
+   "providers": 5,
+   "published": [],
+   "liveSeen": [
+    "OFX",
+    "Remitly",
+    "Western Union",
+    "Wise",
+    "Xoom"
+   ],
+   "withFee": 5,
+   "payouts": [],
+   "bestPublishedRate": null,
+   "lastUpdated": null
+  },
+  {
+   "from": "CA",
+   "to": "VN",
+   "toCurrency": "VND",
+   "providers": 5,
+   "published": [],
+   "liveSeen": [
+    "OFX",
+    "Remitly",
+    "Western Union",
+    "Wise",
+    "Xoom"
+   ],
+   "withFee": 5,
+   "payouts": [],
+   "bestPublishedRate": null,
+   "lastUpdated": null
+  },
+  {
+   "from": "CH",
+   "to": "TH",
+   "toCurrency": "THB",
+   "providers": 5,
+   "published": [],
+   "liveSeen": [
+    "Migros",
+    "PayPal",
+    "Western Union",
+    "Wise",
+    "WorldRemit"
+   ],
+   "withFee": 5,
+   "payouts": [],
+   "bestPublishedRate": null,
+   "lastUpdated": null
+  },
+  {
+   "from": "DE",
+   "to": "BD",
+   "toCurrency": "BDT",
+   "providers": 5,
+   "published": [],
+   "liveSeen": [
+    "Remitly",
+    "Skrill",
+    "Western Union",
+    "Wise",
+    "Xoom"
+   ],
+   "withFee": 5,
+   "payouts": [],
+   "bestPublishedRate": null,
+   "lastUpdated": null
+  },
+  {
+   "from": "DE",
+   "to": "EG",
+   "toCurrency": "EGP",
+   "providers": 5,
+   "published": [],
+   "liveSeen": [
+    "OFX",
+    "Remitly",
+    "Western Union",
+    "Wise",
+    "Xoom"
+   ],
+   "withFee": 5,
+   "payouts": [],
+   "bestPublishedRate": null,
+   "lastUpdated": null
+  },
+  {
+   "from": "DE",
+   "to": "KE",
+   "toCurrency": "KES",
+   "providers": 5,
+   "published": [],
+   "liveSeen": [
+    "Deutsche Bank",
+    "Remitly",
+    "Skrill",
+    "Western Union",
+    "Wise"
+   ],
+   "withFee": 5,
+   "payouts": [],
+   "bestPublishedRate": null,
+   "lastUpdated": null
+  },
+  {
+   "from": "DE",
+   "to": "NP",
+   "toCurrency": "NPR",
+   "providers": 5,
+   "published": [],
+   "liveSeen": [
+    "Remitly",
+    "Skrill",
+    "Western Union",
+    "Wise",
+    "Xoom"
+   ],
+   "withFee": 5,
+   "payouts": [],
+   "bestPublishedRate": null,
+   "lastUpdated": null
+  },
+  {
+   "from": "ES",
+   "to": "IN",
+   "toCurrency": "INR",
+   "providers": 5,
+   "published": [],
+   "liveSeen": [
+    "LaCaixa",
+    "OFX",
+    "Remitly",
+    "Wise",
+    "Xoom"
+   ],
+   "withFee": 5,
+   "payouts": [],
+   "bestPublishedRate": null,
+   "lastUpdated": null
+  },
+  {
+   "from": "FR",
+   "to": "EG",
+   "toCurrency": "EGP",
+   "providers": 5,
+   "published": [],
+   "liveSeen": [
+    "BNP Paribas",
+    "OFX",
+    "Remitly",
+    "Wise",
+    "Xoom"
+   ],
+   "withFee": 5,
+   "payouts": [],
+   "bestPublishedRate": null,
+   "lastUpdated": null
+  },
+  {
+   "from": "FR",
+   "to": "LK",
+   "toCurrency": "LKR",
+   "providers": 5,
+   "published": [],
+   "liveSeen": [
+    "BNP Paribas",
+    "OFX",
+    "Remitly",
+    "Wise",
+    "Xoom"
+   ],
+   "withFee": 5,
+   "payouts": [],
+   "bestPublishedRate": null,
+   "lastUpdated": null
+  },
+  {
+   "from": "GB",
+   "to": "EG",
+   "toCurrency": "EGP",
+   "providers": 5,
+   "published": [],
+   "liveSeen": [
+    "Nationwide",
+    "OFX",
+    "Remitly",
+    "Wise",
+    "Xoom"
+   ],
+   "withFee": 5,
+   "payouts": [],
+   "bestPublishedRate": null,
+   "lastUpdated": null
+  },
+  {
+   "from": "GB",
+   "to": "LK",
+   "toCurrency": "LKR",
+   "providers": 5,
+   "published": [],
+   "liveSeen": [
+    "OFX",
+    "Remitly",
+    "Skrill",
+    "Wise",
+    "Xoom"
+   ],
+   "withFee": 5,
+   "payouts": [],
+   "bestPublishedRate": null,
+   "lastUpdated": null
+  },
+  {
+   "from": "GB",
+   "to": "VN",
+   "toCurrency": "VND",
+   "providers": 5,
+   "published": [],
+   "liveSeen": [
+    "OFX",
+    "Remitly",
+    "Skrill",
+    "Wise",
+    "Xoom"
+   ],
+   "withFee": 5,
+   "payouts": [],
+   "bestPublishedRate": null,
+   "lastUpdated": null
+  },
+  {
+   "from": "HK",
+   "to": "CN",
+   "toCurrency": "CNY",
+   "providers": 5,
+   "published": [],
+   "liveSeen": [
+    "Bank of East Asia",
+    "China Construction Bank HK",
+    "HSBC HK",
+    "Hang Seng",
+    "Wise"
+   ],
+   "withFee": 5,
+   "payouts": [],
+   "bestPublishedRate": null,
+   "lastUpdated": null
+  },
+  {
+   "from": "HK",
+   "to": "TH",
+   "toCurrency": "THB",
+   "providers": 5,
+   "published": [],
+   "liveSeen": [
+    "Bank of East Asia",
+    "HSBC HK",
+    "Hang Seng",
+    "PayPal",
+    "Wise"
+   ],
+   "withFee": 5,
+   "payouts": [],
+   "bestPublishedRate": null,
+   "lastUpdated": null
+  },
+  {
+   "from": "IT",
+   "to": "PH",
+   "toCurrency": "PHP",
+   "providers": 5,
+   "published": [],
+   "liveSeen": [
+    "OFX",
+    "PayPal",
+    "UniCredit",
+    "Wise",
+    "Xoom"
+   ],
+   "withFee": 5,
+   "payouts": [],
+   "bestPublishedRate": null,
+   "lastUpdated": null
+  },
+  {
+   "from": "JP",
+   "to": "IN",
+   "toCurrency": "INR",
+   "providers": 5,
+   "published": [
+    "DCOM Money Express",
+    "Speed Money Transfer Japan"
+   ],
+   "liveSeen": [
+    "PayPal",
+    "SMBC",
+    "Wise"
+   ],
+   "withFee": 5,
+   "payouts": [
+    "bank_deposit"
+   ],
+   "bestPublishedRate": 0.5725,
+   "lastUpdated": "2027-01-02T09:07:19Z"
+  },
+  {
+   "from": "JP",
+   "to": "PH",
+   "toCurrency": "PHP",
+   "providers": 5,
+   "published": [
+    "DCOM Money Express",
+    "Speed Money Transfer Japan"
+   ],
+   "liveSeen": [
+    "PayPal",
+    "SMBC",
+    "Wise"
+   ],
+   "withFee": 5,
+   "payouts": [
+    "bank_deposit"
+   ],
+   "bestPublishedRate": 0.394,
+   "lastUpdated": "2027-01-02T09:07:19Z"
+  },
+  {
+   "from": "MY",
+   "to": "ID",
+   "toCurrency": "IDR",
+   "providers": 5,
+   "published": [
+    "Lotus Remit"
+   ],
+   "liveSeen": [
+    "HSBC Malaysia",
+    "Maybank",
+    "Wise",
+    "WorldRemit"
+   ],
+   "withFee": 5,
+   "payouts": [],
+   "bestPublishedRate": 4376.37,
+   "lastUpdated": "2027-01-02T09:07:19Z"
+  },
+  {
+   "from": "MY",
+   "to": "IN",
+   "toCurrency": "INR",
+   "providers": 5,
+   "published": [
+    "Lotus Remit"
+   ],
+   "liveSeen": [
+    "HSBC Malaysia",
+    "Maybank",
+    "Wise",
+    "WorldRemit"
+   ],
+   "withFee": 5,
+   "payouts": [],
+   "bestPublishedRate": 22.05,
+   "lastUpdated": "2027-01-02T09:07:19Z"
+  },
+  {
+   "from": "NL",
+   "to": "MA",
+   "toCurrency": "MAD",
+   "providers": 5,
+   "published": [],
+   "liveSeen": [
+    "ABN AMRO Bank",
+    "OFX",
+    "Rabobank",
+    "Wise",
+    "Xoom"
+   ],
+   "withFee": 5,
+   "payouts": [],
+   "bestPublishedRate": null,
+   "lastUpdated": null
+  },
+  {
+   "from": "NL",
+   "to": "PH",
+   "toCurrency": "PHP",
+   "providers": 5,
+   "published": [],
+   "liveSeen": [
+    "ABN AMRO Bank",
+    "Moneygram",
+    "OFX",
+    "Wise",
+    "Xoom"
+   ],
+   "withFee": 5,
+   "payouts": [],
+   "bestPublishedRate": null,
+   "lastUpdated": null
+  },
+  {
+   "from": "NL",
+   "to": "VN",
+   "toCurrency": "VND",
+   "providers": 5,
+   "published": [],
+   "liveSeen": [
+    "Moneygram",
+    "OFX",
+    "Skrill",
+    "Wise",
+    "Xoom"
+   ],
+   "withFee": 5,
+   "payouts": [],
+   "bestPublishedRate": null,
+   "lastUpdated": null
+  },
+  {
+   "from": "NZ",
+   "to": "ID",
+   "toCurrency": "IDR",
+   "providers": 5,
+   "published": [],
+   "liveSeen": [
+    "KiwiBank",
+    "OFX",
+    "PayPal",
+    "Western Union",
+    "Wise"
+   ],
+   "withFee": 5,
+   "payouts": [],
+   "bestPublishedRate": null,
+   "lastUpdated": null
+  },
+  {
+   "from": "NZ",
+   "to": "MX",
+   "toCurrency": "MXN",
+   "providers": 5,
+   "published": [],
+   "liveSeen": [
+    "KiwiBank",
+    "OFX",
+    "PayPal",
+    "Western Union",
+    "Wise"
+   ],
+   "withFee": 5,
+   "payouts": [],
+   "bestPublishedRate": null,
+   "lastUpdated": null
+  },
+  {
+   "from": "QA",
+   "to": "BD",
+   "toCurrency": "BDT",
+   "providers": 5,
+   "published": [
+    "Al Zaman Exchange",
+    "City Exchange",
+    "Eastern Exchange",
+    "Global Exchange",
+    "National Exchange"
+   ],
+   "liveSeen": [],
+   "withFee": 0,
+   "payouts": [],
+   "bestPublishedRate": 34.62,
+   "lastUpdated": "2027-01-02T09:07:19Z"
+  },
+  {
+   "from": "QA",
+   "to": "IN",
+   "toCurrency": "INR",
+   "providers": 5,
+   "published": [
+    "Al Zaman Exchange",
+    "City Exchange",
+    "Eastern Exchange",
+    "Global Exchange",
+    "National Exchange"
+   ],
+   "liveSeen": [],
+   "withFee": 0,
+   "payouts": [],
+   "bestPublishedRate": 25.65,
+   "lastUpdated": "2027-01-02T09:07:19Z"
+  },
+  {
+   "from": "QA",
+   "to": "LK",
+   "toCurrency": "LKR",
+   "providers": 5,
+   "published": [
+    "Al Zaman Exchange",
+    "City Exchange",
+    "Eastern Exchange",
+    "Global Exchange",
+    "National Exchange"
+   ],
+   "liveSeen": [],
+   "withFee": 0,
+   "payouts": [],
+   "bestPublishedRate": 91.58,
+   "lastUpdated": "2027-01-02T09:07:19Z"
+  },
+  {
+   "from": "QA",
+   "to": "PH",
+   "toCurrency": "PHP",
+   "providers": 5,
+   "published": [
+    "Al Zaman Exchange",
+    "City Exchange",
+    "Eastern Exchange",
+    "Global Exchange",
+    "National Exchange"
+   ],
+   "liveSeen": [],
+   "withFee": 0,
+   "payouts": [],
+   "bestPublishedRate": 17.66,
+   "lastUpdated": "2027-01-02T09:07:19Z"
+  },
+  {
+   "from": "QA",
+   "to": "PK",
+   "toCurrency": "PKR",
+   "providers": 5,
+   "published": [
+    "Al Zaman Exchange",
+    "City Exchange",
+    "Eastern Exchange",
+    "Global Exchange",
+    "National Exchange"
+   ],
+   "liveSeen": [],
+   "withFee": 0,
+   "payouts": [],
+   "bestPublishedRate": 77.6,
+   "lastUpdated": "2027-01-02T09:07:19Z"
+  },
+  {
+   "from": "SG",
+   "to": "VN",
+   "toCurrency": "VND",
+   "providers": 5,
+   "published": [],
+   "liveSeen": [
+    "HSBC Singapore",
+    "OFX",
+    "PayPal",
+    "Western Union",
+    "Wise"
+   ],
+   "withFee": 5,
+   "payouts": [],
+   "bestPublishedRate": null,
+   "lastUpdated": null
+  },
+  {
+   "from": "US",
+   "to": "EG",
+   "toCurrency": "EGP",
+   "providers": 5,
+   "published": [],
+   "liveSeen": [
+    "OFX",
+    "Remitly",
+    "Western Union",
+    "Wise",
+    "Xoom"
+   ],
+   "withFee": 5,
+   "payouts": [],
+   "bestPublishedRate": null,
+   "lastUpdated": null
+  },
+  {
+   "from": "US",
+   "to": "LK",
+   "toCurrency": "LKR",
+   "providers": 5,
+   "published": [],
+   "liveSeen": [
+    "OFX",
+    "Remitly",
+    "Western Union",
+    "Wise",
+    "Xoom"
+   ],
+   "withFee": 5,
+   "payouts": [],
+   "bestPublishedRate": null,
+   "lastUpdated": null
+  },
+  {
+   "from": "US",
+   "to": "MA",
+   "toCurrency": "MAD",
+   "providers": 5,
+   "published": [],
+   "liveSeen": [
+    "OFX",
+    "Remitly",
+    "Western Union",
+    "Wise",
+    "Xoom"
+   ],
+   "withFee": 5,
+   "payouts": [],
+   "bestPublishedRate": null,
+   "lastUpdated": null
+  },
+  {
+   "from": "US",
+   "to": "VN",
+   "toCurrency": "VND",
+   "providers": 5,
+   "published": [],
+   "liveSeen": [
+    "OFX",
+    "Remitly",
+    "Western Union",
+    "Wise",
+    "Xoom"
+   ],
+   "withFee": 5,
+   "payouts": [],
+   "bestPublishedRate": null,
+   "lastUpdated": null
+  },
+  {
+   "from": "AU",
+   "to": "EG",
+   "toCurrency": "EGP",
+   "providers": 4,
+   "published": [],
+   "liveSeen": [
+    "OFX",
+    "Remitly",
+    "Western Union",
+    "Wise"
+   ],
+   "withFee": 4,
+   "payouts": [],
+   "bestPublishedRate": null,
+   "lastUpdated": null
+  },
+  {
+   "from": "AU",
+   "to": "KE",
+   "toCurrency": "KES",
+   "providers": 4,
+   "published": [],
+   "liveSeen": [
+    "National Australia Bank",
+    "Remitly",
+    "Western Union",
+    "Wise"
+   ],
+   "withFee": 4,
+   "payouts": [],
+   "bestPublishedRate": null,
+   "lastUpdated": null
+  },
+  {
+   "from": "AU",
+   "to": "MA",
+   "toCurrency": "MAD",
+   "providers": 4,
+   "published": [],
+   "liveSeen": [
+    "OFX",
+    "Remitly",
+    "Western Union",
+    "Wise"
+   ],
+   "withFee": 4,
+   "payouts": [],
+   "bestPublishedRate": null,
+   "lastUpdated": null
+  },
+  {
+   "from": "CA",
+   "to": "BD",
+   "toCurrency": "BDT",
+   "providers": 4,
+   "published": [],
+   "liveSeen": [
+    "Remitly",
+    "Western Union",
+    "Wise",
+    "Xoom"
+   ],
+   "withFee": 4,
+   "payouts": [],
+   "bestPublishedRate": null,
+   "lastUpdated": null
+  },
+  {
+   "from": "CA",
+   "to": "KE",
+   "toCurrency": "KES",
+   "providers": 4,
+   "published": [],
+   "liveSeen": [
+    "Remitly",
+    "Royal Bank of Canada",
+    "Western Union",
+    "Wise"
+   ],
+   "withFee": 4,
+   "payouts": [],
+   "bestPublishedRate": null,
+   "lastUpdated": null
+  },
+  {
+   "from": "CH",
+   "to": "PH",
+   "toCurrency": "PHP",
+   "providers": 4,
+   "published": [],
+   "liveSeen": [
+    "PayPal",
+    "Western Union",
+    "Wise",
+    "WorldRemit"
+   ],
+   "withFee": 4,
+   "payouts": [],
+   "bestPublishedRate": null,
+   "lastUpdated": null
+  },
+  {
+   "from": "DE",
+   "to": "CN",
+   "toCurrency": "CNY",
+   "providers": 4,
+   "published": [],
+   "liveSeen": [
+    "OFX",
+    "Remitly",
+    "Western Union",
+    "Wise"
+   ],
+   "withFee": 4,
+   "payouts": [],
+   "bestPublishedRate": null,
+   "lastUpdated": null
+  },
+  {
+   "from": "ES",
+   "to": "EG",
+   "toCurrency": "EGP",
+   "providers": 4,
+   "published": [],
+   "liveSeen": [
+    "OFX",
+    "Remitly",
+    "Wise",
+    "Xoom"
+   ],
+   "withFee": 4,
+   "payouts": [],
+   "bestPublishedRate": null,
+   "lastUpdated": null
+  },
+  {
+   "from": "ES",
+   "to": "ID",
+   "toCurrency": "IDR",
+   "providers": 4,
+   "published": [],
+   "liveSeen": [
+    "OFX",
+    "Remitly",
+    "Wise",
+    "Xoom"
+   ],
+   "withFee": 4,
+   "payouts": [],
+   "bestPublishedRate": null,
+   "lastUpdated": null
+  },
+  {
+   "from": "ES",
+   "to": "LK",
+   "toCurrency": "LKR",
+   "providers": 4,
+   "published": [],
+   "liveSeen": [
+    "OFX",
+    "Remitly",
+    "Wise",
+    "Xoom"
+   ],
+   "withFee": 4,
+   "payouts": [],
+   "bestPublishedRate": null,
+   "lastUpdated": null
+  },
+  {
+   "from": "ES",
+   "to": "MA",
+   "toCurrency": "MAD",
+   "providers": 4,
+   "published": [],
+   "liveSeen": [
+    "LaCaixa",
+    "OFX",
+    "Wise",
+    "Xoom"
+   ],
+   "withFee": 4,
+   "payouts": [],
+   "bestPublishedRate": null,
+   "lastUpdated": null
+  },
+  {
+   "from": "ES",
+   "to": "PH",
+   "toCurrency": "PHP",
+   "providers": 4,
+   "published": [],
+   "liveSeen": [
+    "OFX",
+    "PayPal",
+    "Wise",
+    "Xoom"
+   ],
+   "withFee": 4,
+   "payouts": [],
+   "bestPublishedRate": null,
+   "lastUpdated": null
+  },
+  {
+   "from": "ES",
+   "to": "PK",
+   "toCurrency": "PKR",
+   "providers": 4,
+   "published": [],
+   "liveSeen": [
+    "OFX",
+    "Remitly",
+    "Wise",
+    "Xoom"
+   ],
+   "withFee": 4,
+   "payouts": [],
+   "bestPublishedRate": null,
+   "lastUpdated": null
+  },
+  {
+   "from": "ES",
+   "to": "VN",
+   "toCurrency": "VND",
+   "providers": 4,
+   "published": [],
+   "liveSeen": [
+    "OFX",
+    "Remitly",
+    "Wise",
+    "Xoom"
+   ],
+   "withFee": 4,
+   "payouts": [],
+   "bestPublishedRate": null,
+   "lastUpdated": null
+  },
+  {
+   "from": "FR",
+   "to": "BD",
+   "toCurrency": "BDT",
+   "providers": 4,
+   "published": [],
+   "liveSeen": [
+    "BNP Paribas",
+    "Remitly",
+    "Wise",
+    "Xoom"
+   ],
+   "withFee": 4,
+   "payouts": [],
+   "bestPublishedRate": null,
+   "lastUpdated": null
+  },
+  {
+   "from": "FR",
+   "to": "CN",
+   "toCurrency": "CNY",
+   "providers": 4,
+   "published": [],
+   "liveSeen": [
+    "BNP Paribas",
+    "Moneygram",
+    "OFX",
+    "Wise"
+   ],
+   "withFee": 4,
+   "payouts": [],
+   "bestPublishedRate": null,
+   "lastUpdated": null
+  },
+  {
+   "from": "FR",
+   "to": "NP",
+   "toCurrency": "NPR",
+   "providers": 4,
+   "published": [],
+   "liveSeen": [
+    "BNP Paribas",
+    "Remitly",
+    "Wise",
+    "Xoom"
+   ],
+   "withFee": 4,
+   "payouts": [],
+   "bestPublishedRate": null,
+   "lastUpdated": null
+  },
+  {
+   "from": "GB",
+   "to": "BD",
+   "toCurrency": "BDT",
+   "providers": 4,
+   "published": [],
+   "liveSeen": [
+    "Remitly",
+    "Skrill",
+    "Wise",
+    "Xoom"
+   ],
+   "withFee": 4,
+   "payouts": [],
+   "bestPublishedRate": null,
+   "lastUpdated": null
+  },
+  {
+   "from": "GB",
+   "to": "NP",
+   "toCurrency": "NPR",
+   "providers": 4,
+   "published": [],
+   "liveSeen": [
+    "Remitly",
+    "Skrill",
+    "Wise",
+    "Xoom"
+   ],
+   "withFee": 4,
+   "payouts": [],
+   "bestPublishedRate": null,
+   "lastUpdated": null
+  },
+  {
+   "from": "IT",
+   "to": "EG",
+   "toCurrency": "EGP",
+   "providers": 4,
+   "published": [],
+   "liveSeen": [
+    "OFX",
+    "Remitly",
+    "Wise",
+    "Xoom"
+   ],
+   "withFee": 4,
+   "payouts": [],
+   "bestPublishedRate": null,
+   "lastUpdated": null
+  },
+  {
+   "from": "IT",
+   "to": "ID",
+   "toCurrency": "IDR",
+   "providers": 4,
+   "published": [],
+   "liveSeen": [
+    "OFX",
+    "Remitly",
+    "Wise",
+    "Xoom"
+   ],
+   "withFee": 4,
+   "payouts": [],
+   "bestPublishedRate": null,
+   "lastUpdated": null
+  },
+  {
+   "from": "IT",
+   "to": "IN",
+   "toCurrency": "INR",
+   "providers": 4,
+   "published": [],
+   "liveSeen": [
+    "OFX",
+    "UniCredit",
+    "Wise",
+    "Xoom"
+   ],
+   "withFee": 4,
+   "payouts": [],
+   "bestPublishedRate": null,
+   "lastUpdated": null
+  },
+  {
+   "from": "IT",
+   "to": "LK",
+   "toCurrency": "LKR",
+   "providers": 4,
+   "published": [],
+   "liveSeen": [
+    "OFX",
+    "Remitly",
+    "Wise",
+    "Xoom"
+   ],
+   "withFee": 4,
+   "payouts": [],
+   "bestPublishedRate": null,
+   "lastUpdated": null
+  },
+  {
+   "from": "IT",
+   "to": "PK",
+   "toCurrency": "PKR",
+   "providers": 4,
+   "published": [],
+   "liveSeen": [
+    "OFX",
+    "Remitly",
+    "Wise",
+    "Xoom"
+   ],
+   "withFee": 4,
+   "payouts": [],
+   "bestPublishedRate": null,
+   "lastUpdated": null
+  },
+  {
+   "from": "IT",
+   "to": "VN",
+   "toCurrency": "VND",
+   "providers": 4,
+   "published": [],
+   "liveSeen": [
+    "OFX",
+    "Remitly",
+    "Wise",
+    "Xoom"
+   ],
+   "withFee": 4,
+   "payouts": [],
+   "bestPublishedRate": null,
+   "lastUpdated": null
+  },
+  {
+   "from": "JP",
+   "to": "ID",
+   "toCurrency": "IDR",
+   "providers": 4,
+   "published": [
+    "DCOM Money Express",
+    "Speed Money Transfer Japan"
+   ],
+   "liveSeen": [
+    "SMBC",
+    "Wise"
+   ],
+   "withFee": 4,
+   "payouts": [
+    "bank_deposit"
+   ],
+   "bestPublishedRate": 113.45,
+   "lastUpdated": "2027-01-02T09:07:19Z"
+  },
+  {
+   "from": "JP",
+   "to": "NP",
+   "toCurrency": "NPR",
+   "providers": 4,
+   "published": [
+    "DCOM Money Express",
+    "IME Remit",
+    "Speed Money Transfer Japan"
+   ],
+   "liveSeen": [
+    "Wise"
+   ],
+   "withFee": 3,
+   "payouts": [
+    "bank_deposit"
+   ],
+   "bestPublishedRate": 0.92,
+   "lastUpdated": "2027-01-02T09:07:19Z"
+  },
+  {
+   "from": "JP",
+   "to": "TH",
+   "toCurrency": "THB",
+   "providers": 4,
+   "published": [
+    "DCOM Money Express"
+   ],
+   "liveSeen": [
+    "PayPal",
+    "SMBC",
+    "Wise"
+   ],
+   "withFee": 4,
+   "payouts": [],
+   "bestPublishedRate": 0.206498,
+   "lastUpdated": "2027-01-02T09:07:19Z"
+  },
+  {
+   "from": "JP",
+   "to": "US",
+   "toCurrency": "USD",
+   "providers": 4,
+   "published": [
+    "DCOM Money Express"
+   ],
+   "liveSeen": [
+    "PayPal",
+    "SMBC",
+    "Wise"
+   ],
+   "withFee": 3,
+   "payouts": [],
+   "bestPublishedRate": 0.006075,
+   "lastUpdated": "2027-01-02T09:07:19Z"
+  },
+  {
+   "from": "MY",
+   "to": "LK",
+   "toCurrency": "LKR",
+   "providers": 4,
+   "published": [
+    "Lotus Remit"
+   ],
+   "liveSeen": [
+    "HSBC Malaysia",
+    "Maybank",
+    "Wise"
+   ],
+   "withFee": 4,
+   "payouts": [],
+   "bestPublishedRate": 79.6,
+   "lastUpdated": "2027-01-02T09:07:19Z"
+  },
+  {
+   "from": "MY",
+   "to": "PH",
+   "toCurrency": "PHP",
+   "providers": 4,
+   "published": [
+    "Lotus Remit"
+   ],
+   "liveSeen": [
+    "HSBC Malaysia",
+    "Maybank",
+    "Wise"
+   ],
+   "withFee": 4,
+   "payouts": [],
+   "bestPublishedRate": 15.3,
+   "lastUpdated": "2027-01-02T09:07:19Z"
+  },
+  {
+   "from": "MY",
+   "to": "TH",
+   "toCurrency": "THB",
+   "providers": 4,
+   "published": [],
+   "liveSeen": [
+    "HSBC Malaysia",
+    "Maybank",
+    "Wise",
+    "WorldRemit"
+   ],
+   "withFee": 4,
+   "payouts": [],
+   "bestPublishedRate": null,
+   "lastUpdated": null
+  },
+  {
+   "from": "NL",
+   "to": "CN",
+   "toCurrency": "CNY",
+   "providers": 4,
+   "published": [],
+   "liveSeen": [
+    "Moneygram",
+    "OFX",
+    "Rabobank",
+    "Wise"
+   ],
+   "withFee": 4,
+   "payouts": [],
+   "bestPublishedRate": null,
+   "lastUpdated": null
+  },
+  {
+   "from": "NL",
+   "to": "KE",
+   "toCurrency": "KES",
+   "providers": 4,
+   "published": [],
+   "liveSeen": [
+    "ABN AMRO Bank",
+    "Rabobank",
+    "Skrill",
+    "Wise"
+   ],
+   "withFee": 4,
+   "payouts": [],
+   "bestPublishedRate": null,
+   "lastUpdated": null
+  },
+  {
+   "from": "NL",
+   "to": "LK",
+   "toCurrency": "LKR",
+   "providers": 4,
+   "published": [],
+   "liveSeen": [
+    "OFX",
+    "Skrill",
+    "Wise",
+    "Xoom"
+   ],
+   "withFee": 4,
+   "payouts": [],
+   "bestPublishedRate": null,
+   "lastUpdated": null
+  },
+  {
+   "from": "NZ",
+   "to": "VN",
+   "toCurrency": "VND",
+   "providers": 4,
+   "published": [],
+   "liveSeen": [
+    "OFX",
+    "PayPal",
+    "Western Union",
+    "Wise"
+   ],
+   "withFee": 4,
+   "payouts": [],
+   "bestPublishedRate": null,
+   "lastUpdated": null
+  },
+  {
+   "from": "QA",
+   "to": "EG",
+   "toCurrency": "EGP",
+   "providers": 4,
+   "published": [
+    "City Exchange",
+    "Eastern Exchange",
+    "Global Exchange",
+    "National Exchange"
+   ],
+   "liveSeen": [],
+   "withFee": 0,
+   "payouts": [],
+   "bestPublishedRate": 14.76,
+   "lastUpdated": "2027-01-02T09:07:19Z"
+  },
+  {
+   "from": "SG",
+   "to": "CN",
+   "toCurrency": "CNY",
+   "providers": 4,
+   "published": [],
+   "liveSeen": [
+    "HSBC Singapore",
+    "OFX",
+    "Western Union",
+    "Wise"
+   ],
+   "withFee": 4,
+   "payouts": [],
+   "bestPublishedRate": null,
+   "lastUpdated": null
+  },
+  {
+   "from": "SG",
+   "to": "LK",
+   "toCurrency": "LKR",
+   "providers": 4,
+   "published": [],
+   "liveSeen": [
+    "OCBC",
+    "OFX",
+    "Western Union",
+    "Wise"
+   ],
+   "withFee": 4,
+   "payouts": [],
+   "bestPublishedRate": null,
+   "lastUpdated": null
+  },
+  {
+   "from": "SG",
+   "to": "MX",
+   "toCurrency": "MXN",
+   "providers": 4,
+   "published": [],
+   "liveSeen": [
+    "OCBC",
+    "OFX",
+    "PayPal",
+    "Wise"
+   ],
+   "withFee": 4,
+   "payouts": [],
+   "bestPublishedRate": null,
+   "lastUpdated": null
+  },
+  {
+   "from": "US",
+   "to": "BD",
+   "toCurrency": "BDT",
+   "providers": 4,
+   "published": [],
+   "liveSeen": [
+    "Remitly",
+    "Western Union",
+    "Wise",
+    "Xoom"
+   ],
+   "withFee": 4,
+   "payouts": [],
+   "bestPublishedRate": null,
+   "lastUpdated": null
+  },
+  {
+   "from": "US",
+   "to": "CN",
+   "toCurrency": "CNY",
+   "providers": 4,
+   "published": [],
+   "liveSeen": [
+    "OFX",
+    "Remitly",
+    "Western Union",
+    "Wise"
+   ],
+   "withFee": 4,
+   "payouts": [],
+   "bestPublishedRate": null,
+   "lastUpdated": null
+  },
+  {
+   "from": "US",
+   "to": "NP",
+   "toCurrency": "NPR",
+   "providers": 4,
+   "published": [],
+   "liveSeen": [
+    "Remitly",
+    "Western Union",
+    "Wise",
+    "Xoom"
+   ],
+   "withFee": 4,
+   "payouts": [],
+   "bestPublishedRate": null,
+   "lastUpdated": null
+  },
+  {
+   "from": "AU",
+   "to": "NP",
+   "toCurrency": "NPR",
+   "providers": 3,
+   "published": [],
+   "liveSeen": [
+    "Remitly",
+    "Western Union",
+    "Wise"
+   ],
+   "withFee": 3,
+   "payouts": [],
+   "bestPublishedRate": null,
+   "lastUpdated": null
+  },
+  {
+   "from": "CA",
+   "to": "NG",
+   "toCurrency": "NGN",
+   "providers": 3,
+   "published": [],
+   "liveSeen": [
+    "Western Union",
+    "Wise",
+    "Xoom"
+   ],
+   "withFee": 3,
+   "payouts": [],
+   "bestPublishedRate": null,
+   "lastUpdated": null
+  },
+  {
+   "from": "CA",
+   "to": "NP",
+   "toCurrency": "NPR",
+   "providers": 3,
+   "published": [],
+   "liveSeen": [
+    "Remitly",
+    "Wise",
+    "Xoom"
+   ],
+   "withFee": 3,
+   "payouts": [],
+   "bestPublishedRate": null,
+   "lastUpdated": null
+  },
+  {
+   "from": "CH",
+   "to": "IN",
+   "toCurrency": "INR",
+   "providers": 3,
+   "published": [],
+   "liveSeen": [
+    "Western Union",
+    "Wise",
+    "WorldRemit"
+   ],
+   "withFee": 3,
+   "payouts": [],
+   "bestPublishedRate": null,
+   "lastUpdated": null
+  },
+  {
+   "from": "CH",
+   "to": "MX",
+   "toCurrency": "MXN",
+   "providers": 3,
+   "published": [],
+   "liveSeen": [
+    "PayPal",
+    "Western Union",
+    "Wise"
+   ],
+   "withFee": 3,
+   "payouts": [],
+   "bestPublishedRate": null,
+   "lastUpdated": null
+  },
+  {
+   "from": "ES",
+   "to": "BD",
+   "toCurrency": "BDT",
+   "providers": 3,
+   "published": [],
+   "liveSeen": [
+    "Remitly",
+    "Wise",
+    "Xoom"
+   ],
+   "withFee": 3,
+   "payouts": [],
+   "bestPublishedRate": null,
+   "lastUpdated": null
+  },
+  {
+   "from": "ES",
+   "to": "CN",
+   "toCurrency": "CNY",
+   "providers": 3,
+   "published": [],
+   "liveSeen": [
+    "LaCaixa",
+    "OFX",
+    "Wise"
+   ],
+   "withFee": 3,
+   "payouts": [],
+   "bestPublishedRate": null,
+   "lastUpdated": null
+  },
+  {
+   "from": "ES",
+   "to": "NP",
+   "toCurrency": "NPR",
+   "providers": 3,
+   "published": [],
+   "liveSeen": [
+    "Remitly",
+    "Wise",
+    "Xoom"
+   ],
+   "withFee": 3,
+   "payouts": [],
+   "bestPublishedRate": null,
+   "lastUpdated": null
+  },
+  {
+   "from": "FR",
+   "to": "KE",
+   "toCurrency": "KES",
+   "providers": 3,
+   "published": [],
+   "liveSeen": [
+    "BNP Paribas",
+    "Remitly",
+    "Wise"
+   ],
+   "withFee": 3,
+   "payouts": [],
+   "bestPublishedRate": null,
+   "lastUpdated": null
+  },
+  {
+   "from": "FR",
+   "to": "NG",
+   "toCurrency": "NGN",
+   "providers": 3,
+   "published": [],
+   "liveSeen": [
+    "BNP Paribas",
+    "Moneygram",
+    "Wise"
+   ],
+   "withFee": 3,
+   "payouts": [],
+   "bestPublishedRate": null,
+   "lastUpdated": null
+  },
+  {
+   "from": "GB",
+   "to": "CN",
+   "toCurrency": "CNY",
+   "providers": 3,
+   "published": [],
+   "liveSeen": [
+    "OFX",
+    "Remitly",
+    "Wise"
+   ],
+   "withFee": 3,
+   "payouts": [],
+   "bestPublishedRate": null,
+   "lastUpdated": null
+  },
+  {
+   "from": "HK",
+   "to": "PH",
+   "toCurrency": "PHP",
+   "providers": 3,
+   "published": [],
+   "liveSeen": [
+    "HSBC HK",
+    "PayPal",
+    "Wise"
+   ],
+   "withFee": 3,
+   "payouts": [],
+   "bestPublishedRate": null,
+   "lastUpdated": null
+  },
+  {
+   "from": "IE",
+   "to": "EG",
+   "toCurrency": "EGP",
+   "providers": 3,
+   "published": [],
+   "liveSeen": [
+    "OFX",
+    "Wise",
+    "Xoom"
+   ],
+   "withFee": 3,
+   "payouts": [],
+   "bestPublishedRate": null,
+   "lastUpdated": null
+  },
+  {
+   "from": "IE",
+   "to": "ID",
+   "toCurrency": "IDR",
+   "providers": 3,
+   "published": [],
+   "liveSeen": [
+    "OFX",
+    "Wise",
+    "Xoom"
+   ],
+   "withFee": 3,
+   "payouts": [],
+   "bestPublishedRate": null,
+   "lastUpdated": null
+  },
+  {
+   "from": "IE",
+   "to": "IN",
+   "toCurrency": "INR",
+   "providers": 3,
+   "published": [],
+   "liveSeen": [
+    "OFX",
+    "Wise",
+    "Xoom"
+   ],
+   "withFee": 3,
+   "payouts": [],
+   "bestPublishedRate": null,
+   "lastUpdated": null
+  },
+  {
+   "from": "IE",
+   "to": "LK",
+   "toCurrency": "LKR",
+   "providers": 3,
+   "published": [],
+   "liveSeen": [
+    "OFX",
+    "Wise",
+    "Xoom"
+   ],
+   "withFee": 3,
+   "payouts": [],
+   "bestPublishedRate": null,
+   "lastUpdated": null
+  },
+  {
+   "from": "IE",
+   "to": "MA",
+   "toCurrency": "MAD",
+   "providers": 3,
+   "published": [],
+   "liveSeen": [
+    "OFX",
+    "Wise",
+    "Xoom"
+   ],
+   "withFee": 3,
+   "payouts": [],
+   "bestPublishedRate": null,
+   "lastUpdated": null
+  },
+  {
+   "from": "IE",
+   "to": "MX",
+   "toCurrency": "MXN",
+   "providers": 3,
+   "published": [],
+   "liveSeen": [
+    "OFX",
+    "Wise",
+    "Xoom"
+   ],
+   "withFee": 3,
+   "payouts": [],
+   "bestPublishedRate": null,
+   "lastUpdated": null
+  },
+  {
+   "from": "IE",
+   "to": "PH",
+   "toCurrency": "PHP",
+   "providers": 3,
+   "published": [],
+   "liveSeen": [
+    "OFX",
+    "Wise",
+    "Xoom"
+   ],
+   "withFee": 3,
+   "payouts": [],
+   "bestPublishedRate": null,
+   "lastUpdated": null
+  },
+  {
+   "from": "IE",
+   "to": "PK",
+   "toCurrency": "PKR",
+   "providers": 3,
+   "published": [],
+   "liveSeen": [
+    "OFX",
+    "Wise",
+    "Xoom"
+   ],
+   "withFee": 3,
+   "payouts": [],
+   "bestPublishedRate": null,
+   "lastUpdated": null
+  },
+  {
+   "from": "IE",
+   "to": "TH",
+   "toCurrency": "THB",
+   "providers": 3,
+   "published": [],
+   "liveSeen": [
+    "OFX",
+    "Wise",
+    "Xoom"
+   ],
+   "withFee": 3,
+   "payouts": [],
+   "bestPublishedRate": null,
+   "lastUpdated": null
+  },
+  {
+   "from": "IE",
+   "to": "VN",
+   "toCurrency": "VND",
+   "providers": 3,
+   "published": [],
+   "liveSeen": [
+    "OFX",
+    "Wise",
+    "Xoom"
+   ],
+   "withFee": 3,
+   "payouts": [],
+   "bestPublishedRate": null,
+   "lastUpdated": null
+  },
+  {
+   "from": "IT",
+   "to": "MA",
+   "toCurrency": "MAD",
+   "providers": 3,
+   "published": [],
+   "liveSeen": [
+    "OFX",
+    "Wise",
+    "Xoom"
+   ],
+   "withFee": 3,
+   "payouts": [],
+   "bestPublishedRate": null,
+   "lastUpdated": null
+  },
+  {
+   "from": "IT",
+   "to": "NP",
+   "toCurrency": "NPR",
+   "providers": 3,
+   "published": [],
+   "liveSeen": [
+    "Remitly",
+    "Wise",
+    "Xoom"
+   ],
+   "withFee": 3,
+   "payouts": [],
+   "bestPublishedRate": null,
+   "lastUpdated": null
+  },
+  {
+   "from": "JP",
+   "to": "MX",
+   "toCurrency": "MXN",
+   "providers": 3,
+   "published": [],
+   "liveSeen": [
+    "PayPal",
+    "SMBC",
+    "Wise"
+   ],
+   "withFee": 3,
+   "payouts": [],
+   "bestPublishedRate": null,
+   "lastUpdated": null
+  },
+  {
+   "from": "JP",
+   "to": "VN",
+   "toCurrency": "VND",
+   "providers": 3,
+   "published": [
+    "DCOM Money Express",
+    "Speed Money Transfer Japan"
+   ],
+   "liveSeen": [
+    "Wise"
+   ],
+   "withFee": 3,
+   "payouts": [
+    "bank_deposit"
+   ],
+   "bestPublishedRate": 159.5,
+   "lastUpdated": "2027-01-02T09:07:19Z"
+  },
+  {
+   "from": "MY",
+   "to": "BD",
+   "toCurrency": "BDT",
+   "providers": 3,
+   "published": [
+    "Lotus Remit"
+   ],
+   "liveSeen": [
+    "Maybank",
+    "Wise"
+   ],
+   "withFee": 3,
+   "payouts": [],
+   "bestPublishedRate": 29.88,
+   "lastUpdated": "2027-01-02T09:07:19Z"
+  },
+  {
+   "from": "MY",
+   "to": "CN",
+   "toCurrency": "CNY",
+   "providers": 3,
+   "published": [],
+   "liveSeen": [
+    "HSBC Malaysia",
+    "Maybank",
+    "Wise"
+   ],
+   "withFee": 3,
+   "payouts": [],
+   "bestPublishedRate": null,
+   "lastUpdated": null
+  },
+  {
+   "from": "MY",
+   "to": "PK",
+   "toCurrency": "PKR",
+   "providers": 3,
+   "published": [
+    "Lotus Remit"
+   ],
+   "liveSeen": [
+    "Maybank",
+    "Wise"
+   ],
+   "withFee": 3,
+   "payouts": [],
+   "bestPublishedRate": 66.0,
+   "lastUpdated": "2027-01-02T09:07:19Z"
+  },
+  {
+   "from": "NL",
+   "to": "BD",
+   "toCurrency": "BDT",
+   "providers": 3,
+   "published": [],
+   "liveSeen": [
+    "Skrill",
+    "Wise",
+    "Xoom"
+   ],
+   "withFee": 3,
+   "payouts": [],
+   "bestPublishedRate": null,
+   "lastUpdated": null
+  },
+  {
+   "from": "NL",
+   "to": "EG",
+   "toCurrency": "EGP",
+   "providers": 3,
+   "published": [],
+   "liveSeen": [
+    "OFX",
+    "Wise",
+    "Xoom"
+   ],
+   "withFee": 3,
+   "payouts": [],
+   "bestPublishedRate": null,
+   "lastUpdated": null
+  },
+  {
+   "from": "NL",
+   "to": "NP",
+   "toCurrency": "NPR",
+   "providers": 3,
+   "published": [],
+   "liveSeen": [
+    "Skrill",
+    "Wise",
+    "Xoom"
+   ],
+   "withFee": 3,
+   "payouts": [],
+   "bestPublishedRate": null,
+   "lastUpdated": null
+  },
+  {
+   "from": "NZ",
+   "to": "CN",
+   "toCurrency": "CNY",
+   "providers": 3,
+   "published": [],
+   "liveSeen": [
+    "OFX",
+    "Western Union",
+    "Wise"
+   ],
+   "withFee": 3,
+   "payouts": [],
+   "bestPublishedRate": null,
+   "lastUpdated": null
+  },
+  {
+   "from": "NZ",
+   "to": "EG",
+   "toCurrency": "EGP",
+   "providers": 3,
+   "published": [],
+   "liveSeen": [
+    "OFX",
+    "Western Union",
+    "Wise"
+   ],
+   "withFee": 3,
+   "payouts": [],
+   "bestPublishedRate": null,
+   "lastUpdated": null
+  },
+  {
+   "from": "NZ",
+   "to": "LK",
+   "toCurrency": "LKR",
+   "providers": 3,
+   "published": [],
+   "liveSeen": [
+    "OFX",
+    "Western Union",
+    "Wise"
+   ],
+   "withFee": 3,
+   "payouts": [],
+   "bestPublishedRate": null,
+   "lastUpdated": null
+  },
+  {
+   "from": "NZ",
+   "to": "MA",
+   "toCurrency": "MAD",
+   "providers": 3,
+   "published": [],
+   "liveSeen": [
+    "OFX",
+    "Western Union",
+    "Wise"
+   ],
+   "withFee": 3,
+   "payouts": [],
+   "bestPublishedRate": null,
+   "lastUpdated": null
+  },
+  {
+   "from": "OM",
+   "to": "IN",
+   "toCurrency": "INR",
+   "providers": 3,
+   "published": [
+    "Al Jadeed Exchange",
+    "Musandam Exchange",
+    "Purshottam Kanji Exchange"
+   ],
+   "liveSeen": [],
+   "withFee": 0,
+   "payouts": [
+    "bank_deposit"
+   ],
+   "bestPublishedRate": 242.15,
+   "lastUpdated": "2027-01-02T09:07:19Z"
+  },
+  {
+   "from": "OM",
+   "to": "PH",
+   "toCurrency": "PHP",
+   "providers": 3,
+   "published": [
+    "Al Jadeed Exchange",
+    "Musandam Exchange",
+    "Purshottam Kanji Exchange"
+   ],
+   "liveSeen": [],
+   "withFee": 0,
+   "payouts": [
+    "bank_deposit"
+   ],
+   "bestPublishedRate": 165.75,
+   "lastUpdated": "2027-01-02T09:07:19Z"
+  },
+  {
+   "from": "QA",
+   "to": "AE",
+   "toCurrency": "AED",
+   "providers": 3,
+   "published": [
+    "City Exchange",
+    "Eastern Exchange",
+    "Global Exchange"
+   ],
+   "liveSeen": [],
+   "withFee": 0,
+   "payouts": [],
+   "bestPublishedRate": 1.0,
+   "lastUpdated": "2027-01-02T09:07:19Z"
+  },
+  {
+   "from": "QA",
+   "to": "ID",
+   "toCurrency": "IDR",
+   "providers": 3,
+   "published": [
+    "Al Zaman Exchange",
+    "City Exchange",
+    "Global Exchange"
+   ],
+   "liveSeen": [],
+   "withFee": 0,
+   "payouts": [],
+   "bestPublishedRate": 5050.0,
+   "lastUpdated": "2027-01-02T09:07:19Z"
+  },
+  {
+   "from": "QA",
+   "to": "SA",
+   "toCurrency": "SAR",
+   "providers": 3,
+   "published": [
+    "City Exchange",
+    "Eastern Exchange",
+    "Global Exchange"
+   ],
+   "liveSeen": [],
+   "withFee": 0,
+   "payouts": [],
+   "bestPublishedRate": 1.0219,
+   "lastUpdated": "2027-01-02T09:07:19Z"
+  },
+  {
+   "from": "SE",
+   "to": "MX",
+   "toCurrency": "MXN",
+   "providers": 3,
+   "published": [],
+   "liveSeen": [
+    "PayPal",
+    "Swedbank AB",
+    "Wise"
+   ],
+   "withFee": 3,
+   "payouts": [],
+   "bestPublishedRate": null,
+   "lastUpdated": null
+  },
+  {
+   "from": "SE",
+   "to": "TH",
+   "toCurrency": "THB",
+   "providers": 3,
+   "published": [],
+   "liveSeen": [
+    "PayPal",
+    "Swedbank AB",
+    "Wise"
+   ],
+   "withFee": 3,
+   "payouts": [],
+   "bestPublishedRate": null,
+   "lastUpdated": null
+  },
+  {
+   "from": "SG",
+   "to": "EG",
+   "toCurrency": "EGP",
+   "providers": 3,
+   "published": [],
+   "liveSeen": [
+    "OFX",
+    "Western Union",
+    "Wise"
+   ],
+   "withFee": 3,
+   "payouts": [],
+   "bestPublishedRate": null,
+   "lastUpdated": null
+  },
+  {
+   "from": "SG",
+   "to": "MA",
+   "toCurrency": "MAD",
+   "providers": 3,
+   "published": [],
+   "liveSeen": [
+    "OFX",
+    "Western Union",
+    "Wise"
+   ],
+   "withFee": 3,
+   "payouts": [],
+   "bestPublishedRate": null,
+   "lastUpdated": null
+  },
+  {
+   "from": "SG",
+   "to": "PK",
+   "toCurrency": "PKR",
+   "providers": 3,
+   "published": [],
+   "liveSeen": [
+    "OFX",
+    "Western Union",
+    "Wise"
+   ],
+   "withFee": 3,
+   "payouts": [],
+   "bestPublishedRate": null,
+   "lastUpdated": null
+  },
+  {
+   "from": "US",
+   "to": "KE",
+   "toCurrency": "KES",
+   "providers": 3,
+   "published": [],
+   "liveSeen": [
+    "Remitly",
+    "Western Union",
+    "Wise"
+   ],
+   "withFee": 3,
+   "payouts": [],
+   "bestPublishedRate": null,
+   "lastUpdated": null
+  },
+  {
+   "from": "AE",
+   "to": null,
+   "toCurrency": "EUR",
+   "providers": 2,
+   "published": [
+    "Orient Exchange",
+    "Sharaf Exchange"
+   ],
+   "liveSeen": [],
+   "withFee": 0,
+   "payouts": [],
+   "bestPublishedRate": 0.2559,
+   "lastUpdated": "2027-01-02T09:07:19Z"
+  },
+  {
+   "from": "AE",
+   "to": "AU",
+   "toCurrency": "AUD",
+   "providers": 2,
+   "published": [
+    "Orient Exchange",
+    "Sharaf Exchange"
+   ],
+   "liveSeen": [],
+   "withFee": 0,
+   "payouts": [],
+   "bestPublishedRate": 0.4152,
+   "lastUpdated": "2027-01-02T09:07:19Z"
+  },
+  {
+   "from": "AE",
+   "to": "BH",
+   "toCurrency": "BHD",
+   "providers": 2,
+   "published": [
+    "Orient Exchange",
+    "Sharaf Exchange"
+   ],
+   "liveSeen": [],
+   "withFee": 0,
+   "payouts": [],
+   "bestPublishedRate": 0.1019,
+   "lastUpdated": "2027-01-02T09:07:19Z"
+  },
+  {
+   "from": "AE",
+   "to": "CA",
+   "toCurrency": "CAD",
+   "providers": 2,
+   "published": [
+    "Orient Exchange",
+    "Sharaf Exchange"
+   ],
+   "liveSeen": [],
+   "withFee": 0,
+   "payouts": [],
+   "bestPublishedRate": 0.3889,
+   "lastUpdated": "2027-01-02T09:07:19Z"
+  },
+  {
+   "from": "AE",
+   "to": "CH",
+   "toCurrency": "CHF",
+   "providers": 2,
+   "published": [
+    "Orient Exchange",
+    "Sharaf Exchange"
+   ],
+   "liveSeen": [],
+   "withFee": 0,
+   "payouts": [],
+   "bestPublishedRate": 0.2363,
+   "lastUpdated": "2027-01-02T09:07:19Z"
+  },
+  {
+   "from": "AE",
+   "to": "CN",
+   "toCurrency": "CNY",
+   "providers": 2,
+   "published": [
+    "Sharaf Exchange"
+   ],
+   "liveSeen": [
+    "Wise"
+   ],
+   "withFee": 1,
+   "payouts": [],
+   "bestPublishedRate": 1.8805,
+   "lastUpdated": "2027-01-02T09:07:19Z"
+  },
+  {
+   "from": "AE",
+   "to": "EG",
+   "toCurrency": "EGP",
+   "providers": 2,
+   "published": [
+    "Federal Exchange"
+   ],
+   "liveSeen": [
+    "Wise"
+   ],
+   "withFee": 1,
+   "payouts": [],
+   "bestPublishedRate": 14.59,
+   "lastUpdated": "2027-01-02T09:07:19Z"
+  },
+  {
+   "from": "AE",
+   "to": "GB",
+   "toCurrency": "GBP",
+   "providers": 2,
+   "published": [
+    "Orient Exchange",
+    "Sharaf Exchange"
+   ],
+   "liveSeen": [],
+   "withFee": 0,
+   "payouts": [],
+   "bestPublishedRate": 0.2132,
+   "lastUpdated": "2027-01-02T09:07:19Z"
+  },
+  {
+   "from": "AE",
+   "to": "JO",
+   "toCurrency": "JOD",
+   "providers": 2,
+   "published": [
+    "Orient Exchange",
+    "Sharaf Exchange"
+   ],
+   "liveSeen": [],
+   "withFee": 1,
+   "payouts": [],
+   "bestPublishedRate": 0.1898,
+   "lastUpdated": "2027-01-02T09:07:19Z"
+  },
+  {
+   "from": "AE",
+   "to": "KE",
+   "toCurrency": "KES",
+   "providers": 2,
+   "published": [
+    "Sharaf Exchange"
+   ],
+   "liveSeen": [
+    "Wise"
+   ],
+   "withFee": 1,
+   "payouts": [],
+   "bestPublishedRate": 34.3668,
+   "lastUpdated": "2027-01-02T09:07:19Z"
+  },
+  {
+   "from": "AE",
+   "to": "KW",
+   "toCurrency": "KWD",
+   "providers": 2,
+   "published": [
+    "Orient Exchange",
+    "Sharaf Exchange"
+   ],
+   "liveSeen": [],
+   "withFee": 0,
+   "payouts": [],
+   "bestPublishedRate": 0.0825,
+   "lastUpdated": "2027-01-02T09:07:19Z"
+  },
+  {
+   "from": "AE",
+   "to": "MA",
+   "toCurrency": "MAD",
+   "providers": 2,
+   "published": [
+    "Sharaf Exchange"
+   ],
+   "liveSeen": [
+    "Wise"
+   ],
+   "withFee": 2,
+   "payouts": [],
+   "bestPublishedRate": 2.7577,
+   "lastUpdated": "2027-01-02T09:07:19Z"
+  },
+  {
+   "from": "AE",
+   "to": "OM",
+   "toCurrency": "OMR",
+   "providers": 2,
+   "published": [
+    "Orient Exchange",
+    "Sharaf Exchange"
+   ],
+   "liveSeen": [],
+   "withFee": 0,
+   "payouts": [],
+   "bestPublishedRate": 0.1045,
+   "lastUpdated": "2027-01-02T09:07:19Z"
+  },
+  {
+   "from": "AE",
+   "to": "SA",
+   "toCurrency": "SAR",
+   "providers": 2,
+   "published": [
+    "Orient Exchange",
+    "Sharaf Exchange"
+   ],
+   "liveSeen": [],
+   "withFee": 0,
+   "payouts": [],
+   "bestPublishedRate": 1.0152,
+   "lastUpdated": "2027-01-02T09:07:19Z"
+  },
+  {
+   "from": "AE",
+   "to": "TH",
+   "toCurrency": "THB",
+   "providers": 2,
+   "published": [
+    "Sharaf Exchange"
+   ],
+   "liveSeen": [
+    "Wise"
+   ],
+   "withFee": 1,
+   "payouts": [],
+   "bestPublishedRate": 9.05,
+   "lastUpdated": "2027-01-02T09:07:19Z"
+  },
+  {
+   "from": "AE",
+   "to": "UG",
+   "toCurrency": "UGX",
+   "providers": 2,
+   "published": [
+    "Sharaf Exchange",
+    "Universal Exchange Center"
+   ],
+   "liveSeen": [],
+   "withFee": 0,
+   "payouts": [
+    "bank_deposit"
+   ],
+   "bestPublishedRate": 1178.05,
+   "lastUpdated": "2027-01-02T09:07:19Z"
+  },
+  {
+   "from": "AE",
+   "to": "US",
+   "toCurrency": "USD",
+   "providers": 2,
+   "published": [
+    "Orient Exchange",
+    "Sharaf Exchange"
+   ],
+   "liveSeen": [],
+   "withFee": 0,
+   "payouts": [],
+   "bestPublishedRate": 0.2717,
+   "lastUpdated": "2027-01-02T09:07:19Z"
+  },
+  {
+   "from": "AU",
+   "to": "NG",
+   "toCurrency": "NGN",
+   "providers": 2,
+   "published": [],
+   "liveSeen": [
+    "Western Union",
+    "Wise"
+   ],
+   "withFee": 2,
+   "payouts": [],
+   "bestPublishedRate": null,
+   "lastUpdated": null
+  },
+  {
+   "from": "BH",
+   "to": "NP",
+   "toCurrency": "NPR",
+   "providers": 2,
+   "published": [
+    "BIIECO",
+    "IME Remit"
+   ],
+   "liveSeen": [],
+   "withFee": 0,
+   "payouts": [
+    "bank_deposit"
+   ],
+   "bestPublishedRate": 396.31,
+   "lastUpdated": "2027-01-02T09:07:19Z"
+  },
+  {
+   "from": "CH",
+   "to": "BD",
+   "toCurrency": "BDT",
+   "providers": 2,
+   "published": [],
+   "liveSeen": [
+    "Western Union",
+    "Wise"
+   ],
+   "withFee": 2,
+   "payouts": [],
+   "bestPublishedRate": null,
+   "lastUpdated": null
+  },
+  {
+   "from": "CH",
+   "to": "CN",
+   "toCurrency": "CNY",
+   "providers": 2,
+   "published": [],
+   "liveSeen": [
+    "Western Union",
+    "Wise"
+   ],
+   "withFee": 2,
+   "payouts": [],
+   "bestPublishedRate": null,
+   "lastUpdated": null
+  },
+  {
+   "from": "CH",
+   "to": "EG",
+   "toCurrency": "EGP",
+   "providers": 2,
+   "published": [],
+   "liveSeen": [
+    "Western Union",
+    "Wise"
+   ],
+   "withFee": 2,
+   "payouts": [],
+   "bestPublishedRate": null,
+   "lastUpdated": null
+  },
+  {
+   "from": "CH",
+   "to": "ID",
+   "toCurrency": "IDR",
+   "providers": 2,
+   "published": [],
+   "liveSeen": [
+    "Western Union",
+    "Wise"
+   ],
+   "withFee": 2,
+   "payouts": [],
+   "bestPublishedRate": null,
+   "lastUpdated": null
+  },
+  {
+   "from": "CH",
+   "to": "KE",
+   "toCurrency": "KES",
+   "providers": 2,
+   "published": [],
+   "liveSeen": [
+    "Western Union",
+    "Wise"
+   ],
+   "withFee": 2,
+   "payouts": [],
+   "bestPublishedRate": null,
+   "lastUpdated": null
+  },
+  {
+   "from": "CH",
+   "to": "LK",
+   "toCurrency": "LKR",
+   "providers": 2,
+   "published": [],
+   "liveSeen": [
+    "Western Union",
+    "Wise"
+   ],
+   "withFee": 2,
+   "payouts": [],
+   "bestPublishedRate": null,
+   "lastUpdated": null
+  },
+  {
+   "from": "CH",
+   "to": "MA",
+   "toCurrency": "MAD",
+   "providers": 2,
+   "published": [],
+   "liveSeen": [
+    "Western Union",
+    "Wise"
+   ],
+   "withFee": 2,
+   "payouts": [],
+   "bestPublishedRate": null,
+   "lastUpdated": null
+  },
+  {
+   "from": "CH",
+   "to": "NG",
+   "toCurrency": "NGN",
+   "providers": 2,
+   "published": [],
+   "liveSeen": [
+    "Western Union",
+    "Wise"
+   ],
+   "withFee": 2,
+   "payouts": [],
+   "bestPublishedRate": null,
+   "lastUpdated": null
+  },
+  {
+   "from": "CH",
+   "to": "NP",
+   "toCurrency": "NPR",
+   "providers": 2,
+   "published": [],
+   "liveSeen": [
+    "Western Union",
+    "Wise"
+   ],
+   "withFee": 2,
+   "payouts": [],
+   "bestPublishedRate": null,
+   "lastUpdated": null
+  },
+  {
+   "from": "CH",
+   "to": "PK",
+   "toCurrency": "PKR",
+   "providers": 2,
+   "published": [],
+   "liveSeen": [
+    "Western Union",
+    "Wise"
+   ],
+   "withFee": 2,
+   "payouts": [],
+   "bestPublishedRate": null,
+   "lastUpdated": null
+  },
+  {
+   "from": "CH",
+   "to": "VN",
+   "toCurrency": "VND",
+   "providers": 2,
+   "published": [],
+   "liveSeen": [
+    "Western Union",
+    "Wise"
+   ],
+   "withFee": 2,
+   "payouts": [],
+   "bestPublishedRate": null,
+   "lastUpdated": null
+  },
+  {
+   "from": "DE",
+   "to": "NG",
+   "toCurrency": "NGN",
+   "providers": 2,
+   "published": [],
+   "liveSeen": [
+    "Western Union",
+    "Wise"
+   ],
+   "withFee": 2,
+   "payouts": [],
+   "bestPublishedRate": null,
+   "lastUpdated": null
+  },
+  {
+   "from": "DK",
+   "to": "MX",
+   "toCurrency": "MXN",
+   "providers": 2,
+   "published": [],
+   "liveSeen": [
+    "PayPal",
+    "Wise"
+   ],
+   "withFee": 2,
+   "payouts": [],
+   "bestPublishedRate": null,
+   "lastUpdated": null
+  },
+  {
+   "from": "DK",
+   "to": "PH",
+   "toCurrency": "PHP",
+   "providers": 2,
+   "published": [],
+   "liveSeen": [
+    "PayPal",
+    "Wise"
+   ],
+   "withFee": 2,
+   "payouts": [],
+   "bestPublishedRate": null,
+   "lastUpdated": null
+  },
+  {
+   "from": "DK",
+   "to": "TH",
+   "toCurrency": "THB",
+   "providers": 2,
+   "published": [],
+   "liveSeen": [
+    "PayPal",
+    "Wise"
+   ],
+   "withFee": 2,
+   "payouts": [],
+   "bestPublishedRate": null,
+   "lastUpdated": null
+  },
+  {
+   "from": "ES",
+   "to": "KE",
+   "toCurrency": "KES",
+   "providers": 2,
+   "published": [],
+   "liveSeen": [
+    "Remitly",
+    "Wise"
+   ],
+   "withFee": 2,
+   "payouts": [],
+   "bestPublishedRate": null,
+   "lastUpdated": null
+  },
+  {
+   "from": "HK",
+   "to": "MX",
+   "toCurrency": "MXN",
+   "providers": 2,
+   "published": [],
+   "liveSeen": [
+    "PayPal",
+    "Wise"
+   ],
+   "withFee": 2,
+   "payouts": [],
+   "bestPublishedRate": null,
+   "lastUpdated": null
+  },
+  {
+   "from": "IE",
+   "to": "BD",
+   "toCurrency": "BDT",
+   "providers": 2,
+   "published": [],
+   "liveSeen": [
+    "Wise",
+    "Xoom"
+   ],
+   "withFee": 2,
+   "payouts": [],
+   "bestPublishedRate": null,
+   "lastUpdated": null
+  },
+  {
+   "from": "IE",
+   "to": "CN",
+   "toCurrency": "CNY",
+   "providers": 2,
+   "published": [],
+   "liveSeen": [
+    "OFX",
+    "Wise"
+   ],
+   "withFee": 2,
+   "payouts": [],
+   "bestPublishedRate": null,
+   "lastUpdated": null
+  },
+  {
+   "from": "IE",
+   "to": "NP",
+   "toCurrency": "NPR",
+   "providers": 2,
+   "published": [],
+   "liveSeen": [
+    "Wise",
+    "Xoom"
+   ],
+   "withFee": 2,
+   "payouts": [],
+   "bestPublishedRate": null,
+   "lastUpdated": null
+  },
+  {
+   "from": "IT",
+   "to": "BD",
+   "toCurrency": "BDT",
+   "providers": 2,
+   "published": [],
+   "liveSeen": [
+    "Wise",
+    "Xoom"
+   ],
+   "withFee": 2,
+   "payouts": [],
+   "bestPublishedRate": null,
+   "lastUpdated": null
+  },
+  {
+   "from": "IT",
+   "to": "CN",
+   "toCurrency": "CNY",
+   "providers": 2,
+   "published": [],
+   "liveSeen": [
+    "OFX",
+    "Wise"
+   ],
+   "withFee": 2,
+   "payouts": [],
+   "bestPublishedRate": null,
+   "lastUpdated": null
+  },
+  {
+   "from": "IT",
+   "to": "KE",
+   "toCurrency": "KES",
+   "providers": 2,
+   "published": [],
+   "liveSeen": [
+    "Remitly",
+    "Wise"
+   ],
+   "withFee": 2,
+   "payouts": [],
+   "bestPublishedRate": null,
+   "lastUpdated": null
+  },
+  {
+   "from": "JP",
+   "to": "BD",
+   "toCurrency": "BDT",
+   "providers": 2,
+   "published": [
+    "DCOM Money Express"
+   ],
+   "liveSeen": [
+    "Wise"
+   ],
+   "withFee": 2,
+   "payouts": [],
+   "bestPublishedRate": 0.765372,
+   "lastUpdated": "2027-01-02T09:07:19Z"
+  },
+  {
+   "from": "JP",
+   "to": "CN",
+   "toCurrency": "CNY",
+   "providers": 2,
+   "published": [],
+   "liveSeen": [
+    "SMBC",
+    "Wise"
+   ],
+   "withFee": 2,
+   "payouts": [],
+   "bestPublishedRate": null,
+   "lastUpdated": null
+  },
+  {
+   "from": "JP",
+   "to": "LK",
+   "toCurrency": "LKR",
+   "providers": 2,
+   "published": [
+    "DCOM Money Express"
+   ],
+   "liveSeen": [
+    "Wise"
+   ],
+   "withFee": 2,
+   "payouts": [],
+   "bestPublishedRate": 2.03784,
+   "lastUpdated": "2027-01-02T09:07:19Z"
+  },
+  {
+   "from": "JP",
+   "to": "PK",
+   "toCurrency": "PKR",
+   "providers": 2,
+   "published": [
+    "DCOM Money Express"
+   ],
+   "liveSeen": [
+    "Wise"
+   ],
+   "withFee": 2,
+   "payouts": [],
+   "bestPublishedRate": 1.682293,
+   "lastUpdated": "2027-01-02T09:07:19Z"
+  },
+  {
+   "from": "KR",
+   "to": "NP",
+   "toCurrency": "NPR",
+   "providers": 2,
+   "published": [
+    "CROSS",
+    "SBI Cosmoney"
+   ],
+   "liveSeen": [],
+   "withFee": 2,
+   "payouts": [],
+   "bestPublishedRate": 0.11198114012,
+   "lastUpdated": "2027-01-02T09:07:19Z"
+  },
+  {
+   "from": "KR",
+   "to": "PH",
+   "toCurrency": "PHP",
+   "providers": 2,
+   "published": [
+    "CROSS",
+    "SBI Cosmoney"
+   ],
+   "liveSeen": [],
+   "withFee": 2,
+   "payouts": [],
+   "bestPublishedRate": 0.04800382002,
+   "lastUpdated": "2027-01-02T09:07:19Z"
+  },
+  {
+   "from": "KR",
+   "to": "TH",
+   "toCurrency": "THB",
+   "providers": 2,
+   "published": [
+    "CROSS",
+    "SBI Cosmoney"
+   ],
+   "liveSeen": [],
+   "withFee": 2,
+   "payouts": [],
+   "bestPublishedRate": 0.02532311,
+   "lastUpdated": "2027-01-02T09:07:19Z"
+  },
+  {
+   "from": "KR",
+   "to": "VN",
+   "toCurrency": "VND",
+   "providers": 2,
+   "published": [
+    "CROSS",
+    "SBI Cosmoney"
+   ],
+   "liveSeen": [],
+   "withFee": 2,
+   "payouts": [],
+   "bestPublishedRate": 19.42680059244,
+   "lastUpdated": "2027-01-02T09:07:19Z"
+  },
+  {
+   "from": "KW",
+   "to": "NP",
+   "toCurrency": "NPR",
+   "providers": 2,
+   "published": [
+    "IME Remit",
+    "Kuwait Bahrain Exchange (KBE)"
+   ],
+   "liveSeen": [],
+   "withFee": 0,
+   "payouts": [],
+   "bestPublishedRate": 469.96,
+   "lastUpdated": "2027-01-02T09:07:19Z"
+  },
+  {
+   "from": "MY",
+   "to": "NP",
+   "toCurrency": "NPR",
+   "providers": 2,
+   "published": [
+    "Lotus Remit"
+   ],
+   "liveSeen": [
+    "Wise"
+   ],
+   "withFee": 2,
+   "payouts": [],
+   "bestPublishedRate": 35.25,
+   "lastUpdated": "2027-01-02T09:07:19Z"
+  },
+  {
+   "from": "NL",
+   "to": "NG",
+   "toCurrency": "NGN",
+   "providers": 2,
+   "published": [],
+   "liveSeen": [
+    "Moneygram",
+    "Wise"
+   ],
+   "withFee": 2,
+   "payouts": [],
+   "bestPublishedRate": null,
+   "lastUpdated": null
+  },
+  {
+   "from": "NO",
+   "to": "MX",
+   "toCurrency": "MXN",
+   "providers": 2,
+   "published": [],
+   "liveSeen": [
+    "PayPal",
+    "Wise"
+   ],
+   "withFee": 2,
+   "payouts": [],
+   "bestPublishedRate": null,
+   "lastUpdated": null
+  },
+  {
+   "from": "NO",
+   "to": "PH",
+   "toCurrency": "PHP",
+   "providers": 2,
+   "published": [],
+   "liveSeen": [
+    "PayPal",
+    "Wise"
+   ],
+   "withFee": 2,
+   "payouts": [],
+   "bestPublishedRate": null,
+   "lastUpdated": null
+  },
+  {
+   "from": "NO",
+   "to": "TH",
+   "toCurrency": "THB",
+   "providers": 2,
+   "published": [],
+   "liveSeen": [
+    "PayPal",
+    "Wise"
+   ],
+   "withFee": 2,
+   "payouts": [],
+   "bestPublishedRate": null,
+   "lastUpdated": null
+  },
+  {
+   "from": "NZ",
+   "to": "BD",
+   "toCurrency": "BDT",
+   "providers": 2,
+   "published": [],
+   "liveSeen": [
+    "Western Union",
+    "Wise"
+   ],
+   "withFee": 2,
+   "payouts": [],
+   "bestPublishedRate": null,
+   "lastUpdated": null
+  },
+  {
+   "from": "NZ",
+   "to": "KE",
+   "toCurrency": "KES",
+   "providers": 2,
+   "published": [],
+   "liveSeen": [
+    "Western Union",
+    "Wise"
+   ],
+   "withFee": 2,
+   "payouts": [],
+   "bestPublishedRate": null,
+   "lastUpdated": null
+  },
+  {
+   "from": "NZ",
+   "to": "NG",
+   "toCurrency": "NGN",
+   "providers": 2,
+   "published": [],
+   "liveSeen": [
+    "Western Union",
+    "Wise"
+   ],
+   "withFee": 2,
+   "payouts": [],
+   "bestPublishedRate": null,
+   "lastUpdated": null
+  },
+  {
+   "from": "NZ",
+   "to": "NP",
+   "toCurrency": "NPR",
+   "providers": 2,
+   "published": [],
+   "liveSeen": [
+    "Western Union",
+    "Wise"
+   ],
+   "withFee": 2,
+   "payouts": [],
+   "bestPublishedRate": null,
+   "lastUpdated": null
+  },
+  {
+   "from": "OM",
+   "to": "BD",
+   "toCurrency": "BDT",
+   "providers": 2,
+   "published": [
+    "Musandam Exchange",
+    "Purshottam Kanji Exchange"
+   ],
+   "liveSeen": [],
+   "withFee": 0,
+   "payouts": [
+    "bank_deposit"
+   ],
+   "bestPublishedRate": 325.25,
+   "lastUpdated": "2027-01-02T09:07:19Z"
+  },
+  {
+   "from": "OM",
+   "to": "LK",
+   "toCurrency": "LKR",
+   "providers": 2,
+   "published": [
+    "Musandam Exchange",
+    "Purshottam Kanji Exchange"
+   ],
+   "liveSeen": [],
+   "withFee": 0,
+   "payouts": [
+    "bank_deposit"
+   ],
+   "bestPublishedRate": 866.5,
+   "lastUpdated": "2027-01-02T09:07:19Z"
+  },
+  {
+   "from": "OM",
+   "to": "NP",
+   "toCurrency": "NPR",
+   "providers": 2,
+   "published": [
+    "Al Jadeed Exchange",
+    "Purshottam Kanji Exchange"
+   ],
+   "liveSeen": [],
+   "withFee": 0,
+   "payouts": [],
+   "bestPublishedRate": 387.0,
+   "lastUpdated": "2027-01-02T09:07:19Z"
+  },
+  {
+   "from": "OM",
+   "to": "PK",
+   "toCurrency": "PKR",
+   "providers": 2,
+   "published": [
+    "Musandam Exchange",
+    "Purshottam Kanji Exchange"
+   ],
+   "liveSeen": [],
+   "withFee": 0,
+   "payouts": [
+    "bank_deposit"
+   ],
+   "bestPublishedRate": 716.8,
+   "lastUpdated": "2027-01-02T09:07:19Z"
+  },
+  {
+   "from": "PL",
+   "to": "MX",
+   "toCurrency": "MXN",
+   "providers": 2,
+   "published": [],
+   "liveSeen": [
+    "PayPal",
+    "Wise"
+   ],
+   "withFee": 2,
+   "payouts": [],
+   "bestPublishedRate": null,
+   "lastUpdated": null
+  },
+  {
+   "from": "PL",
+   "to": "PH",
+   "toCurrency": "PHP",
+   "providers": 2,
+   "published": [],
+   "liveSeen": [
+    "PayPal",
+    "Wise"
+   ],
+   "withFee": 2,
+   "payouts": [],
+   "bestPublishedRate": null,
+   "lastUpdated": null
+  },
+  {
+   "from": "PL",
+   "to": "TH",
+   "toCurrency": "THB",
+   "providers": 2,
+   "published": [],
+   "liveSeen": [
+    "PayPal",
+    "Wise"
+   ],
+   "withFee": 2,
+   "payouts": [],
+   "bestPublishedRate": null,
+   "lastUpdated": null
+  },
+  {
+   "from": "QA",
+   "to": "KE",
+   "toCurrency": "KES",
+   "providers": 2,
+   "published": [
+    "Global Exchange",
+    "National Exchange"
+   ],
+   "liveSeen": [],
+   "withFee": 0,
+   "payouts": [],
+   "bestPublishedRate": 35.61,
+   "lastUpdated": "2027-01-02T09:07:19Z"
+  },
+  {
+   "from": "SE",
+   "to": "CN",
+   "toCurrency": "CNY",
+   "providers": 2,
+   "published": [],
+   "liveSeen": [
+    "Swedbank AB",
+    "Wise"
+   ],
+   "withFee": 2,
+   "payouts": [],
+   "bestPublishedRate": null,
+   "lastUpdated": null
+  },
+  {
+   "from": "SE",
+   "to": "IN",
+   "toCurrency": "INR",
+   "providers": 2,
+   "published": [],
+   "liveSeen": [
+    "Swedbank AB",
+    "Wise"
+   ],
+   "withFee": 2,
+   "payouts": [],
+   "bestPublishedRate": null,
+   "lastUpdated": null
+  },
+  {
+   "from": "SE",
+   "to": "PH",
+   "toCurrency": "PHP",
+   "providers": 2,
+   "published": [],
+   "liveSeen": [
+    "PayPal",
+    "Wise"
+   ],
+   "withFee": 2,
+   "payouts": [],
+   "bestPublishedRate": null,
+   "lastUpdated": null
+  },
+  {
+   "from": "SG",
+   "to": "BD",
+   "toCurrency": "BDT",
+   "providers": 2,
+   "published": [],
+   "liveSeen": [
+    "Western Union",
+    "Wise"
+   ],
+   "withFee": 2,
+   "payouts": [],
+   "bestPublishedRate": null,
+   "lastUpdated": null
+  },
+  {
+   "from": "SG",
+   "to": "KE",
+   "toCurrency": "KES",
+   "providers": 2,
+   "published": [],
+   "liveSeen": [
+    "Western Union",
+    "Wise"
+   ],
+   "withFee": 2,
+   "payouts": [],
+   "bestPublishedRate": null,
+   "lastUpdated": null
+  },
+  {
+   "from": "SG",
+   "to": "NG",
+   "toCurrency": "NGN",
+   "providers": 2,
+   "published": [],
+   "liveSeen": [
+    "Western Union",
+    "Wise"
+   ],
+   "withFee": 2,
+   "payouts": [],
+   "bestPublishedRate": null,
+   "lastUpdated": null
+  },
+  {
+   "from": "SG",
+   "to": "NP",
+   "toCurrency": "NPR",
+   "providers": 2,
+   "published": [],
+   "liveSeen": [
+    "Western Union",
+    "Wise"
+   ],
+   "withFee": 2,
+   "payouts": [],
+   "bestPublishedRate": null,
+   "lastUpdated": null
+  },
+  {
+   "from": "US",
+   "to": "NG",
+   "toCurrency": "NGN",
+   "providers": 2,
+   "published": [],
+   "liveSeen": [
+    "Western Union",
+    "Wise"
+   ],
+   "withFee": 2,
+   "payouts": [],
+   "bestPublishedRate": null,
+   "lastUpdated": null
+  },
+  {
+   "from": "AE",
+   "to": "GH",
+   "toCurrency": "GHS",
+   "providers": 1,
+   "published": [
+    "Sharaf Exchange"
+   ],
+   "liveSeen": [],
+   "withFee": 0,
+   "payouts": [],
+   "bestPublishedRate": 3.1585,
+   "lastUpdated": "2027-01-02T09:07:19Z"
+  },
+  {
+   "from": "AE",
+   "to": "HK",
+   "toCurrency": "HKD",
+   "providers": 1,
+   "published": [
+    "Sharaf Exchange"
+   ],
+   "liveSeen": [],
+   "withFee": 0,
+   "payouts": [],
+   "bestPublishedRate": 2.06,
+   "lastUpdated": "2027-01-02T09:07:19Z"
+  },
+  {
+   "from": "AE",
+   "to": "MX",
+   "toCurrency": "MXN",
+   "providers": 1,
+   "published": [],
+   "liveSeen": [
+    "Wise"
+   ],
+   "withFee": 1,
+   "payouts": [],
+   "bestPublishedRate": null,
+   "lastUpdated": null
+  },
+  {
+   "from": "AE",
+   "to": "MY",
+   "toCurrency": "MYR",
+   "providers": 1,
+   "published": [
+    "Sharaf Exchange"
+   ],
+   "liveSeen": [],
+   "withFee": 0,
+   "payouts": [],
+   "bestPublishedRate": 1.0967,
+   "lastUpdated": "2027-01-02T09:07:19Z"
+  },
+  {
+   "from": "AE",
+   "to": "NG",
+   "toCurrency": "NGN",
+   "providers": 1,
+   "published": [],
+   "liveSeen": [
+    "Wise"
+   ],
+   "withFee": 1,
+   "payouts": [],
+   "bestPublishedRate": null,
+   "lastUpdated": null
+  },
+  {
+   "from": "AE",
+   "to": "QA",
+   "toCurrency": "QAR",
+   "providers": 1,
+   "published": [
+    "Sharaf Exchange"
+   ],
+   "liveSeen": [],
+   "withFee": 0,
+   "payouts": [],
+   "bestPublishedRate": 0.98,
+   "lastUpdated": "2027-01-02T09:07:19Z"
+  },
+  {
+   "from": "AE",
+   "to": "SG",
+   "toCurrency": "SGD",
+   "providers": 1,
+   "published": [
+    "Sharaf Exchange"
+   ],
+   "liveSeen": [],
+   "withFee": 0,
+   "payouts": [],
+   "bestPublishedRate": 0.345,
+   "lastUpdated": "2027-01-02T09:07:19Z"
+  },
+  {
+   "from": "AE",
+   "to": "VN",
+   "toCurrency": "VND",
+   "providers": 1,
+   "published": [],
+   "liveSeen": [
+    "Wise"
+   ],
+   "withFee": 1,
+   "payouts": [],
+   "bestPublishedRate": null,
+   "lastUpdated": null
+  },
+  {
+   "from": "AU",
+   "to": "DE",
+   "toCurrency": "EUR",
+   "providers": 1,
+   "published": [
+    "Kangaroo Service"
+   ],
+   "liveSeen": [],
+   "withFee": 1,
+   "payouts": [],
+   "bestPublishedRate": 0.61307853,
+   "lastUpdated": "2027-01-02T09:07:19Z"
+  },
+  {
+   "from": "AU",
+   "to": "DK",
+   "toCurrency": "EUR",
+   "providers": 1,
+   "published": [
+    "Kangaroo Service"
+   ],
+   "liveSeen": [],
+   "withFee": 1,
+   "payouts": [],
+   "bestPublishedRate": 0.61307853,
+   "lastUpdated": "2027-01-02T09:07:19Z"
+  },
+  {
+   "from": "AU",
+   "to": "FR",
+   "toCurrency": "EUR",
+   "providers": 1,
+   "published": [
+    "Kangaroo Service"
+   ],
+   "liveSeen": [],
+   "withFee": 1,
+   "payouts": [],
+   "bestPublishedRate": 0.61307853,
+   "lastUpdated": "2027-01-02T09:07:19Z"
+  },
+  {
+   "from": "AU",
+   "to": "HK",
+   "toCurrency": "HKD",
+   "providers": 1,
+   "published": [
+    "Kangaroo Service"
+   ],
+   "liveSeen": [],
+   "withFee": 1,
+   "payouts": [],
+   "bestPublishedRate": 5.0614764,
+   "lastUpdated": "2027-01-02T09:07:19Z"
+  },
+  {
+   "from": "AU",
+   "to": "IT",
+   "toCurrency": "EUR",
+   "providers": 1,
+   "published": [
+    "Kangaroo Service"
+   ],
+   "liveSeen": [],
+   "withFee": 1,
+   "payouts": [],
+   "bestPublishedRate": 0.61307853,
+   "lastUpdated": "2027-01-02T09:07:19Z"
+  },
+  {
+   "from": "AU",
+   "to": "JP",
+   "toCurrency": "JPY",
+   "providers": 1,
+   "published": [
+    "Kangaroo Service"
+   ],
+   "liveSeen": [],
+   "withFee": 1,
+   "payouts": [],
+   "bestPublishedRate": 104.90991,
+   "lastUpdated": "2027-01-02T09:07:19Z"
+  },
+  {
+   "from": "AU",
+   "to": "KR",
+   "toCurrency": "KRW",
+   "providers": 1,
+   "published": [
+    "Kangaroo Service"
+   ],
+   "liveSeen": [],
+   "withFee": 1,
+   "payouts": [],
+   "bestPublishedRate": 856.76899,
+   "lastUpdated": "2027-01-02T09:07:19Z"
+  },
+  {
+   "from": "AU",
+   "to": "MY",
+   "toCurrency": "MYR",
+   "providers": 1,
+   "published": [
+    "Kangaroo Service"
+   ],
+   "liveSeen": [],
+   "withFee": 1,
+   "payouts": [],
+   "bestPublishedRate": 2.6942482,
+   "lastUpdated": "2027-01-02T09:07:19Z"
+  },
+  {
+   "from": "AU",
+   "to": "NL",
+   "toCurrency": "EUR",
+   "providers": 1,
+   "published": [
+    "Kangaroo Service"
+   ],
+   "liveSeen": [],
+   "withFee": 1,
+   "payouts": [],
+   "bestPublishedRate": 0.61307853,
+   "lastUpdated": "2027-01-02T09:07:19Z"
+  },
+  {
+   "from": "AU",
+   "to": "PL",
+   "toCurrency": "EUR",
+   "providers": 1,
+   "published": [
+    "Kangaroo Service"
+   ],
+   "liveSeen": [],
+   "withFee": 1,
+   "payouts": [],
+   "bestPublishedRate": 0.61307853,
+   "lastUpdated": "2027-01-02T09:07:19Z"
+  },
+  {
+   "from": "AU",
+   "to": "SG",
+   "toCurrency": "SGD",
+   "providers": 1,
+   "published": [
+    "Kangaroo Service"
+   ],
+   "liveSeen": [],
+   "withFee": 1,
+   "payouts": [],
+   "bestPublishedRate": 0.84284946,
+   "lastUpdated": "2027-01-02T09:07:19Z"
+  },
+  {
+   "from": "BH",
+   "to": "BD",
+   "toCurrency": "BDT",
+   "providers": 1,
+   "published": [
+    "BIIECO"
+   ],
+   "liveSeen": [],
+   "withFee": 0,
+   "payouts": [
+    "bank_deposit"
+   ],
+   "bestPublishedRate": 334.478,
+   "lastUpdated": "2027-01-02T09:07:19Z"
+  },
+  {
+   "from": "BH",
+   "to": "IN",
+   "toCurrency": "INR",
+   "providers": 1,
+   "published": [
+    "BIIECO"
+   ],
+   "liveSeen": [],
+   "withFee": 0,
+   "payouts": [
+    "bank_deposit"
+   ],
+   "bestPublishedRate": 246.0,
+   "lastUpdated": "2027-01-02T09:07:19Z"
+  },
+  {
+   "from": "BH",
+   "to": "LK",
+   "toCurrency": "LKR",
+   "providers": 1,
+   "published": [
+    "BIIECO"
+   ],
+   "liveSeen": [],
+   "withFee": 0,
+   "payouts": [
+    "bank_deposit"
+   ],
+   "bestPublishedRate": 884.964,
+   "lastUpdated": "2027-01-02T09:07:19Z"
+  },
+  {
+   "from": "BH",
+   "to": "PH",
+   "toCurrency": "PHP",
+   "providers": 1,
+   "published": [
+    "BIIECO"
+   ],
+   "liveSeen": [],
+   "withFee": 0,
+   "payouts": [
+    "bank_deposit"
+   ],
+   "bestPublishedRate": 170.0,
+   "lastUpdated": "2027-01-02T09:07:19Z"
+  },
+  {
+   "from": "BH",
+   "to": "PK",
+   "toCurrency": "PKR",
+   "providers": 1,
+   "published": [
+    "BIIECO"
+   ],
+   "liveSeen": [],
+   "withFee": 0,
+   "payouts": [
+    "bank_deposit"
+   ],
+   "bestPublishedRate": 744.22,
+   "lastUpdated": "2027-01-02T09:07:19Z"
+  },
+  {
+   "from": "DK",
+   "to": "BD",
+   "toCurrency": "BDT",
+   "providers": 1,
+   "published": [],
+   "liveSeen": [
+    "Wise"
+   ],
+   "withFee": 1,
+   "payouts": [],
+   "bestPublishedRate": null,
+   "lastUpdated": null
+  },
+  {
+   "from": "DK",
+   "to": "CN",
+   "toCurrency": "CNY",
+   "providers": 1,
+   "published": [],
+   "liveSeen": [
+    "Wise"
+   ],
+   "withFee": 1,
+   "payouts": [],
+   "bestPublishedRate": null,
+   "lastUpdated": null
+  },
+  {
+   "from": "DK",
+   "to": "EG",
+   "toCurrency": "EGP",
+   "providers": 1,
+   "published": [],
+   "liveSeen": [
+    "Wise"
+   ],
+   "withFee": 1,
+   "payouts": [],
+   "bestPublishedRate": null,
+   "lastUpdated": null
+  },
+  {
+   "from": "DK",
+   "to": "ID",
+   "toCurrency": "IDR",
+   "providers": 1,
+   "published": [],
+   "liveSeen": [
+    "Wise"
+   ],
+   "withFee": 1,
+   "payouts": [],
+   "bestPublishedRate": null,
+   "lastUpdated": null
+  },
+  {
+   "from": "DK",
+   "to": "IN",
+   "toCurrency": "INR",
+   "providers": 1,
+   "published": [],
+   "liveSeen": [
+    "Wise"
+   ],
+   "withFee": 1,
+   "payouts": [],
+   "bestPublishedRate": null,
+   "lastUpdated": null
+  },
+  {
+   "from": "DK",
+   "to": "KE",
+   "toCurrency": "KES",
+   "providers": 1,
+   "published": [],
+   "liveSeen": [
+    "Wise"
+   ],
+   "withFee": 1,
+   "payouts": [],
+   "bestPublishedRate": null,
+   "lastUpdated": null
+  },
+  {
+   "from": "DK",
+   "to": "LK",
+   "toCurrency": "LKR",
+   "providers": 1,
+   "published": [],
+   "liveSeen": [
+    "Wise"
+   ],
+   "withFee": 1,
+   "payouts": [],
+   "bestPublishedRate": null,
+   "lastUpdated": null
+  },
+  {
+   "from": "DK",
+   "to": "MA",
+   "toCurrency": "MAD",
+   "providers": 1,
+   "published": [],
+   "liveSeen": [
+    "Wise"
+   ],
+   "withFee": 1,
+   "payouts": [],
+   "bestPublishedRate": null,
+   "lastUpdated": null
+  },
+  {
+   "from": "DK",
+   "to": "NG",
+   "toCurrency": "NGN",
+   "providers": 1,
+   "published": [],
+   "liveSeen": [
+    "Wise"
+   ],
+   "withFee": 1,
+   "payouts": [],
+   "bestPublishedRate": null,
+   "lastUpdated": null
+  },
+  {
+   "from": "DK",
+   "to": "NP",
+   "toCurrency": "NPR",
+   "providers": 1,
+   "published": [],
+   "liveSeen": [
+    "Wise"
+   ],
+   "withFee": 1,
+   "payouts": [],
+   "bestPublishedRate": null,
+   "lastUpdated": null
+  },
+  {
+   "from": "DK",
+   "to": "PK",
+   "toCurrency": "PKR",
+   "providers": 1,
+   "published": [],
+   "liveSeen": [
+    "Wise"
+   ],
+   "withFee": 1,
+   "payouts": [],
+   "bestPublishedRate": null,
+   "lastUpdated": null
+  },
+  {
+   "from": "DK",
+   "to": "VN",
+   "toCurrency": "VND",
+   "providers": 1,
+   "published": [],
+   "liveSeen": [
+    "Wise"
+   ],
+   "withFee": 1,
+   "payouts": [],
+   "bestPublishedRate": null,
+   "lastUpdated": null
+  },
+  {
+   "from": "ES",
+   "to": "NG",
+   "toCurrency": "NGN",
+   "providers": 1,
+   "published": [],
+   "liveSeen": [
+    "Wise"
+   ],
+   "withFee": 1,
+   "payouts": [],
+   "bestPublishedRate": null,
+   "lastUpdated": null
+  },
+  {
+   "from": "GB",
+   "to": null,
+   "toCurrency": "EUR",
+   "providers": 1,
+   "published": [
+    "SpeedFast"
+   ],
+   "liveSeen": [],
+   "withFee": 0,
+   "payouts": [],
+   "bestPublishedRate": 1.14,
+   "lastUpdated": "2026-12-31T23:25:41Z"
+  },
+  {
+   "from": "GB",
+   "to": "BR",
+   "toCurrency": "BRL",
+   "providers": 1,
+   "published": [
+    "SpeedFast"
+   ],
+   "liveSeen": [],
+   "withFee": 0,
+   "payouts": [],
+   "bestPublishedRate": 7.05,
+   "lastUpdated": "2027-01-02T09:07:19Z"
+  },
+  {
+   "from": "GB",
+   "to": "GH",
+   "toCurrency": "GHS",
+   "providers": 1,
+   "published": [
+    "UnityLink"
+   ],
+   "liveSeen": [],
+   "withFee": 1,
+   "payouts": [],
+   "bestPublishedRate": 15.03,
+   "lastUpdated": "2027-01-02T09:07:19Z"
+  },
+  {
+   "from": "GB",
+   "to": "NA",
+   "toCurrency": "NAD",
+   "providers": 1,
+   "published": [
+    "Express Links"
+   ],
+   "liveSeen": [],
+   "withFee": 1,
+   "payouts": [],
+   "bestPublishedRate": 22.35,
+   "lastUpdated": "2027-01-02T09:07:19Z"
+  },
+  {
+   "from": "GB",
+   "to": "NA",
+   "toCurrency": "USD",
+   "providers": 1,
+   "published": [
+    "Express Links"
+   ],
+   "liveSeen": [],
+   "withFee": 1,
+   "payouts": [],
+   "bestPublishedRate": 1.255,
+   "lastUpdated": "2027-01-02T09:07:19Z"
+  },
+  {
+   "from": "GB",
+   "to": "NG",
+   "toCurrency": "NGN",
+   "providers": 1,
+   "published": [],
+   "liveSeen": [
+    "Wise"
+   ],
+   "withFee": 1,
+   "payouts": [],
+   "bestPublishedRate": null,
+   "lastUpdated": null
+  },
+  {
+   "from": "GB",
+   "to": "PL",
+   "toCurrency": "PLN",
+   "providers": 1,
+   "published": [
+    "SpeedFast"
+   ],
+   "liveSeen": [],
+   "withFee": 0,
+   "payouts": [],
+   "bestPublishedRate": 5.14,
+   "lastUpdated": "2027-01-02T09:07:19Z"
+  },
+  {
+   "from": "GB",
+   "to": "UG",
+   "toCurrency": "UGX",
+   "providers": 1,
+   "published": [
+    "UnityLink"
+   ],
+   "liveSeen": [],
+   "withFee": 1,
+   "payouts": [],
+   "bestPublishedRate": 5444.0,
+   "lastUpdated": "2027-01-02T09:07:19Z"
+  },
+  {
+   "from": "GB",
+   "to": "ZA",
+   "toCurrency": "ZAR",
+   "providers": 1,
+   "published": [
+    "Express Links"
+   ],
+   "liveSeen": [],
+   "withFee": 1,
+   "payouts": [],
+   "bestPublishedRate": 22.65,
+   "lastUpdated": "2027-01-02T09:07:19Z"
+  },
+  {
+   "from": "GB",
+   "to": "ZM",
+   "toCurrency": "ZMW",
+   "providers": 1,
+   "published": [
+    "Express Links"
+   ],
+   "liveSeen": [],
+   "withFee": 1,
+   "payouts": [],
+   "bestPublishedRate": 27.75,
+   "lastUpdated": "2027-01-02T09:07:19Z"
+  },
+  {
+   "from": "GB",
+   "to": "ZW",
+   "toCurrency": "USD",
+   "providers": 1,
+   "published": [
+    "Express Links"
+   ],
+   "liveSeen": [],
+   "withFee": 1,
+   "payouts": [],
+   "bestPublishedRate": 1.253,
+   "lastUpdated": "2027-01-02T09:07:19Z"
+  },
+  {
+   "from": "HK",
+   "to": "BD",
+   "toCurrency": "BDT",
+   "providers": 1,
+   "published": [],
+   "liveSeen": [
+    "Wise"
+   ],
+   "withFee": 1,
+   "payouts": [],
+   "bestPublishedRate": null,
+   "lastUpdated": null
+  },
+  {
+   "from": "HK",
+   "to": "EG",
+   "toCurrency": "EGP",
+   "providers": 1,
+   "published": [],
+   "liveSeen": [
+    "Wise"
+   ],
+   "withFee": 1,
+   "payouts": [],
+   "bestPublishedRate": null,
+   "lastUpdated": null
+  },
+  {
+   "from": "HK",
+   "to": "ID",
+   "toCurrency": "IDR",
+   "providers": 1,
+   "published": [],
+   "liveSeen": [
+    "Wise"
+   ],
+   "withFee": 1,
+   "payouts": [],
+   "bestPublishedRate": null,
+   "lastUpdated": null
+  },
+  {
+   "from": "HK",
+   "to": "IN",
+   "toCurrency": "INR",
+   "providers": 1,
+   "published": [],
+   "liveSeen": [
+    "Wise"
+   ],
+   "withFee": 1,
+   "payouts": [],
+   "bestPublishedRate": null,
+   "lastUpdated": null
+  },
+  {
+   "from": "HK",
+   "to": "KE",
+   "toCurrency": "KES",
+   "providers": 1,
+   "published": [],
+   "liveSeen": [
+    "Wise"
+   ],
+   "withFee": 1,
+   "payouts": [],
+   "bestPublishedRate": null,
+   "lastUpdated": null
+  },
+  {
+   "from": "HK",
+   "to": "LK",
+   "toCurrency": "LKR",
+   "providers": 1,
+   "published": [],
+   "liveSeen": [
+    "Wise"
+   ],
+   "withFee": 1,
+   "payouts": [],
+   "bestPublishedRate": null,
+   "lastUpdated": null
+  },
+  {
+   "from": "HK",
+   "to": "MA",
+   "toCurrency": "MAD",
+   "providers": 1,
+   "published": [],
+   "liveSeen": [
+    "Wise"
+   ],
+   "withFee": 1,
+   "payouts": [],
+   "bestPublishedRate": null,
+   "lastUpdated": null
+  },
+  {
+   "from": "HK",
+   "to": "NG",
+   "toCurrency": "NGN",
+   "providers": 1,
+   "published": [],
+   "liveSeen": [
+    "Wise"
+   ],
+   "withFee": 1,
+   "payouts": [],
+   "bestPublishedRate": null,
+   "lastUpdated": null
+  },
+  {
+   "from": "HK",
+   "to": "NP",
+   "toCurrency": "NPR",
+   "providers": 1,
+   "published": [],
+   "liveSeen": [
+    "Wise"
+   ],
+   "withFee": 1,
+   "payouts": [],
+   "bestPublishedRate": null,
+   "lastUpdated": null
+  },
+  {
+   "from": "HK",
+   "to": "PK",
+   "toCurrency": "PKR",
+   "providers": 1,
+   "published": [],
+   "liveSeen": [
+    "Wise"
+   ],
+   "withFee": 1,
+   "payouts": [],
+   "bestPublishedRate": null,
+   "lastUpdated": null
+  },
+  {
+   "from": "HK",
+   "to": "VN",
+   "toCurrency": "VND",
+   "providers": 1,
+   "published": [],
+   "liveSeen": [
+    "Wise"
+   ],
+   "withFee": 1,
+   "payouts": [],
+   "bestPublishedRate": null,
+   "lastUpdated": null
+  },
+  {
+   "from": "IE",
+   "to": "KE",
+   "toCurrency": "KES",
+   "providers": 1,
+   "published": [],
+   "liveSeen": [
+    "Wise"
+   ],
+   "withFee": 1,
+   "payouts": [],
+   "bestPublishedRate": null,
+   "lastUpdated": null
+  },
+  {
+   "from": "IE",
+   "to": "NG",
+   "toCurrency": "NGN",
+   "providers": 1,
+   "published": [],
+   "liveSeen": [
+    "Wise"
+   ],
+   "withFee": 1,
+   "payouts": [],
+   "bestPublishedRate": null,
+   "lastUpdated": null
+  },
+  {
+   "from": "IN",
+   "to": null,
+   "toCurrency": "EUR",
+   "providers": 1,
+   "published": [],
+   "liveSeen": [
+    "Wise"
+   ],
+   "withFee": 1,
+   "payouts": [],
+   "bestPublishedRate": null,
+   "lastUpdated": null
+  },
+  {
+   "from": "IN",
+   "to": "GB",
+   "toCurrency": "GBP",
+   "providers": 1,
+   "published": [],
+   "liveSeen": [
+    "Wise"
+   ],
+   "withFee": 1,
+   "payouts": [],
+   "bestPublishedRate": null,
+   "lastUpdated": null
+  },
+  {
+   "from": "IN",
+   "to": "US",
+   "toCurrency": "USD",
+   "providers": 1,
+   "published": [],
+   "liveSeen": [
+    "Wise"
+   ],
+   "withFee": 1,
+   "payouts": [],
+   "bestPublishedRate": null,
+   "lastUpdated": null
+  },
+  {
+   "from": "IT",
+   "to": "NG",
+   "toCurrency": "NGN",
+   "providers": 1,
+   "published": [],
+   "liveSeen": [
+    "Wise"
+   ],
+   "withFee": 1,
+   "payouts": [],
+   "bestPublishedRate": null,
+   "lastUpdated": null
+  },
+  {
+   "from": "JP",
+   "to": null,
+   "toCurrency": "EUR",
+   "providers": 1,
+   "published": [
+    "DCOM Money Express"
+   ],
+   "liveSeen": [],
+   "withFee": 0,
+   "payouts": [],
+   "bestPublishedRate": 0.005763,
+   "lastUpdated": "2027-01-02T09:07:19Z"
+  },
+  {
+   "from": "JP",
+   "to": "AU",
+   "toCurrency": "AUD",
+   "providers": 1,
+   "published": [
+    "DCOM Money Express"
+   ],
+   "liveSeen": [],
+   "withFee": 1,
+   "payouts": [],
+   "bestPublishedRate": 0.009387,
+   "lastUpdated": "2027-01-02T09:07:19Z"
+  },
+  {
+   "from": "JP",
+   "to": "BR",
+   "toCurrency": "BRL",
+   "providers": 1,
+   "published": [
+    "DCOM Money Express"
+   ],
+   "liveSeen": [],
+   "withFee": 1,
+   "payouts": [],
+   "bestPublishedRate": 0.034234,
+   "lastUpdated": "2027-01-02T09:07:19Z"
+  },
+  {
+   "from": "JP",
+   "to": "EG",
+   "toCurrency": "EGP",
+   "providers": 1,
+   "published": [],
+   "liveSeen": [
+    "Wise"
+   ],
+   "withFee": 1,
+   "payouts": [],
+   "bestPublishedRate": null,
+   "lastUpdated": null
+  },
+  {
+   "from": "JP",
+   "to": "KE",
+   "toCurrency": "KES",
+   "providers": 1,
+   "published": [],
+   "liveSeen": [
+    "Wise"
+   ],
+   "withFee": 1,
+   "payouts": [],
+   "bestPublishedRate": null,
+   "lastUpdated": null
+  },
+  {
+   "from": "JP",
+   "to": "KH",
+   "toCurrency": "KHR",
+   "providers": 1,
+   "published": [
+    "DCOM Money Express"
+   ],
+   "liveSeen": [],
+   "withFee": 1,
+   "payouts": [],
+   "bestPublishedRate": 24.68705,
+   "lastUpdated": "2027-01-02T09:07:19Z"
+  },
+  {
+   "from": "JP",
+   "to": "KR",
+   "toCurrency": "KRW",
+   "providers": 1,
+   "published": [
+    "DCOM Money Express"
+   ],
+   "liveSeen": [],
+   "withFee": 1,
+   "payouts": [],
+   "bestPublishedRate": 8.08576,
+   "lastUpdated": "2027-01-02T09:07:19Z"
+  },
+  {
+   "from": "JP",
+   "to": "MA",
+   "toCurrency": "MAD",
+   "providers": 1,
+   "published": [],
+   "liveSeen": [
+    "Wise"
+   ],
+   "withFee": 1,
+   "payouts": [],
+   "bestPublishedRate": null,
+   "lastUpdated": null
+  },
+  {
+   "from": "JP",
+   "to": "MY",
+   "toCurrency": "MYR",
+   "providers": 1,
+   "published": [
+    "DCOM Money Express"
+   ],
+   "liveSeen": [],
+   "withFee": 1,
+   "payouts": [],
+   "bestPublishedRate": 0.025431,
+   "lastUpdated": "2027-01-02T09:07:19Z"
+  },
+  {
+   "from": "JP",
+   "to": "NG",
+   "toCurrency": "NGN",
+   "providers": 1,
+   "published": [],
+   "liveSeen": [
+    "Wise"
+   ],
+   "withFee": 1,
+   "payouts": [],
+   "bestPublishedRate": null,
+   "lastUpdated": null
+  },
+  {
+   "from": "JP",
+   "to": "NZ",
+   "toCurrency": "NZD",
+   "providers": 1,
+   "published": [
+    "DCOM Money Express"
+   ],
+   "liveSeen": [],
+   "withFee": 0,
+   "payouts": [],
+   "bestPublishedRate": 0.011419,
+   "lastUpdated": "2027-01-02T09:07:19Z"
+  },
+  {
+   "from": "JP",
+   "to": "SG",
+   "toCurrency": "SGD",
+   "providers": 1,
+   "published": [
+    "DCOM Money Express"
+   ],
+   "liveSeen": [],
+   "withFee": 1,
+   "payouts": [],
+   "bestPublishedRate": 0.007936,
+   "lastUpdated": "2027-01-02T09:07:19Z"
+  },
+  {
+   "from": "KR",
+   "to": "AU",
+   "toCurrency": "AUD",
+   "providers": 1,
+   "published": [
+    "SBI Cosmoney"
+   ],
+   "liveSeen": [],
+   "withFee": 1,
+   "payouts": [],
+   "bestPublishedRate": 0.0011468799999999999,
+   "lastUpdated": "2027-01-02T09:07:19Z"
+  },
+  {
+   "from": "KR",
+   "to": "CA",
+   "toCurrency": "CAD",
+   "providers": 1,
+   "published": [
+    "SBI Cosmoney"
+   ],
+   "liveSeen": [],
+   "withFee": 1,
+   "payouts": [],
+   "bestPublishedRate": 0.00107639,
+   "lastUpdated": "2027-01-02T09:07:19Z"
+  },
+  {
+   "from": "KR",
+   "to": "CN",
+   "toCurrency": "CNY",
+   "providers": 1,
+   "published": [
+    "SBI Cosmoney"
+   ],
+   "liveSeen": [],
+   "withFee": 1,
+   "payouts": [],
+   "bestPublishedRate": 0.0049552699999999995,
+   "lastUpdated": "2027-01-02T09:07:19Z"
+  },
+  {
+   "from": "KR",
+   "to": "GB",
+   "toCurrency": "GBP",
+   "providers": 1,
+   "published": [
+    "SBI Cosmoney"
+   ],
+   "liveSeen": [],
+   "withFee": 1,
+   "payouts": [],
+   "bestPublishedRate": 0.00058586,
+   "lastUpdated": "2027-01-02T09:07:19Z"
+  },
+  {
+   "from": "KR",
+   "to": "ID",
+   "toCurrency": "IDR",
+   "providers": 1,
+   "published": [
+    "SBI Cosmoney"
+   ],
+   "liveSeen": [],
+   "withFee": 1,
+   "payouts": [],
+   "bestPublishedRate": 13.81702882481,
+   "lastUpdated": "2027-01-02T09:07:19Z"
+  },
+  {
+   "from": "KR",
+   "to": "KH",
+   "toCurrency": "USD",
+   "providers": 1,
+   "published": [
+    "SBI Cosmoney"
+   ],
+   "liveSeen": [],
+   "withFee": 1,
+   "payouts": [],
+   "bestPublishedRate": 0.00074374,
+   "lastUpdated": "2027-01-02T09:07:19Z"
+  },
+  {
+   "from": "KR",
+   "to": "LK",
+   "toCurrency": "LKR",
+   "providers": 1,
+   "published": [
+    "SBI Cosmoney"
+   ],
+   "liveSeen": [],
+   "withFee": 1,
+   "payouts": [],
+   "bestPublishedRate": 0.25090427028,
+   "lastUpdated": "2027-01-02T09:07:19Z"
+  },
+  {
+   "from": "KR",
+   "to": "MN",
+   "toCurrency": "MNT",
+   "providers": 1,
+   "published": [
+    "SBI Cosmoney"
+   ],
+   "liveSeen": [],
+   "withFee": 1,
+   "payouts": [],
+   "bestPublishedRate": 2.70521248186,
+   "lastUpdated": "2027-01-02T09:07:19Z"
+  },
+  {
+   "from": "KR",
+   "to": "MY",
+   "toCurrency": "MYR",
+   "providers": 1,
+   "published": [
+    "SBI Cosmoney"
+   ],
+   "liveSeen": [],
+   "withFee": 1,
+   "payouts": [],
+   "bestPublishedRate": 0.00311049,
+   "lastUpdated": "2027-01-02T09:07:19Z"
+  },
+  {
+   "from": "KR",
+   "to": "SG",
+   "toCurrency": "SGD",
+   "providers": 1,
+   "published": [
+    "SBI Cosmoney"
+   ],
+   "liveSeen": [],
+   "withFee": 1,
+   "payouts": [],
+   "bestPublishedRate": 0.00096568,
+   "lastUpdated": "2027-01-02T09:07:19Z"
+  },
+  {
+   "from": "KR",
+   "to": "US",
+   "toCurrency": "USD",
+   "providers": 1,
+   "published": [
+    "SBI Cosmoney"
+   ],
+   "liveSeen": [],
+   "withFee": 1,
+   "payouts": [],
+   "bestPublishedRate": 0.00074266,
+   "lastUpdated": "2027-01-02T09:07:19Z"
+  },
+  {
+   "from": "KW",
+   "to": null,
+   "toCurrency": "EUR",
+   "providers": 1,
+   "published": [
+    "Kuwait Bahrain Exchange (KBE)"
+   ],
+   "liveSeen": [],
+   "withFee": 0,
+   "payouts": [],
+   "bestPublishedRate": 2.9291154,
+   "lastUpdated": "2027-01-02T09:07:19Z"
+  },
+  {
+   "from": "KW",
+   "to": "AE",
+   "toCurrency": "AED",
+   "providers": 1,
+   "published": [
+    "Kuwait Bahrain Exchange (KBE)"
+   ],
+   "liveSeen": [],
+   "withFee": 0,
+   "payouts": [],
+   "bestPublishedRate": 11.500863,
+   "lastUpdated": "2027-01-02T09:07:19Z"
+  },
+  {
+   "from": "KW",
+   "to": "BD",
+   "toCurrency": "BDT",
+   "providers": 1,
+   "published": [
+    "Kuwait Bahrain Exchange (KBE)"
+   ],
+   "liveSeen": [],
+   "withFee": 0,
+   "payouts": [],
+   "bestPublishedRate": 398.23185,
+   "lastUpdated": "2027-01-02T09:07:19Z"
+  },
+  {
+   "from": "KW",
+   "to": "BH",
+   "toCurrency": "BHD",
+   "providers": 1,
+   "published": [
+    "Kuwait Bahrain Exchange (KBE)"
+   ],
+   "liveSeen": [],
+   "withFee": 0,
+   "payouts": [],
+   "bestPublishedRate": 1.182872,
+   "lastUpdated": "2027-01-02T09:07:19Z"
+  },
+  {
+   "from": "KW",
+   "to": "EG",
+   "toCurrency": "EGP",
+   "providers": 1,
+   "published": [
+    "Kuwait Bahrain Exchange (KBE)"
+   ],
+   "liveSeen": [],
+   "withFee": 0,
+   "payouts": [],
+   "bestPublishedRate": 162.33766,
+   "lastUpdated": "2027-01-02T09:07:19Z"
+  },
+  {
+   "from": "KW",
+   "to": "GB",
+   "toCurrency": "GBP",
+   "providers": 1,
+   "published": [
+    "Kuwait Bahrain Exchange (KBE)"
+   ],
+   "liveSeen": [],
+   "withFee": 0,
+   "payouts": [],
+   "bestPublishedRate": 2.4554942,
+   "lastUpdated": "2027-01-02T09:07:19Z"
+  },
+  {
+   "from": "KW",
+   "to": "ID",
+   "toCurrency": "IDR",
+   "providers": 1,
+   "published": [
+    "Kuwait Bahrain Exchange (KBE)"
+   ],
+   "liveSeen": [],
+   "withFee": 0,
+   "payouts": [],
+   "bestPublishedRate": 59241.706,
+   "lastUpdated": "2027-01-02T09:07:19Z"
+  },
+  {
+   "from": "KW",
+   "to": "IN",
+   "toCurrency": "INR",
+   "providers": 1,
+   "published": [
+    "Kuwait Bahrain Exchange (KBE)"
+   ],
+   "liveSeen": [],
+   "withFee": 0,
+   "payouts": [],
+   "bestPublishedRate": 293.00595,
+   "lastUpdated": "2027-01-02T09:07:19Z"
+  },
+  {
+   "from": "KW",
+   "to": "LK",
+   "toCurrency": "LKR",
+   "providers": 1,
+   "published": [
+    "Kuwait Bahrain Exchange (KBE)"
+   ],
+   "liveSeen": [],
+   "withFee": 0,
+   "payouts": [],
+   "bestPublishedRate": 1045.0413,
+   "lastUpdated": "2027-01-02T09:07:19Z"
+  },
+  {
+   "from": "KW",
+   "to": "PH",
+   "toCurrency": "PHP",
+   "providers": 1,
+   "published": [
+    "Kuwait Bahrain Exchange (KBE)"
+   ],
+   "liveSeen": [],
+   "withFee": 0,
+   "payouts": [],
+   "bestPublishedRate": 200.04001,
+   "lastUpdated": "2027-01-02T09:07:19Z"
+  },
+  {
+   "from": "KW",
+   "to": "PK",
+   "toCurrency": "PKR",
+   "providers": 1,
+   "published": [
+    "Kuwait Bahrain Exchange (KBE)"
+   ],
+   "liveSeen": [],
+   "withFee": 0,
+   "payouts": [],
+   "bestPublishedRate": 898.00463,
+   "lastUpdated": "2027-01-02T09:07:19Z"
+  },
+  {
+   "from": "KW",
+   "to": "SA",
+   "toCurrency": "SAR",
+   "providers": 1,
+   "published": [
+    "Kuwait Bahrain Exchange (KBE)"
+   ],
+   "liveSeen": [],
+   "withFee": 0,
+   "payouts": [],
+   "bestPublishedRate": 11.723329,
+   "lastUpdated": "2027-01-02T09:07:19Z"
+  },
+  {
+   "from": "KW",
+   "to": "US",
+   "toCurrency": "USD",
+   "providers": 1,
+   "published": [
+    "Kuwait Bahrain Exchange (KBE)"
+   ],
+   "liveSeen": [],
+   "withFee": 0,
+   "payouts": [],
+   "bestPublishedRate": 3.1308704,
+   "lastUpdated": "2027-01-02T09:07:19Z"
+  },
+  {
+   "from": "MY",
+   "to": "EG",
+   "toCurrency": "EGP",
+   "providers": 1,
+   "published": [],
+   "liveSeen": [
+    "Wise"
+   ],
+   "withFee": 1,
+   "payouts": [],
+   "bestPublishedRate": null,
+   "lastUpdated": null
+  },
+  {
+   "from": "MY",
+   "to": "KE",
+   "toCurrency": "KES",
+   "providers": 1,
+   "published": [],
+   "liveSeen": [
+    "Wise"
+   ],
+   "withFee": 1,
+   "payouts": [],
+   "bestPublishedRate": null,
+   "lastUpdated": null
+  },
+  {
+   "from": "MY",
+   "to": "MA",
+   "toCurrency": "MAD",
+   "providers": 1,
+   "published": [],
+   "liveSeen": [
+    "Wise"
+   ],
+   "withFee": 1,
+   "payouts": [],
+   "bestPublishedRate": null,
+   "lastUpdated": null
+  },
+  {
+   "from": "MY",
+   "to": "MX",
+   "toCurrency": "MXN",
+   "providers": 1,
+   "published": [],
+   "liveSeen": [
+    "Wise"
+   ],
+   "withFee": 1,
+   "payouts": [],
+   "bestPublishedRate": null,
+   "lastUpdated": null
+  },
+  {
+   "from": "MY",
+   "to": "NG",
+   "toCurrency": "NGN",
+   "providers": 1,
+   "published": [],
+   "liveSeen": [
+    "Wise"
+   ],
+   "withFee": 1,
+   "payouts": [],
+   "bestPublishedRate": null,
+   "lastUpdated": null
+  },
+  {
+   "from": "MY",
+   "to": "VN",
+   "toCurrency": "VND",
+   "providers": 1,
+   "published": [],
+   "liveSeen": [
+    "Wise"
+   ],
+   "withFee": 1,
+   "payouts": [],
+   "bestPublishedRate": null,
+   "lastUpdated": null
+  },
+  {
+   "from": "NO",
+   "to": "BD",
+   "toCurrency": "BDT",
+   "providers": 1,
+   "published": [],
+   "liveSeen": [
+    "Wise"
+   ],
+   "withFee": 1,
+   "payouts": [],
+   "bestPublishedRate": null,
+   "lastUpdated": null
+  },
+  {
+   "from": "NO",
+   "to": "CN",
+   "toCurrency": "CNY",
+   "providers": 1,
+   "published": [],
+   "liveSeen": [
+    "Wise"
+   ],
+   "withFee": 1,
+   "payouts": [],
+   "bestPublishedRate": null,
+   "lastUpdated": null
+  },
+  {
+   "from": "NO",
+   "to": "EG",
+   "toCurrency": "EGP",
+   "providers": 1,
+   "published": [],
+   "liveSeen": [
+    "Wise"
+   ],
+   "withFee": 1,
+   "payouts": [],
+   "bestPublishedRate": null,
+   "lastUpdated": null
+  },
+  {
+   "from": "NO",
+   "to": "ID",
+   "toCurrency": "IDR",
+   "providers": 1,
+   "published": [],
+   "liveSeen": [
+    "Wise"
+   ],
+   "withFee": 1,
+   "payouts": [],
+   "bestPublishedRate": null,
+   "lastUpdated": null
+  },
+  {
+   "from": "NO",
+   "to": "IN",
+   "toCurrency": "INR",
+   "providers": 1,
+   "published": [],
+   "liveSeen": [
+    "Wise"
+   ],
+   "withFee": 1,
+   "payouts": [],
+   "bestPublishedRate": null,
+   "lastUpdated": null
+  },
+  {
+   "from": "NO",
+   "to": "KE",
+   "toCurrency": "KES",
+   "providers": 1,
+   "published": [],
+   "liveSeen": [
+    "Wise"
+   ],
+   "withFee": 1,
+   "payouts": [],
+   "bestPublishedRate": null,
+   "lastUpdated": null
+  },
+  {
+   "from": "NO",
+   "to": "LK",
+   "toCurrency": "LKR",
+   "providers": 1,
+   "published": [],
+   "liveSeen": [
+    "Wise"
+   ],
+   "withFee": 1,
+   "payouts": [],
+   "bestPublishedRate": null,
+   "lastUpdated": null
+  },
+  {
+   "from": "NO",
+   "to": "MA",
+   "toCurrency": "MAD",
+   "providers": 1,
+   "published": [],
+   "liveSeen": [
+    "Wise"
+   ],
+   "withFee": 1,
+   "payouts": [],
+   "bestPublishedRate": null,
+   "lastUpdated": null
+  },
+  {
+   "from": "NO",
+   "to": "NG",
+   "toCurrency": "NGN",
+   "providers": 1,
+   "published": [],
+   "liveSeen": [
+    "Wise"
+   ],
+   "withFee": 1,
+   "payouts": [],
+   "bestPublishedRate": null,
+   "lastUpdated": null
+  },
+  {
+   "from": "NO",
+   "to": "NP",
+   "toCurrency": "NPR",
+   "providers": 1,
+   "published": [],
+   "liveSeen": [
+    "Wise"
+   ],
+   "withFee": 1,
+   "payouts": [],
+   "bestPublishedRate": null,
+   "lastUpdated": null
+  },
+  {
+   "from": "NO",
+   "to": "PK",
+   "toCurrency": "PKR",
+   "providers": 1,
+   "published": [],
+   "liveSeen": [
+    "Wise"
+   ],
+   "withFee": 1,
+   "payouts": [],
+   "bestPublishedRate": null,
+   "lastUpdated": null
+  },
+  {
+   "from": "NO",
+   "to": "VN",
+   "toCurrency": "VND",
+   "providers": 1,
+   "published": [],
+   "liveSeen": [
+    "Wise"
+   ],
+   "withFee": 1,
+   "payouts": [],
+   "bestPublishedRate": null,
+   "lastUpdated": null
+  },
+  {
+   "from": "OM",
+   "to": "AE",
+   "toCurrency": "AED",
+   "providers": 1,
+   "published": [
+    "Purshottam Kanji Exchange"
+   ],
+   "liveSeen": [],
+   "withFee": 0,
+   "payouts": [],
+   "bestPublishedRate": 9.52,
+   "lastUpdated": "2027-01-02T09:07:19Z"
+  },
+  {
+   "from": "OM",
+   "to": "BH",
+   "toCurrency": "BHD",
+   "providers": 1,
+   "published": [
+    "Purshottam Kanji Exchange"
+   ],
+   "liveSeen": [],
+   "withFee": 0,
+   "payouts": [],
+   "bestPublishedRate": 1.0,
+   "lastUpdated": "2027-01-02T09:07:19Z"
+  },
+  {
+   "from": "OM",
+   "to": "EG",
+   "toCurrency": "EGP",
+   "providers": 1,
+   "published": [
+    "Al Jadeed Exchange"
+   ],
+   "liveSeen": [],
+   "withFee": 0,
+   "payouts": [],
+   "bestPublishedRate": 137.35,
+   "lastUpdated": "2027-01-02T09:07:19Z"
+  },
+  {
+   "from": "OM",
+   "to": "KE",
+   "toCurrency": "KES",
+   "providers": 1,
+   "published": [
+    "Purshottam Kanji Exchange"
+   ],
+   "liveSeen": [],
+   "withFee": 0,
+   "payouts": [],
+   "bestPublishedRate": 337.22,
+   "lastUpdated": "2027-01-02T09:07:19Z"
+  },
+  {
+   "from": "OM",
+   "to": "MY",
+   "toCurrency": "MYR",
+   "providers": 1,
+   "published": [
+    "Purshottam Kanji Exchange"
+   ],
+   "liveSeen": [],
+   "withFee": 0,
+   "payouts": [],
+   "bestPublishedRate": 10.91,
+   "lastUpdated": "2027-01-02T09:07:19Z"
+  },
+  {
+   "from": "OM",
+   "to": "SA",
+   "toCurrency": "SAR",
+   "providers": 1,
+   "published": [
+    "Purshottam Kanji Exchange"
+   ],
+   "liveSeen": [],
+   "withFee": 0,
+   "payouts": [],
+   "bestPublishedRate": 9.72,
+   "lastUpdated": "2027-01-02T09:07:19Z"
+  },
+  {
+   "from": "OM",
+   "to": "TH",
+   "toCurrency": "THB",
+   "providers": 1,
+   "published": [
+    "Purshottam Kanji Exchange"
+   ],
+   "liveSeen": [],
+   "withFee": 0,
+   "payouts": [],
+   "bestPublishedRate": 87.71,
+   "lastUpdated": "2027-01-02T09:07:19Z"
+  },
+  {
+   "from": "OM",
+   "to": "TZ",
+   "toCurrency": "TZS",
+   "providers": 1,
+   "published": [
+    "Purshottam Kanji Exchange"
+   ],
+   "liveSeen": [],
+   "withFee": 0,
+   "payouts": [],
+   "bestPublishedRate": 7345.74,
+   "lastUpdated": "2027-01-02T09:07:19Z"
+  },
+  {
+   "from": "OM",
+   "to": "US",
+   "toCurrency": "USD",
+   "providers": 1,
+   "published": [
+    "Purshottam Kanji Exchange"
+   ],
+   "liveSeen": [],
+   "withFee": 0,
+   "payouts": [],
+   "bestPublishedRate": 2.59,
+   "lastUpdated": "2027-01-02T09:07:19Z"
+  },
+  {
+   "from": "PH",
+   "to": "AU",
+   "toCurrency": "AUD",
+   "providers": 1,
+   "published": [],
+   "liveSeen": [
+    "Wise"
+   ],
+   "withFee": 1,
+   "payouts": [],
+   "bestPublishedRate": null,
+   "lastUpdated": null
+  },
+  {
+   "from": "PL",
+   "to": "BD",
+   "toCurrency": "BDT",
+   "providers": 1,
+   "published": [],
+   "liveSeen": [
+    "Wise"
+   ],
+   "withFee": 1,
+   "payouts": [],
+   "bestPublishedRate": null,
+   "lastUpdated": null
+  },
+  {
+   "from": "PL",
+   "to": "CN",
+   "toCurrency": "CNY",
+   "providers": 1,
+   "published": [],
+   "liveSeen": [
+    "Wise"
+   ],
+   "withFee": 1,
+   "payouts": [],
+   "bestPublishedRate": null,
+   "lastUpdated": null
+  },
+  {
+   "from": "PL",
+   "to": "EG",
+   "toCurrency": "EGP",
+   "providers": 1,
+   "published": [],
+   "liveSeen": [
+    "Wise"
+   ],
+   "withFee": 1,
+   "payouts": [],
+   "bestPublishedRate": null,
+   "lastUpdated": null
+  },
+  {
+   "from": "PL",
+   "to": "ID",
+   "toCurrency": "IDR",
+   "providers": 1,
+   "published": [],
+   "liveSeen": [
+    "Wise"
+   ],
+   "withFee": 1,
+   "payouts": [],
+   "bestPublishedRate": null,
+   "lastUpdated": null
+  },
+  {
+   "from": "PL",
+   "to": "IN",
+   "toCurrency": "INR",
+   "providers": 1,
+   "published": [],
+   "liveSeen": [
+    "Wise"
+   ],
+   "withFee": 1,
+   "payouts": [],
+   "bestPublishedRate": null,
+   "lastUpdated": null
+  },
+  {
+   "from": "PL",
+   "to": "KE",
+   "toCurrency": "KES",
+   "providers": 1,
+   "published": [],
+   "liveSeen": [
+    "Wise"
+   ],
+   "withFee": 1,
+   "payouts": [],
+   "bestPublishedRate": null,
+   "lastUpdated": null
+  },
+  {
+   "from": "PL",
+   "to": "LK",
+   "toCurrency": "LKR",
+   "providers": 1,
+   "published": [],
+   "liveSeen": [
+    "Wise"
+   ],
+   "withFee": 1,
+   "payouts": [],
+   "bestPublishedRate": null,
+   "lastUpdated": null
+  },
+  {
+   "from": "PL",
+   "to": "MA",
+   "toCurrency": "MAD",
+   "providers": 1,
+   "published": [],
+   "liveSeen": [
+    "Wise"
+   ],
+   "withFee": 1,
+   "payouts": [],
+   "bestPublishedRate": null,
+   "lastUpdated": null
+  },
+  {
+   "from": "PL",
+   "to": "NG",
+   "toCurrency": "NGN",
+   "providers": 1,
+   "published": [],
+   "liveSeen": [
+    "Wise"
+   ],
+   "withFee": 1,
+   "payouts": [],
+   "bestPublishedRate": null,
+   "lastUpdated": null
+  },
+  {
+   "from": "PL",
+   "to": "NP",
+   "toCurrency": "NPR",
+   "providers": 1,
+   "published": [],
+   "liveSeen": [
+    "Wise"
+   ],
+   "withFee": 1,
+   "payouts": [],
+   "bestPublishedRate": null,
+   "lastUpdated": null
+  },
+  {
+   "from": "PL",
+   "to": "PK",
+   "toCurrency": "PKR",
+   "providers": 1,
+   "published": [],
+   "liveSeen": [
+    "Wise"
+   ],
+   "withFee": 1,
+   "payouts": [],
+   "bestPublishedRate": null,
+   "lastUpdated": null
+  },
+  {
+   "from": "PL",
+   "to": "VN",
+   "toCurrency": "VND",
+   "providers": 1,
+   "published": [],
+   "liveSeen": [
+    "Wise"
+   ],
+   "withFee": 1,
+   "payouts": [],
+   "bestPublishedRate": null,
+   "lastUpdated": null
+  },
+  {
+   "from": "QA",
+   "to": "JO",
+   "toCurrency": "JOD",
+   "providers": 1,
+   "published": [
+    "City Exchange"
+   ],
+   "liveSeen": [],
+   "withFee": 0,
+   "payouts": [],
+   "bestPublishedRate": 0.19379,
+   "lastUpdated": "2027-01-02T09:07:19Z"
+  },
+  {
+   "from": "QA",
+   "to": "KW",
+   "toCurrency": "KWD",
+   "providers": 1,
+   "published": [
+    "City Exchange"
+   ],
+   "liveSeen": [],
+   "withFee": 0,
+   "payouts": [],
+   "bestPublishedRate": 0.0866,
+   "lastUpdated": "2027-01-02T09:07:19Z"
+  },
+  {
+   "from": "QA",
+   "to": "MY",
+   "toCurrency": "MYR",
+   "providers": 1,
+   "published": [
+    "Eastern Exchange"
+   ],
+   "liveSeen": [],
+   "withFee": 0,
+   "payouts": [],
+   "bestPublishedRate": 1.09462,
+   "lastUpdated": "2027-01-02T09:07:19Z"
+  },
+  {
+   "from": "QA",
+   "to": "TH",
+   "toCurrency": "THB",
+   "providers": 1,
+   "published": [
+    "Global Exchange"
+   ],
+   "liveSeen": [],
+   "withFee": 0,
+   "payouts": [],
+   "bestPublishedRate": 8.9,
+   "lastUpdated": "2027-01-02T09:07:19Z"
+  },
+  {
+   "from": "QA",
+   "to": "US",
+   "toCurrency": "USD",
+   "providers": 1,
+   "published": [
+    "Eastern Exchange"
+   ],
+   "liveSeen": [],
+   "withFee": 0,
+   "payouts": [],
+   "bestPublishedRate": 0.27397,
+   "lastUpdated": "2027-01-02T09:07:19Z"
+  },
+  {
+   "from": "SE",
+   "to": "BD",
+   "toCurrency": "BDT",
+   "providers": 1,
+   "published": [],
+   "liveSeen": [
+    "Wise"
+   ],
+   "withFee": 1,
+   "payouts": [],
+   "bestPublishedRate": null,
+   "lastUpdated": null
+  },
+  {
+   "from": "SE",
+   "to": "EG",
+   "toCurrency": "EGP",
+   "providers": 1,
+   "published": [],
+   "liveSeen": [
+    "Wise"
+   ],
+   "withFee": 1,
+   "payouts": [],
+   "bestPublishedRate": null,
+   "lastUpdated": null
+  },
+  {
+   "from": "SE",
+   "to": "ID",
+   "toCurrency": "IDR",
+   "providers": 1,
+   "published": [],
+   "liveSeen": [
+    "Wise"
+   ],
+   "withFee": 1,
+   "payouts": [],
+   "bestPublishedRate": null,
+   "lastUpdated": null
+  },
+  {
+   "from": "SE",
+   "to": "KE",
+   "toCurrency": "KES",
+   "providers": 1,
+   "published": [],
+   "liveSeen": [
+    "Wise"
+   ],
+   "withFee": 1,
+   "payouts": [],
+   "bestPublishedRate": null,
+   "lastUpdated": null
+  },
+  {
+   "from": "SE",
+   "to": "LK",
+   "toCurrency": "LKR",
+   "providers": 1,
+   "published": [],
+   "liveSeen": [
+    "Wise"
+   ],
+   "withFee": 1,
+   "payouts": [],
+   "bestPublishedRate": null,
+   "lastUpdated": null
+  },
+  {
+   "from": "SE",
+   "to": "MA",
+   "toCurrency": "MAD",
+   "providers": 1,
+   "published": [],
+   "liveSeen": [
+    "Wise"
+   ],
+   "withFee": 1,
+   "payouts": [],
+   "bestPublishedRate": null,
+   "lastUpdated": null
+  },
+  {
+   "from": "SE",
+   "to": "NG",
+   "toCurrency": "NGN",
+   "providers": 1,
+   "published": [],
+   "liveSeen": [
+    "Wise"
+   ],
+   "withFee": 1,
+   "payouts": [],
+   "bestPublishedRate": null,
+   "lastUpdated": null
+  },
+  {
+   "from": "SE",
+   "to": "NP",
+   "toCurrency": "NPR",
+   "providers": 1,
+   "published": [],
+   "liveSeen": [
+    "Wise"
+   ],
+   "withFee": 1,
+   "payouts": [],
+   "bestPublishedRate": null,
+   "lastUpdated": null
+  },
+  {
+   "from": "SE",
+   "to": "PK",
+   "toCurrency": "PKR",
+   "providers": 1,
+   "published": [],
+   "liveSeen": [
+    "Wise"
+   ],
+   "withFee": 1,
+   "payouts": [],
+   "bestPublishedRate": null,
+   "lastUpdated": null
+  },
+  {
+   "from": "SE",
+   "to": "VN",
+   "toCurrency": "VND",
+   "providers": 1,
+   "published": [],
+   "liveSeen": [
+    "Wise"
+   ],
+   "withFee": 1,
+   "payouts": [],
+   "bestPublishedRate": null,
+   "lastUpdated": null
+  },
+  {
+   "from": "TH",
+   "to": "IN",
+   "toCurrency": "INR",
+   "providers": 1,
+   "published": [],
+   "liveSeen": [
+    "Wise"
+   ],
+   "withFee": 1,
+   "payouts": [],
+   "bestPublishedRate": null,
+   "lastUpdated": null
+  },
+  {
+   "from": "US",
+   "to": "BR",
+   "toCurrency": "BRL",
+   "providers": 1,
+   "published": [
+    "Félix"
+   ],
+   "liveSeen": [],
+   "withFee": 0,
+   "payouts": [],
+   "bestPublishedRate": 5.68,
+   "lastUpdated": "2027-01-02T09:07:19Z"
+  },
+  {
+   "from": "US",
+   "to": "CO",
+   "toCurrency": "COP",
+   "providers": 1,
+   "published": [
+    "Félix"
+   ],
+   "liveSeen": [],
+   "withFee": 1,
+   "payouts": [],
+   "bestPublishedRate": 3421.0,
+   "lastUpdated": "2027-01-02T09:07:19Z"
+  },
+  {
+   "from": "US",
+   "to": "CR",
+   "toCurrency": "CRC",
+   "providers": 1,
+   "published": [
+    "Félix"
+   ],
+   "liveSeen": [],
+   "withFee": 1,
+   "payouts": [],
+   "bestPublishedRate": 425.32,
+   "lastUpdated": "2027-01-02T09:07:19Z"
+  },
+  {
+   "from": "US",
+   "to": "DO",
+   "toCurrency": "DOP",
+   "providers": 1,
+   "published": [
+    "Félix"
+   ],
+   "liveSeen": [],
+   "withFee": 1,
+   "payouts": [],
+   "bestPublishedRate": 59.54,
+   "lastUpdated": "2027-01-02T09:07:19Z"
+  },
+  {
+   "from": "US",
+   "to": "GT",
+   "toCurrency": "GTQ",
+   "providers": 1,
+   "published": [
+    "Félix"
+   ],
+   "liveSeen": [],
+   "withFee": 1,
+   "payouts": [],
+   "bestPublishedRate": 7.58,
+   "lastUpdated": "2027-01-02T09:07:19Z"
+  },
+  {
+   "from": "US",
+   "to": "HN",
+   "toCurrency": "HNL",
+   "providers": 1,
+   "published": [
+    "Félix"
+   ],
+   "liveSeen": [],
+   "withFee": 1,
+   "payouts": [],
+   "bestPublishedRate": 26.84,
+   "lastUpdated": "2027-01-02T09:07:19Z"
+  },
+  {
+   "from": "US",
+   "to": "PE",
+   "toCurrency": "PEN",
+   "providers": 1,
+   "published": [
+    "Félix"
+   ],
+   "liveSeen": [],
+   "withFee": 1,
+   "payouts": [],
+   "bestPublishedRate": 3.3516,
+   "lastUpdated": "2027-01-02T09:07:19Z"
+  }
+ ],
+ "knownWithoutRates": {
+  "AE": [
+   "Al Ansari Exchange",
+   "Al Dahab Exchange",
+   "Al Fardan Exchange",
+   "GCC Exchange",
+   "Index Exchange",
+   "Joyalukkas Exchange",
+   "Lari Exchange",
+   "LuLu Exchange",
+   "Redha Al Ansari Exchange"
+  ],
+  "AU": [
+   "Ceylon Exchange",
+   "EZRemit",
+   "FlyWorld Money",
+   "Forex World",
+   "Hai Ha Money Transfer",
+   "KlickEx",
+   "OrbitRemit",
+   "PayAngel",
+   "Rocket Remit"
+  ],
+  "BH": [
+   "BFC (Bahrain Financing Company)",
+   "LuLu Exchange",
+   "National Bank of Bahrain",
+   "Zenj Exchange"
+  ],
+  "CA": [
+   "CurrencyFair",
+   "Knightsbridge FX",
+   "Remitbee",
+   "SBI Canada",
+   "TorFX"
+  ],
+  "ES": [
+   "i-transfer"
+  ],
+  "EU": [
+   "Atlantic Money",
+   "KoronaPay",
+   "Moneytrans",
+   "Unistream"
+  ],
+  "GB": [
+   "ACE Money Transfer",
+   "Amal Express",
+   "CashMinute",
+   "Cassava Remit",
+   "Dahabshiil",
+   "Grey",
+   "IFIC UK",
+   "Kapook",
+   "LemFi",
+   "MoneyTO",
+   "Mukuru",
+   "NALA",
+   "Opal Transfer",
+   "Paysend",
+   "Profee",
+   "Sendwave",
+   "TalkRemit",
+   "Tonio",
+   "Transfer Galaxy",
+   "TransferGo"
+  ],
+  "HK": [
+   "EarthRemit",
+   "Orient Exchange Hong Kong",
+   "Small World"
+  ],
+  "IL": [
+   "IsraTransfer",
+   "Neema",
+   "Rewire",
+   "STB Union"
+  ],
+  "IT": [
+   "Money Exchange Italia"
+  ],
+  "JP": [
+   "Brastel Remit",
+   "Japan Remit",
+   "Japan Remit Finance",
+   "Kyodai Remittance",
+   "PayForex",
+   "SBI Remit",
+   "Seven Bank",
+   "Yehey Remit"
+  ],
+  "KR": [
+   "E9pay",
+   "GME Remit",
+   "Hanpass",
+   "SentBe",
+   "WireBarley",
+   "ZoltMoney"
+  ],
+  "KW": [
+   "Al Ansari Exchange Kuwait",
+   "Al Mulla Exchange",
+   "Al Muzaini Exchange",
+   "Bahrain Exchange Company (BEC)",
+   "LuLu Exchange",
+   "National Bank of Kuwait (NBK)"
+  ],
+  "MY": [
+   "Akbar Money Changer",
+   "CBL Money Transfer",
+   "GPL Remittance",
+   "Max Money",
+   "Merchantrade",
+   "MoneyMatch",
+   "Valyou",
+   "eRemit"
+  ],
+  "NP": [
+   "City Express",
+   "Prabhu Money Transfer",
+   "eSewa Money Transfer"
+  ],
+  "NZ": [
+   "Pacific Ezy",
+   "Relianz"
+  ],
+  "OM": [
+   "First Exchange",
+   "Global Money Exchange",
+   "LuLu Exchange",
+   "Mustafa Sultan Exchange",
+   "National Bank of Oman",
+   "Oman Exchange"
+  ],
+  "QA": [
+   "Gulf Exchange",
+   "LuLu Exchange",
+   "Ooredoo Money"
+  ],
+  "SA": [
+   "Barq",
+   "Enjaz (Bank Albilad)",
+   "Mobily Pay",
+   "Omlah Exchange Center",
+   "STC Bank",
+   "Tahweel Al Rajhi"
+  ],
+  "SG": [
+   "Ample Transfers",
+   "BKK Forex",
+   "ICICI Bank (Money2India Singapore)",
+   "Kabayan Remit",
+   "Panda Remit",
+   "SingX",
+   "Smiles",
+   "Steadfast Money"
+  ],
+  "TH": [
+   "DeeMoney"
+  ],
+  "US": [
+   "Barri",
+   "Boss Money",
+   "DolEx",
+   "Intermex",
+   "La Nacional",
+   "Pangea",
+   "Placid",
+   "ShareMoney",
+   "Thamel Remit",
+   "Viamericas",
+   "Vianex"
+  ],
+  "ZA": [
+   "Hello Paisa",
+   "Mama Money",
+   "Sikhona"
+  ]
+ }
+}

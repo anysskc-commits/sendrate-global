@@ -27,12 +27,15 @@ jobs:
       - run: python -m unittest tests/test_gulf_rates.py -v
       - run: python -m unittest tests/test_published_rates.py -v
       - run: python -m unittest tests/test_admin_approval.py tests/test_approval_owner_flow.py -v
+      - run: python -m unittest tests/test_rate_monitor.py tests/test_backend.py -v
       - run: python scripts/admin_approval.py verify
+      - run: python scripts/build_pages.py --check
       - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
         with: { node-version: "22" }
       - run: node tests/test_universal_fx.mjs
       - run: node tests/test_provider_registry.mjs
       - run: node tests/test_priority1.mjs
+      - run: node --test tests/test_cost_model.mjs
       - run: python verify_security.py
 
   browser:
@@ -51,6 +54,7 @@ jobs:
       - run: python tests/premium_corridors_test.py
       - run: python tests/gulf_browser_test.py
       - run: python tests/published_browser_test.py
+      - run: python tests/platform_browser_test.py
 
   dependency-audit:
     runs-on: ubuntu-latest
@@ -83,3 +87,11 @@ jobs:
         run: |
           test "$(docker run --rm --entrypoint id sendrate-bot -u)" = "10001"
           docker run --rm --network none --entrypoint python sendrate-bot -c "import bot"
+      - run: docker build -f api/Dockerfile -t sendrate-api .
+      - name: API image runs as non-root, keeps its database and passes its health check
+        run: |
+          test "$(docker run --rm --entrypoint id sendrate-api -u)" = "10001"
+          docker run -d --name api --read-only --tmpfs /tmp -v apidata:/data -p 127.0.0.1:8787:8787 sendrate-api
+          for i in $(seq 20); do curl -fsS http://127.0.0.1:8787/api/v1/health && break || sleep 1; done
+          curl -fsS http://127.0.0.1:8787/api/v1/published?send=AE > /dev/null
+          docker run --rm --network none --entrypoint python sendrate-api -c "import api.admin, api.worker"

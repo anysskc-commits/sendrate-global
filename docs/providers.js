@@ -1,86 +1,86 @@
-/* Unified transfer provider and international bank directory with honest live-quote disclosures. */
+/* Searchable provider directory. Reads data/providers.json, which is rebuilt with every rate refresh. */
 (function () {
   "use strict";
-  var CFG = window.SENDRATE_CONFIG;
-  var box = document.getElementById("provider-list");
-  var pick = document.getElementById("dest-pick");
-  var typePick = document.getElementById("type-pick");
-  var LIVE_FEED_ALIASES = ["wise", "remitly", "world-remit", "western-union", "xoom", "ofx", "chase", "wells-fargo"];
+  var U = window.SRUi, $ = function (i) { return document.getElementById(i); };
+  var KINDS = { money_transfer: "Transfer service", exchange_house: "Exchange house", bank: "Bank", digital_wallet: "Digital wallet" };
+  var PAYOUTS = { bank_deposit: "Bank deposit", cash_pickup: "Cash pickup", mobile_wallet: "Mobile wallet", home_delivery: "Home delivery" };
+  var STATUS = {
+    live_quotes: ["Live quotes", "qbadge qbadge-live"],
+    published_rates: ["Published rates", "qbadge qbadge-pub"],
+    directory_only: ["No rate data", "qbadge qbadge-dir"]
+  };
+  var PAGE = 30, shown = PAGE, all = [];
+  var pages = (document.body.getAttribute("data-provider-pages") || "").split(" ");
 
-  function el(t, text, parent, cls) {
-    var e = document.createElement(t);
-    if (text) e.textContent = text;
-    if (cls) e.className = cls;
-    if (parent) parent.appendChild(e);
-    return e;
+  function names(list) {
+    var n = list.map(U.country).sort();
+    return n.length > 6 ? n.slice(0, 6).join(", ") + " and " + (n.length - 6) + " more" : n.join(", ");
+  }
+  function fact(dl, k, v) { if (v) { U.el("dt", k, dl); U.el("dd", v, dl); } }
+
+  function card(p, box) {
+    var c = U.el("article", "", box, "card dir-entry");
+    c.setAttribute("data-integration", p.integration);
+    var head = U.el("div", "", c, "dir-entry-head"), t = U.el("div", "", head);
+    U.el("h2", p.name, t);
+    U.el("span", KINDS[p.category], t, "dir-kind");
+    U.el("span", STATUS[p.integration][0], head, STATUS[p.integration][1]);
+    var dl = U.el("dl", "", c, "dir-facts");
+    fact(dl, "Send from", names(p.sendCountries));
+    fact(dl, "Send to", names(p.receiveCountries));
+    fact(dl, "Payout", p.payoutMethods.map(function (m) { return PAYOUTS[m] || m; }).join(", "));
+    if (p.integration === "directory_only") {
+      U.el("p", p.reason + (p.reviewedOn ? " (checked " + U.when(p.reviewedOn) + ")." : "."), c, "fine");
+    } else {
+      fact(dl, "Routes with rates", String(p.corridorCount) + (p.integration === "live_quotes" ? " seen in the last survey" : " (" + p.feeCorridorCount + " with a published fee)"));
+      fact(dl, p.integration === "live_quotes" ? "Last surveyed" : "Rates updated", U.when(p.lastUpdated));
+      if (p.verification === "stale") U.el("p", "No current rate: the last one is more than 48 hours old.", c, "fine");
+    }
+    var links = U.el("p", "", c, "dir-links");
+    if (pages.indexOf(p.id) !== -1) U.el("a", "See current rates", links).href = "provider-" + p.id + ".html";
+    U.link(links, p.website, "Official site ↗");
   }
 
   function render() {
-    box.textContent = "";
-    var dest = pick ? pick.value : "";
-    var instType = typePick ? typePick.value : "";
-    var excluded = (CFG.excludedAliases || []).map(function (x) { return x.toLowerCase(); });
-
-    var allItems = (CFG.providers || []).map(function (p) {
-      return { kind: "moneyTransferProvider", raw: p };
-    }).concat((CFG.banks || []).map(function (b) {
-      return { kind: "bank", raw: b };
-    }));
-
-    allItems.forEach(function (entry) {
-      var p = entry.raw;
-      var alias = String(p.alias || "").toLowerCase();
-      if (excluded.indexOf(alias) !== -1) return;
-      if (instType && entry.kind !== instType) return;
-      if (dest && (p.destinations || []).indexOf(dest) === -1) return;
-
-      var card = el("article", "", box, "card");
-      var head = el("div", "", card, "quote-head");
-      var titleBox = el("div", "", head, "brand-stack");
-      el("h2", p.name, titleBox);
-      el("span", entry.kind === "bank" ? "Bank" : "Transfer service", titleBox, entry.kind === "bank" ? "inst-tag inst-tag-bank" : "inst-tag inst-tag-transfer");
-
-      var hasFeed = LIVE_FEED_ALIASES.indexOf(alias) !== -1;
-      el("span", hasFeed ? "Live quotes on supported corridors" : "Information only · Check official site", head, hasFeed ? "qbadge qbadge-live" : "qbadge qbadge-dir");
-
-      if (entry.kind === "bank") {
-        if (p.countries && p.countries.length) {
-          el("p", "Primary market: " + p.countries.join(", ") + " · Destinations: " + (p.destinations || []).join(", "), card);
-        }
-        if (p.channels && p.channels.length) {
-          el("p", "Transfer channels: " + p.channels.join(", ") + ".", card);
-        }
-        if (p.note) el("p", p.note, card, "fine");
-      } else {
-        el("p", "Covered destinations: " + (p.destinations || []).join(", "), card);
-        (p.destinations || []).forEach(function (d) {
-          if (dest && d !== dest) return;
-          if (p.payouts && p.payouts[d]) {
-            el("p", d + " payout methods: " + p.payouts[d].join(", ") + ".", card);
-          }
-          if (p.speed && p.speed[d]) {
-            el("p", d + " delivery note: " + p.speed[d], card, "fine");
-          }
-        });
-      }
-
-      var links = el("p", "", card);
-      var a = el("a", "Visit " + p.name + " official site ↗", links, "quote-cta");
-      a.href = p.url;
-      a.target = "_blank";
-      a.rel = "noopener noreferrer";
-
-      if (p.detailsUrl) {
-        var sp = el("p", "", card);
-        var dLink = el("a", "Official corridor guide ↗", sp);
-        dLink.href = p.detailsUrl;
-        dLink.target = "_blank";
-        dLink.rel = "noopener noreferrer";
-      }
+    var q = $("dir-search").value.trim().toLowerCase(), from = $("dir-from").value, to = $("dest-pick").value;
+    var type = $("type-pick").value, st = $("dir-status").value, pay = $("dir-payout").value;
+    var list = all.filter(function (p) {
+      return (!q || p.name.toLowerCase().indexOf(q) !== -1) && (!from || p.sendCountries.indexOf(from) !== -1) &&
+        (!to || p.receiveCountries.indexOf(to) !== -1) && (!type || p.category === type) &&
+        (!st || (st === "rates" ? p.integration !== "directory_only" : p.integration === st)) && (!pay || p.payoutMethods.indexOf(pay) !== -1);
     });
+    var box = $("provider-list");
+    box.textContent = "";
+    list.slice(0, shown).forEach(function (p) { card(p, box); });
+    $("dir-count").textContent = list.length + (list.length === 1 ? " provider" : " providers") + ", " +
+      list.filter(function (p) { return p.integration !== "directory_only"; }).length + " with rate data";
+    $("dir-more").hidden = list.length <= shown;
+    $("dir-note").hidden = !(to || pay);
   }
 
-  if (pick) pick.addEventListener("change", render);
-  if (typePick) typePick.addEventListener("change", render);
-  render();
+  function fill(sel, codes) {
+    codes.map(function (c) { return [c, U.country(c)]; }).sort(function (a, b) { return a[1].localeCompare(b[1]); })
+      .forEach(function (x) { U.option(sel, x[0], x[1]); });
+  }
+  function uniq(key) {
+    var s = {};
+    all.forEach(function (p) { p[key].forEach(function (c) { s[c] = 1; }); });
+    return Object.keys(s);
+  }
+
+  window.SRData.json("providers.json").then(function (d) {
+    var order = { live_quotes: 0, published_rates: 0, directory_only: 1 };
+    all = d.providers.sort(function (a, b) { return order[a.integration] - order[b.integration] || b.corridorCount - a.corridorCount || a.name.localeCompare(b.name); });
+    fill($("dir-from"), uniq("sendCountries"));
+    fill($("dest-pick"), uniq("receiveCountries"));
+    uniq("payoutMethods").forEach(function (m) { U.option($("dir-payout"), m, PAYOUTS[m] || m); });
+    if (!uniq("payoutMethods").length) $("dir-payout").parentNode.hidden = true;
+    var asked = new URLSearchParams(location.search);
+    if (/^[A-Z]{2}$/.test(asked.get("from") || "")) $("dir-from").value = asked.get("from");
+    ["dir-search", "dir-from", "dest-pick", "type-pick", "dir-status", "dir-payout"].forEach(function (id) {
+      $(id).addEventListener("input", function () { shown = PAGE; render(); });
+    });
+    $("dir-more").addEventListener("click", function () { shown += PAGE; render(); });
+    render();
+  }).catch(function () { $("dir-count").textContent = "The provider directory could not be loaded. Please reload the page."; });
 })();

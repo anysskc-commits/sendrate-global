@@ -15,7 +15,13 @@ Zero-dependency Python 3.12 server-side quote comparison engine with independent
 - `api/adapters/frankfurter.py` — `FrankfurterReferenceAdapter`: indicative central-bank blend reference rate.
 - `api/adapters/registry.py` — Honest corridor-eligible directory for providers and commercial banks without open public quote APIs (TapTap Send, Xe, Ria, MoneyGram, Bank of America, Barclays, HSBC UK, SBI, HDFC, Nabil, Global IME, Bangkok Bank, KBank).
 - `api/engine.py` — `QuoteEngine`: parallel adapter execution, cross-source deduplication, payout sorting, and graceful failure recovery.
-- `api/server.py` — Standard-library HTTP server exposing `/api/v1/quotes`, `/api/v1/sources`, and `/api/v1/health`.
+- `api/server.py` — Standard-library HTTP server. Every endpoint is described in `api/openapi.json`, also served at `/api/v1/openapi.json`.
+- `api/public_alerts.py`, `api/mailer.py` — Email alert sign-up, signed links and sending.
+- `api/worker.py` — The 30-minute job: refresh data files, check alerts, delete expired records.
+- `api/admin.py` — Private admin dashboard, on its own port.
+- `api/store.py`, `api/plans.py`, `api/settings.py`, `api/feeds.py` — SQLite storage, plan limits, environment variables, and the site's data files.
+
+Deployment, roles and backups: [DEPLOYMENT.md](../DEPLOYMENT.md).
 
 ## Running Locally
 

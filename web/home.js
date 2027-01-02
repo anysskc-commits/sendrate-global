@@ -77,6 +77,8 @@
   var currentRefSource = "";
   var currentFilter = "all";
   var currentPayout = "all";
+  var currentName = "";
+  var TRAY = window.SRTray, COST = window.SRCost;
   var lastRouteKey = "";
   var autoRefreshEnabled = true;
   var autoRefreshTimer = null;
@@ -578,7 +580,16 @@
   }
 
   function filterItems(list, filterMode) {
-    return ENGINE.filterPayouts(filterProviderType(list, filterMode), currentPayout);
+    return ENGINE.filterPayouts(filterProviderType(list, filterMode), currentPayout).filter(function (x) { return nameMatches(x.name); });
+  }
+  function nameMatches(name) { return !currentName || String(name || "").toLowerCase().indexOf(currentName) !== -1; }
+  /* Money cost of a quote against the market reference, as shown in the side-by-side table. */
+  function marginText(amt, rate, fee, ref) {
+    var r = COST.compute({ amount: amt, rate: rate, fee: fee, referenceRate: ref });
+    if (!r || r.marginPercent === null) return "Reference unavailable";
+    var pct = r.complete ? r.totalCostPercent : r.marginPercent;
+    var side = Math.abs(pct) < 0.005 ? "Same as market" : Math.abs(pct).toFixed(2) + (pct > 0 ? "% worse" : "% better");
+    return side + (r.complete ? ", fee included" : ", before an unknown fee");
   }
 
   function filterProviderType(list, filterMode) {
@@ -999,6 +1010,15 @@
       toggle.setAttribute("aria-expanded", "false");
       toggle.setAttribute("aria-controls", "quote-detail-" + idx);
       toggle.setAttribute("aria-label", "Details for " + item.name);
+      if (TRAY) TRAY.button(rowActs, {
+        key: "live:" + item.alias, name: item.name, payout: item.recipientGets,
+        payoutText: money(item.recipientGets, meta.t) + " " + meta.t,
+        feeText: num(item.transferFee) + " " + item.feeCurrency,
+        rateText: "1 " + meta.s + " = " + num(item.exchangeRate) + " " + meta.t,
+        marginText: marginText(meta.amt, item.exchangeRate, item.transferFee, currentRefRate),
+        methodText: methodText(item), deliveryText: deliveryText(item), typeText: dataStatusMeta(item).label,
+        timeText: formatTimestamp(quoteTime(item) || item.retrievedAt)
+      });
 
       // Mockup column order: Provider, Recipient gets, Fees, Exchange rate, Delivery time, Action.
       [tdProv, tdGets, tdFee, tdRate, tdSpeed, tdUpd].forEach(function (cell) { tr.appendChild(cell); });
@@ -1727,6 +1747,19 @@
     var box = $("gulf-board");
     if (box) { box.hidden = true; box.textContent = ""; }
   }
+  /* Rates an administrator checked by hand and approved on the optional backend (see api/README.md). */
+  function httpsUrl(u) { return /^https:\/\/[^\s@]+$/.test(u || "") ? u : ""; }
+  function loadManualRates() {
+    var base = httpsUrl(CFG.quoteApi);
+    if (!base) return Promise.resolve([]);
+    return fetch(base.replace(/\/$/, "") + "/api/v1/manual-rates", { cache: "no-cache" }).then(function (r) {
+      return r.ok ? r.json() : { rates: [] };
+    }).then(function (d) {
+      return (Array.isArray(d.rates) ? d.rates : []).filter(function (e) {
+        return /^manual-\d+$/.test(e.sourceId) && httpsUrl(e.sourceUrl) && e.rate > 0;
+      });
+    }).catch(function () { return []; });
+  }
   function loadGulfData() {
     if (gulfData) return Promise.resolve(gulfData);
     if (gulfLoading) return gulfLoading;
@@ -1740,10 +1773,16 @@
         if (!r.ok) throw new Error("published rates unavailable");
         return r.json();
       }),
-      approvalReq
+      approvalReq,
+      loadManualRates()
     ]).then(function (res) {
       var d = res[0];
       if (!d || !Array.isArray(d.providers)) throw new Error("invalid published rates");
+      if (approvalLoaded) res[2].forEach(function (e) {
+        approvedSources[e.sourceId] = { status: "approved" };
+        GULF_HOSTS.push(new URL(e.sourceUrl).hostname);
+        d.providers.push(e);
+      });
       gulfData = d;
       gulfFailed = false;
       var mfStatus = $("mf-refresh-status");
@@ -1876,7 +1915,7 @@
     var got = el("div", "", li, "gulf-cell");
     var feeBox = el("div", "", got, "gulf-fee");
     if (r.fee !== null) {
-      el("span", "Fee: " + (e.fee.maximum ? "up to " : "") + fmtConverted(r.fee, cur), feeBox, "gulf-fee-v");
+      el("span", r.fee === 0 ? "No fee" : "Fee: " + (e.fee.maximum ? "up to " : "") + fmtConverted(r.fee, cur), feeBox, "gulf-fee-v");
       el("span", "Recipient amount after fees", got, "gulf-k");
       el("strong", fmtConverted(r.payout, to), got, "gulf-v gulf-amount");
       if (typeof e.fee.note === "string" && e.fee.note) el("span", e.fee.note.slice(0, 120), got, "gulf-k gulf-fee-note");
@@ -1900,6 +1939,15 @@
     var act = el("div", "", li, "gulf-act");
     var a = gulfLink(act, e.sourceUrl, "Visit provider", "gulf-visit");
     if (a) a.setAttribute("aria-label", "Visit provider: " + e.provider);
+    if (TRAY) TRAY.button(act, {
+      key: "pub:" + e.id, name: e.provider, payout: r.fee !== null ? r.payout : null,
+      payoutText: r.fee !== null ? fmtConverted(r.payout, to) : fmtConverted(route.amt * e.rate, to) + " before fees",
+      feeText: r.fee === 0 ? "No fee" : r.fee !== null ? (e.fee.maximum ? "Up to " : "") + fmtConverted(r.fee, cur) : (feeHint(e.fee, cur, now) || "Not published"),
+      rateText: "1 " + cur + " = " + fmtRate(e.rate) + " " + to,
+      marginText: marginText(route.amt, e.rate, r.fee, e.referenceRate),
+      methodText: "", deliveryText: "", typeText: "Published rate (" + String(e.rateType || "exchange rate") + ")",
+      timeText: formatTimestamp(hasPub ? e.publishedAt : e.fetchedAt)
+    });
 
     var det = el("details", "", li, "gulf-details");
     var sum = el("summary", "Details", det);
@@ -1954,14 +2002,16 @@
     }
     var now = Date.now();
     var ref = gulfReference(route, all);
-    var withFee = [], noFee = [];
+    var withFee = [], noFee = [], filteredOut = 0;
     all.forEach(function (e) {
       var f = gulfFreshness(e, now);
       if (!f || f.hidden) return;
       var check = ref.rate > 0 ? ref.rate : e.referenceRate;
       if (check > 0 && Math.abs(e.rate - check) / check > 0.05) return;
       var fee = publishedFee(e.fee, route.amt, now);
-      if (fee !== null && fee < route.amt) withFee.push({ e: e, stale: f.stale, fee: fee, payout: (route.amt - fee) * e.rate });
+      if (!nameMatches(e.provider)) { filteredOut++; return; }
+      var cost = COST.compute({ amount: route.amt, rate: e.rate, fee: fee });
+      if (cost && cost.complete && cost.payout > 0) withFee.push({ e: e, stale: f.stale, fee: fee, payout: cost.payout });
       else noFee.push({ e: e, stale: f.stale, fee: null });
     });
     var byName = function (a, b) { return String(a.e.provider).localeCompare(String(b.e.provider)); };
@@ -1971,6 +2021,8 @@
 
     if (!all.length) {
       el("p", "No public provider rates available for this route yet.", box, "gulf-empty");
+    } else if (!shown && filteredOut) {
+      el("p", "No published rate matches the provider name you typed.", box, "gulf-empty");
     } else if (!shown) {
       el("p", "No recent provider rates are available for this route right now. Please check again later.", box, "gulf-empty");
     } else {
@@ -1985,7 +2037,7 @@
         var listB = el("ol", "", box, "gulf-list gulf-list-nofee");
         noFee.forEach(function (r) { renderGulfRow(listB, r, route, now); });
       }
-      var hiddenCount = all.length - shown;
+      var hiddenCount = all.length - shown - filteredOut;
       if (hiddenCount > 0) {
         el("p", hiddenCount + " provider rate" + (hiddenCount === 1 ? " is" : "s are") + " hidden because " +
           (hiddenCount === 1 ? "it is" : "they are") + " unavailable or more than 48 hours old.", box, "gulf-meta");
@@ -2030,6 +2082,7 @@
       currentPayout = "all";
       lastRouteKey = routeKey;
     }
+    if (TRAY) TRAY.begin(routeKey);
     updateCombinationNotice(sc, tc, s, t);
     if (!knownCountry(sc) || !knownCountry(tc) || !knownCurrency(s) || !knownCurrency(t)) {
       $("results").setAttribute("aria-busy", "false");
@@ -2263,30 +2316,76 @@
 
   if ($("save-comparison")) {
     $("save-comparison").addEventListener("click", function () {
-      if (!currentList.length || !currentMeta) return;
-      var btn = $("save-comparison");
-      var top = sortItems(currentList, "payout")[0];
+      var btn = $("save-comparison"), live = currentList.length && currentMeta ? currentMeta : null, r = gulfRoute, now = Date.now();
+      if (!live && !r) return;
+      var options = live ? currentList.map(function (q) { return { name: q.name, gets: q.recipientGets }; }) : [];
+      if (r) gulfEntries(r).forEach(function (e) {
+        var f = gulfFreshness(e, now);
+        if (!f || f.hidden || f.stale) return;
+        options.push({ name: e.provider, gets: COST.compute({ amount: r.amt, rate: e.rate, fee: publishedFee(e.fee, r.amt, now) }).payout });
+      });
+      /* Only providers with a known fee can be called best. */
+      var top = options.filter(function (o) { return o.gets > 0; }).sort(function (a, b) { return b.gets - a.gets; })[0];
       var entry = {
-        sc: currentMeta.sc,
-        tc: currentMeta.tc,
-        s: currentMeta.s,
-        t: currentMeta.t,
-        amt: currentMeta.amt,
-        bestProvider: top.name,
-        bestRecv: top.recipientGets,
-        savedAt: new Date().toISOString()
+        sc: live ? live.sc : r.sc,
+        tc: live ? live.tc : r.tc,
+        s: live ? live.s : r.cur,
+        t: live ? live.t : r.to,
+        amt: live ? live.amt : r.amt,
+        bestProvider: top ? top.name : null,
+        bestReceived: top ? top.gets : null,
+        at: new Date().toISOString(),
+        url: location.search
       };
       try {
-        var existing = JSON.parse(localStorage.getItem("sendrate:saved_comparisons") || "[]");
+        var existing = JSON.parse(localStorage.getItem("sendrate:saved-comparisons") || "[]");
         if (!Array.isArray(existing)) existing = [];
         existing.unshift(entry);
-        localStorage.setItem("sendrate:saved_comparisons", JSON.stringify(existing.slice(0, 12)));
+        localStorage.setItem("sendrate:saved-comparisons", JSON.stringify(existing.slice(0, 12)));
         btn.textContent = "Saved";
         setTimeout(function () { btn.textContent = "Save"; }, 2000);
       } catch (err) {
         btn.textContent = "Storage blocked";
       }
     });
+  }
+
+  if ($("provider-search")) {
+    $("provider-search").addEventListener("input", function () {
+      currentName = $("provider-search").value.trim().toLowerCase();
+      renderTable();
+      renderGulfBoard();
+    });
+  }
+
+  /* Work back from the amount the recipient should get, using the best quote with a known fee. */
+  function applyTarget() {
+    var target = parseAmt($("target-amount").value), note = $("target-note"), t = $("toCur").value, s = $("fromCur").value;
+    if (!(target > 0) || target > MAX_AMOUNT) { note.textContent = "Enter the amount the recipient should get."; return; }
+    var options = currentList.filter(function (q) { return q.freshness !== "stale"; }).map(function (q) {
+      return { name: q.name, send: COST.amountFor(target, q.exchangeRate, function () { return q.transferFee; }) };
+    });
+    var now = Date.now();
+    if (gulfRoute) gulfEntries(gulfRoute).forEach(function (e) {
+      var f = gulfFreshness(e, now);
+      if (!f || f.hidden || f.stale) return;
+      options.push({ name: e.provider, send: COST.amountFor(target, e.rate, function (a) { return publishedFee(e.fee, a, now); }) });
+    });
+    options = options.filter(function (o) { return o.send > 0; }).sort(function (a, b) { return a.send - b.send; });
+    var best = options[0];
+    if (!best && currentRefRate > 0) best = { name: "", send: COST.amountFor(target, currentRefRate, null) };
+    if (!best) { note.textContent = "No rate is available for this route right now."; return; }
+    amountChosenByUser = true;
+    $("amount").value = String(best.send);
+    updatePresetChips(s, best.send);
+    compare(false);
+    note.textContent = best.name
+      ? "Sending " + formatCurAmount(best.send, s) + " gets about " + formatCurAmount(target, t) + " with " + best.name + ", the cheapest option with a known fee. Fees can change with the amount."
+      : "Sending " + formatCurAmount(best.send, s) + " is about " + formatCurAmount(target, t) + " at the market reference rate, before any provider fee or margin.";
+  }
+  if ($("target-go")) {
+    $("target-go").addEventListener("click", applyTarget);
+    $("target-amount").addEventListener("keydown", function (e) { if (e.key === "Enter") applyTarget(); });
   }
 
   function syncCountryForCurrency(curSelectId, countrySelectId) {

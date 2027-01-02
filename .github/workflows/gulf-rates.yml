@@ -8,6 +8,7 @@ on:
 permissions:
   contents: write
   pages: write
+  issues: write
 
 concurrency:
   group: gulf-rate-refresh
@@ -23,12 +24,22 @@ jobs:
         with: { python-version: "3.12" }
       - name: Fetch published provider rates and fees
         run: python scripts/fetch_published_rates.py
+      # Monitoring must never stop good rates from being published.
+      - name: Update directory, coverage, history and source health
+        id: monitor
+        continue-on-error: true
+        run: python scripts/rate_monitor.py --alert-file "$RUNNER_TEMP/alert.md"
+      - name: Update corridor and provider pages
+        continue-on-error: true
+        run: python scripts/build_pages.py
       - name: Check web/ and docs/ stay in sync
-        run: cmp web/data/gulf-rates.json docs/data/gulf-rates.json && cmp web/data/published-rates.json docs/data/published-rates.json
+        run: |
+          diff -r web/data docs/data
+          python scripts/build_pages.py --check
       - name: Commit only when the data changed
         id: commit
         run: |
-          git add web/data/gulf-rates.json docs/data/gulf-rates.json web/data/published-rates.json docs/data/published-rates.json
+          git add web/data docs/data web/*.html docs/*.html web/sitemap.xml docs/sitemap.xml
           if git diff --cached --quiet; then
             echo "No data changes."
             echo "changed=false" >> "$GITHUB_OUTPUT"
@@ -46,3 +57,27 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: gh api -X POST "repos/${GITHUB_REPOSITORY}/pages/builds" --silent
+      - name: Report failing sources
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+          MONITOR: ${{ steps.monitor.outcome }}
+          JOB_STATUS: ${{ job.status }}
+        run: |
+          report="$RUNNER_TEMP/alert.md"
+          if [ "$JOB_STATUS" != "success" ] || [ "$MONITOR" = "failure" ]; then
+            printf 'The scheduled rate refresh had a failing step: %s\n' "$RUN_URL" >> "$report"
+          fi
+          [ -s "$report" ] || exit 0
+          title="Rate collection alert"
+          number=$(gh api "repos/${GITHUB_REPOSITORY}/issues?state=open&creator=github-actions%5Bbot%5D&per_page=100" \
+            --jq "map(select(.title == \"$title\")) | .[0].number // empty")
+          if [ -n "$number" ]; then
+            # One comment per six hours at most, unless a source newly failed.
+            last=$(gh api "repos/${GITHUB_REPOSITORY}/issues/$number" --jq '.updated_at')
+            if ! grep -q "failed .* refreshes in a row" "$report" && [ "$(date -d "$last" +%s)" -gt "$(date -d '6 hours ago' +%s)" ]; then exit 0; fi
+            gh issue comment "$number" --repo "${GITHUB_REPOSITORY}" --body-file "$report"
+          else
+            gh api "repos/${GITHUB_REPOSITORY}/issues" -f title="$title" -F body=@"$report" --silent
+          fi

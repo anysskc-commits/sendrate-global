@@ -12,6 +12,7 @@
   <link rel="stylesheet" href="styles.css?v=20261231qf7">
   <link rel="stylesheet" href="theme.css?v=20261231qf7">
   <link rel="stylesheet" href="redesign.css?v=20261231qf7">
+  <link rel="stylesheet" href="platform.css?v=20270102a">
   <script src="redesign.js?v=20261231qf7" defer></script>
   <link rel="preconnect" href="https://api.frankfurter.dev" crossorigin>
   <link rel="canonical" href="https://anysskc-commits.github.io/sendrate-global/alerts.html">
@@ -22,7 +23,8 @@
   <script src="theme.js?v=20261231qf7"></script>
   <script src="config.js?v=20261231qf7" defer></script>
   <script src="data.js?v=20261231qf7" defer></script>
-  <script src="alerts.js?v=20261231qf7" defer></script>
+  <script src="published-data.js?v=20270102a" defer></script>
+  <script src="alerts.js?v=20270102a" defer></script>
 </head>
 <body>
   <a class="sr-only" href="#main-content">Skip to main content</a>
@@ -44,13 +46,8 @@
   </header>
   <main class="container main-stack" id="main-content">
     <section class="card cv">
-      <div class="calc-head">
-        <h1>Exchange rate alerts</h1>
-        <span class="qbadge qbadge-ref">Browser-checked · Frankfurter reference rates</span>
-      </div>
-      <div class="info-banner" role="note">
-        <strong>Infrastructure status:</strong> Saved rate targets stay in this browser and are evaluated against live Frankfurter reference rates whenever you open this page. Automated background email, SMS, or Telegram push notifications require a server-side backend (not yet deployed on static GitHub Pages).
-      </div>
+      <h1>Exchange rate alerts</h1>
+      <p>Save a target and see whether the market reference rate has reached it. Alerts here are stored in this browser and checked when you open this page, then every 30 minutes while it stays open. Nothing is checked when the page is closed.</p>
       <div class="alerts-grid">
         <div>
           <label for="a">From currency (3-letter code, e.g. USD)</label>
@@ -61,6 +58,10 @@
           <input id="b" maxlength="3" autocomplete="off" placeholder="INR">
         </div>
         <div>
+          <label for="dir">Tell me when the rate is</label>
+          <select id="dir"><option value="above">At or above</option><option value="below">At or below</option></select>
+        </div>
+        <div>
           <label for="target">Target exchange rate</label>
           <input id="target" type="text" inputmode="decimal" autocomplete="off" placeholder="85.5">
         </div>
@@ -68,6 +69,24 @@
       <button type="button" id="add" class="btn-compare">Save alert</button>
       <p id="msg" class="status-line" aria-live="polite"></p>
       <div id="alerts" class="alerts-list"></div>
+      <p><button type="button" id="notify" class="btn-secondary" hidden>Show a browser notification when a target is reached</button></p>
+      <p id="notify-note" class="fine" aria-live="polite"></p>
+    </section>
+    <section class="card" id="email-alerts">
+      <h2>Alerts by email</h2>
+      <p id="email-off">Email alerts are not available yet. They need a server, which SendRate has not switched on.</p>
+      <form id="email-form" class="al-form" hidden>
+        <label for="em-address">Email<input id="em-address" type="email" autocomplete="email" required></label>
+        <label for="em-kind">Watch<select id="em-kind"><option value="reference">Market reference rate</option><option value="provider">Best published provider rate</option></select></label>
+        <label for="em-country" id="em-country-row" hidden>Sending country<select id="em-country"></select></label>
+        <label for="em-base">From currency<input id="em-base" maxlength="3" autocomplete="off" required></label>
+        <label for="em-quote">To currency<input id="em-quote" maxlength="3" autocomplete="off" required></label>
+        <label for="em-dir">When it is<select id="em-dir"><option value="above">At or above</option><option value="below">At or below</option></select></label>
+        <label for="em-target">Target rate<input id="em-target" type="text" inputmode="decimal" autocomplete="off" required></label>
+        <button type="submit" class="btn-compare">Email me</button>
+      </form>
+      <p id="email-msg" class="status-line" aria-live="polite"></p>
+      <p id="email-terms" class="fine" hidden>Up to 3 alerts for free. You confirm each one by email, it is sent once, and every email has a link to delete your data.</p>
     </section>
   </main>
   <footer class="site-footer">
@@ -78,6 +97,17 @@
         <p><strong>Contact / Feedback:</strong> <a href="https://github.com/anysskc-commits/sendrate-global/issues" target="_blank" rel="noopener noreferrer">Report a rate discrepancy or ask a question</a></p>
       </div>
       <nav class="footer-links" aria-label="Footer">
+        <a href="index.html">Compare transfers</a>
+        <a href="convert.html">Currency converter</a>
+        <a href="markets.html">Markets</a>
+        <a href="analytics.html">Historical charts</a>
+        <a href="dashboard.html">Your dashboard</a>
+        <a href="alerts.html" aria-current="page">Rate alerts</a>
+        <a href="insights.html">Insights</a>
+        <a href="providers.html">Provider directory</a>
+        <a href="coverage.html">Coverage</a>
+        <a href="currencies.html">Currencies</a>
+        <a href="countries.html">Countries</a>
         <a href="methodology.html">Methodology</a>
         <a href="about.html">About</a>
         <a href="privacy.html">Privacy</a>

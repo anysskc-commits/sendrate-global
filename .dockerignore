@@ -1,0 +1,6 @@
+*
+!api
+!web/data
+**/__pycache__
+**/*.db*
+**/.env*

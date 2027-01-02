@@ -1,0 +1,56 @@
+# Backend for SendRate Global. See DEPLOYMENT.md.
+#   docker compose up -d --build              API, worker, admin and HTTPS
+#   docker compose --profile bot up -d        also the Telegram bot
+x-hardened: &hardened
+  restart: unless-stopped
+  read_only: true
+  tmpfs: [/tmp]
+  cap_drop: [ALL]
+  security_opt: ["no-new-privileges:true"]
+
+x-api: &api
+  <<: *hardened
+  build: { context: ., dockerfile: api/Dockerfile }
+  image: sendrate-api
+  env_file: .env
+  volumes: [api-data:/data]
+
+services:
+  api:
+    <<: *api
+    environment: { SENDRATE_TRUST_PROXY: "1" }
+
+  worker:
+    <<: *api
+    command: ["python", "-m", "api.worker"]
+    healthcheck: { disable: true }
+
+  # Reachable only from the server itself. Use an SSH tunnel: see DEPLOYMENT.md.
+  admin:
+    <<: *api
+    command: ["python", "-m", "api.admin"]
+    environment: { SENDRATE_ADMIN_HOST: 0.0.0.0, SENDRATE_INSECURE_COOKIE: "1" }
+    ports: ["127.0.0.1:8788:8788"]
+    healthcheck: { disable: true }
+
+  https:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    command: ["caddy", "reverse-proxy", "--from", "${SENDRATE_API_DOMAIN:?set SENDRATE_API_DOMAIN in .env}", "--to", "api:8787"]
+    ports: ["80:80", "443:443"]
+    volumes: [caddy-data:/data]
+    depends_on: [api]
+
+  bot:
+    <<: *hardened
+    profiles: [bot]
+    build: bot
+    image: sendrate-bot
+    env_file: bot/.env
+    environment: { DB_PATH: /data/sendrate.db }
+    volumes: [bot-data:/data]
+
+volumes:
+  api-data:
+  bot-data:
+  caddy-data:
