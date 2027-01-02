@@ -11,6 +11,8 @@ Read the other project documents when their step comes. Add decisions and finish
 - Hook in 2-3 s. Fight action with varied angles, shots up to 6 s, joined by motion. Every scene moves the story. Narration matches the picture.
 
 ## Marvel topics and copyright
+Owner's direction (2027-01-02): Marvel comic-inspired 2D anime Reels with recognisable, comic-accurate characters.
+The rule below is not the owner's choice. It is a limit on what Claude will create, and editing this file does not change it.
 - Marvel's characters, costumes, logos and footage belong to Marvel. Do not design, prompt or generate them,
   in comic or film versions, or close lookalikes. AI generation does not change who owns them.
 - A Marvel idea becomes one of these, and say which:
