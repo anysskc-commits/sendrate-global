@@ -2,7 +2,12 @@
 
 Live site for real users. `README.md` explains the layout, commands and tests. `architecture/` explains the data sources.
 
-The Ponytail plugin (`.claude/settings.json`) keeps changes small. Where it and this file disagree, this file wins.
+## Plugins
+Both are enabled in `.claude/settings.json`. This file wins over either one.
+- **Ponytail** decides how much code: the smallest complete change.
+- **Impeccable** decides how the frontend looks and works. Use it for any page, style or chart change. It reads `PRODUCT.md` and `DESIGN.md`.
+- When they pull apart: no redesign or extra effects unless the user asks, and never cut accessibility, responsive layout or a requested design detail to save lines.
+- Default to refinement (`polish`, `audit`, `adapt`, `typeset`, `layout`). Use `bolder`, `overdrive` or a new visual direction only on request.
 
 ## Before changing anything
 - Read the code, its callers and its tests first. Fit the existing architecture.
