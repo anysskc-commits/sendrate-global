@@ -14,4 +14,5 @@ Output is `project.json` (shape: the template in the new-video skill's `knowledg
 - Every spoken noun should be visible on screen in that scene.
 - `sfx`: one short description of what is heard. `music`: one description for the whole video, instrumental.
 - `headline`: the fixed hook caption, under 35 characters.
+- Give each line a `caption` of 1-4 keywords; it is shown instead of the full sentence.
 - First scene: hook image and line, no title card.

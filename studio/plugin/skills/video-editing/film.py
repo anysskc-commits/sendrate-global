@@ -84,7 +84,7 @@ def assemble(folder, p):
                 inputs += ["-i", voice]
                 mix.append(f"[{n}:a]aformat=sample_rates=44100:channel_layouts=stereo,adelay={int(at * 1000)}:all=1[v{i}]")
                 labels.append(f"[v{i}]")
-                text = re.sub(r"\[[^\]]*\]\s*", "", line["text"])  # delivery tags are not captions
+                text = line.get("caption") or re.sub(r"\[[^\]]*\]\s*", "", line["text"])  # delivery tags are not captions
                 subs.append(f"{len(subs) + 1}\n{stamp(start + at)} --> {stamp(start + at + length)}\n{text}\n")
                 at += length + 0.2
             if s.get("sfx"):

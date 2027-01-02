@@ -8,3 +8,9 @@
 - [ ] Captions match speech and sit above the Reels buttons
 - [ ] Owner has listened to the mix
 - [ ] Facebook AI label noted in the publishing pack
+
+- [ ] Animation matches the house style; no photorealism, no still-image slideshow
+- [ ] Characters visibly act and affect the environment
+- [ ] Shots connect; narration describes exactly what is shown
+- [ ] Prompts are specific enough to control the footage
+- [ ] The ending invites a comment or a rewatch

@@ -23,4 +23,16 @@ One camera move. One subject action. How the shot ends. One continuous shot, no 
 
 ## project.json
 {"title","headline","caption","hashtags","music","characters":{name:{"voice_id","look"}},
- "scenes":[{"id","seconds","refs","image_prompt","video_prompt","lines":[{"who","text"}],"sfx"}]}
+ "scenes":[{"id","seconds","refs","image_prompt","video_prompt","lines":[{"who","text","caption"}],"sfx"}]}
+
+## Production package (every Reel)
+A. Concept: title, storyline, hook, duration, intended feeling.
+B. Script: narration and dialogue with timestamps.
+C. Storyboard, per shot: number and time, narration, picture, character action, camera (angle, lens, move, framing),
+   animation over time, lighting and atmosphere, transition.
+D. Video prompt per shot: character and costume, position and movement, background, camera, style, lighting and colour,
+   effects, continuity with neighbouring shots, composition (16:9 picture inside the 9:16 frame).
+   No vague "epic fight, 4K". Split a shot only if the model requires it, keeping direction and action.
+E. Audio and edit: narration and dialogue timing, music mood and level, effect per action, impacts, highlighted caption words,
+   rhythm, export (1080x1920, H.264, AAC).
+Before the prompts, write a continuity guide: characters, costumes, colours, power effects, battlefield map, light direction.

@@ -24,3 +24,14 @@ Read the other project documents when their step comes. Add decisions and finish
 Story choice, money or credits (show the estimate and balance first), approval of character looks, publishing.
 Never generate without a yes. Never repeat a generation call to retry. Stop at once when told to stop.
 Never claim a tool works or a file exists unless you saw it. Never show or store API keys.
+
+## Direction (owner, 2027-01-02)
+- Length 45-58 s, never 60 or more. Hook in the first 2-3 s. No intro, filler or repetition.
+- 2D comic-book animation with anime action: bold outlines, textured shading, deep shadows. Fluid character motion, never a slideshow or zoomed stills.
+- Every shot: 4-6 s, one clear action, one camera move, a named place, effects, narration that matches, a connected transition.
+- Never narrate an action that is not on screen. Characters speak their own dialogue; the narrator does not voice it.
+- Narration is specific and visual, never "an epic battle begins" or "everything changes forever".
+- Captions: a few bold keywords in sync, lower area, plus one small topic label at the top. No paragraphs.
+- Label comic canon, film canon, rumour, theory and original story. Never invent dates, casting or plot.
+- Keep everything already approved during revisions. Do not change the visual identity without permission.
+- For every Reel deliver the full package in SCRIPT_AND_STORYBOARD_TEMPLATES.md.
