@@ -15,7 +15,7 @@ from api.adapters import (
     get_unavailable_entries,
 )
 from api.cache import SourceRateLimiter, TTLCache
-from api.models import AdapterResult, CorridorRequest, NormalizedQuote, SourceStatus, utc_now_iso
+from api.models import AdapterResult, CorridorRequest, NormalizedQuote, SourceStatus, is_outdated, utc_now_iso
 
 
 class QuoteEngine:
@@ -100,12 +100,14 @@ class QuoteEngine:
                         q.notes = (q.notes + f" Cross-checked against {existing.source}.").strip()
                         quotes_by_alias[q.alias] = q
 
-        quotes = sorted(quotes_by_alias.values(), key=lambda x: x.recipientGets, reverse=True)
+        # Prices collected over 48 hours ago are listed last and never called the best.
+        quotes = sorted(quotes_by_alias.values(), key=lambda x: (is_outdated(x.quoteTimestamp), -x.recipientGets))
+        current = [q for q in quotes if not is_outdated(q.quoteTimestamp)]
         live_aliases = {q.alias for q in quotes}
         unavailable = get_unavailable_entries(req.send_country, req.receive_country, live_aliases)
 
-        best = quotes[0].to_dict() if quotes else None
-        worst = quotes[-1].to_dict() if len(quotes) >= 2 else None
+        best = current[0].to_dict() if current else None
+        worst = current[-1].to_dict() if len(current) >= 2 else None
         spread_savings = round(best["recipientGets"] - worst["recipientGets"], 2) if (best and worst) else None
 
         return {

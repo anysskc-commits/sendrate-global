@@ -9,6 +9,7 @@ from api.adapters.base import BaseQuoteAdapter
 from api.adapters.registry import EXCLUDED_ALIASES, PROVIDER_LINKS
 from api.cache import fetch_json_with_retry
 from api.models import (
+    is_outdated,
     CorridorRequest,
     DeliveryEstimate,
     NormalizedQuote,
@@ -102,7 +103,7 @@ class WiseComparisonAdapter(BaseQuoteAdapter):
             ]
             if not matching:
                 continue
-            matching.sort(key=lambda x: float(x["receivedAmount"]), reverse=True)
+            matching.sort(key=lambda x: (is_outdated(x.get("dateCollected")), -float(x["receivedAmount"])))
             best = matching[0]
 
             rate = float(best["rate"])

@@ -441,6 +441,14 @@
     return Math.abs(Number(q.recipientGets) - expected) <= tolerance;
   }
 
+  /* A quote the provider's price was collected for more than 48 hours ago is shown, but never ranked
+     above a current one and never offered as the best deal. Published rates use the same limit. */
+  var MAX_RANKED_AGE_MS = 48 * 60 * 60 * 1000;
+  function isOutdated(collectedAt) {
+    var ms = typeof collectedAt === "string" ? Date.parse(collectedAt) : NaN;
+    return isFinite(ms) && Date.now() - ms > MAX_RANKED_AGE_MS;
+  }
+
   function rankQuotes(list) {
     return (list || []).slice().sort(function (a, b) {
       var as = a.freshness === "stale" || a.isStale ? 1 : 0;
@@ -635,7 +643,9 @@
             if (alias === "ofx" && scVal === null && tcVal === null && OFX_SEND.indexOf(corridor.sendCountry) !== -1) return true;
             if (scVal === null && tcVal === null && ["monese", "revolut", "paypal", "skrill"].indexOf(alias) !== -1) return true;
             return false;
-          }).sort(function (a, b) { return Number(b.receivedAmount) - Number(a.receivedAmount); });
+          }).sort(function (a, b) {
+            return isOutdated(a.dateCollected) - isOutdated(b.dateCollected) || Number(b.receivedAmount) - Number(a.receivedAmount);
+          });
 
           if (!ok.length) return;
           // Keep the best quote for each distinctly disclosed payout method.
@@ -1244,7 +1254,8 @@
       copy.fee = Number(q.fee != null ? q.fee : q.transferFee);
       copy.rate = Number(q.rate != null ? q.rate : q.exchangeRate);
       copy.recipientGets = Number(q.recipientGets);
-      if (q.isStale || q.freshness === "stale") {
+      copy.isOutdated = isOutdated(q.quoteTimestamp || q.quotedAt);
+      if (q.isStale || q.freshness === "stale" || copy.isOutdated) {
         copy.freshness = "stale";
         copy.isStale = true;
       } else if (q.freshness !== "cached" && q.freshness !== "live") {

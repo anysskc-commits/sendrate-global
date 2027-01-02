@@ -37,7 +37,7 @@ ISO2_TO_ISO3: Dict[str, str] = {
     "MX": "MEX",
     "PK": "PAK",
     "BD": "BGD",
-    "LK": "LKR",
+    "LK": "LKA",
     "TH": "THA",
     "VN": "VNM",
     "ID": "IDN",
@@ -87,11 +87,11 @@ class RemitlyDirectAdapter(BaseQuoteAdapter):
 
         fee_obj = est.get("fee") or {}
         try:
-            fee = float(fee_obj.get("total_fee_amount", 0.0))
+            fee = float(fee_obj.get("total_fee_amount"))
         except (TypeError, ValueError):
-            fee = 0.0
-        if fee < 0:
-            fee = 0.0
+            return [], [], f"Remitly did not state its fee for {conduit}."
+        if not 0 <= fee < req.send_amount:
+            return [], [], f"Invalid fee in Remitly response for {conduit}."
 
         # Remitly base_rate applies to the send amount; fee is charged in addition or deducted depending on method.
         # For consistent same-send-amount comparison across providers, recalculate net payout explicitly.

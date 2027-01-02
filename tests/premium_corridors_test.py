@@ -19,7 +19,7 @@ def handler(r):
    sourceCountry=q["sourceCountry"],targetCountry=q["targetCountry"],amount=amount,amountType="SEND",
    providers=[{"alias":"wise","name":"Wise","type":"moneyTransferProvider","quotes":[dict(
     rate=2,fee=1,receivedAmount=(amount-1)*2,sourceCountry=q["sourceCountry"],targetCountry=q["targetCountry"],
-    dateCollected="2026-12-29T01:00:00Z")]}]))
+    dateCollected=ns["RECENT"])]}]))
  return ns["handler"](r)
 
 home=(Path(W.__file__).parents[1]/"web"/"home.js").read_text()

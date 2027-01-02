@@ -7,7 +7,8 @@ vm.runInNewContext(fs.readFileSync(new URL("../web/config.js", import.meta.url),
 const E = require("../web/quote-engine.js");
 
 const req = { sendCountry:"US", receiveCountry:"IN", sourceCurrency:"USD", targetCurrency:"INR", sendAmount:1000 };
-const quote = (extra={}) => ({rate:90, fee:5, receivedAmount:89550, sourceCountry:"US", targetCountry:"IN", dateCollected:"2026-12-29T01:00:00Z", ...extra});
+const RECENT = new Date(Date.now()-3600000).toISOString();
+const quote = (extra={}) => ({rate:90, fee:5, receivedAmount:89550, sourceCountry:"US", targetCountry:"IN", dateCollected:RECENT, ...extra});
 const provider = (alias, quotes=[quote()], extra={}) => ({alias, name:alias, type:"moneyTransferProvider", quotes, ...extra});
 function run(body, r=req) {
   const failed = !!(body && body.errorText);
@@ -113,6 +114,21 @@ await test("uses only supplied delivery estimates and timestamps",async()=>{
  assert.equal(r.deliveryEstimate.label,"Not disclosed");
 });
 
+await test("quotes collected over 48 hours ago never outrank current ones",async()=>{
+ const ago=h=>new Date(Date.now()-h*3600000).toISOString();
+ const res=await run({providers:[
+  provider("wells-fargo",[quote({rate:99,fee:0,receivedAmount:99000,dateCollected:ago(49)})],{type:"bank"}),
+  provider("remitly",[quote({dateCollected:ago(47)})]),
+  provider("wise",[quote({rate:95,fee:5,receivedAmount:94525,dateCollected:ago(60)}),quote({dateCollected:ago(1)})])
+ ]});
+ assert.equal(res.quotes.at(-1).alias,"wells-fargo");
+ assert.equal(res.quotes.at(-1).isOutdated,true);
+ assert.equal(res.quotes.at(-1).freshness,"stale");
+ const wise=res.quotes.find(q=>q.alias==="wise"); // its current quote wins over its older, higher one
+ assert.equal(wise.recipientGets,89550); assert.equal(wise.isOutdated,false);
+ assert.equal(res.quotes.find(q=>q.alias==="remitly").isOutdated,false);
+});
+
 await test("distinguishes live, cached and stale quotes",async()=>{
  const real=Date.now;
  try{
@@ -124,7 +140,7 @@ await test("distinguishes live, cached and stale quotes",async()=>{
   assert.equal(E.getCached(req),null);
   const stale=await run({errorText:"private upstream detail"});
   assert.equal(stale.quotes[0].freshness,"stale");
-  assert.equal(stale.quotes[0].quoteTimestamp,"2026-12-29T01:00:00Z");
+  assert.equal(stale.quotes[0].quoteTimestamp,RECENT);
   assert.ok(!JSON.stringify(stale.sourceStatuses).includes("private upstream detail"));
  }finally{Date.now=real;}
 });
