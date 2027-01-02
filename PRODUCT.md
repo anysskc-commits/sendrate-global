@@ -7,7 +7,7 @@
 web
 
 ## Users
-People sending money abroad, often on a phone, who want to know which service leaves the recipient with the most. Inferred from the product: many are migrant workers sending to South Asia, Africa and the Philippines.
+Migrant workers and their families sending money home, mostly by phone, who want to know which service leaves the recipient with the most. Nepal and India routes come first when choices conflict.
 
 ## Product Purpose
 SendRate Global compares what a recipient actually gets. Success is a visitor finding the best trustworthy option for their route and amount, then finishing on the provider's own site.
@@ -33,8 +33,9 @@ Real rate data in `web/data/`. There are no testimonials, user counts, awards, p
 ## Product Principles
 1. The true amount received comes first.
 2. An unknown fee, time or rate is shown as unknown.
-3. Improve the existing pages step by step. Working features stay.
-4. Phones first. Fast on a slow connection.
+3. Get visitors to the best option in the fewest taps, without hiding where a number came from.
+4. Improve the existing pages step by step. Working features stay.
+5. Phones first. Fast on a slow connection.
 
 ## Accessibility & Inclusion
 44 px touch targets, visible focus, readable contrast in light and dark, and no meaning carried by color alone.

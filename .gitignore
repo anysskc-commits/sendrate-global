@@ -17,6 +17,7 @@ preview-*.png
 .DS_Store
 data-private/
 
-# Impeccable: local state only. config.json is shared.
+# Impeccable: shared settings stay in git, local state does not.
 .impeccable/*
 !.impeccable/config.json
+!.impeccable/design.json
