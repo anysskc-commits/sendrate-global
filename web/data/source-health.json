@@ -1,7 +1,7 @@
 {
  "schema": 1,
- "generatedAt": "2027-01-02T10:59:55Z",
- "refreshAt": "2027-01-02T10:37:17Z",
+ "generatedAt": "2027-01-02T11:11:33Z",
+ "refreshAt": "2027-01-02T11:07:17Z",
  "counts": {
   "ok": 30,
   "failing": 0,
@@ -18,8 +18,8 @@
    "state": "ok",
    "rates": 8,
    "consecutiveFailures": 0,
-   "lastSuccess": "2027-01-02T10:37:17Z",
-   "runs": 4,
+   "lastSuccess": "2027-01-02T11:07:17Z",
+   "runs": 5,
    "failures": 0
   },
   "al-zaman-qa": {
@@ -27,8 +27,8 @@
    "state": "ok",
    "rates": 7,
    "consecutiveFailures": 0,
-   "lastSuccess": "2027-01-02T10:37:17Z",
-   "runs": 4,
+   "lastSuccess": "2027-01-02T11:07:17Z",
+   "runs": 5,
    "failures": 0
   },
   "biieco-bh": {
@@ -36,8 +36,8 @@
    "state": "ok",
    "rates": 6,
    "consecutiveFailures": 0,
-   "lastSuccess": "2027-01-02T10:37:17Z",
-   "runs": 4,
+   "lastSuccess": "2027-01-02T11:07:17Z",
+   "runs": 5,
    "failures": 0
   },
   "city-exchange-qa": {
@@ -45,8 +45,8 @@
    "state": "ok",
    "rates": 13,
    "consecutiveFailures": 0,
-   "lastSuccess": "2027-01-02T10:37:17Z",
-   "runs": 4,
+   "lastSuccess": "2027-01-02T11:07:17Z",
+   "runs": 5,
    "failures": 0
   },
   "cross-kr": {
@@ -54,8 +54,8 @@
    "state": "ok",
    "rates": 4,
    "consecutiveFailures": 0,
-   "lastSuccess": "2027-01-02T10:37:17Z",
-   "runs": 4,
+   "lastSuccess": "2027-01-02T11:07:17Z",
+   "runs": 5,
    "failures": 0
   },
   "dcom-jp": {
@@ -63,8 +63,8 @@
    "state": "ok",
    "rates": 18,
    "consecutiveFailures": 0,
-   "lastSuccess": "2027-01-02T10:37:17Z",
-   "runs": 4,
+   "lastSuccess": "2027-01-02T11:07:17Z",
+   "runs": 5,
    "failures": 0
   },
   "eastern-qa": {
@@ -72,8 +72,8 @@
    "state": "ok",
    "rates": 11,
    "consecutiveFailures": 0,
-   "lastSuccess": "2027-01-02T10:37:17Z",
-   "runs": 4,
+   "lastSuccess": "2027-01-02T11:07:17Z",
+   "runs": 5,
    "failures": 0
   },
   "expresslinks-gb": {
@@ -81,8 +81,8 @@
    "state": "ok",
    "rates": 5,
    "consecutiveFailures": 0,
-   "lastSuccess": "2027-01-02T10:37:17Z",
-   "runs": 4,
+   "lastSuccess": "2027-01-02T11:07:17Z",
+   "runs": 5,
    "failures": 0
   },
   "federal-ae": {
@@ -90,8 +90,8 @@
    "state": "ok",
    "rates": 8,
    "consecutiveFailures": 0,
-   "lastSuccess": "2027-01-02T10:37:17Z",
-   "runs": 4,
+   "lastSuccess": "2027-01-02T11:07:17Z",
+   "runs": 5,
    "failures": 0
   },
   "felix-us": {
@@ -99,8 +99,8 @@
    "state": "ok",
    "rates": 8,
    "consecutiveFailures": 0,
-   "lastSuccess": "2027-01-02T10:37:17Z",
-   "runs": 4,
+   "lastSuccess": "2027-01-02T11:07:17Z",
+   "runs": 5,
    "failures": 0
   },
   "global-exchange-qa": {
@@ -108,8 +108,8 @@
    "state": "ok",
    "rates": 12,
    "consecutiveFailures": 0,
-   "lastSuccess": "2027-01-02T10:37:17Z",
-   "runs": 4,
+   "lastSuccess": "2027-01-02T11:07:17Z",
+   "runs": 5,
    "failures": 0
   },
   "hadi-ae": {
@@ -117,8 +117,8 @@
    "state": "ok",
    "rates": 6,
    "consecutiveFailures": 0,
-   "lastSuccess": "2027-01-02T10:37:17Z",
-   "runs": 4,
+   "lastSuccess": "2027-01-02T11:07:17Z",
+   "runs": 5,
    "failures": 0
   },
   "ime": {
@@ -126,8 +126,8 @@
    "state": "ok",
    "rates": 5,
    "consecutiveFailures": 0,
-   "lastSuccess": "2027-01-02T10:37:17Z",
-   "runs": 4,
+   "lastSuccess": "2027-01-02T11:07:17Z",
+   "runs": 5,
    "failures": 0
   },
   "kangaroo-au": {
@@ -135,8 +135,8 @@
    "state": "ok",
    "rates": 18,
    "consecutiveFailures": 0,
-   "lastSuccess": "2027-01-02T10:37:17Z",
-   "runs": 4,
+   "lastSuccess": "2027-01-02T11:07:17Z",
+   "runs": 5,
    "failures": 0
   },
   "kbe-kw": {
@@ -144,8 +144,8 @@
    "state": "ok",
    "rates": 14,
    "consecutiveFailures": 0,
-   "lastSuccess": "2027-01-02T10:37:17Z",
-   "runs": 4,
+   "lastSuccess": "2027-01-02T11:07:17Z",
+   "runs": 5,
    "failures": 0
   },
   "lotus-my": {
@@ -153,8 +153,8 @@
    "state": "ok",
    "rates": 7,
    "consecutiveFailures": 0,
-   "lastSuccess": "2027-01-02T10:37:17Z",
-   "runs": 4,
+   "lastSuccess": "2027-01-02T11:07:17Z",
+   "runs": 5,
    "failures": 0
   },
   "multinet-ae": {
@@ -162,8 +162,8 @@
    "state": "ok",
    "rates": 6,
    "consecutiveFailures": 0,
-   "lastSuccess": "2027-01-02T10:37:17Z",
-   "runs": 4,
+   "lastSuccess": "2027-01-02T11:07:17Z",
+   "runs": 5,
    "failures": 0
   },
   "musandam-om": {
@@ -171,8 +171,8 @@
    "state": "ok",
    "rates": 5,
    "consecutiveFailures": 0,
-   "lastSuccess": "2027-01-02T10:37:17Z",
-   "runs": 4,
+   "lastSuccess": "2027-01-02T11:07:17Z",
+   "runs": 5,
    "failures": 0
   },
   "national-exchange-qa": {
@@ -180,8 +180,8 @@
    "state": "ok",
    "rates": 8,
    "consecutiveFailures": 0,
-   "lastSuccess": "2027-01-02T10:37:17Z",
-   "runs": 4,
+   "lastSuccess": "2027-01-02T11:07:17Z",
+   "runs": 5,
    "failures": 0
   },
   "omt-gb": {
@@ -199,8 +199,8 @@
    "state": "ok",
    "rates": 4,
    "consecutiveFailures": 0,
-   "lastSuccess": "2027-01-02T10:37:17Z",
-   "runs": 4,
+   "lastSuccess": "2027-01-02T11:07:17Z",
+   "runs": 5,
    "failures": 0
   },
   "orient-ae": {
@@ -208,8 +208,8 @@
    "state": "ok",
    "rates": 18,
    "consecutiveFailures": 0,
-   "lastSuccess": "2027-01-02T10:37:17Z",
-   "runs": 4,
+   "lastSuccess": "2027-01-02T11:07:17Z",
+   "runs": 5,
    "failures": 0
   },
   "pk-om": {
@@ -217,8 +217,8 @@
    "state": "ok",
    "rates": 14,
    "consecutiveFailures": 0,
-   "lastSuccess": "2027-01-02T10:37:17Z",
-   "runs": 4,
+   "lastSuccess": "2027-01-02T11:07:17Z",
+   "runs": 5,
    "failures": 0
   },
   "progoti-ae": {
@@ -226,8 +226,8 @@
    "state": "ok",
    "rates": 6,
    "consecutiveFailures": 0,
-   "lastSuccess": "2027-01-02T10:37:17Z",
-   "runs": 4,
+   "lastSuccess": "2027-01-02T11:07:17Z",
+   "runs": 5,
    "failures": 0
   },
   "sbicosmoney-kr": {
@@ -235,8 +235,8 @@
    "state": "ok",
    "rates": 15,
    "consecutiveFailures": 0,
-   "lastSuccess": "2027-01-02T10:37:17Z",
-   "runs": 4,
+   "lastSuccess": "2027-01-02T11:07:17Z",
+   "runs": 5,
    "failures": 0
   },
   "sharaf-ae": {
@@ -244,8 +244,8 @@
    "state": "ok",
    "rates": 28,
    "consecutiveFailures": 0,
-   "lastSuccess": "2027-01-02T10:37:17Z",
-   "runs": 4,
+   "lastSuccess": "2027-01-02T11:07:17Z",
+   "runs": 5,
    "failures": 0
   },
   "smtj-jp": {
@@ -253,8 +253,8 @@
    "state": "ok",
    "rates": 5,
    "consecutiveFailures": 0,
-   "lastSuccess": "2027-01-02T10:37:17Z",
-   "runs": 4,
+   "lastSuccess": "2027-01-02T11:07:17Z",
+   "runs": 5,
    "failures": 0
   },
   "speedfast-gb": {
@@ -262,8 +262,8 @@
    "state": "ok",
    "rates": 2,
    "consecutiveFailures": 0,
-   "lastSuccess": "2027-01-02T10:37:17Z",
-   "runs": 4,
+   "lastSuccess": "2027-01-02T11:07:17Z",
+   "runs": 5,
    "failures": 0
   },
   "sydneyforex-au": {
@@ -271,8 +271,8 @@
    "state": "ok",
    "rates": 1,
    "consecutiveFailures": 0,
-   "lastSuccess": "2027-01-02T10:37:17Z",
-   "runs": 4,
+   "lastSuccess": "2027-01-02T11:07:17Z",
+   "runs": 5,
    "failures": 0
   },
   "unitylink-gb": {
@@ -280,8 +280,8 @@
    "state": "ok",
    "rates": 5,
    "consecutiveFailures": 0,
-   "lastSuccess": "2027-01-02T10:37:17Z",
-   "runs": 4,
+   "lastSuccess": "2027-01-02T11:07:17Z",
+   "runs": 5,
    "failures": 0
   },
   "universal-ae": {
@@ -289,8 +289,8 @@
    "state": "ok",
    "rates": 11,
    "consecutiveFailures": 0,
-   "lastSuccess": "2027-01-02T10:37:17Z",
-   "runs": 4,
+   "lastSuccess": "2027-01-02T11:07:17Z",
+   "runs": 5,
    "failures": 0
   }
  },
