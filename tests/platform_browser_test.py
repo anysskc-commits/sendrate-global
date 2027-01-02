@@ -177,6 +177,31 @@ def main():
         check("country search", page.inner_text("#country-count") == "1 country" and fits(page) and not errors)
         ctx.close()
 
+        # Past prices, label guide, directory reasons, visitor submissions
+        for width in (360, 1200):
+            ctx, page, errors = visit("index.html?send=AE&receive=IN&from=AED&to=INR", width)
+            page.locator("#past-prices summary").first.wait_for(timeout=10000)
+            page.locator("#past-prices summary").first.click()
+            text = page.inner_text("#past-prices")
+            check(f"{width}px: past prices are dated and credit the World Bank", "World Bank" in text and "2025" in text and page.locator("#past-prices tbody tr").count() > 0, text[:200])
+            page.locator(".rate-types summary").click()
+            check(f"{width}px: the rate labels are explained", "Never ranked" in page.inner_text(".rate-types"), page.inner_text(".rate-types"))
+            check(f"{width}px: no overflow with both panels open", fits(page) and not errors, errors)
+            ctx.close()
+            ctx, page, errors = visit("providers.html", width)
+            page.fill("#dir-search", "taptap")
+            check(f"{width}px: Taptap Send is listed with the reason it has no rate", "terms" in page.inner_text("#provider-list").lower() and "No rate data" in page.inner_text("#provider-list"), page.inner_text("#provider-list"))
+            check(f"{width}px: no submission form without a backend", not page.is_visible("#suggest-rate") and fits(page) and not errors, errors)
+            ctx.close()
+        ctx, page, errors = visit("providers.html", 360, config="https://backend.example", bypass_csp=True)
+        for k, v in (("provider", "Mock Pay"), ("from", "US"), ("cur", "USD"), ("to", "NP"), ("tocur", "NPR"), ("amount", "1000"), ("rate", "150"), ("url", "https://mock.example/")):
+            page.fill(f"#sg-{k}", v)
+        page.click("#suggest-rate button")
+        page.wait_for_timeout(300)
+        check("a visitor can send a rate for checking", sent and sent[-1].get("provider") == "Mock Pay" and "fee" not in sent[-1] and page.inner_text("#suggest-msg") and fits(page) and not errors, sent)
+        sent.clear()
+        ctx.close()
+
         # Alerts
         ctx, page, errors = visit("alerts.html", 360)
         check("email alerts are marked unavailable without a backend", page.is_visible("#email-off") and not page.is_visible("#email-form"))

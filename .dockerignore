@@ -1,5 +1,6 @@
 *
 !api
+!scripts/quote_model.py
 !web/data
 **/__pycache__
 **/*.db*

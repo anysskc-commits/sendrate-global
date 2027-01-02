@@ -2,7 +2,7 @@
   "openapi": "3.1.0",
   "info": {
     "title": "SendRate Global API",
-    "version": "1.1.0",
+    "version": "1.2.0",
     "description": "Read-only comparison data plus opt-in email alerts. Every entry says whether it is a live quote, a published rate or a market reference. A fee of null means the fee is unknown, never zero."
   },
   "paths": {
@@ -265,6 +265,198 @@
         "responses": {
           "200": {
             "description": "OpenAPI document"
+          }
+        }
+      }
+    },
+    "/api/v1/compare": {
+      "get": {
+        "summary": "Every kind of price for a route in the standard quote shape, checked and ranked by category",
+        "parameters": [
+          {
+            "name": "send",
+            "in": "query",
+            "required": false,
+            "description": "Sending country, such as US",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "receive",
+            "in": "query",
+            "required": false,
+            "description": "Receiving country, such as IN",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "sc",
+            "in": "query",
+            "required": false,
+            "description": "Sending currency",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "tc",
+            "in": "query",
+            "required": false,
+            "description": "Receiving currency",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "amount",
+            "in": "query",
+            "schema": {
+              "type": "number",
+              "exclusiveMinimum": 0,
+              "maximum": 1000000000.0
+            }
+          },
+          {
+            "name": "paymentMethod",
+            "in": "query",
+            "required": false,
+            "description": "How the sender pays",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "bank",
+                "debit",
+                "debit_card",
+                "credit",
+                "credit_card",
+                "cash",
+                "wallet"
+              ]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "best, verified, observed, estimated, unranked and references"
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "429": {
+            "description": "Too many requests"
+          },
+          "503": {
+            "description": "Busy"
+          }
+        }
+      }
+    },
+    "/api/v1/acquisition": {
+      "get": {
+        "summary": "How each provider's prices are, or could be, obtained",
+        "responses": {
+          "200": {
+            "description": "Totals and one row per provider"
+          }
+        }
+      }
+    },
+    "/api/v1/submissions": {
+      "post": {
+        "summary": "Suggest a rate you were shown. It stays unverified and unpublished until a person has checked it.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "provider",
+                  "country",
+                  "currency",
+                  "to_currency",
+                  "rate",
+                  "send_amount",
+                  "source_url"
+                ],
+                "properties": {
+                  "provider": {
+                    "type": "string"
+                  },
+                  "country": {
+                    "type": "string",
+                    "description": "Sending country, such as US"
+                  },
+                  "currency": {
+                    "type": "string"
+                  },
+                  "to_country": {
+                    "type": "string"
+                  },
+                  "to_currency": {
+                    "type": "string"
+                  },
+                  "rate": {
+                    "type": "number",
+                    "exclusiveMinimum": 0
+                  },
+                  "send_amount": {
+                    "type": "number",
+                    "exclusiveMinimum": 0
+                  },
+                  "fee": {
+                    "type": "number",
+                    "minimum": 0,
+                    "description": "Leave out when unknown"
+                  },
+                  "recipient_gets": {
+                    "type": "number",
+                    "exclusiveMinimum": 0
+                  },
+                  "payout_method": {
+                    "enum": [
+                      "bank_deposit",
+                      "cash_pickup",
+                      "mobile_wallet",
+                      "home_delivery",
+                      "card",
+                      "other"
+                    ]
+                  },
+                  "delivery": {
+                    "type": "string"
+                  },
+                  "observed_at": {
+                    "type": "string",
+                    "format": "date-time",
+                    "description": "Within the last 24 hours"
+                  },
+                  "source_url": {
+                    "type": "string",
+                    "format": "uri"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "202": {
+            "description": "Waiting for review"
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "415": {
+            "description": "Not JSON"
+          },
+          "429": {
+            "description": "Too many requests"
+          },
+          "503": {
+            "description": "The review queue is full"
           }
         }
       }

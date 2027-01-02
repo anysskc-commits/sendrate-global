@@ -19,6 +19,8 @@ Zero-dependency Python 3.12 server-side quote comparison engine with independent
 - `api/public_alerts.py`, `api/mailer.py` — Email alert sign-up, signed links and sending.
 - `api/worker.py` — The 30-minute job: refresh data files, check alerts, delete expired records.
 - `api/admin.py` — Private admin dashboard, on its own port.
+- `api/rate_entry.py` — Checks rates typed in by administrators or sent by visitors. Nothing is public before an administrator approves it.
+- `api/standard.py` — `/api/v1/compare`: every kind of price for a route in the shape defined by `scripts/quote_model.py`, ranked by category.
 - `api/store.py`, `api/plans.py`, `api/settings.py`, `api/feeds.py` — SQLite storage, plan limits, environment variables, and the site's data files.
 
 Deployment, roles and backups: [DEPLOYMENT.md](../DEPLOYMENT.md).

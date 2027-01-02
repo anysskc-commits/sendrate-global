@@ -23,11 +23,13 @@ class TestAdminApproval(unittest.TestCase):
         self.assertEqual(reg["schema"], 1)
         rc = A.main(["verify"])
         self.assertEqual(rc, 0)
-        # Every currently configured source must be grandfathered as approved
+        # Every configured source is approved, or is registered as waiting for the owner.
         all_sources = A.all_code_sources()
         self.assertGreaterEqual(len(all_sources), 20)
         for sid, src in all_sources.items():
             status, reason = A.check_source(src, reg)
+            if status == "pending" and reg["pending"].get(sid, {}).get("configHash") == A.config_hash(src):
+                continue
             self.assertEqual(status, "approved", f"{sid} should be approved, got {status}: {reason}")
 
     def test_new_source_is_quarantined_until_approved(self):
@@ -91,8 +93,25 @@ class TestAdminApproval(unittest.TestCase):
         reg["rejected"]["dcom-jp"] = reg["approved"].pop("dcom-jp")
         ok_pub, q_pub = A.filter_approved_sources(P.SOURCES, reg, log=lambda _: None)
         self.assertTrue(all(s["id"] != "dcom-jp" for s in ok_pub))
-        self.assertEqual([q["id"] for q in q_pub], ["dcom-jp"])
+        self.assertIn("dcom-jp", [q["id"] for q in q_pub])
+        self.assertTrue(all(q["id"] == "dcom-jp" or q["id"] in reg["pending"] for q in q_pub))
         self.assertGreater(len(ok_pub), 5)
+
+    def test_provider_correction(self):
+        self.assertEqual(A.parse_command("/provider taptap-send send=GB,US"), ("provider", "taptap-send", ["send=GB,US"]))
+        self.assertEqual(A.parse_command("/provider taptap-send")[0], "invalid")
+        with tempfile.TemporaryDirectory() as td:
+            path = Path(td) / "r.json"
+            path.write_text(A.RESEARCH_PATH.read_text(encoding="utf-8"), encoding="utf-8")
+            r = A.correct_provider("taptap-send", ["send=us,GB", "website=https://www.taptapsend.com/", "reason=terms_restrict"], path)
+            self.assertEqual(r["sendCountries"], ["GB", "US"])
+            before = path.read_text(encoding="utf-8")
+            for bad in (["website=javascript:alert(1)"], ["website=http://x.com/"], ["send=USA"], ["reason=because"], ["name=x"]):
+                with self.assertRaises(ValueError):
+                    A.correct_provider("taptap-send", bad, path)
+            with self.assertRaises(ValueError):
+                A.correct_provider("nobody", ["send=GB"], path)
+            self.assertEqual(path.read_text(encoding="utf-8"), before)
 
 
 if __name__ == "__main__":

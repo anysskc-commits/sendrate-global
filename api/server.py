@@ -10,7 +10,7 @@ import time
 from typing import Optional
 import urllib.parse
 
-from api import feeds, settings
+from api import feeds, rate_entry, settings, standard
 from api.engine import QuoteEngine
 from api.models import CorridorRequest, utc_now_iso
 from api.public_alerts import AlertRoutes
@@ -65,6 +65,7 @@ def make_handler(engine: QuoteEngine, store: Optional[Store] = None):
     """Request handler. Without a store only quotes, sources, published rates and health are served."""
     limiter = ClientLimiter()
     alerts = AlertRoutes(store, ClientLimiter(limit=5, window=3600.0)) if store else None
+    submissions = ClientLimiter(limit=5, window=3600.0)
     slots = threading.BoundedSemaphore(MAX_CONCURRENT)
 
     class QuoteAPIHandler(BaseHTTPRequestHandler):
@@ -127,7 +128,11 @@ def make_handler(engine: QuoteEngine, store: Optional[Store] = None):
                 self._send_json(200, {"sources": engine.list_sources(), "time": utc_now_iso()})
                 return
 
-            if path == "/api/v1/quotes":
+            if path == "/api/v1/acquisition":
+                self._send_json(200, feeds.load("acquisition.json"))
+                return
+
+            if path in ("/api/v1/quotes", "/api/v1/compare"):
                 qs = urllib.parse.parse_qs(parsed.query)
                 sc = (qs.get("send", ["US"])[0] or "US").upper()
                 tc = (qs.get("receive", ["IN"])[0] or "IN").upper()
@@ -182,7 +187,7 @@ def make_handler(engine: QuoteEngine, store: Optional[Store] = None):
                     for src in result.get("sourceStatuses", []):
                         if src.get("status") == "error":
                             store.failure("quote source", f"{src.get('adapterId')}: {src.get('detail', '')}")
-                self._send_json(200, result)
+                self._send_json(200, standard.compare(result, store) if path == "/api/v1/compare" else result)
                 return
 
             self._send_json(404, {"error": "Endpoint not found. See /api/v1/openapi.json."})
@@ -191,6 +196,9 @@ def make_handler(engine: QuoteEngine, store: Optional[Store] = None):
             path = urllib.parse.urlparse(self.path).path.rstrip("/")
             if path.startswith("/api/v1/alerts") and alerts:
                 alerts.post(self, path)
+                return
+            if path == "/api/v1/submissions" and store:
+                rate_entry.submit(self, store, submissions)
                 return
             self._send_json(404, {"error": "Endpoint not found. See /api/v1/openapi.json."})
 

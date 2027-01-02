@@ -29,10 +29,12 @@
   <script src="quote-engine.js?v=20270102b" defer></script>
   <script src="cost-model.js?v=20270102a" defer></script>
   <script src="compare-tray.js?v=20270102a" defer></script>
-  <script src="home.js?v=20270102b" defer></script>
+  <script src="published-data.js?v=20270102a" defer></script>
+  <script src="benchmarks.js?v=20270102d" defer></script>
+  <script src="home.js?v=20270102d" defer></script>
   <link rel="stylesheet" href="theme.css?v=20261231qf7">
   <link rel="stylesheet" href="redesign.css?v=20261231qf7">
-  <link rel="stylesheet" href="platform.css?v=20270102c">
+  <link rel="stylesheet" href="platform.css?v=20270102d">
   <script src="redesign.js?v=20261231qf7" defer></script>
   <script src="theme.js?v=20261231qf7"></script>
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://anysskc-commits.github.io/sendrate-global/#org","name":"SendRate Global","url":"https://anysskc-commits.github.io/sendrate-global/"},{"@type":"WebSite","name":"SendRate Global","url":"https://anysskc-commits.github.io/sendrate-global/","publisher":{"@id":"https://anysskc-commits.github.io/sendrate-global/#org"}}]}</script>
@@ -263,6 +265,20 @@
       <section id="compare-tray" class="card compare-tray" aria-label="Side-by-side comparison" hidden></section>
 
       <section id="gulf-board" class="card gulf-board" aria-labelledby="gulf-board-title" tabindex="-1" hidden></section>
+
+      <section id="past-prices" class="card past-prices" aria-label="Past prices" hidden></section>
+
+      <details class="card rate-types">
+        <summary><h2>What the rate labels mean</h2></summary>
+        <dl class="dir-facts">
+          <dt>Live provider quote</dt><dd>The provider's own price for your amount, fetched when you compare.</dd>
+          <dt>Quote, collected by Wise</dt><dd>Wise checks other providers about once an hour and adjusts the price to today's market. These quotes can win “Best payout”. Check the final price with the provider.</dd>
+          <dt>Published rate</dt><dd>Read from the provider's own rate page about every 30 minutes, and listed separately.</dd>
+          <dt>Market reference</dt><dd>A benchmark for comparing. Nobody offers it for transfers.</dd>
+          <dt>Past prices</dt><dd>From a World Bank survey, with its date. Never ranked.</dd>
+        </dl>
+        <p class="fine">Some providers have no rate here because their terms, their site or a missing public price prevents it. The <a href="providers.html">provider directory</a> gives the reason for each one.</p>
+      </details>
     </section>
 
     <section class="card home-wide mf-corridors">

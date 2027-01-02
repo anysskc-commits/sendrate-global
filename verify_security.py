@@ -99,8 +99,8 @@ def check_sync():
     check("docs/vercel.json does not exist", not os.path.exists(os.path.join(DOCS, "vercel.json")))
     check("docs/_headers does not exist", not os.path.exists(os.path.join(DOCS, "_headers")))
     made = sum(GENERATED in read(os.path.join(WEB, f)) for f in os.listdir(WEB) if f.endswith(".html"))
-    check("docs/ has 78 top-level files (77 site files + .nojekyll) besides generated pages", len(docs_files) - made == 78, f"found {len(docs_files) - made}")
-    check("web/ has 81 top-level entries (77 site files + fonts/ + data/ + vercel.json + _headers) besides generated pages", len(os.listdir(WEB)) - made == 81, f"found {len(os.listdir(WEB)) - made}")
+    check("docs/ has 80 top-level files (79 site files + .nojekyll) besides generated pages", len(docs_files) - made == 80, f"found {len(docs_files) - made}")
+    check("web/ has 83 top-level entries (79 site files + fonts/ + data/ + vercel.json + _headers) besides generated pages", len(os.listdir(WEB)) - made == 83, f"found {len(os.listdir(WEB)) - made}")
     expected_docs = sorted(web_files + [".nojekyll"])
     check("docs/ file list equals web/ minus vercel.json and _headers plus .nojekyll", docs_files == expected_docs,
           f"docs-only {sorted(set(docs_files) - set(expected_docs))}, web-only {sorted(set(expected_docs) - set(docs_files))}")

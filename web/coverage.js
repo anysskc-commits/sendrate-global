@@ -53,7 +53,7 @@
     Object.keys(h.sources).sort(function (a, b) { return h.sources[b].consecutiveFailures - h.sources[a].consecutiveFailures || h.sources[a].provider.localeCompare(h.sources[b].provider); }).forEach(function (k) {
       var s = h.sources[k], tr = U.el("tr", "", body);
       U.el("th", s.provider, tr).scope = "row";
-      U.el("td", s.state === "ok" ? "Working" : s.state === "disabled" ? "Switched off" : "Failing (" + s.consecutiveFailures + " in a row)", tr);
+      U.el("td", s.state === "ok" ? "Working" : s.state === "disabled" ? (s.approval === "pending" ? "Waiting for approval" : "Switched off") : "Failing (" + s.consecutiveFailures + " in a row)", tr);
       U.el("td", String(s.rates), tr, "num");
       U.el("td", U.when(s.lastSuccess), tr);
     });

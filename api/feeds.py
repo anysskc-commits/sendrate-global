@@ -13,7 +13,7 @@ from api import settings
 from api.cache import fetch_json_with_retry
 from api.store import now
 
-FILES = ("published-rates.json", "approved-sources.json", "providers.json", "coverage.json", "source-health.json")
+FILES = ("published-rates.json", "approved-sources.json", "providers.json", "coverage.json", "source-health.json", "acquisition.json")
 MAX_AGE = timedelta(hours=48)
 
 

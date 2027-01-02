@@ -23,15 +23,17 @@ import urllib.request
 
 from api import feeds, settings
 from api.plans import PLANS
+from api.rate_entry import MAX_RATE_HOURS, parse_rate
 from api.server import ClientLimiter
 from api.store import ROLES, Store, iso, now
+from scripts import quote_model as Q
 
 log = logging.getLogger("sendrate.admin")
+REASONS = ("terms_restrict", "access_blocked", "robots_or_access", "no_public_rate", "partner_only", "not_reviewed")
 RANK = {r: n for n, r in enumerate(ROLES)}
-NAV = [("", "Overview"), ("providers", "Providers"), ("corridors", "Corridors"), ("sources", "Sources"), ("rates", "Manual rates"), ("history", "Rate history"),
+NAV = [("", "Overview"), ("providers", "Providers"), ("corridors", "Corridors"), ("sources", "Sources"), ("monitoring", "Collection"), ("rates", "Manual rates"), ("history", "Rate history"),
        ("subscribers", "Subscribers"), ("alerts", "Alerts"), ("failures", "Failures"), ("usage", "Usage"), ("users", "Users"), ("audit", "Audit log")]
 COOKIE = "sendrate_admin"
-MAX_RATE_HOURS = 48
 CSS = """:root{color-scheme:light dark;--line:#8884;--accent:light-dark(#0b6b63,#4fd1b8)}*{box-sizing:border-box}
 body{font:15px/1.5 system-ui,sans-serif;margin:0}header{display:flex;flex-wrap:wrap;gap:4px 16px;align-items:center;padding:8px 20px;border-bottom:1px solid var(--line)}
 header a{padding:10px 0;color:inherit}header a[aria-current]{color:var(--accent);font-weight:700}header form{margin-left:auto}
@@ -57,56 +59,28 @@ def link(url: str) -> tuple:
     return ("html", f'<a href="{e(url)}" target="_blank" rel="noopener noreferrer">{e(urllib.parse.urlparse(url).hostname or "")}</a>' if str(url).startswith("https://") else "")
 
 
-def github_comment(body: str) -> None:
-    """Post the owner command that the approval workflow acts on. Needs a token that belongs to the repository owner."""
+def github_post(path: str, payload: dict, want: int) -> None:
     g = settings.github()
-    if not g["token"] or not g["issue"].isdigit() or not re.fullmatch(r"[\w.-]+/[\w.-]+", g["repo"]):
+    if not g["token"] or not re.fullmatch(r"[\w.-]+/[\w.-]+", g["repo"]):
         raise RuntimeError("not configured")
-    req = urllib.request.Request(f"https://api.github.com/repos/{g['repo']}/issues/{g['issue']}/comments", data=json.dumps({"body": body}).encode(), method="POST",
+    req = urllib.request.Request(f"https://api.github.com/repos/{g['repo']}/{path}", data=json.dumps(payload).encode(), method="POST",
                                  headers={"Authorization": f"Bearer {g['token']}", "Accept": "application/vnd.github+json", "Content-Type": "application/json", "User-Agent": "sendrate-admin"})
     with urllib.request.urlopen(req, timeout=15) as res:
-        if res.status != 201:
-            raise RuntimeError(f"GitHub answered {res.status}")
+        if res.status != want:
+            raise OSError(f"GitHub answered {res.status}")
 
 
-def parse_rate(f: dict) -> dict:
-    """Validate a manual rate. Raises ValueError with a message for the form."""
-    def code(name, size, label, optional=False):
-        v = f.get(name, "").strip().upper()
-        if optional and not v:
-            return None
-        if not re.fullmatch(rf"[A-Z]{{{size}}}", v):
-            raise ValueError(f"{label} needs {size} letters.")
-        return v
+def github_comment(body: str) -> None:
+    """Post the owner command that the approval workflow acts on. Needs a token that belongs to the repository owner."""
+    issue = settings.github()["issue"]
+    if not issue.isdigit():
+        raise RuntimeError("not configured")
+    github_post(f"issues/{issue}/comments", {"body": body}, 201)
 
-    def number(name, label):
-        try:
-            v = float(f.get(name, "").replace(",", ""))
-        except ValueError:
-            raise ValueError(f"{label} must be a number.") from None
-        if not 0 <= v < 1e9:
-            raise ValueError(f"{label} is out of range.")
-        return v
 
-    provider, url = f.get("provider", "").strip(), f.get("source_url", "").strip()
-    if not 2 <= len(provider) <= 80:
-        raise ValueError("Enter the provider's name.")
-    parts = urllib.parse.urlparse(url)
-    if parts.scheme != "https" or not parts.hostname or "." not in parts.hostname or parts.username or len(url) > 500:
-        raise ValueError("Enter the https address of the page that shows this rate.")
-    try:
-        hours = int(f.get("hours", ""))
-    except ValueError:
-        hours = 0
-    if not 1 <= hours <= MAX_RATE_HOURS:
-        raise ValueError(f"A manual rate can be shown for 1 to {MAX_RATE_HOURS} hours.")
-    r = {"provider": provider, "country": code("country", 2, "Sending country"), "currency": code("currency", 3, "Sending currency"),
-         "to_currency": code("to_currency", 3, "Receiving currency"), "to_country": code("to_country", 2, "Receiving country", True),
-         "rate": number("rate", "Rate"), "fee": number("fee", "Fee") if f.get("fee", "").strip() else None, "source_url": url,
-         "observed_at": iso(), "expires_at": iso(now() + timedelta(hours=hours))}
-    if r["rate"] <= 0 or r["currency"] == r["to_currency"]:
-        raise ValueError("Enter a rate above zero between two different currencies.")
-    return r
+def github_refresh() -> None:
+    """Start the normal refresh job now. GitHub queues it behind a running one, so two never run together."""
+    github_post("actions/workflows/gulf-rates.yml/dispatches", {"ref": "main"}, 204)
 
 
 class Pages:
@@ -139,8 +113,38 @@ class Pages:
         rows = [(p["name"], p["category"].replace("_", " "), p["integration"].replace("_", " "), p["verification"].replace("_", " "), p["method"] or "", p["corridorCount"], p["lastUpdated"], link(p["website"] or ""))
                 for p in feeds.load("providers.json").get("providers", []) if term in p["name"].lower()]
         return (f'<form><label for="q">Name</label><input id="q" name="q" value="{e(q.get("q", ""))}"> <button>Search</button></form>'
-                "<p>Built from <code>config/provider-research.json</code> and the collected rates. Edit that file to add or correct a provider.</p>"
-                + table(["Provider", "Type", "Integration", "Verification", "How collected", "Routes", "Updated", "Site"], rows))
+                "<p>Built from <code>config/provider-research.json</code> and the collected rates.</p>" + self.correct(who) +
+                table(["Provider", "Type", "Integration", "Verification", "How collected", "Routes", "Updated", "Site"], rows))
+
+    def correct(self, who) -> str:
+        if who["role"] != "admin":
+            return ""
+        fixed = [p for p in feeds.load("providers.json").get("providers", []) if p["integration"] == "directory_only"]
+        return ('<details><summary>Correct a provider without rates</summary><form method="post" action="/providers" class="grid">'
+                f'<input type="hidden" name="csrf" value="{e(who["csrf"])}"><div><label for="pid">Provider</label><select id="pid" name="id">'
+                + "".join(f'<option value="{e(p["id"])}">{e(p["name"])}</option>' for p in fixed)
+                + '</select></div><div><label for="web">Official site (https)</label><input id="web" name="website" type="url"></div>'
+                '<div><label for="send">Sends from (GB,US)</label><input id="send" name="send" maxlength="200"></div><div><label for="why">Why there is no rate</label><select id="why" name="reason"><option value="">No change</option>'
+                + "".join(f"<option>{r}</option>" for r in REASONS) + "</select></div><button>Save</button></form></details>")
+
+    def monitoring(self, who, q) -> str:
+        a, health = feeds.load("acquisition.json"), feeds.load("source-health.json")
+        t = a.get("totals") or {}
+        facts = [("providers", "providers listed"), ("verifiedQuotes", "with quotes from the comparison feed"), ("observedRates", "with published rates"), ("estimatedRates", "with estimates"),
+                 ("noUsableData", "without usable data"), ("jobsSucceeded", "collections succeeded"), ("jobsFailed", "collections failed"), ("staleRates", "stale rates"), ("corridors", "routes covered")]
+        sources = health.get("sources") or {}
+        jobs = [(s["provider"], sid, "waiting for approval" if s.get("approval") == "pending" else s["state"], s["rates"], f"{100 * (1 - s['failures'] / s['runs']):.1f}%" if s["runs"] else "",
+                 s["consecutiveFailures"], s["lastSuccess"], s.get("ms"), s.get("lastError", "")) for sid, s in sorted(sources.items(), key=lambda x: (-x[1]["consecutiveFailures"], x[0]))]
+        gaps = [(p["name"], p["class"], p["restriction"] or "", p["detail"] or "", p["next"]) for p in a.get("providers", []) if not p["category"] and p["class"] in (q.get("class") or "DEF")]
+        names = a.get("classes") or {}
+        run = self.button(who, "refresh", "Refresh now") if who["role"] == "admin" else ""
+        return ('<div class="facts">' + "".join(f"<div><strong>{t.get(k, 0):,}</strong>{e(label)}</div>" for k, label in facts) + f"</div><p>Last refresh {e(str(t.get('lastRefresh', 'unknown')))}. {run}</p>"
+                "<h2>Collection jobs</h2><p>An error next to a working source means that one of its rates was refused by the checks.</p>"
+                + table(["Provider", "Source", "State", "Rates", "Success", "Failures in a row", "Last success", "Milliseconds", "Last error"], jobs)
+                + "<h2>By class</h2>" + table(["Class", "Meaning", "Providers"], [(k, v, (t.get("byClass") or {}).get(k, 0)) for k, v in names.items()])
+                + '<h2>Providers without a rate</h2><form><label for="cl">Class</label><select id="cl" name="class"><option value="">All</option>'
+                + "".join(f'<option value="{k}"{" selected" if q.get("class") == k else ""}>{k}: {e(names[k])}</option>' for k in "DEF" if k in names) + "</select> <button>Show</button></form>"
+                + table(["Provider", "Class", "Restriction", "Detail", "What can be done"], gaps))
 
     def corridors(self, who, q) -> str:
         return table(["From", "To", "Currency", "Providers", "With a fee", "Names", "Updated"],
@@ -167,18 +171,23 @@ class Pages:
         if RANK[who["role"]] >= RANK["editor"]:
             fields = [("provider", "Provider", 'maxlength="80" required'), ("country", "Sending country (AE)", 'maxlength="2" required'), ("currency", "Sending currency (AED)", 'maxlength="3" required'),
                       ("to_country", "Receiving country (optional)", 'maxlength="2"'), ("to_currency", "Receiving currency (INR)", 'maxlength="3" required'), ("rate", "Rate for 1 unit", 'inputmode="decimal" required'),
-                      ("fee", "Flat fee, blank if unknown", 'inputmode="decimal"'), ("source_url", "Page that shows the rate", 'type="url" required'), ("hours", f"Show for hours (up to {MAX_RATE_HOURS})", 'type="number" min="1" max="48" value="24" required')]
-            out = ('<h2>Submit a rate you have checked</h2><p>Only enter a rate you can see right now on the provider\'s own page. Leave the fee blank unless it is the same for every amount.</p><form method="post" action="/rates" class="grid">'
-                   f'<input type="hidden" name="csrf" value="{e(who["csrf"])}">' + "".join(f'<div><label for="{k}">{e(t)}</label><input id="{k}" name="{k}" {a}></div>' for k, t, a in fields) + "<button>Submit for approval</button></form>")
+                      ("send_amount", "Amount sent", 'inputmode="decimal"'), ("fee", "Fee, blank if unknown", 'inputmode="decimal"'), ("recipient_gets", "Amount received, if shown", 'inputmode="decimal"'),
+                      ("delivery", "Delivery time, if shown", 'maxlength="80"'), ("evidence", "Screenshot or file reference", 'maxlength="200"'), ("observed_at", "When you saw it, UTC (blank for now)", 'placeholder="2027-01-02T10:30"'), ("source_url", "Page that shows the rate", 'type="url" required'), ("hours", f"Show for hours (up to {MAX_RATE_HOURS})", 'type="number" min="1" max="48" value="24" required')]
+            out = ('<h2>Submit a rate you have checked</h2><p>Only enter a rate you can see right now on the provider\'s own page. With an amount, the fee is only used for that amount. Without one, it is used for every amount.</p><form method="post" action="/rates" class="grid">'
+                   f'<input type="hidden" name="csrf" value="{e(who["csrf"])}">' + "".join(f'<div><label for="{k}">{e(t)}</label><input id="{k}" name="{k}" {a}></div>' for k, t, a in fields)
+                   + '<div><label for="payout_method">Payout method</label><select id="payout_method" name="payout_method"><option value="">Unknown</option>'
+                   + "".join(f'<option value="{m}">{m.replace("_", " ").capitalize()}</option>' for m in Q.PAYOUTS) + "</select></div><button>Submit for approval</button></form>")
         rows = []
         for r in self.s.rows("SELECT * FROM manual_rates ORDER BY state='pending' DESC, id DESC LIMIT 200"):
             act = ""
             if who["role"] == "admin" and r["expires_at"] > iso():
                 act = "".join(self.button(who, "rates/review", t, id=r["id"], do=d) for d, t in (("approved", "Approve"), ("rejected", "Reject")) if r["state"] != d)
             state = "expired" if r["expires_at"] <= iso() else r["state"]
-            rows.append((r["provider"], f"{r['country']} to {r['to_country'] or 'any'}", f"1 {r['currency']} = {r['rate']:g} {r['to_currency']}", "Unknown" if r["fee"] is None else f"{r['fee']:g} {r['currency']}",
-                         link(r["source_url"]), state, r["submitted_by"], r["reviewed_by"] or "", r["expires_at"], ("html", act)))
-        return out + "<h2>Submitted rates</h2>" + table(["Provider", "Route", "Rate", "Fee", "Source", "State", "By", "Reviewed by", "Expires", ""], rows)
+            paid = "" if r["send_amount"] is None else f"{r['send_amount']:g} {r['currency']}" + ("" if r["recipient_gets"] is None else f" gives {r['recipient_gets']:g} {r['to_currency']}")
+            more = ", ".join(filter(None, ((r["payout_method"] or "").replace("_", " "), r["delivery"], r["evidence"])))
+            rows.append((r["provider"], f"{r['country']} to {r['to_country'] or 'any'}", f"1 {r['currency']} = {r['rate']:g} {r['to_currency']}", "Unknown" if r["fee"] is None else f"{r['fee']:g} {r['currency']}", paid, more,
+                         link(r["source_url"]), r["observed_at"], state, r["submitted_by"], r["reviewed_by"] or "", r["expires_at"], ("html", act)))
+        return out + "<h2>Submitted rates</h2>" + "<p>Visitor submissions are marked visitor. Open the source and see the same rate there before you approve one.</p>" + table(["Provider", "Route", "Rate", "Fee", "Quote", "Details", "Source", "Seen", "State", "By", "Reviewed by", "Expires", ""], rows)
 
     def history(self, who, q) -> str:
         cc = q.get("country", "AE").upper()
@@ -308,7 +317,7 @@ def make_handler(store: Store):
             if path == "logout":
                 store.logout(self.token())
                 return self.go("/", ("Set-Cookie", f"{COOKIE}=; Path=/; HttpOnly; SameSite=Strict; Max-Age=0{secure}"))
-            need = {"rates": "editor", "rates/review": "admin", "sources": "admin", "subscribers": "admin", "users": "admin"}.get(path)
+            need = {"rates": "editor", "rates/review": "admin", "sources": "admin", "providers": "admin", "refresh": "admin", "subscribers": "admin", "users": "admin"}.get(path)
             if not need:
                 return self.page("Not found", "", who, status=404)
             if RANK[who["role"]] < RANK[need]:
@@ -318,7 +327,7 @@ def make_handler(store: Store):
                 msg = self.act(path, f, who)
             except ValueError as exc:
                 status, msg = 400, str(exc)
-            name = path.split("/")[0]
+            name = "monitoring" if path == "refresh" else path.split("/")[0]
             self.page(dict(NAV)[name], getattr(pages, name)(who, {}), who, msg, status, name)
 
         def act(self, path: str, f: dict, who) -> str:
@@ -349,9 +358,29 @@ def make_handler(store: Store):
                 store.audit(me, f"switch user {do}", f["name"])
                 return "Done."
             sid = f.get("id", "")
-            if do not in ("approve", "reject") or not re.fullmatch(r"[a-z0-9][a-z0-9-]{0,63}", sid):
+            if path == "refresh":
+                last = store.get_state("manual_refresh")
+                if last and last > iso(now() - timedelta(minutes=10)):
+                    raise ValueError("A refresh was started less than ten minutes ago. Providers are not asked more often than that.")
+                try:
+                    github_refresh()
+                except RuntimeError:
+                    return "GitHub is not connected. Start it from the repository: Actions, Published rate refresh, Run workflow."
+                except OSError as exc:
+                    store.failure("github", type(exc).__name__)
+                    raise ValueError("GitHub did not accept the request. See Failures.") from None
+                store.set_state("manual_refresh", iso())
+                store.audit(me, "start refresh", "")
+                return "Refresh started. New rates appear in a few minutes."
+            if path == "providers":
+                changes = [f"{k}={f[k].strip()}" for k in ("website", "send", "reason") if f.get(k, "").strip()]
+                if not re.fullmatch(r"[a-z0-9][a-z0-9-]{0,63}", sid) or not changes or any(re.search(r"\s", c) or len(c) > 220 for c in changes):
+                    raise ValueError("Choose a provider and enter at least one change, without spaces.")
+                command, done = f"/provider {sid} {' '.join(changes)}", f"Sent to GitHub. {sid} changes after the next refresh."
+            elif do not in ("approve", "reject") or not re.fullmatch(r"[a-z0-9][a-z0-9-]{0,63}", sid):
                 raise ValueError("Unknown source or action.")
-            command = f"/{do} {sid}"
+            else:
+                command, done = f"/{do} {sid}", f"Sent to GitHub. {sid} changes when the approval workflow finishes, usually within a few minutes."
             try:
                 github_comment(command)
             except RuntimeError:
@@ -359,8 +388,8 @@ def make_handler(store: Store):
             except OSError as exc:
                 store.failure("github", type(exc).__name__)
                 raise ValueError("GitHub did not accept the request. See Failures.") from None
-            store.audit(me, f"{do} source", sid)
-            return f"Sent to GitHub. {sid} changes when the approval workflow finishes, usually within a few minutes."
+            store.audit(me, "correct provider" if path == "providers" else f"{do} source", command)
+            return done
 
     return AdminHandler
 

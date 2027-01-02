@@ -312,7 +312,11 @@
     }
     return node;
   }
-  function methodText(item) { return ENGINE.payoutLabel(ENGINE.quotePayouts(item)); }
+  /* The Wise feed names no payout method, but its documentation says every quote is for a bank transfer to a bank account. */
+  function methodText(item) {
+    var named = ENGINE.quotePayouts(item);
+    return !named.length && /^wise comparison/i.test(item.source || "") ? "Bank deposit" : ENGINE.payoutLabel(named);
+  }
   function officialLink(item) { return ENGINE.verifiedProviderUrl(item.providerId || item.alias, item.officialUrl || "") && item.officialUrl
     ? ENGINE.verifiedProviderUrl(item.providerId || item.alias, item.officialUrl) : ""; }
   function formatMinutes(mins) {
@@ -339,8 +343,11 @@
     if (age < -QUOTE_TIME_FUTURE_TOLERANCE_MS) return "unknown";
     return age <= LIVE_QUOTE_MAX_AGE_MS ? "recent" : "older";
   }
+  function isOwnQuote(item) {
+    return !/^wise comparison/i.test(item.source || "") || (item.providerId || item.alias) === "wise";
+  }
   function isLiveQuote(item) {
-    return !!item && item.freshness === "live" && !item.isStale && quoteTimeState(item) === "recent";
+    return !!item && isOwnQuote(item) && item.freshness === "live" && !item.isStale && quoteTimeState(item) === "recent";
   }
 
   function dataStatusMeta(item) {
@@ -380,8 +387,9 @@
     if (timeState === "older") {
       return { label: (bank ? "Earlier bank quote" : "Earlier provider quote") + " · over 6 hours old", cls: "qbadge qbadge-cached" };
     }
-    if (bank) {
-      return { label: "Live bank quote", cls: "qbadge qbadge-bank" };
+    // Wise quotes its own price. The others are collected by Wise about once an hour, so they are not called live.
+    if (!isOwnQuote(item)) {
+      return { label: (bank ? "Bank" : "Provider") + " quote, collected by Wise", cls: "qbadge " + (bank ? "qbadge-bank" : "qbadge-pub") };
     }
     return { label: "Live provider quote", cls: "qbadge qbadge-live" };
   }
@@ -1210,7 +1218,7 @@
       var ttHead = el("div", "", ttInfo, "taptap-head");
       el("strong", taptapItem.name, ttHead, "taptap-name");
       el("span", "Corridor supported · Official site rate", ttHead, "qbadge qbadge-dir");
-      el("p", taptapItem.summary + " — Live rate is shown directly on TapTap Send (no public API).", ttInfo, "taptap-desc");
+      el("p", taptapItem.summary + " — No rate is shown here because Taptap Send's terms do not allow it. See the current one on its own site.", ttInfo, "taptap-desc");
       if (taptapItem.url) {
         var ttBtn = el("a", "Check TapTap Send Rate ↗", ttCard, "btn-taptap-cta");
         ttBtn.href = taptapItem.url;
@@ -1706,7 +1714,7 @@
     "unitylink.com", "www.sydneyforex.com.au", "www.kangaroo-service.com", "www.felixpago.com",
     "www.exchangerate-api.com", "frankfurter.dev", "www.bankofcanada.ca",
     "easternexchange.com.qa", "www.musandamexchange.om", "biieco.com",
-    "www.lotusremit.com", "www.sbicosmoney.com"
+    "www.lotusremit.com", "www.sbicosmoney.com", "onlinemoneytransfer.co.uk"
   ];
   var GULF_LABEL = "Published exchange rates · fees shown where the provider publishes them · not a live executable quote";
   var NO_FEE = "Fee not published, confirm with provider";
@@ -1950,8 +1958,8 @@
     tm.setAttribute("datetime", hasPub ? e.publishedAt : e.fetchedAt);
     if (r.stale) el("span", "Stale · last fetched " + formatTimestamp(e.fetchedAt), when, "gulf-stale");
     var act = el("div", "", li, "gulf-act");
-    var a = gulfLink(act, e.sourceUrl, "Visit provider", "gulf-visit");
-    if (a) a.setAttribute("aria-label", "Visit provider: " + e.provider);
+    var a = gulfLink(act, e.sourceUrl, e.via ? "See the check at " + e.via : "Visit provider", "gulf-visit");
+    if (a) a.setAttribute("aria-label", e.via ? "See the check of " + e.provider + " at " + e.via : "Visit provider: " + e.provider);
     if (TRAY) TRAY.button(act, {
       key: "pub:" + e.id, name: e.provider, payout: r.fee !== null ? r.payout : null,
       payoutText: r.fee !== null ? fmtConverted(r.payout, to) : fmtConverted(route.amt * e.rate, to) + " before fees",
@@ -1979,6 +1987,8 @@
     addDetail("Last fetched", formatFullTimestamp(e.fetchedAt));
     if (hasPub) addDetail("Provider published", formatFullTimestamp(e.publishedAt));
     if (e.referenceRate > 0) addDetail("Reference rate", "1 " + cur + " = " + fmtRate(e.referenceRate) + " " + to);
+    if (e.payoutMethod) addDetail("Payout method", ENGINE.payoutLabel([e.payoutMethod]));
+    if (e.deliveryEstimate) addDetail("Delivery", String(e.deliveryEstimate).slice(0, 80));
     addDetail("Approval", "Admin-approved source (" + String(e.sourceId || e.id || "verified") + ")");
   }
   function renderGulfBoard() {
@@ -2024,7 +2034,8 @@
       var fee = publishedFee(e.fee, route.amt, now);
       if (!nameMatches(e.provider)) { filteredOut++; return; }
       var cost = COST.compute({ amount: route.amt, rate: e.rate, fee: fee });
-      if (cost && cost.complete && cost.payout > 0) withFee.push({ e: e, stale: f.stale, fee: fee, payout: cost.payout });
+      var quoted = e.quotedPayout && e.quotedPayout.amount === route.amt ? e.quotedPayout.recipientGets : null;
+      if (cost && cost.complete && cost.payout > 0) withFee.push({ e: e, stale: f.stale, fee: fee, payout: quoted > 0 ? quoted : cost.payout });
       else noFee.push({ e: e, stale: f.stale, fee: null });
     });
     var byName = function (a, b) { return String(a.e.provider).localeCompare(String(b.e.provider)); };
@@ -2119,6 +2130,7 @@
     }
     placeGulfBoard(false);
     updateGulfBoard(sc, tc, s, t, amt);
+    if (window.SRBenchmarks) window.SRBenchmarks.show(sc, tc);
     $("amount").setAttribute("aria-invalid", "false");
     if (amountError) { amountError.textContent = ""; amountError.hidden = true; }
     $("status").textContent = "Checking live provider and bank rates…";

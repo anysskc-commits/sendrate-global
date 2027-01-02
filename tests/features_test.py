@@ -140,7 +140,7 @@ with sync_playwright() as p:
     # Provider-table checks below use the USA -> India corridor explicitly (the default is now USA -> Nepal).
     page.goto(base + "index.html?send=US&receive=IN&amount=1000&sc=USD&tc=INR", wait_until="networkidle")
     page.wait_for_timeout(800)
-    W.check("default homepage populates unified transfer + bank quotes with distinct status labels", page.locator("#results .cmp-row").count() == 3 and "Live provider quote" in page.inner_text("#results") and "Live bank quote" in page.inner_text("#results") and "315.48 INR vs next-best offer (Wise)" in page.inner_text("#best-offer"))
+    W.check("default homepage populates unified transfer + bank quotes with distinct status labels", page.locator("#results .cmp-row").count() == 3 and "Live provider quote" in page.inner_text("#results") and "Bank quote, collected by Wise" in page.inner_text("#results") and "315.48 INR vs next-best offer (Wise)" in page.inner_text("#best-offer"))
     page.click("#filters-panel summary.filters-summary")
     W.check("official central-bank rate and indicative reference shown separately", "Official bank-published rate" in page.inner_text("#ref") and "Indicative market reference" in page.inner_text("#ref") and "Bank of Canada" in page.inner_text("#source-pills"))
     W.check("only verified live providers appear (no unverified directory cards)", page.locator("#directory-providers .dir-card").count() == 0 and page.locator("#route-empty-disclosure").is_hidden())

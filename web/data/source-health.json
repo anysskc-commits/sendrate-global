@@ -1,11 +1,11 @@
 {
  "schema": 1,
- "generatedAt": "2027-01-02T10:40:37Z",
+ "generatedAt": "2027-01-02T10:59:55Z",
  "refreshAt": "2027-01-02T10:37:17Z",
  "counts": {
   "ok": 30,
   "failing": 0,
-  "disabled": 0
+  "disabled": 1
  },
  "failureLimit": 6,
  "referenceStatus": {
@@ -183,6 +183,16 @@
    "lastSuccess": "2027-01-02T10:37:17Z",
    "runs": 4,
    "failures": 0
+  },
+  "omt-gb": {
+   "provider": "OnlineMoneyTransfer.co.uk",
+   "state": "disabled",
+   "rates": 0,
+   "consecutiveFailures": 0,
+   "lastSuccess": null,
+   "runs": 0,
+   "failures": 0,
+   "approval": "pending"
   },
   "onyx-ae": {
    "provider": "Onyx Exchange",

@@ -126,8 +126,8 @@ with sync_playwright() as pw:
     check("fee and recipient payout displayed","20 USD" in p.inner_text('[data-provider="wise"] .cmp-cell-fee') and "89,180 INR" in p.inner_text('[data-provider="wise"] .cmp-cell-payout'))
     best=p.inner_text("#best-offer")
     check("best deal saves against next-best offer","820 INR vs next-best offer (Wise)" in best,best)
-    check("best deal includes required details",all(x in best for x in ["Remitly","90,000 INR","1 USD = 90 INR","Transfer fee","Estimated delivery\nNot disclosed","Payout method\nNot disclosed","Continue to provider","Verified quote","Live provider quote","Quote:"]) and p.locator("#best-offer .provider-avatar").count()==1,best)
-    check("undisclosed payout methods are labeled", "Payout: Not disclosed" in p.inner_text("#results"))
+    check("best deal includes required details",all(x in best for x in ["Remitly","90,000 INR","1 USD = 90 INR","Transfer fee","Estimated delivery\nNot disclosed","Payout method\nBank deposit","Continue to provider","Verified quote","Provider quote, collected by Wise","Quote:"]) and p.locator("#best-offer .provider-avatar").count()==1,best)
+    check("bank deposit is shown for quotes from the Wise feed, which only covers bank transfers", "Payout: Bank deposit" in p.inner_text("#results") and "Payout: Not disclosed" not in p.inner_text("#results"))
     check("payout selector hidden when no payout options can be shown", not p.locator("#payout-filter-wrap").is_visible() and not p.locator(".mf-payout-row").is_visible())
     check("copy link button removed", p.locator("#copy-link, #copy-link-status").count() == 0 and "Copy link" not in p.inner_text("#transfer-calculator"))
     check("delivery estimates shown only when supplied","30 min" in p.inner_text('[data-provider="wise"]') and "Not disclosed" in p.inner_text('[data-provider="remitly"] .cmp-speed'))
@@ -227,7 +227,7 @@ with sync_playwright() as pw:
     }}""")
     state["mode"]="error"
     p.reload(); wait(p)
-    check("expired quotes labeled stale fallback","Stale cached quote" in p.inner_text("#results") and "Live provider quote" not in p.inner_text("#results"),p.inner_text("#status"))
+    check("expired quotes labeled stale fallback","Stale cached quote" in p.inner_text("#results") and "Live provider quote" not in p.inner_text("#results") and "collected by Wise" not in p.inner_text("#results"),p.inner_text("#status"))
     check("market references remain separate and unranked",p.locator("#ref .qbadge-ref").count()>0 and "Frankfurter" not in p.inner_text("#results"))
     ctx.close()
 
@@ -289,7 +289,7 @@ with sync_playwright() as pw:
         check(f"{width}px: comparison controls have 44px touch targets",not info["small"],str(info["small"]))
         if width<=768:
             row=p.locator("#results .cmp-row").first
-            check(f"{width}px: stacked cards retain all data",info["display"]=="grid" and all(x in row.inner_text() for x in ["Remitly","90,000 INR","0 USD","Cash pickup","Live provider quote","Send Money"]),row.inner_text())
+            check(f"{width}px: stacked cards retain all data",info["display"]=="grid" and all(x in row.inner_text() for x in ["Remitly","90,000 INR","0 USD","Cash pickup","Provider quote, collected by Wise","Send Money"]),row.inner_text())
         else:
             check(f"{width}px: desktop comparison remains a table",info["display"]=="table-row")
 
@@ -408,12 +408,12 @@ with sync_playwright() as pw:
         xoom = row_status(p, "xoom")
         remitly = row_status(p, "remitly")
         check(f"{mode}: quote without a recent provider quote time is not labelled Live", expect in xoom and "Live" not in xoom, xoom)
-        check(f"{mode}: recently collected quote on the same route stays Live", "Live provider quote" in remitly, remitly)
+        check(f"{mode}: recently collected quote on the same route is labelled as collected by Wise, not Live", "Provider quote, collected by Wise" in remitly and "Live" not in remitly, remitly)
         check(f"{mode}: quote amounts are unchanged by the label", p.locator("#results .cmp-row").count() == 3, str(rows(p)))
         ctx.close()
     ctx,p=fresh("index.html?send=US&receive=NP&amount=1000&sc=USD&tc=NPR", mode="oldquote")
     kind = p.inner_text("#receive-kind") if p.locator("#receive-kind").count() else ""
-    check("calculator preview says Best live quote when the top quote is recent", "Best live quote" in kind, kind)
+    check("calculator preview names a recent quote collected by Wise without calling it live", "Best quote · Remitly" in kind, kind)
     ctx.close()
     ctx,p=fresh("index.html?send=US&receive=NP&amount=1000&sc=USD&tc=NPR", mode="oldtop")
     kind = p.inner_text("#receive-kind") if p.locator("#receive-kind").count() else ""

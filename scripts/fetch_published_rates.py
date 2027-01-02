@@ -27,6 +27,7 @@ from urllib import request as urlrequest
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import fetch_gulf_rates as G
 import admin_approval as A  # noqa: E402
+import quote_model as QM  # noqa: E402
 
 from fetch_gulf_rates import (  # noqa: E402
     ParseError, clean, iso, parse_iso, page_text, tables, table_with, local_time, find_time, load_json,
@@ -785,24 +786,38 @@ def http_post(url, body):
         return raw.decode("utf-8", "replace")
 
 
+RETRIES, RETRY_WAIT, MAX_RETRIES_PER_RUN = 1, 3.0, 10
+
+
 class Net:
     """Caches GETs and enforces robots.txt."""
 
-    def __init__(self, get=G.http_get, post=http_post, delay=0.0):
+    def __init__(self, get=G.http_get, post=http_post, delay=0.0, sleep=None):
         self._get, self._post, self.delay = get, post, delay
+        self.sleep, self.retried = sleep or (time.sleep if delay else lambda _: None), 0
         self.cache, self.count = {}, 0
         self.robots = G.Robots(self.raw)
 
     def raw(self, url):
         if url not in self.cache:
-            self._pace()
-            try:
-                self.cache[url] = (True, self._get(url))
-            except urlerror.HTTPError as e:
-                e.close()
-                self.cache[url] = (False, ("http", e.code))
-            except Exception as e:
-                self.cache[url] = (False, ("err", f"{type(e).__name__}: {e}"))
+            for attempt in range(1 + RETRIES):
+                self._pace()
+                try:
+                    self.cache[url] = (True, self._get(url))
+                    break
+                except urlerror.HTTPError as e:
+                    e.close()
+                    self.cache[url] = (False, ("http", e.code))
+                    # A refusal (401, 403, 404, 429) is an answer: never ask again.
+                    again = e.code in (500, 502, 503, 504)
+                except Exception as e:
+                    self.cache[url] = (False, ("err", f"{type(e).__name__}: {e}"))
+                    again = isinstance(e, OSError)
+                # At most MAX_RETRIES_PER_RUN in total, so an outage cannot use up the job's time limit.
+                if not again or attempt == RETRIES or self.retried >= MAX_RETRIES_PER_RUN:
+                    break
+                self.retried += 1
+                self.sleep(RETRY_WAIT)
         ok, v = self.cache[url]
         if not ok:
             if v[0] == "http":
@@ -1309,6 +1324,52 @@ def run_sbicosmoney(net, now, log):
     return p_sbicosmoney(net.get(SBI_URL))
 
 
+OMT_API = "https://onlinemoneytransfer.co.uk/api/v1/rates/"
+OMT_DEST = {"IN": "india", "PK": "pakistan", "PH": "philippines", "NG": "nigeria", "ZA": "south-africa", "PL": "poland",
+            "AE": "united-arab-emirates", "US": "united-states"}
+# Taptap Send's terms do not allow its rates to be republished, whoever collected them.
+OMT_SKIP = {"taptapsend"}
+
+
+def p_omt(d, cc, now):
+    """Current, non-promotional quotes of one corridor of OnlineMoneyTransfer.co.uk's free rates API.
+
+    Its terms allow commercial reuse with a visible link to the matching corridor, the capture time and the evidence status.
+    Rows it copied from the Wise comparison are skipped: the site already asks that feed itself.
+    """
+    c, link = d["corridor"], (d.get("useTerms") or {}).get("requiredLink") or ""
+    if d.get("apiVersion") != "1.0" or c["fromCurrency"] != "GBP" or not link.startswith("https://onlinemoneytransfer.co.uk/"):
+        raise ParseError("unexpected OnlineMoneyTransfer response")
+    out = []
+    for r in (d.get("current") or {}).get("rates") or []:
+        basis, when = str(r.get("pricingBasis") or "").lower(), parse_iso(r.get("capturedAt"))
+        if (r.get("promotion") is not False or r.get("status") == "stale" or r.get("quoteType") not in ("verified", "indicative")
+                or r.get("providerSlug") in OMT_SKIP or "mid-market" in basis or "wise comparison" in basis
+                or when is None or now - when > dt.timedelta(hours=36)
+                or r.get("sourceCurrency") != "GBP" or r.get("recipientCurrency") != c["toCurrency"]):
+            continue
+        amount, fee = float(r["sourceAmount"]), r.get("feeAmount")
+        q = Q(c["toCurrency"], rate_num(str(r["exchangeRate"])), iso(when), cc,
+              fee_samples([(amount, float(fee))], link) if r.get("feeCurrency") == "GBP" and isinstance(fee, (int, float)) and fee >= 0 else None,
+              ("Completed quote" if r["quoteType"] == "verified" else "Indicative rate") + " checked by OnlineMoneyTransfer.co.uk")
+        q.update(provider=clean(str(r["provider"]))[:60], via="OnlineMoneyTransfer.co.uk", sourceUrl=link)
+        if r.get("payoutMethod") == "bank deposit":
+            q["payoutMethod"] = "bank_deposit"
+        out.append(q)
+    return out
+
+
+def run_omt(net, now, log):
+    out, answered = [], 0
+    for cc, slug in OMT_DEST.items():
+        found = safe(lambda: p_omt(load_json(net.get(f"{OMT_API}uk-to-{slug}")), cc, now), log, f"omt-gb {slug}")
+        answered += found is not None
+        out += found or []
+    if answered and not out:
+        raise ParseError("the service answered but has no current quotes")
+    return out
+
+
 def S(id, provider, country, url, run, kind):
     return dict(id=id, provider=provider, country=country, url=url, run=run, kind=kind)
 
@@ -1328,6 +1389,7 @@ SOURCES = [
     S("biieco-bh", "BIIECO", "BH", BIIECO_HOME, run_biieco, "Credit to account rate"),
     S("lotus-my", "Lotus Remit", "MY", LOTUS_URL, run_lotus, "Published exchange rate"),
     S("sbicosmoney-kr", "SBI Cosmoney", "KR", SBI_URL, run_sbicosmoney, "Calculator rate"),
+    S("omt-gb", "OnlineMoneyTransfer.co.uk", "GB", "https://onlinemoneytransfer.co.uk/api", run_omt, "Third-party check"),
 ]
 
 
@@ -1353,6 +1415,14 @@ def freshness(entry, now):
     return status, rankable
 
 
+def implausible(rate, reference, old):
+    """Why a new rate cannot be believed, or None. Only compared with a recent good rate."""
+    if not old or old.get("status") != "ok" or not old.get("rate") or not old.get("referenceRate") or not reference:
+        return None
+    move = (rate / old["rate"]) / (reference / old["referenceRate"]) - 1
+    return f"rate moved {move * 100:+.1f}% against the market since the last refresh" if abs(move) > QM.MAX_MOVE else None
+
+
 def entry_id(sid, cc, cur, dst=None):
     return f"{sid}-{cc.lower()}-{cur.lower()}" + (f"-{dst.lower()}" if dst else "")
 
@@ -1373,6 +1443,18 @@ def build(previous, now, get=G.http_get, post=http_post, sources=SOURCES, gulf_s
     quarantined = q_gulf + q_pub
     net = Net(get, post, delay)
     stamp = iso(now)
+    errors, millis, say = {}, {}, log
+
+    def log(message):
+        """Pass the message on and keep the first one per source, so the admin pages can show why it failed."""
+        say(message)
+        found = re.match(r"([a-z0-9-]+)(?: [a-z ]+)?: (.+)", message)
+        if found:
+            key = max((i for i in known_ids if found[1] == i or found[1].startswith(i + "-")), key=len, default=None)
+            if key:
+                errors.setdefault(key, found[2][:160])
+
+    known_ids = {s["id"] for s in gulf_sources} | {s["id"] for s in sources}
     gulf = G.build(gulf_previous or {}, now, get=net.raw, sources=gulf_sources, log=log)
 
     market = market_reference(net, previous, now, log)
@@ -1393,12 +1475,19 @@ def build(previous, now, get=G.http_get, post=http_post, sources=SOURCES, gulf_s
         dst = q["toCurrency"]
         if dst == src or not re.fullmatch(r"[A-Z]{3}", dst):
             return
-        eid = entry_id(sid, cc, dst, q.get("toCountry"))
+        name = re.sub(r"[^a-z0-9]+", "-", provider.lower()).strip("-") if q.get("via") else ""
+        eid = entry_id(f"{sid}-{name}" if name else sid, cc, dst, q.get("toCountry"))
         if eid in seen:
             return
         ref, ref_kind = reference_for(src, dst, nrb, market)
         if not G.within_bounds(q["rate"], ref):
             log(f"{eid}: rate {q['rate']} outside 5% of reference {ref}")
+            return
+        problem = implausible(q["rate"], ref, prev.get(eid))
+        bad = QM.problems(QM.from_published({"provider": provider, "country": cc, "currency": src, "toCurrency": dst, "toCountry": q.get("toCountry"),
+                                             "rate": q["rate"], "sourceUrl": q.get("sourceUrl") or url, "fetchedAt": stamp, "payoutMethod": q.get("payoutMethod"), "via": q.get("via")}), now)
+        if problem or bad:
+            log(f"{eid}: {problem or 'failed the checks: ' + ', '.join(bad)}")
             return
         e = {"id": eid, "sourceId": sid, "provider": provider, "country": cc, "currency": src, "toCurrency": dst}
         if q.get("toCountry"):
@@ -1406,6 +1495,9 @@ def build(previous, now, get=G.http_get, post=http_post, sources=SOURCES, gulf_s
         e.update(rateType=q.get("rateType") or kind, sourceUrl=q.get("sourceUrl") or url, rate=q["rate"],
                  referenceRate=ref, reference=ref_kind, publishedAt=q.get("publishedAt"), fetchedAt=stamp,
                  status="ok", fee=stamp_fee(q.get("fee")))
+        for k in ("via", "payoutMethod"):
+            if q.get(k):
+                e[k] = q[k]
         e["status"], e["rankable"] = freshness(e, now)
         entries.append(e)
         seen.add(eid)
@@ -1449,9 +1541,11 @@ def build(previous, now, get=G.http_get, post=http_post, sources=SOURCES, gulf_s
 
     for s in sources:
         ran.append((s["id"], s["country"]))
+        began = time.monotonic()
         quotes = safe(lambda: s["run"](net, now, log), log, s["id"], [])
+        millis[s["id"]] = round((time.monotonic() - began) * 1000)
         for q in quotes:
-            add(s["id"], s["provider"], s["country"], s["url"], s["kind"], q)
+            add(s["id"], q.get("provider") or s["provider"], s["country"], s["url"], s["kind"], q)
 
     # Keep the last good value for anything that failed this run.
     active = set(ran)
@@ -1488,6 +1582,11 @@ def build(previous, now, get=G.http_get, post=http_post, sources=SOURCES, gulf_s
             "enforced": approval_registry is not None,
             "approvedSourceCount": len(gulf_sources) + len(sources),
             "quarantined": quarantined,
+        },
+        "collection": {
+            "retries": net.retried,
+            "sources": {i: {k: v for k, v in (("error", errors.get(i)), ("ms", millis.get(i))) if v is not None}
+                        for i in sorted(known_ids) if i in errors or i in millis},
         },
         "countries": countries,
         "providers": entries,

@@ -6,6 +6,7 @@ name: Provider source admin approval
 #   /sources            list every source and its approval status
 #   /approve <id>       approve a new or changed source
 #   /reject <id>        reject a source (its published rows are removed at once)
+#   /provider <id> ...  correct a listed provider: website=, send=, reason=
 #
 # Only a comment written by the repository owner is acted on. Comments from anyone
 # else, including bots, are ignored. There is no workflow_dispatch write path, so a
@@ -63,7 +64,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          git add config/approved-sources.json web/data/approved-sources.json docs/data/approved-sources.json \
+          git add config/approved-sources.json config/provider-research.json web/data/approved-sources.json docs/data/approved-sources.json \
             web/data/published-rates.json docs/data/published-rates.json web/data/gulf-rates.json docs/data/gulf-rates.json
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"

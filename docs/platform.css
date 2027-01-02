@@ -92,3 +92,10 @@ button.view-all-link { padding: 0; border: 0; background: none; font-family: inh
 #rates-view[data-provider]:has(> p:only-child), #provider-list:empty, .dash-scroll:has(> table > tbody:empty) { min-height: 100vh; }
 #cov-kpis { min-height: 68px; }
 @media (max-width: 420px) { #cov-kpis { min-height: 306px; } }
+
+.past-prices summary, .rate-types summary { cursor: pointer; min-height: 44px; display: flex; align-items: center; gap: 8px; }
+.past-prices summary::before, .rate-types summary::before { content: "▸"; }
+.past-prices details[open] summary::before, .rate-types[open] summary::before { content: "▾"; }
+.past-prices summary h2, .rate-types summary h2 { margin: 0; font-size: 1.1rem; }
+@media (max-width: 600px) { .rate-types .dir-facts { grid-template-columns: 1fr; gap: 0; } .rate-types dt { font-weight: 600; margin-top: 10px; } }
+.past-prices .btn-secondary { margin-top: 12px; }

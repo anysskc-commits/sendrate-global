@@ -5,12 +5,15 @@
   var KINDS = { money_transfer: "Transfer service", exchange_house: "Exchange house", bank: "Bank", digital_wallet: "Digital wallet" };
   var PAYOUTS = { bank_deposit: "Bank deposit", cash_pickup: "Cash pickup", mobile_wallet: "Mobile wallet", home_delivery: "Home delivery" };
   var STATUS = {
-    live_quotes: ["Live quotes", "qbadge qbadge-live"],
+    live_quotes: ["Quotes", "qbadge qbadge-live"],
     published_rates: ["Published rates", "qbadge qbadge-pub"],
     directory_only: ["No rate data", "qbadge qbadge-dir"]
   };
   var PAGE = 30, shown = PAGE, all = [];
   var pages = (document.body.getAttribute("data-provider-pages") || "").split(" ");
+
+  var surveyed = {};
+  function key(n) { return n.toLowerCase().replace(/[^a-z0-9]/g, ""); }
 
   function names(list) {
     var n = list.map(U.country).sort();
@@ -18,6 +21,10 @@
   }
   function fact(dl, k, v) { if (v) { U.el("dt", k, dl); U.el("dd", v, dl); } }
 
+  var WHY = {
+    live_quotes: "Quotes are collected by Wise about once an hour and fetched when you compare.",
+    published_rates: "Read from its public rate page about every 30 minutes. Not a checkout quote."
+  };
   function card(p, box) {
     var c = U.el("article", "", box, "card dir-entry");
     c.setAttribute("data-integration", p.integration);
@@ -30,10 +37,12 @@
     fact(dl, "Send to", names(p.receiveCountries));
     fact(dl, "Payout", p.payoutMethods.map(function (m) { return PAYOUTS[m] || m; }).join(", "));
     if (p.integration === "directory_only") {
+      if (surveyed[key(p.name)]) fact(dl, "Past prices", "In the World Bank survey, from " + names(surveyed[key(p.name)].from));
       U.el("p", p.reason + (p.reviewedOn ? " (checked " + U.when(p.reviewedOn) + ")." : "."), c, "fine");
     } else {
       fact(dl, "Routes with rates", String(p.corridorCount) + (p.integration === "live_quotes" ? " seen in the last survey" : " (" + p.feeCorridorCount + " with a published fee)"));
       fact(dl, p.integration === "live_quotes" ? "Last surveyed" : "Rates updated", U.when(p.lastUpdated));
+      U.el("p", p.id === "wise" ? "Wise's own live price, fetched when you compare." : /reuse with a link/.test(p.method) ? p.method + "." : WHY[p.integration], c, "fine");
       if (p.verification === "stale") U.el("p", "No current rate: the last one is more than 48 hours old.", c, "fine");
     }
     var links = U.el("p", "", c, "dir-links");
@@ -68,7 +77,10 @@
     return Object.keys(s);
   }
 
-  window.SRData.json("providers.json").then(function (d) {
+  // The survey index is a bonus: the directory works without it.
+  Promise.all([window.SRData.json("providers.json"), window.SRData.json("benchmarks.json").catch(function () { return { providers: {} }; })]).then(function (r) {
+    var d = r[0];
+    surveyed = r[1].providers;
     var order = { live_quotes: 0, published_rates: 0, directory_only: 1 };
     all = d.providers.sort(function (a, b) { return order[a.integration] - order[b.integration] || b.corridorCount - a.corridorCount || a.name.localeCompare(b.name); });
     fill($("dir-from"), uniq("sendCountries"));

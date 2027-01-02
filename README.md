@@ -6,20 +6,21 @@ Live site: https://anysskc-commits.github.io/sendrate-global/ (GitHub Pages, ser
 
 - [PROJECT_REPORT.md](PROJECT_REPORT.md): what is built, what is tested, what is missing
 - [DEPLOYMENT.md](DEPLOYMENT.md): running the API, alerts, admin dashboard and Telegram bot
-- [architecture/](architecture/): how the parts fit together, data sources
+- [architecture/](architecture/): how the parts fit together, [how rates are obtained](architecture/RATE_ACQUISITION.md), [Taptap Send](architecture/TAPTAP_SEND.md)
 - [SECURITY.md](SECURITY.md), [api/README.md](api/README.md), [bot/README.md](bot/README.md)
 
-## The three kinds of rate
+## The kinds of rate
 
 The site never mixes these, and never shows a made-up number.
 
 | Kind | Where it comes from | Shown as |
 |---|---|---|
-| Live quote | Wise Comparison API v4, asked again for every comparison | Ranked by amount received after fees |
+| Quote | Wise Comparison API v4, asked again for every comparison. Wise's own price is called live. Other providers' prices are labelled "collected by Wise" | Ranked by amount received after fees |
 | Published rate | The provider's own public rate page, read about every 30 minutes by GitHub Actions | Ranked only when the fee is also published. Otherwise listed by rate, marked "before fees" |
+| Past price | World Bank survey (CC BY 4.0), refreshed monthly by `benchmarks.yml` | Dated, in its own panel, never ranked |
 | Market reference | Frankfurter, ExchangeRate-API, central banks | A yardstick, never a provider offer |
 
-An unknown fee is shown as unknown, never as zero. A live quote collected over 48 hours ago shows its age, is listed last and is never the best deal. A published rate disappears after 48 hours, or if it is more than 5% from the market reference.
+An unknown fee is shown as unknown, never as zero. A quote collected over 48 hours ago shows its age, is listed last and is never the best deal. A published rate disappears after 48 hours, or if it is more than 5% from the market reference.
 
 ## Layout
 
@@ -51,7 +52,7 @@ The builder makes a corridor page only where three or more providers publish a r
 ### Every 30 minutes (`.github/workflows/gulf-rates.yml`)
 
 1. `fetch_published_rates.py` reads every approved source and checks each rate.
-2. `rate_monitor.py` rebuilds the directory, coverage and history, counts failures, and looks for odd rates.
+2. `rate_monitor.py` rebuilds the directory, coverage and history, counts failures, looks for odd rates and updates `acquisition.json`, which records how each provider's prices are obtained.
 3. `build_pages.py` updates the pages. The job commits only when something changed.
 4. If a source fails six times in a row, or the job breaks, an issue called "Rate collection alert" is opened or updated.
 

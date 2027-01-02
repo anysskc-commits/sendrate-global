@@ -46,6 +46,11 @@ CREATE TABLE IF NOT EXISTS state(name TEXT PRIMARY KEY, value TEXT NOT NULL);
 """
 
 
+# Added after the first release, so an existing database gains them on start.
+RATE_COLUMNS = {"send_amount": "REAL", "recipient_gets": "REAL", "payout_method": "TEXT", "delivery": "TEXT", "evidence": "TEXT", "origin": "TEXT NOT NULL DEFAULT 'admin'"}
+SUBMISSION_DAYS = 14
+
+
 def now() -> datetime:
     return datetime.now(timezone.utc)
 
@@ -66,6 +71,10 @@ class Store:
         with self.db() as db:
             db.execute("PRAGMA journal_mode=WAL")
             db.executescript(SCHEMA)
+            have = {r["name"] for r in db.execute("PRAGMA table_info(manual_rates)")}
+            for name, kind in RATE_COLUMNS.items():
+                if name not in have:
+                    db.execute(f"ALTER TABLE manual_rates ADD COLUMN {name} {kind}")
         try:
             os.chmod(path, 0o600)
         except OSError:
@@ -169,6 +178,7 @@ class Store:
             db.execute("DELETE FROM alerts WHERE state='triggered' AND triggered_at<?", (iso(now() - timedelta(days=TRIGGERED_DAYS)),))
             db.execute("DELETE FROM subscribers WHERE created_at<? AND id NOT IN (SELECT subscriber_id FROM alerts)", (iso(now() - timedelta(days=PENDING_DAYS)),))
             db.execute("DELETE FROM sessions WHERE expires_at<?", (iso(),))
+            db.execute("DELETE FROM manual_rates WHERE origin='visitor' AND state!='approved' AND created_at<?", (iso(now() - timedelta(days=SUBMISSION_DAYS)),))
             db.execute("DELETE FROM failures WHERE at<?", (iso(now() - timedelta(days=LOG_DAYS)),))
             db.execute("DELETE FROM usage WHERE day<?", (iso(now() - timedelta(days=400))[:10],))
 
@@ -214,11 +224,19 @@ class Store:
             db.execute("INSERT INTO audit(at,who,action,detail) VALUES(?,?,?,?)", (iso(), who, action, detail[:500]))
 
     # ---- manual rates ----
-    def submit_rate(self, who: str, r: dict) -> int:
+    def submit_rate(self, who: str, r: dict, origin: str = "admin") -> int:
+        row = {**dict.fromkeys(RATE_COLUMNS), **r, "who": who, "created": iso(), "origin": origin}
         with self.db() as db:
-            return db.execute("""INSERT INTO manual_rates(provider,country,currency,to_currency,to_country,rate,fee,source_url,observed_at,expires_at,submitted_by,created_at)
-              VALUES(:provider,:country,:currency,:to_currency,:to_country,:rate,:fee,:source_url,:observed_at,:expires_at,:who,:created)""",
-                              {**r, "who": who, "created": iso()}).lastrowid
+            return db.execute("""INSERT INTO manual_rates(provider,country,currency,to_currency,to_country,rate,fee,source_url,observed_at,expires_at,submitted_by,created_at,
+                send_amount,recipient_gets,payout_method,delivery,evidence,origin)
+              VALUES(:provider,:country,:currency,:to_currency,:to_country,:rate,:fee,:source_url,:observed_at,:expires_at,:who,:created,
+                :send_amount,:recipient_gets,:payout_method,:delivery,:evidence,:origin)""", row).lastrowid
+
+    def waiting_submissions(self) -> int:
+        return self.one("SELECT COUNT(*) n FROM manual_rates WHERE origin='visitor' AND state='pending'")["n"]
+
+    def approved_rates(self) -> list[sqlite3.Row]:
+        return self.rows("SELECT * FROM manual_rates WHERE state='approved' AND expires_at>? ORDER BY id", iso())
 
     def review_rate(self, who: str, rate_id: int, state: str) -> bool:
         with self.db() as db:
@@ -231,9 +249,13 @@ class Store:
             "toCurrency": r["to_currency"], **({"toCountry": r["to_country"]} if r["to_country"] else {}), "rateType": "Checked by hand",
             "sourceUrl": r["source_url"], "rate": r["rate"], "referenceRate": None, "publishedAt": None, "fetchedAt": r["observed_at"],
             "expiresAt": r["expires_at"], "status": "ok", "rankable": True, "acquisition": "manual_submission",
-            "fee": None if r["fee"] is None else {"kind": "bands", "currency": r["currency"], "sourceUrl": r["source_url"], "fetchedAt": r["observed_at"],
-                                                  "bands": [{"min": 0, "max": None, "fixed": r["fee"], "percent": 0}]},
-        } for r in self.rows("SELECT * FROM manual_rates WHERE state='approved' AND expires_at>? ORDER BY id", iso())]
+            "payoutMethod": r["payout_method"], "deliveryEstimate": r["delivery"],
+            "quotedPayout": None if r["recipient_gets"] is None else {"amount": r["send_amount"], "recipientGets": r["recipient_gets"]},
+            # A fee seen for one amount is only used for that amount.
+            "fee": None if r["fee"] is None else {"currency": r["currency"], "sourceUrl": r["source_url"], "fetchedAt": r["observed_at"], **(
+                {"kind": "bands", "bands": [{"min": 0, "max": None, "fixed": r["fee"], "percent": 0}]} if r["send_amount"] is None
+                else {"kind": "samples", "samples": [{"amount": r["send_amount"], "fee": r["fee"]}]})},
+        } for r in self.approved_rates()]
 
     # ---- counters, failures, state ----
     def count(self, route: str) -> None:

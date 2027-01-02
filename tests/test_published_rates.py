@@ -50,6 +50,8 @@ class FakeNet:
             P.EASTERN_HOME: fx("eastern-home.html"), P.MUSANDAM_HOME: fx("musandam-home.html"),
             P.BIIECO_HOME: fx("biieco-home.html"),
             P.LOTUS_URL: fx("lotus-fees.html"), P.SBI_URL: fx("sbicosmoney-home.html"),
+            # Mock: the real API's shape with invented prices, because it had no current quotes when this was written.
+            P.OMT_API + "uk-to-india": (ROOT / "tests" / "fixtures" / "mock" / "omt-uk-to-india.json").read_text(encoding="utf-8"),
             **{P.MUSANDAM_RATE + str(i): fx(f"musandam-{i}.json") for i in range(1, 6)},
         })
         self.pages.update(override or {})
@@ -84,7 +86,10 @@ class FakeNet:
 
 def run(prev=None, now=NOW, **kw):
     net = FakeNet(**kw)
-    data, gulf = P.build(prev or {}, now, get=net.get, post=net.post, log=lambda m: None)
+    registry = P.A.load_registry()
+    for s in P.SOURCES:             # test every connector, including one that still waits for the owner's approval
+        registry["approved"][s["id"]] = P.A.make_record(s, "approved", "test")
+    data, gulf = P.build(prev or {}, now, get=net.get, post=net.post, log=lambda m: None, approval_registry=registry)
     return data, gulf, net
 
 
@@ -251,6 +256,70 @@ class FeeTests(unittest.TestCase):
     def test_percentage_fee(self):
         f = P.fee_bands([P.band(0, None, 2, 1.0)], "https://x")
         self.assertEqual(P.fee_for(f, 1000), 12)
+
+
+class ResilienceTests(unittest.TestCase):
+    def test_third_party_rows_follow_its_terms(self):
+        data, _, _ = run()
+        rows = [e for e in data["providers"] if e["sourceId"] == "omt-gb"]
+        self.assertEqual([r["provider"] for r in rows], ["Starling Bank"], "no promotion, copy, benchmark, old, stale or forbidden row")
+        self.assertEqual(rows[0]["sourceUrl"], "https://onlinemoneytransfer.co.uk/uk-to-india")
+        self.assertEqual((rows[0]["publishedAt"], rows[0]["via"], P.fee_for(rows[0]["fee"], 200), P.fee_for(rows[0]["fee"], 1000)),
+                         ("2026-12-29T09:00:00Z", "OnlineMoneyTransfer.co.uk", 1.5, None))
+
+    def test_unapproved_source_is_never_asked(self):
+        net = FakeNet()
+        registry = P.A.load_registry()
+        registry["approved"].pop("omt-gb", None)
+        data, _ = P.build({}, NOW, get=net.get, post=net.post, log=lambda m: None, approval_registry=registry)
+        self.assertFalse([c for c in net.calls if "onlinemoneytransfer" in c])
+        self.assertEqual([q["id"] for q in data["approval"]["quarantined"]], ["omt-gb"])
+
+    def test_one_retry_for_an_outage_and_none_for_a_refusal(self):
+        for error, tries in ((urlerror.HTTPError("u", 503, "x", None, None), 2), (TimeoutError("slow"), 2), (urlerror.HTTPError("u", 403, "x", None, None), 1),
+                             (urlerror.HTTPError("u", 429, "x", None, None), 1)):
+            calls = []
+
+            def get(url, error=error, calls=calls):
+                calls.append(url)
+                raise error
+            with self.assertRaises(OSError):
+                P.Net(get).raw("https://a.example/")
+            self.assertEqual(len(calls), tries, error)
+
+    def test_retry_recovers_and_is_capped(self):
+        answers = iter([TimeoutError("slow"), "page"])
+
+        def get(url):
+            a = next(answers)
+            if isinstance(a, Exception):
+                raise a
+            return a
+        net = P.Net(get)
+        self.assertEqual((net.raw("https://a.example/"), net.retried), ("page", 1))
+        down = P.Net(lambda url: (_ for _ in ()).throw(TimeoutError()))
+        for i in range(30):
+            with self.assertRaises(OSError):
+                down.raw(f"https://a.example/{i}")
+        self.assertEqual(down.retried, P.MAX_RETRIES_PER_RUN)
+
+    def test_failure_is_isolated_and_explained(self):
+        good, _, _ = run()
+        data, _, _ = run(fail=[P.DCOM_RATES])
+        self.assertIn("TimeoutError", data["collection"]["sources"]["dcom-jp"]["error"])
+        others = lambda d: {e["id"]: e["rate"] for e in d["providers"] if e["sourceId"] != "dcom-jp"}  # noqa: E731
+        self.assertEqual(others(good), others(data))
+
+    def test_sudden_move_is_held_back_once(self):
+        good, _, _ = run()
+        row = find(good, "speedfast-gb", "GB", good["providers"][[e["sourceId"] for e in good["providers"]].index("speedfast-gb")]["toCurrency"])
+        row["rate"] *= 0.96
+        data, _, _ = run(good, NOW + dt.timedelta(minutes=30))
+        held = next(e for e in data["providers"] if e["id"] == row["id"])
+        self.assertEqual((held["status"], held["rate"]), ("stale", row["rate"]), "not silently kept as live")
+        self.assertIn("moved", data["collection"]["sources"]["speedfast-gb"]["error"])
+        data, _, _ = run(data, NOW + dt.timedelta(minutes=60))
+        self.assertEqual(next(e for e in data["providers"] if e["id"] == row["id"])["status"], "ok", "accepted when it is seen again")
 
 
 class BuildTests(unittest.TestCase):
