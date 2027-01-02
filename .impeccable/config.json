@@ -1,0 +1,15 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "overused-font",
+        "value": "inter",
+        "createdAt": "2027-01-02T11:40:23.251Z",
+        "reason": "Agent: existing self-hosted site font, recorded in DESIGN.md"
+      }
+    ]
+  },
+  "telemetry": false
+}

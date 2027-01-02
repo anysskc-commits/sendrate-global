@@ -16,3 +16,7 @@ bot/data/
 preview-*.png
 .DS_Store
 data-private/
+
+# Impeccable: local state only. config.json is shared.
+.impeccable/*
+!.impeccable/config.json

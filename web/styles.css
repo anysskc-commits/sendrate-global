@@ -892,7 +892,7 @@ html body[data-page='home'] main #compare .premium-calculator {
   box-shadow: 0 30px 70px -25px rgba(13,80,77,.32),0 2px 8px rgba(17,34,38,.04);
 }
 html body[data-page='home'] main #compare .premium-calc-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 20px; }
-html body[data-page="home"] .premium-kicker { display: block; font-size: .66rem; line-height: 1.4; font-weight: 800; letter-spacing: .13em; color: #0a6560; margin-bottom: 5px; }
+html body[data-page="home"] .premium-kicker { display: block; font-size: .7rem; line-height: 1.4; font-weight: 800; letter-spacing: .13em; color: #0a6560; margin-bottom: 5px; }
 html body[data-page='home'] main #compare .premium-calc-head h2 { margin: 0; font-size: 1.55rem; line-height: 1.2; letter-spacing: -.035em; color: var(--ink); }
 html body[data-page='home'] main #compare button.premium-share {
   flex: none; min-height: 44px; min-width: 44px; padding: 8px 14px; border-radius: 999px;
@@ -1229,7 +1229,6 @@ html body[data-page="home"] .site-header .header-inner .theme-toggle {
     padding: 10px 15px; gap: 9px; font-size: .85rem; white-space: nowrap; flex: none;
   }
   html body[data-page="home"] main #compare .premium-calc-head h2 { font-size: 1.12rem; }
-  html body[data-page="home"] main #compare .premium-calc-head .premium-kicker { font-size: .59rem; }
   html body[data-page="home"] main #compare .premium-calculator .amount-presets { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 5px; }
   html body[data-page="home"] main #compare .premium-calculator .preset-label { grid-column: 1 / -1; }
   html body[data-page="home"] main #compare .premium-calculator .preset-chip { padding: 4px 2px; font-size: .73rem; }
