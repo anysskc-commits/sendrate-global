@@ -82,10 +82,10 @@ def save(name, data, compact=False, dirs=(WEB, DOCS)):
 def load_feed(path=ROOT / "web" / "providers-db.js"):
     """Providers seen in live Wise comparison responses (written by build_provider_db.mjs)."""
     text = Path(path).read_text(encoding="utf-8")
-    m = re.search(r"var DB = (\{.*?\n\});", text, re.S)
-    if not m:
+    start = text.find("var DB = {")
+    if start < 0:
         raise ValueError("providers-db.js has no DB object")
-    return json.loads(m.group(1))
+    return json.JSONDecoder().raw_decode(text, start + len("var DB = "))[0]
 
 
 def destination(entry):

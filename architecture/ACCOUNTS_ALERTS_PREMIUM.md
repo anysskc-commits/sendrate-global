@@ -1,8 +1,10 @@
-# Proposed architecture (design only, nothing here is built)
-- Accounts: a managed auth service (for example Supabase); never store passwords ourselves. Row-level security so users read only their own rows.
-- Tables: profiles, favourites(user, from, to), alerts(user, from, to, condition: above|below|percent, value, baseline, status), preferences.
-- Alerts: a scheduled server job reads reference rates once per pair, evaluates, marks before re-sending, supports pause and delete.
-- Telegram: the existing bot stays separate and undeployed until tested with a test token.
-- Premium: entitlement checked on the server, never only in the browser. No payments until the owner approves pricing and provider.
-- Owner needed: accounts for the services, secrets kept in their settings (not in Git), privacy policy and legal review.
-- Free-tier limits and costs of any service must be checked before choosing it.
+# Alerts, admin and plans
+Built in `api/`, tested, not deployed.
+
+- **Email alerts:** no passwords for visitors. Each alert is confirmed by a signed email link, sent once, and marked sent only after the mail server accepts it. A failed send is retried on the next pass. Limits: 3 confirmation emails per address per day, 5 sign-ups per visitor per hour.
+- **Alert types:** the market reference rate, or the best published provider rate from a country. No rate never triggers an alert.
+- **Admin:** a separate process and port. Passwords use scrypt. Sessions last 12 hours, are stored as hashes, and use HttpOnly, SameSite=Strict cookies. Every change needs a form token, the right role and a same-site request, and is written to the audit log.
+- **Hand-checked rates:** submitted by an editor with a source page, approved by an admin, and gone after 48 hours at most.
+- **Plans:** limits are applied on the server. There are no payments.
+- **Browser alerts** on the site are separate: they stay in the browser and only run while the page is open.
+- **Telegram:** the bot keeps its own database and is not launched.

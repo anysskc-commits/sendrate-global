@@ -3,12 +3,49 @@
  "generatedAt": "2027-01-02T09:07:19Z",
  "note": "Only providers marked live_quotes or published_rates have rate data. directory_only providers are listed for information and are never ranked. Empty lists mean not recorded, not unsupported.",
  "counts": {
-  "total": 194,
-  "liveQuotes": 33,
+  "total": 210,
+  "liveQuotes": 49,
   "publishedRates": 30,
   "directoryOnly": 131
  },
  "providers": [
+  {
+   "id": "abn-amro-bank",
+   "name": "ABN AMRO Bank",
+   "category": "bank",
+   "website": null,
+   "sendCountries": [
+    "NL"
+   ],
+   "receiveCountries": [
+    "IN",
+    "KE",
+    "MA",
+    "MX",
+    "PH",
+    "PK",
+    "TH"
+   ],
+   "currencies": [
+    "EUR",
+    "INR",
+    "KES",
+    "MAD",
+    "MXN",
+    "PHP",
+    "PKR",
+    "THB"
+   ],
+   "payoutMethods": [],
+   "integration": "live_quotes",
+   "verification": "seen_in_live_feed",
+   "method": "Wise Comparison API, requested when a visitor compares",
+   "sourceUrl": "https://wise.com/",
+   "sourceIds": [],
+   "corridorCount": 7,
+   "feeCorridorCount": 7,
+   "lastUpdated": "2027-01-02T09:33:40.507Z"
+  },
   {
    "id": "anz",
    "name": "ANZ",
@@ -18,11 +55,21 @@
     "AU"
    ],
    "receiveCountries": [
-    "PH"
+    "BD",
+    "IN",
+    "LK",
+    "MX",
+    "PH",
+    "TH"
    ],
    "currencies": [
     "AUD",
-    "PHP"
+    "BDT",
+    "INR",
+    "LKR",
+    "MXN",
+    "PHP",
+    "THB"
    ],
    "payoutMethods": [],
    "integration": "live_quotes",
@@ -30,9 +77,65 @@
    "method": "Wise Comparison API, requested when a visitor compares",
    "sourceUrl": "https://wise.com/",
    "sourceIds": [],
-   "corridorCount": 1,
-   "feeCorridorCount": 1,
-   "lastUpdated": "2026-12-29T11:57:48.100Z"
+   "corridorCount": 6,
+   "feeCorridorCount": 6,
+   "lastUpdated": "2027-01-02T09:33:40.507Z"
+  },
+  {
+   "id": "auckland-savings-bank-nz",
+   "name": "ASB NZ",
+   "category": "bank",
+   "website": null,
+   "sendCountries": [
+    "NZ"
+   ],
+   "receiveCountries": [
+    "IN",
+    "PH",
+    "TH"
+   ],
+   "currencies": [
+    "INR",
+    "NZD",
+    "PHP",
+    "THB"
+   ],
+   "payoutMethods": [],
+   "integration": "live_quotes",
+   "verification": "seen_in_live_feed",
+   "method": "Wise Comparison API, requested when a visitor compares",
+   "sourceUrl": "https://wise.com/",
+   "sourceIds": [],
+   "corridorCount": 3,
+   "feeCorridorCount": 3,
+   "lastUpdated": "2027-01-02T09:33:40.507Z"
+  },
+  {
+   "id": "bea",
+   "name": "Bank of East Asia",
+   "category": "bank",
+   "website": null,
+   "sendCountries": [
+    "HK"
+   ],
+   "receiveCountries": [
+    "CN",
+    "TH"
+   ],
+   "currencies": [
+    "CNY",
+    "HKD",
+    "THB"
+   ],
+   "payoutMethods": [],
+   "integration": "live_quotes",
+   "verification": "seen_in_live_feed",
+   "method": "Wise Comparison API, requested when a visitor compares",
+   "sourceUrl": "https://wise.com/",
+   "sourceIds": [],
+   "corridorCount": 2,
+   "feeCorridorCount": 2,
+   "lastUpdated": "2027-01-02T09:33:40.507Z"
   },
   {
    "id": "barclays",
@@ -43,11 +146,21 @@
     "GB"
    ],
    "receiveCountries": [
-    "IN"
+    "IN",
+    "KE",
+    "MA",
+    "MX",
+    "PH",
+    "TH"
    ],
    "currencies": [
     "GBP",
-    "INR"
+    "INR",
+    "KES",
+    "MAD",
+    "MXN",
+    "PHP",
+    "THB"
    ],
    "payoutMethods": [],
    "integration": "live_quotes",
@@ -55,9 +168,93 @@
    "method": "Wise Comparison API, requested when a visitor compares",
    "sourceUrl": "https://wise.com/",
    "sourceIds": [],
-   "corridorCount": 1,
-   "feeCorridorCount": 1,
-   "lastUpdated": "2026-12-29T11:57:48.100Z"
+   "corridorCount": 6,
+   "feeCorridorCount": 6,
+   "lastUpdated": "2027-01-02T09:33:40.507Z"
+  },
+  {
+   "id": "bnp",
+   "name": "BNP Paribas",
+   "category": "bank",
+   "website": null,
+   "sendCountries": [
+    "FR"
+   ],
+   "receiveCountries": [
+    "BD",
+    "CN",
+    "EG",
+    "ID",
+    "IN",
+    "KE",
+    "LK",
+    "MA",
+    "MX",
+    "NG",
+    "NP",
+    "PH",
+    "PK",
+    "TH",
+    "VN"
+   ],
+   "currencies": [
+    "BDT",
+    "CNY",
+    "EGP",
+    "EUR",
+    "IDR",
+    "INR",
+    "KES",
+    "LKR",
+    "MAD",
+    "MXN",
+    "NGN",
+    "NPR",
+    "PHP",
+    "PKR",
+    "THB",
+    "VND"
+   ],
+   "payoutMethods": [],
+   "integration": "live_quotes",
+   "verification": "seen_in_live_feed",
+   "method": "Wise Comparison API, requested when a visitor compares",
+   "sourceUrl": "https://wise.com/",
+   "sourceIds": [],
+   "corridorCount": 15,
+   "feeCorridorCount": 15,
+   "lastUpdated": "2027-01-02T09:33:40.507Z"
+  },
+  {
+   "id": "bank-of-new-zealand-nz",
+   "name": "BNZ",
+   "category": "bank",
+   "website": null,
+   "sendCountries": [
+    "NZ"
+   ],
+   "receiveCountries": [
+    "IN",
+    "PH",
+    "PK",
+    "TH"
+   ],
+   "currencies": [
+    "INR",
+    "NZD",
+    "PHP",
+    "PKR",
+    "THB"
+   ],
+   "payoutMethods": [],
+   "integration": "live_quotes",
+   "verification": "seen_in_live_feed",
+   "method": "Wise Comparison API, requested when a visitor compares",
+   "sourceUrl": "https://wise.com/",
+   "sourceIds": [],
+   "corridorCount": 4,
+   "feeCorridorCount": 4,
+   "lastUpdated": "2027-01-02T09:33:40.507Z"
   },
   {
    "id": "chase",
@@ -69,11 +266,13 @@
    ],
    "receiveCountries": [
     "IN",
-    "MX"
+    "MX",
+    "PK"
    ],
    "currencies": [
     "INR",
     "MXN",
+    "PKR",
     "USD"
    ],
    "payoutMethods": [],
@@ -82,9 +281,34 @@
    "method": "Wise Comparison API, requested when a visitor compares",
    "sourceUrl": "https://wise.com/",
    "sourceIds": [],
-   "corridorCount": 2,
-   "feeCorridorCount": 2,
-   "lastUpdated": "2026-12-29T11:57:48.100Z"
+   "corridorCount": 3,
+   "feeCorridorCount": 3,
+   "lastUpdated": "2027-01-02T09:33:40.507Z"
+  },
+  {
+   "id": "ccb-hk",
+   "name": "China Construction Bank HK",
+   "category": "bank",
+   "website": null,
+   "sendCountries": [
+    "HK"
+   ],
+   "receiveCountries": [
+    "CN"
+   ],
+   "currencies": [
+    "CNY",
+    "HKD"
+   ],
+   "payoutMethods": [],
+   "integration": "live_quotes",
+   "verification": "seen_in_live_feed",
+   "method": "Wise Comparison API, requested when a visitor compares",
+   "sourceUrl": "https://wise.com/",
+   "sourceIds": [],
+   "corridorCount": 1,
+   "feeCorridorCount": 1,
+   "lastUpdated": "2027-01-02T09:33:40.507Z"
   },
   {
    "id": "commerzbank",
@@ -95,10 +319,18 @@
     "DE"
    ],
    "receiveCountries": [
+    "LK",
+    "MA",
+    "MX",
+    "TH",
     "US"
    ],
    "currencies": [
     "EUR",
+    "LKR",
+    "MAD",
+    "MXN",
+    "THB",
     "USD"
    ],
    "payoutMethods": [],
@@ -107,9 +339,9 @@
    "method": "Wise Comparison API, requested when a visitor compares",
    "sourceUrl": "https://wise.com/",
    "sourceIds": [],
-   "corridorCount": 1,
-   "feeCorridorCount": 1,
-   "lastUpdated": "2026-12-29T11:57:48.100Z"
+   "corridorCount": 5,
+   "feeCorridorCount": 5,
+   "lastUpdated": "2027-01-02T09:33:40.507Z"
   },
   {
    "id": "commonwealth-bank-of-australia",
@@ -120,11 +352,21 @@
     "AU"
    ],
    "receiveCountries": [
-    "PH"
+    "ID",
+    "IN",
+    "LK",
+    "PH",
+    "TH",
+    "VN"
    ],
    "currencies": [
     "AUD",
-    "PHP"
+    "IDR",
+    "INR",
+    "LKR",
+    "PHP",
+    "THB",
+    "VND"
    ],
    "payoutMethods": [],
    "integration": "live_quotes",
@@ -132,9 +374,9 @@
    "method": "Wise Comparison API, requested when a visitor compares",
    "sourceUrl": "https://wise.com/",
    "sourceIds": [],
-   "corridorCount": 1,
-   "feeCorridorCount": 1,
-   "lastUpdated": "2026-12-29T11:57:48.100Z"
+   "corridorCount": 6,
+   "feeCorridorCount": 6,
+   "lastUpdated": "2027-01-02T09:33:40.507Z"
   },
   {
    "id": "deutsche-bank",
@@ -146,12 +388,51 @@
    ],
    "receiveCountries": [
     "IN",
+    "KE",
+    "LK",
+    "MA",
+    "MX",
+    "PK",
+    "TH",
     "US"
    ],
    "currencies": [
     "EUR",
     "INR",
+    "KES",
+    "LKR",
+    "MAD",
+    "MXN",
+    "PKR",
+    "THB",
     "USD"
+   ],
+   "payoutMethods": [],
+   "integration": "live_quotes",
+   "verification": "seen_in_live_feed",
+   "method": "Wise Comparison API, requested when a visitor compares",
+   "sourceUrl": "https://wise.com/",
+   "sourceIds": [],
+   "corridorCount": 8,
+   "feeCorridorCount": 8,
+   "lastUpdated": "2027-01-02T09:33:40.507Z"
+  },
+  {
+   "id": "hang-seng",
+   "name": "Hang Seng",
+   "category": "bank",
+   "website": null,
+   "sendCountries": [
+    "HK"
+   ],
+   "receiveCountries": [
+    "CN",
+    "TH"
+   ],
+   "currencies": [
+    "CNY",
+    "HKD",
+    "THB"
    ],
    "payoutMethods": [],
    "integration": "live_quotes",
@@ -161,7 +442,7 @@
    "sourceIds": [],
    "corridorCount": 2,
    "feeCorridorCount": 2,
-   "lastUpdated": "2026-12-29T11:57:48.100Z"
+   "lastUpdated": "2027-01-02T09:33:40.507Z"
   },
   {
    "id": "hsbc",
@@ -172,11 +453,21 @@
     "GB"
    ],
    "receiveCountries": [
-    "IN"
+    "IN",
+    "KE",
+    "MA",
+    "MX",
+    "PH",
+    "TH"
    ],
    "currencies": [
     "GBP",
-    "INR"
+    "INR",
+    "KES",
+    "MAD",
+    "MXN",
+    "PHP",
+    "THB"
    ],
    "payoutMethods": [],
    "integration": "live_quotes",
@@ -184,24 +475,28 @@
    "method": "Wise Comparison API, requested when a visitor compares",
    "sourceUrl": "https://wise.com/",
    "sourceIds": [],
-   "corridorCount": 1,
-   "feeCorridorCount": 1,
-   "lastUpdated": "2026-12-29T11:57:48.100Z"
+   "corridorCount": 6,
+   "feeCorridorCount": 6,
+   "lastUpdated": "2027-01-02T09:33:40.507Z"
   },
   {
-   "id": "hsbc-australia",
-   "name": "HSBC Australia",
+   "id": "hsbc-hk",
+   "name": "HSBC HK",
    "category": "bank",
    "website": null,
    "sendCountries": [
-    "AU"
+    "HK"
    ],
    "receiveCountries": [
-    "PH"
+    "CN",
+    "PH",
+    "TH"
    ],
    "currencies": [
-    "AUD",
-    "PHP"
+    "CNY",
+    "HKD",
+    "PHP",
+    "THB"
    ],
    "payoutMethods": [],
    "integration": "live_quotes",
@@ -209,9 +504,44 @@
    "method": "Wise Comparison API, requested when a visitor compares",
    "sourceUrl": "https://wise.com/",
    "sourceIds": [],
-   "corridorCount": 1,
-   "feeCorridorCount": 1,
-   "lastUpdated": "2026-12-29T11:57:48.100Z"
+   "corridorCount": 3,
+   "feeCorridorCount": 3,
+   "lastUpdated": "2027-01-02T09:33:40.507Z"
+  },
+  {
+   "id": "hsbc-malaysia",
+   "name": "HSBC Malaysia",
+   "category": "bank",
+   "website": null,
+   "sendCountries": [
+    "MY"
+   ],
+   "receiveCountries": [
+    "CN",
+    "ID",
+    "IN",
+    "LK",
+    "PH",
+    "TH"
+   ],
+   "currencies": [
+    "CNY",
+    "IDR",
+    "INR",
+    "LKR",
+    "MYR",
+    "PHP",
+    "THB"
+   ],
+   "payoutMethods": [],
+   "integration": "live_quotes",
+   "verification": "seen_in_live_feed",
+   "method": "Wise Comparison API, requested when a visitor compares",
+   "sourceUrl": "https://wise.com/",
+   "sourceIds": [],
+   "corridorCount": 6,
+   "feeCorridorCount": 6,
+   "lastUpdated": "2027-01-02T09:33:40.507Z"
   },
   {
    "id": "hsbc-sg",
@@ -222,11 +552,21 @@
     "SG"
    ],
    "receiveCountries": [
-    "IN"
+    "CN",
+    "ID",
+    "IN",
+    "PH",
+    "TH",
+    "VN"
    ],
    "currencies": [
+    "CNY",
+    "IDR",
     "INR",
-    "SGD"
+    "PHP",
+    "SGD",
+    "THB",
+    "VND"
    ],
    "payoutMethods": [],
    "integration": "live_quotes",
@@ -234,9 +574,9 @@
    "method": "Wise Comparison API, requested when a visitor compares",
    "sourceUrl": "https://wise.com/",
    "sourceIds": [],
-   "corridorCount": 1,
-   "feeCorridorCount": 1,
-   "lastUpdated": "2026-12-29T11:57:48.100Z"
+   "corridorCount": 6,
+   "feeCorridorCount": 6,
+   "lastUpdated": "2027-01-02T09:33:40.507Z"
   },
   {
    "id": "ing-de",
@@ -247,448 +587,12 @@
     "DE"
    ],
    "receiveCountries": [
+    "TH",
     "US"
    ],
    "currencies": [
     "EUR",
-    "USD"
-   ],
-   "payoutMethods": [],
-   "integration": "live_quotes",
-   "verification": "seen_in_live_feed",
-   "method": "Wise Comparison API, requested when a visitor compares",
-   "sourceUrl": "https://wise.com/",
-   "sourceIds": [],
-   "corridorCount": 1,
-   "feeCorridorCount": 1,
-   "lastUpdated": "2026-12-29T11:57:48.100Z"
-  },
-  {
-   "id": "lloyds",
-   "name": "Lloyds",
-   "category": "bank",
-   "website": null,
-   "sendCountries": [
-    "GB"
-   ],
-   "receiveCountries": [
-    "IN"
-   ],
-   "currencies": [
-    "GBP",
-    "INR"
-   ],
-   "payoutMethods": [],
-   "integration": "live_quotes",
-   "verification": "seen_in_live_feed",
-   "method": "Wise Comparison API, requested when a visitor compares",
-   "sourceUrl": "https://wise.com/",
-   "sourceIds": [],
-   "corridorCount": 1,
-   "feeCorridorCount": 1,
-   "lastUpdated": "2026-12-29T11:57:48.100Z"
-  },
-  {
-   "id": "moneygram",
-   "name": "MoneyGram",
-   "category": "money_transfer",
-   "website": "https://www.moneygram.com/",
-   "sendCountries": [
-    "DE"
-   ],
-   "receiveCountries": [
-    "US"
-   ],
-   "currencies": [
-    "EUR",
-    "USD"
-   ],
-   "payoutMethods": [],
-   "integration": "live_quotes",
-   "verification": "seen_in_live_feed",
-   "method": "Wise Comparison API, requested when a visitor compares",
-   "sourceUrl": "https://wise.com/",
-   "sourceIds": [],
-   "corridorCount": 1,
-   "feeCorridorCount": 1,
-   "lastUpdated": "2026-12-29T11:57:48.100Z"
-  },
-  {
-   "id": "national-australia-bank",
-   "name": "National Australia Bank",
-   "category": "bank",
-   "website": null,
-   "sendCountries": [
-    "AU"
-   ],
-   "receiveCountries": [
-    "PH"
-   ],
-   "currencies": [
-    "AUD",
-    "PHP"
-   ],
-   "payoutMethods": [],
-   "integration": "live_quotes",
-   "verification": "seen_in_live_feed",
-   "method": "Wise Comparison API, requested when a visitor compares",
-   "sourceUrl": "https://wise.com/",
-   "sourceIds": [],
-   "corridorCount": 1,
-   "feeCorridorCount": 1,
-   "lastUpdated": "2026-12-29T11:57:48.100Z"
-  },
-  {
-   "id": "nationwide",
-   "name": "Nationwide",
-   "category": "bank",
-   "website": null,
-   "sendCountries": [
-    "GB"
-   ],
-   "receiveCountries": [
-    "IN"
-   ],
-   "currencies": [
-    "GBP",
-    "INR"
-   ],
-   "payoutMethods": [],
-   "integration": "live_quotes",
-   "verification": "seen_in_live_feed",
-   "method": "Wise Comparison API, requested when a visitor compares",
-   "sourceUrl": "https://wise.com/",
-   "sourceIds": [],
-   "corridorCount": 1,
-   "feeCorridorCount": 1,
-   "lastUpdated": "2026-12-29T11:57:48.100Z"
-  },
-  {
-   "id": "natwest",
-   "name": "NatWest",
-   "category": "bank",
-   "website": null,
-   "sendCountries": [
-    "GB"
-   ],
-   "receiveCountries": [
-    "IN"
-   ],
-   "currencies": [
-    "GBP",
-    "INR"
-   ],
-   "payoutMethods": [],
-   "integration": "live_quotes",
-   "verification": "seen_in_live_feed",
-   "method": "Wise Comparison API, requested when a visitor compares",
-   "sourceUrl": "https://wise.com/",
-   "sourceIds": [],
-   "corridorCount": 1,
-   "feeCorridorCount": 1,
-   "lastUpdated": "2026-12-29T11:57:48.100Z"
-  },
-  {
-   "id": "ocbc",
-   "name": "OCBC",
-   "category": "bank",
-   "website": null,
-   "sendCountries": [
-    "SG"
-   ],
-   "receiveCountries": [
-    "IN"
-   ],
-   "currencies": [
-    "INR",
-    "SGD"
-   ],
-   "payoutMethods": [],
-   "integration": "live_quotes",
-   "verification": "seen_in_live_feed",
-   "method": "Wise Comparison API, requested when a visitor compares",
-   "sourceUrl": "https://wise.com/",
-   "sourceIds": [],
-   "corridorCount": 1,
-   "feeCorridorCount": 1,
-   "lastUpdated": "2026-12-29T11:57:48.100Z"
-  },
-  {
-   "id": "ofx",
-   "name": "OFX",
-   "category": "money_transfer",
-   "website": "https://www.ofx.com/en-ca/",
-   "sendCountries": [
-    "AU",
-    "CA",
-    "DE",
-    "GB",
-    "SG",
-    "US"
-   ],
-   "receiveCountries": [
-    "AU",
-    "IN",
-    "JP",
-    "MX",
-    "PH",
-    "US"
-   ],
-   "currencies": [
-    "AUD",
-    "CAD",
-    "EUR",
-    "GBP",
-    "INR",
-    "JPY",
-    "MXN",
-    "PHP",
-    "SGD",
-    "USD"
-   ],
-   "payoutMethods": [],
-   "integration": "live_quotes",
-   "verification": "seen_in_live_feed",
-   "method": "Wise Comparison API, requested when a visitor compares",
-   "sourceUrl": "https://wise.com/",
-   "sourceIds": [],
-   "corridorCount": 10,
-   "feeCorridorCount": 10,
-   "lastUpdated": "2026-12-29T11:57:48.100Z"
-  },
-  {
-   "id": "paypal",
-   "name": "PayPal",
-   "category": "money_transfer",
-   "website": null,
-   "sendCountries": [
-    "AU",
-    "CA",
-    "DE",
-    "GB",
-    "JP",
-    "SG",
-    "US"
-   ],
-   "receiveCountries": [
-    "AU",
-    "IN",
-    "JP",
-    "MX",
-    "PH",
-    "US"
-   ],
-   "currencies": [
-    "AUD",
-    "CAD",
-    "EUR",
-    "GBP",
-    "INR",
-    "JPY",
-    "MXN",
-    "PHP",
-    "SGD",
-    "USD"
-   ],
-   "payoutMethods": [],
-   "integration": "live_quotes",
-   "verification": "seen_in_live_feed",
-   "method": "Wise Comparison API, requested when a visitor compares",
-   "sourceUrl": "https://wise.com/",
-   "sourceIds": [],
-   "corridorCount": 9,
-   "feeCorridorCount": 9,
-   "lastUpdated": "2026-12-29T11:57:48.100Z"
-  },
-  {
-   "id": "rbs",
-   "name": "RBS",
-   "category": "bank",
-   "website": null,
-   "sendCountries": [
-    "GB"
-   ],
-   "receiveCountries": [
-    "IN"
-   ],
-   "currencies": [
-    "GBP",
-    "INR"
-   ],
-   "payoutMethods": [],
-   "integration": "live_quotes",
-   "verification": "seen_in_live_feed",
-   "method": "Wise Comparison API, requested when a visitor compares",
-   "sourceUrl": "https://wise.com/",
-   "sourceIds": [],
-   "corridorCount": 1,
-   "feeCorridorCount": 1,
-   "lastUpdated": "2026-12-29T11:57:48.100Z"
-  },
-  {
-   "id": "remitly",
-   "name": "Remitly",
-   "category": "money_transfer",
-   "website": "https://www.remitly.com/",
-   "sendCountries": [
-    "AU",
-    "CA",
-    "DE",
-    "GB",
-    "US"
-   ],
-   "receiveCountries": [
-    "AU",
-    "BD",
-    "IN",
-    "JP",
-    "NP",
-    "PH",
-    "US"
-   ],
-   "currencies": [
-    "AUD",
-    "BDT",
-    "CAD",
-    "EUR",
-    "GBP",
-    "INR",
-    "JPY",
-    "NPR",
-    "PHP",
-    "USD"
-   ],
-   "payoutMethods": [],
-   "integration": "live_quotes",
-   "verification": "seen_in_live_feed",
-   "method": "Wise Comparison API, requested when a visitor compares",
-   "sourceUrl": "https://wise.com/",
-   "sourceIds": [],
-   "corridorCount": 13,
-   "feeCorridorCount": 13,
-   "lastUpdated": "2026-12-29T11:57:48.100Z"
-  },
-  {
-   "id": "rbc",
-   "name": "Royal Bank of Canada",
-   "category": "bank",
-   "website": null,
-   "sendCountries": [
-    "CA"
-   ],
-   "receiveCountries": [
-    "AU"
-   ],
-   "currencies": [
-    "AUD",
-    "CAD"
-   ],
-   "payoutMethods": [],
-   "integration": "live_quotes",
-   "verification": "seen_in_live_feed",
-   "method": "Wise Comparison API, requested when a visitor compares",
-   "sourceUrl": "https://wise.com/",
-   "sourceIds": [],
-   "corridorCount": 1,
-   "feeCorridorCount": 1,
-   "lastUpdated": "2026-12-29T11:57:48.100Z"
-  },
-  {
-   "id": "santander-uk",
-   "name": "Santander UK",
-   "category": "bank",
-   "website": null,
-   "sendCountries": [
-    "GB"
-   ],
-   "receiveCountries": [
-    "IN"
-   ],
-   "currencies": [
-    "GBP",
-    "INR"
-   ],
-   "payoutMethods": [],
-   "integration": "live_quotes",
-   "verification": "seen_in_live_feed",
-   "method": "Wise Comparison API, requested when a visitor compares",
-   "sourceUrl": "https://wise.com/",
-   "sourceIds": [],
-   "corridorCount": 1,
-   "feeCorridorCount": 1,
-   "lastUpdated": "2026-12-29T11:57:48.100Z"
-  },
-  {
-   "id": "skrill",
-   "name": "Skrill",
-   "category": "money_transfer",
-   "website": null,
-   "sendCountries": [
-    "DE",
-    "GB"
-   ],
-   "receiveCountries": [
-    "IN",
-    "NP",
-    "US"
-   ],
-   "currencies": [
-    "EUR",
-    "GBP",
-    "INR",
-    "NPR",
-    "USD"
-   ],
-   "payoutMethods": [],
-   "integration": "live_quotes",
-   "verification": "seen_in_live_feed",
-   "method": "Wise Comparison API, requested when a visitor compares",
-   "sourceUrl": "https://wise.com/",
-   "sourceIds": [],
-   "corridorCount": 5,
-   "feeCorridorCount": 5,
-   "lastUpdated": "2026-12-29T11:57:48.100Z"
-  },
-  {
-   "id": "smbc-jp",
-   "name": "SMBC",
-   "category": "bank",
-   "website": null,
-   "sendCountries": [
-    "JP"
-   ],
-   "receiveCountries": [
-    "US"
-   ],
-   "currencies": [
-    "JPY",
-    "USD"
-   ],
-   "payoutMethods": [],
-   "integration": "live_quotes",
-   "verification": "seen_in_live_feed",
-   "method": "Wise Comparison API, requested when a visitor compares",
-   "sourceUrl": "https://wise.com/",
-   "sourceIds": [],
-   "corridorCount": 1,
-   "feeCorridorCount": 1,
-   "lastUpdated": "2026-12-29T11:57:48.100Z"
-  },
-  {
-   "id": "sparkasse",
-   "name": "Sparkasse",
-   "category": "bank",
-   "website": null,
-   "sendCountries": [
-    "DE"
-   ],
-   "receiveCountries": [
-    "IN",
-    "US"
-   ],
-   "currencies": [
-    "EUR",
-    "INR",
+    "THB",
     "USD"
    ],
    "payoutMethods": [],
@@ -699,7 +603,876 @@
    "sourceIds": [],
    "corridorCount": 2,
    "feeCorridorCount": 2,
-   "lastUpdated": "2026-12-29T11:57:48.100Z"
+   "lastUpdated": "2027-01-02T09:33:40.507Z"
+  },
+  {
+   "id": "kiwibank",
+   "name": "KiwiBank",
+   "category": "bank",
+   "website": null,
+   "sendCountries": [
+    "NZ"
+   ],
+   "receiveCountries": [
+    "ID",
+    "IN",
+    "MX",
+    "PH",
+    "PK",
+    "TH"
+   ],
+   "currencies": [
+    "IDR",
+    "INR",
+    "MXN",
+    "NZD",
+    "PHP",
+    "PKR",
+    "THB"
+   ],
+   "payoutMethods": [],
+   "integration": "live_quotes",
+   "verification": "seen_in_live_feed",
+   "method": "Wise Comparison API, requested when a visitor compares",
+   "sourceUrl": "https://wise.com/",
+   "sourceIds": [],
+   "corridorCount": 6,
+   "feeCorridorCount": 6,
+   "lastUpdated": "2027-01-02T09:33:40.507Z"
+  },
+  {
+   "id": "la-banque-postale",
+   "name": "La Banque Postale",
+   "category": "bank",
+   "website": null,
+   "sendCountries": [
+    "FR"
+   ],
+   "receiveCountries": [
+    "ID",
+    "IN",
+    "MA",
+    "TH"
+   ],
+   "currencies": [
+    "EUR",
+    "IDR",
+    "INR",
+    "MAD",
+    "THB"
+   ],
+   "payoutMethods": [],
+   "integration": "live_quotes",
+   "verification": "seen_in_live_feed",
+   "method": "Wise Comparison API, requested when a visitor compares",
+   "sourceUrl": "https://wise.com/",
+   "sourceIds": [],
+   "corridorCount": 4,
+   "feeCorridorCount": 4,
+   "lastUpdated": "2027-01-02T09:33:40.507Z"
+  },
+  {
+   "id": "lacaixa",
+   "name": "LaCaixa",
+   "category": "bank",
+   "website": null,
+   "sendCountries": [
+    "ES"
+   ],
+   "receiveCountries": [
+    "CN",
+    "IN",
+    "MA",
+    "MX",
+    "TH"
+   ],
+   "currencies": [
+    "CNY",
+    "EUR",
+    "INR",
+    "MAD",
+    "MXN",
+    "THB"
+   ],
+   "payoutMethods": [],
+   "integration": "live_quotes",
+   "verification": "seen_in_live_feed",
+   "method": "Wise Comparison API, requested when a visitor compares",
+   "sourceUrl": "https://wise.com/",
+   "sourceIds": [],
+   "corridorCount": 5,
+   "feeCorridorCount": 5,
+   "lastUpdated": "2027-01-02T09:33:40.507Z"
+  },
+  {
+   "id": "lloyds",
+   "name": "Lloyds",
+   "category": "bank",
+   "website": null,
+   "sendCountries": [
+    "GB"
+   ],
+   "receiveCountries": [
+    "IN",
+    "MX",
+    "TH"
+   ],
+   "currencies": [
+    "GBP",
+    "INR",
+    "MXN",
+    "THB"
+   ],
+   "payoutMethods": [],
+   "integration": "live_quotes",
+   "verification": "seen_in_live_feed",
+   "method": "Wise Comparison API, requested when a visitor compares",
+   "sourceUrl": "https://wise.com/",
+   "sourceIds": [],
+   "corridorCount": 3,
+   "feeCorridorCount": 3,
+   "lastUpdated": "2027-01-02T09:33:40.507Z"
+  },
+  {
+   "id": "maybank",
+   "name": "Maybank",
+   "category": "bank",
+   "website": null,
+   "sendCountries": [
+    "MY"
+   ],
+   "receiveCountries": [
+    "BD",
+    "CN",
+    "ID",
+    "IN",
+    "LK",
+    "PH",
+    "PK",
+    "TH"
+   ],
+   "currencies": [
+    "BDT",
+    "CNY",
+    "IDR",
+    "INR",
+    "LKR",
+    "MYR",
+    "PHP",
+    "PKR",
+    "THB"
+   ],
+   "payoutMethods": [],
+   "integration": "live_quotes",
+   "verification": "seen_in_live_feed",
+   "method": "Wise Comparison API, requested when a visitor compares",
+   "sourceUrl": "https://wise.com/",
+   "sourceIds": [],
+   "corridorCount": 8,
+   "feeCorridorCount": 8,
+   "lastUpdated": "2027-01-02T09:33:40.507Z"
+  },
+  {
+   "id": "migros",
+   "name": "Migros",
+   "category": "bank",
+   "website": null,
+   "sendCountries": [
+    "CH"
+   ],
+   "receiveCountries": [
+    "TH"
+   ],
+   "currencies": [
+    "CHF",
+    "THB"
+   ],
+   "payoutMethods": [],
+   "integration": "live_quotes",
+   "verification": "seen_in_live_feed",
+   "method": "Wise Comparison API, requested when a visitor compares",
+   "sourceUrl": "https://wise.com/",
+   "sourceIds": [],
+   "corridorCount": 1,
+   "feeCorridorCount": 1,
+   "lastUpdated": "2027-01-02T09:33:40.507Z"
+  },
+  {
+   "id": "moneygram",
+   "name": "MoneyGram",
+   "category": "money_transfer",
+   "website": "https://www.moneygram.com/",
+   "sendCountries": [
+    "DE",
+    "FR",
+    "GB",
+    "NL"
+   ],
+   "receiveCountries": [
+    "CN",
+    "ID",
+    "IN",
+    "MX",
+    "NG",
+    "PH",
+    "PK",
+    "TH",
+    "US",
+    "VN"
+   ],
+   "currencies": [
+    "CNY",
+    "EUR",
+    "GBP",
+    "IDR",
+    "INR",
+    "MXN",
+    "NGN",
+    "PHP",
+    "PKR",
+    "THB",
+    "USD",
+    "VND"
+   ],
+   "payoutMethods": [],
+   "integration": "live_quotes",
+   "verification": "seen_in_live_feed",
+   "method": "Wise Comparison API, requested when a visitor compares",
+   "sourceUrl": "https://wise.com/",
+   "sourceIds": [],
+   "corridorCount": 23,
+   "feeCorridorCount": 23,
+   "lastUpdated": "2027-01-02T09:33:40.507Z"
+  },
+  {
+   "id": "national-australia-bank",
+   "name": "National Australia Bank",
+   "category": "bank",
+   "website": null,
+   "sendCountries": [
+    "AU"
+   ],
+   "receiveCountries": [
+    "BD",
+    "CN",
+    "ID",
+    "IN",
+    "KE",
+    "LK",
+    "MX",
+    "PH",
+    "PK",
+    "TH"
+   ],
+   "currencies": [
+    "AUD",
+    "BDT",
+    "CNY",
+    "IDR",
+    "INR",
+    "KES",
+    "LKR",
+    "MXN",
+    "PHP",
+    "PKR",
+    "THB"
+   ],
+   "payoutMethods": [],
+   "integration": "live_quotes",
+   "verification": "seen_in_live_feed",
+   "method": "Wise Comparison API, requested when a visitor compares",
+   "sourceUrl": "https://wise.com/",
+   "sourceIds": [],
+   "corridorCount": 10,
+   "feeCorridorCount": 10,
+   "lastUpdated": "2027-01-02T09:33:40.507Z"
+  },
+  {
+   "id": "nationwide",
+   "name": "Nationwide",
+   "category": "bank",
+   "website": null,
+   "sendCountries": [
+    "GB"
+   ],
+   "receiveCountries": [
+    "EG",
+    "IN",
+    "MX",
+    "PH",
+    "PK",
+    "TH"
+   ],
+   "currencies": [
+    "EGP",
+    "GBP",
+    "INR",
+    "MXN",
+    "PHP",
+    "PKR",
+    "THB"
+   ],
+   "payoutMethods": [],
+   "integration": "live_quotes",
+   "verification": "seen_in_live_feed",
+   "method": "Wise Comparison API, requested when a visitor compares",
+   "sourceUrl": "https://wise.com/",
+   "sourceIds": [],
+   "corridorCount": 6,
+   "feeCorridorCount": 6,
+   "lastUpdated": "2027-01-02T09:33:40.507Z"
+  },
+  {
+   "id": "natwest",
+   "name": "NatWest",
+   "category": "bank",
+   "website": null,
+   "sendCountries": [
+    "GB"
+   ],
+   "receiveCountries": [
+    "IN",
+    "KE",
+    "MA",
+    "MX",
+    "TH"
+   ],
+   "currencies": [
+    "GBP",
+    "INR",
+    "KES",
+    "MAD",
+    "MXN",
+    "THB"
+   ],
+   "payoutMethods": [],
+   "integration": "live_quotes",
+   "verification": "seen_in_live_feed",
+   "method": "Wise Comparison API, requested when a visitor compares",
+   "sourceUrl": "https://wise.com/",
+   "sourceIds": [],
+   "corridorCount": 5,
+   "feeCorridorCount": 5,
+   "lastUpdated": "2027-01-02T09:33:40.507Z"
+  },
+  {
+   "id": "ocbc",
+   "name": "OCBC",
+   "category": "bank",
+   "website": null,
+   "sendCountries": [
+    "SG"
+   ],
+   "receiveCountries": [
+    "ID",
+    "IN",
+    "LK",
+    "MX",
+    "PH",
+    "TH"
+   ],
+   "currencies": [
+    "IDR",
+    "INR",
+    "LKR",
+    "MXN",
+    "PHP",
+    "SGD",
+    "THB"
+   ],
+   "payoutMethods": [],
+   "integration": "live_quotes",
+   "verification": "seen_in_live_feed",
+   "method": "Wise Comparison API, requested when a visitor compares",
+   "sourceUrl": "https://wise.com/",
+   "sourceIds": [],
+   "corridorCount": 6,
+   "feeCorridorCount": 6,
+   "lastUpdated": "2027-01-02T09:33:40.507Z"
+  },
+  {
+   "id": "ofx",
+   "name": "OFX",
+   "category": "money_transfer",
+   "website": "https://www.ofx.com/en-ca/",
+   "sendCountries": [
+    "AU",
+    "CA",
+    "DE",
+    "ES",
+    "FR",
+    "GB",
+    "IE",
+    "IT",
+    "NL",
+    "NZ",
+    "SG",
+    "US"
+   ],
+   "receiveCountries": [
+    "AU",
+    "CN",
+    "EG",
+    "ID",
+    "IN",
+    "JP",
+    "LK",
+    "MA",
+    "MX",
+    "PH",
+    "PK",
+    "TH",
+    "US",
+    "VN"
+   ],
+   "currencies": [
+    "AUD",
+    "CAD",
+    "CNY",
+    "EGP",
+    "EUR",
+    "GBP",
+    "IDR",
+    "INR",
+    "JPY",
+    "LKR",
+    "MAD",
+    "MXN",
+    "NZD",
+    "PHP",
+    "PKR",
+    "SGD",
+    "THB",
+    "USD",
+    "VND"
+   ],
+   "payoutMethods": [],
+   "integration": "live_quotes",
+   "verification": "seen_in_live_feed",
+   "method": "Wise Comparison API, requested when a visitor compares",
+   "sourceUrl": "https://wise.com/",
+   "sourceIds": [],
+   "corridorCount": 135,
+   "feeCorridorCount": 135,
+   "lastUpdated": "2027-01-02T09:33:40.507Z"
+  },
+  {
+   "id": "paypal",
+   "name": "PayPal",
+   "category": "money_transfer",
+   "website": null,
+   "sendCountries": [
+    "AU",
+    "CA",
+    "CH",
+    "DE",
+    "DK",
+    "ES",
+    "FR",
+    "GB",
+    "HK",
+    "IT",
+    "JP",
+    "NO",
+    "NZ",
+    "PL",
+    "SE",
+    "SG",
+    "US"
+   ],
+   "receiveCountries": [
+    "AU",
+    "ID",
+    "IN",
+    "JP",
+    "MX",
+    "PH",
+    "TH",
+    "US",
+    "VN"
+   ],
+   "currencies": [
+    "AUD",
+    "CAD",
+    "CHF",
+    "DKK",
+    "EUR",
+    "GBP",
+    "HKD",
+    "IDR",
+    "INR",
+    "JPY",
+    "MXN",
+    "NOK",
+    "NZD",
+    "PHP",
+    "PLN",
+    "SEK",
+    "SGD",
+    "THB",
+    "USD",
+    "VND"
+   ],
+   "payoutMethods": [],
+   "integration": "live_quotes",
+   "verification": "seen_in_live_feed",
+   "method": "Wise Comparison API, requested when a visitor compares",
+   "sourceUrl": "https://wise.com/",
+   "sourceIds": [],
+   "corridorCount": 65,
+   "feeCorridorCount": 65,
+   "lastUpdated": "2027-01-02T09:33:40.507Z"
+  },
+  {
+   "id": "rabobank",
+   "name": "Rabobank",
+   "category": "bank",
+   "website": null,
+   "sendCountries": [
+    "NL"
+   ],
+   "receiveCountries": [
+    "CN",
+    "ID",
+    "IN",
+    "KE",
+    "MA",
+    "MX",
+    "TH"
+   ],
+   "currencies": [
+    "CNY",
+    "EUR",
+    "IDR",
+    "INR",
+    "KES",
+    "MAD",
+    "MXN",
+    "THB"
+   ],
+   "payoutMethods": [],
+   "integration": "live_quotes",
+   "verification": "seen_in_live_feed",
+   "method": "Wise Comparison API, requested when a visitor compares",
+   "sourceUrl": "https://wise.com/",
+   "sourceIds": [],
+   "corridorCount": 7,
+   "feeCorridorCount": 7,
+   "lastUpdated": "2027-01-02T09:33:40.507Z"
+  },
+  {
+   "id": "rbs",
+   "name": "RBS",
+   "category": "bank",
+   "website": null,
+   "sendCountries": [
+    "GB"
+   ],
+   "receiveCountries": [
+    "IN",
+    "KE",
+    "MA",
+    "MX",
+    "TH"
+   ],
+   "currencies": [
+    "GBP",
+    "INR",
+    "KES",
+    "MAD",
+    "MXN",
+    "THB"
+   ],
+   "payoutMethods": [],
+   "integration": "live_quotes",
+   "verification": "seen_in_live_feed",
+   "method": "Wise Comparison API, requested when a visitor compares",
+   "sourceUrl": "https://wise.com/",
+   "sourceIds": [],
+   "corridorCount": 5,
+   "feeCorridorCount": 5,
+   "lastUpdated": "2027-01-02T09:33:40.507Z"
+  },
+  {
+   "id": "remitly",
+   "name": "Remitly",
+   "category": "money_transfer",
+   "website": "https://www.remitly.com/",
+   "sendCountries": [
+    "AU",
+    "CA",
+    "DE",
+    "ES",
+    "FR",
+    "GB",
+    "IT",
+    "US"
+   ],
+   "receiveCountries": [
+    "AU",
+    "BD",
+    "CN",
+    "EG",
+    "ID",
+    "IN",
+    "JP",
+    "KE",
+    "LK",
+    "MA",
+    "MX",
+    "NP",
+    "PH",
+    "PK",
+    "TH",
+    "US",
+    "VN"
+   ],
+   "currencies": [
+    "AUD",
+    "BDT",
+    "CAD",
+    "CNY",
+    "EGP",
+    "EUR",
+    "GBP",
+    "IDR",
+    "INR",
+    "JPY",
+    "KES",
+    "LKR",
+    "MAD",
+    "MXN",
+    "NPR",
+    "PHP",
+    "PKR",
+    "THB",
+    "USD",
+    "VND"
+   ],
+   "payoutMethods": [],
+   "integration": "live_quotes",
+   "verification": "seen_in_live_feed",
+   "method": "Wise Comparison API, requested when a visitor compares",
+   "sourceUrl": "https://wise.com/",
+   "sourceIds": [],
+   "corridorCount": 103,
+   "feeCorridorCount": 103,
+   "lastUpdated": "2027-01-02T09:33:40.507Z"
+  },
+  {
+   "id": "rbc",
+   "name": "Royal Bank of Canada",
+   "category": "bank",
+   "website": null,
+   "sendCountries": [
+    "CA"
+   ],
+   "receiveCountries": [
+    "AU",
+    "IN",
+    "KE",
+    "MX",
+    "PH"
+   ],
+   "currencies": [
+    "AUD",
+    "CAD",
+    "INR",
+    "KES",
+    "MXN",
+    "PHP"
+   ],
+   "payoutMethods": [],
+   "integration": "live_quotes",
+   "verification": "seen_in_live_feed",
+   "method": "Wise Comparison API, requested when a visitor compares",
+   "sourceUrl": "https://wise.com/",
+   "sourceIds": [],
+   "corridorCount": 5,
+   "feeCorridorCount": 5,
+   "lastUpdated": "2027-01-02T09:33:40.507Z"
+  },
+  {
+   "id": "santander-uk",
+   "name": "Santander UK",
+   "category": "bank",
+   "website": null,
+   "sendCountries": [
+    "GB"
+   ],
+   "receiveCountries": [
+    "IN",
+    "MX",
+    "PH",
+    "TH"
+   ],
+   "currencies": [
+    "GBP",
+    "INR",
+    "MXN",
+    "PHP",
+    "THB"
+   ],
+   "payoutMethods": [],
+   "integration": "live_quotes",
+   "verification": "seen_in_live_feed",
+   "method": "Wise Comparison API, requested when a visitor compares",
+   "sourceUrl": "https://wise.com/",
+   "sourceIds": [],
+   "corridorCount": 4,
+   "feeCorridorCount": 4,
+   "lastUpdated": "2027-01-02T09:33:40.507Z"
+  },
+  {
+   "id": "skrill",
+   "name": "Skrill",
+   "category": "money_transfer",
+   "website": null,
+   "sendCountries": [
+    "DE",
+    "GB",
+    "NL"
+   ],
+   "receiveCountries": [
+    "BD",
+    "ID",
+    "IN",
+    "KE",
+    "LK",
+    "MX",
+    "NP",
+    "PH",
+    "PK",
+    "TH",
+    "US",
+    "VN"
+   ],
+   "currencies": [
+    "BDT",
+    "EUR",
+    "GBP",
+    "IDR",
+    "INR",
+    "KES",
+    "LKR",
+    "MXN",
+    "NPR",
+    "PHP",
+    "PKR",
+    "THB",
+    "USD",
+    "VND"
+   ],
+   "payoutMethods": [],
+   "integration": "live_quotes",
+   "verification": "seen_in_live_feed",
+   "method": "Wise Comparison API, requested when a visitor compares",
+   "sourceUrl": "https://wise.com/",
+   "sourceIds": [],
+   "corridorCount": 32,
+   "feeCorridorCount": 32,
+   "lastUpdated": "2027-01-02T09:33:40.507Z"
+  },
+  {
+   "id": "smbc-jp",
+   "name": "SMBC",
+   "category": "bank",
+   "website": null,
+   "sendCountries": [
+    "JP"
+   ],
+   "receiveCountries": [
+    "CN",
+    "ID",
+    "IN",
+    "MX",
+    "PH",
+    "TH",
+    "US"
+   ],
+   "currencies": [
+    "CNY",
+    "IDR",
+    "INR",
+    "JPY",
+    "MXN",
+    "PHP",
+    "THB",
+    "USD"
+   ],
+   "payoutMethods": [],
+   "integration": "live_quotes",
+   "verification": "seen_in_live_feed",
+   "method": "Wise Comparison API, requested when a visitor compares",
+   "sourceUrl": "https://wise.com/",
+   "sourceIds": [],
+   "corridorCount": 7,
+   "feeCorridorCount": 7,
+   "lastUpdated": "2027-01-02T09:33:40.507Z"
+  },
+  {
+   "id": "sparkasse",
+   "name": "Sparkasse",
+   "category": "bank",
+   "website": null,
+   "sendCountries": [
+    "DE"
+   ],
+   "receiveCountries": [
+    "ID",
+    "IN",
+    "PH",
+    "TH",
+    "US"
+   ],
+   "currencies": [
+    "EUR",
+    "IDR",
+    "INR",
+    "PHP",
+    "THB",
+    "USD"
+   ],
+   "payoutMethods": [],
+   "integration": "live_quotes",
+   "verification": "seen_in_live_feed",
+   "method": "Wise Comparison API, requested when a visitor compares",
+   "sourceUrl": "https://wise.com/",
+   "sourceIds": [],
+   "corridorCount": 5,
+   "feeCorridorCount": 5,
+   "lastUpdated": "2027-01-02T09:33:40.507Z"
+  },
+  {
+   "id": "swedbank-ab",
+   "name": "Swedbank AB",
+   "category": "bank",
+   "website": null,
+   "sendCountries": [
+    "SE"
+   ],
+   "receiveCountries": [
+    "CN",
+    "IN",
+    "MX",
+    "TH"
+   ],
+   "currencies": [
+    "CNY",
+    "INR",
+    "MXN",
+    "SEK",
+    "THB"
+   ],
+   "payoutMethods": [],
+   "integration": "live_quotes",
+   "verification": "seen_in_live_feed",
+   "method": "Wise Comparison API, requested when a visitor compares",
+   "sourceUrl": "https://wise.com/",
+   "sourceIds": [],
+   "corridorCount": 4,
+   "feeCorridorCount": 4,
+   "lastUpdated": "2027-01-02T09:33:40.507Z"
   },
   {
    "id": "td-bank",
@@ -710,11 +1483,17 @@
     "CA"
    ],
    "receiveCountries": [
-    "AU"
+    "AU",
+    "IN",
+    "MX",
+    "TH"
    ],
    "currencies": [
     "AUD",
-    "CAD"
+    "CAD",
+    "INR",
+    "MXN",
+    "THB"
    ],
    "payoutMethods": [],
    "integration": "live_quotes",
@@ -722,24 +1501,30 @@
    "method": "Wise Comparison API, requested when a visitor compares",
    "sourceUrl": "https://wise.com/",
    "sourceIds": [],
-   "corridorCount": 1,
-   "feeCorridorCount": 1,
-   "lastUpdated": "2026-12-29T11:57:48.100Z"
+   "corridorCount": 4,
+   "feeCorridorCount": 4,
+   "lastUpdated": "2027-01-02T09:33:40.507Z"
   },
   {
-   "id": "uob",
-   "name": "UOB",
+   "id": "unicredit",
+   "name": "UniCredit",
    "category": "bank",
    "website": null,
    "sendCountries": [
-    "SG"
+    "IT"
    ],
    "receiveCountries": [
-    "IN"
+    "IN",
+    "MX",
+    "PH",
+    "TH"
    ],
    "currencies": [
+    "EUR",
     "INR",
-    "SGD"
+    "MXN",
+    "PHP",
+    "THB"
    ],
    "payoutMethods": [],
    "integration": "live_quotes",
@@ -747,9 +1532,9 @@
    "method": "Wise Comparison API, requested when a visitor compares",
    "sourceUrl": "https://wise.com/",
    "sourceIds": [],
-   "corridorCount": 1,
-   "feeCorridorCount": 1,
-   "lastUpdated": "2026-12-29T11:57:48.100Z"
+   "corridorCount": 4,
+   "feeCorridorCount": 4,
+   "lastUpdated": "2027-01-02T09:33:40.507Z"
   },
   {
    "id": "wells-fargo",
@@ -763,175 +1548,15 @@
     "IN",
     "JP",
     "MX",
-    "PH"
+    "PH",
+    "TH"
    ],
    "currencies": [
     "INR",
     "JPY",
     "MXN",
     "PHP",
-    "USD"
-   ],
-   "payoutMethods": [],
-   "integration": "live_quotes",
-   "verification": "seen_in_live_feed",
-   "method": "Wise Comparison API, requested when a visitor compares",
-   "sourceUrl": "https://wise.com/",
-   "sourceIds": [],
-   "corridorCount": 4,
-   "feeCorridorCount": 4,
-   "lastUpdated": "2026-12-29T11:57:48.100Z"
-  },
-  {
-   "id": "western-union",
-   "name": "Western Union",
-   "category": "money_transfer",
-   "website": "https://www.westernunion.com/",
-   "sendCountries": [
-    "AU",
-    "CA",
-    "DE",
-    "SA",
-    "SG",
-    "US"
-   ],
-   "receiveCountries": [
-    "AU",
-    "BD",
-    "IN",
-    "JP",
-    "MX",
-    "NP",
-    "PH",
-    "US"
-   ],
-   "currencies": [
-    "AUD",
-    "BDT",
-    "CAD",
-    "EUR",
-    "INR",
-    "JPY",
-    "MXN",
-    "NPR",
-    "PHP",
-    "SGD",
-    "USD"
-   ],
-   "payoutMethods": [],
-   "integration": "live_quotes",
-   "verification": "seen_in_live_feed",
-   "method": "Wise Comparison API, requested when a visitor compares",
-   "sourceUrl": "https://wise.com/",
-   "sourceIds": [],
-   "corridorCount": 13,
-   "feeCorridorCount": 13,
-   "lastUpdated": "2026-12-29T11:57:48.100Z"
-  },
-  {
-   "id": "westpac",
-   "name": "Westpac",
-   "category": "bank",
-   "website": null,
-   "sendCountries": [
-    "AU"
-   ],
-   "receiveCountries": [
-    "PH"
-   ],
-   "currencies": [
-    "AUD",
-    "PHP"
-   ],
-   "payoutMethods": [],
-   "integration": "live_quotes",
-   "verification": "seen_in_live_feed",
-   "method": "Wise Comparison API, requested when a visitor compares",
-   "sourceUrl": "https://wise.com/",
-   "sourceIds": [],
-   "corridorCount": 1,
-   "feeCorridorCount": 1,
-   "lastUpdated": "2026-12-29T11:57:48.100Z"
-  },
-  {
-   "id": "wise",
-   "name": "Wise",
-   "category": "money_transfer",
-   "website": null,
-   "sendCountries": [
-    "AE",
-    "AU",
-    "CA",
-    "DE",
-    "GB",
-    "IN",
-    "JP",
-    "PH",
-    "SG",
-    "TH",
-    "US"
-   ],
-   "receiveCountries": [
-    "AU",
-    "BD",
-    "DE",
-    "GB",
-    "IN",
-    "JP",
-    "MX",
-    "NG",
-    "NP",
-    "PH",
-    "US"
-   ],
-   "currencies": [
-    "AED",
-    "AUD",
-    "BDT",
-    "CAD",
-    "EUR",
-    "GBP",
-    "INR",
-    "JPY",
-    "MXN",
-    "NGN",
-    "NPR",
-    "PHP",
-    "SGD",
     "THB",
-    "USD"
-   ],
-   "payoutMethods": [],
-   "integration": "live_quotes",
-   "verification": "seen_in_live_feed",
-   "method": "Wise Comparison API, requested when a visitor compares",
-   "sourceUrl": "https://wise.com/",
-   "sourceIds": [],
-   "corridorCount": 23,
-   "feeCorridorCount": 23,
-   "lastUpdated": "2026-12-29T11:57:48.100Z"
-  },
-  {
-   "id": "world-remit",
-   "name": "WorldRemit",
-   "category": "money_transfer",
-   "website": "https://www.worldremit.com/",
-   "sendCountries": [
-    "AU",
-    "GB",
-    "US"
-   ],
-   "receiveCountries": [
-    "IN",
-    "MX",
-    "PH"
-   ],
-   "currencies": [
-    "AUD",
-    "GBP",
-    "INR",
-    "MXN",
-    "PHP",
     "USD"
    ],
    "payoutMethods": [],
@@ -942,7 +1567,280 @@
    "sourceIds": [],
    "corridorCount": 5,
    "feeCorridorCount": 5,
-   "lastUpdated": "2026-12-29T11:57:48.100Z"
+   "lastUpdated": "2027-01-02T09:33:40.507Z"
+  },
+  {
+   "id": "western-union",
+   "name": "Western Union",
+   "category": "money_transfer",
+   "website": "https://www.westernunion.com/",
+   "sendCountries": [
+    "AU",
+    "CA",
+    "CH",
+    "DE",
+    "NZ",
+    "SA",
+    "SG",
+    "US"
+   ],
+   "receiveCountries": [
+    "AU",
+    "BD",
+    "CN",
+    "EG",
+    "ID",
+    "IN",
+    "JP",
+    "KE",
+    "LK",
+    "MA",
+    "MX",
+    "NG",
+    "NP",
+    "PH",
+    "PK",
+    "TH",
+    "US",
+    "VN"
+   ],
+   "currencies": [
+    "AUD",
+    "BDT",
+    "CAD",
+    "CHF",
+    "CNY",
+    "EGP",
+    "EUR",
+    "IDR",
+    "INR",
+    "JPY",
+    "KES",
+    "LKR",
+    "MAD",
+    "MXN",
+    "NGN",
+    "NPR",
+    "NZD",
+    "PHP",
+    "PKR",
+    "SGD",
+    "THB",
+    "USD",
+    "VND"
+   ],
+   "payoutMethods": [],
+   "integration": "live_quotes",
+   "verification": "seen_in_live_feed",
+   "method": "Wise Comparison API, requested when a visitor compares",
+   "sourceUrl": "https://wise.com/",
+   "sourceIds": [],
+   "corridorCount": 106,
+   "feeCorridorCount": 106,
+   "lastUpdated": "2027-01-02T09:33:40.507Z"
+  },
+  {
+   "id": "westpac",
+   "name": "Westpac",
+   "category": "bank",
+   "website": null,
+   "sendCountries": [
+    "AU"
+   ],
+   "receiveCountries": [
+    "IN",
+    "PH",
+    "PK",
+    "TH"
+   ],
+   "currencies": [
+    "AUD",
+    "INR",
+    "PHP",
+    "PKR",
+    "THB"
+   ],
+   "payoutMethods": [],
+   "integration": "live_quotes",
+   "verification": "seen_in_live_feed",
+   "method": "Wise Comparison API, requested when a visitor compares",
+   "sourceUrl": "https://wise.com/",
+   "sourceIds": [],
+   "corridorCount": 4,
+   "feeCorridorCount": 4,
+   "lastUpdated": "2027-01-02T09:33:40.507Z"
+  },
+  {
+   "id": "westpac-nz",
+   "name": "Westpac NZ",
+   "category": "bank",
+   "website": null,
+   "sendCountries": [
+    "NZ"
+   ],
+   "receiveCountries": [
+    "IN",
+    "PH",
+    "PK",
+    "TH"
+   ],
+   "currencies": [
+    "INR",
+    "NZD",
+    "PHP",
+    "PKR",
+    "THB"
+   ],
+   "payoutMethods": [],
+   "integration": "live_quotes",
+   "verification": "seen_in_live_feed",
+   "method": "Wise Comparison API, requested when a visitor compares",
+   "sourceUrl": "https://wise.com/",
+   "sourceIds": [],
+   "corridorCount": 4,
+   "feeCorridorCount": 4,
+   "lastUpdated": "2027-01-02T09:33:40.507Z"
+  },
+  {
+   "id": "wise",
+   "name": "Wise",
+   "category": "money_transfer",
+   "website": null,
+   "sendCountries": [
+    "AE",
+    "AU",
+    "CA",
+    "CH",
+    "DE",
+    "DK",
+    "ES",
+    "FR",
+    "GB",
+    "HK",
+    "IE",
+    "IN",
+    "IT",
+    "JP",
+    "MY",
+    "NL",
+    "NO",
+    "NZ",
+    "PH",
+    "PL",
+    "SE",
+    "SG",
+    "TH",
+    "US"
+   ],
+   "receiveCountries": [
+    "AU",
+    "BD",
+    "CN",
+    "DE",
+    "EG",
+    "GB",
+    "ID",
+    "IN",
+    "JP",
+    "KE",
+    "LK",
+    "MA",
+    "MX",
+    "NG",
+    "NP",
+    "PH",
+    "PK",
+    "TH",
+    "US",
+    "VN"
+   ],
+   "currencies": [
+    "AED",
+    "AUD",
+    "BDT",
+    "CAD",
+    "CHF",
+    "CNY",
+    "DKK",
+    "EGP",
+    "EUR",
+    "GBP",
+    "HKD",
+    "IDR",
+    "INR",
+    "JPY",
+    "KES",
+    "LKR",
+    "MAD",
+    "MXN",
+    "MYR",
+    "NGN",
+    "NOK",
+    "NPR",
+    "NZD",
+    "PHP",
+    "PKR",
+    "PLN",
+    "SEK",
+    "SGD",
+    "THB",
+    "USD",
+    "VND"
+   ],
+   "payoutMethods": [],
+   "integration": "live_quotes",
+   "verification": "seen_in_live_feed",
+   "method": "Wise Comparison API, requested when a visitor compares",
+   "sourceUrl": "https://wise.com/",
+   "sourceIds": [],
+   "corridorCount": 324,
+   "feeCorridorCount": 324,
+   "lastUpdated": "2027-01-02T09:33:40.507Z"
+  },
+  {
+   "id": "world-remit",
+   "name": "WorldRemit",
+   "category": "money_transfer",
+   "website": "https://www.worldremit.com/",
+   "sendCountries": [
+    "AU",
+    "CA",
+    "CH",
+    "GB",
+    "MY",
+    "US"
+   ],
+   "receiveCountries": [
+    "ID",
+    "IN",
+    "MX",
+    "PH",
+    "PK",
+    "TH"
+   ],
+   "currencies": [
+    "AUD",
+    "CAD",
+    "CHF",
+    "GBP",
+    "IDR",
+    "INR",
+    "MXN",
+    "MYR",
+    "PHP",
+    "PKR",
+    "THB",
+    "USD"
+   ],
+   "payoutMethods": [],
+   "integration": "live_quotes",
+   "verification": "seen_in_live_feed",
+   "method": "Wise Comparison API, requested when a visitor compares",
+   "sourceUrl": "https://wise.com/",
+   "sourceIds": [],
+   "corridorCount": 27,
+   "feeCorridorCount": 27,
+   "lastUpdated": "2027-01-02T09:33:40.507Z"
   },
   {
    "id": "xoom",
@@ -952,31 +1850,54 @@
    "sendCountries": [
     "CA",
     "DE",
+    "ES",
+    "FR",
     "GB",
+    "IE",
+    "IT",
+    "NL",
     "US"
    ],
    "receiveCountries": [
     "AU",
     "BD",
+    "CN",
+    "EG",
+    "ID",
     "IN",
     "JP",
+    "LK",
+    "MA",
     "MX",
+    "NG",
     "NP",
     "PH",
-    "US"
+    "PK",
+    "TH",
+    "US",
+    "VN"
    ],
    "currencies": [
     "AUD",
     "BDT",
     "CAD",
+    "CNY",
+    "EGP",
     "EUR",
     "GBP",
+    "IDR",
     "INR",
     "JPY",
+    "LKR",
+    "MAD",
     "MXN",
+    "NGN",
     "NPR",
     "PHP",
-    "USD"
+    "PKR",
+    "THB",
+    "USD",
+    "VND"
    ],
    "payoutMethods": [],
    "integration": "live_quotes",
@@ -984,9 +1905,9 @@
    "method": "Wise Comparison API, requested when a visitor compares",
    "sourceUrl": "https://wise.com/",
    "sourceIds": [],
-   "corridorCount": 12,
-   "feeCorridorCount": 12,
-   "lastUpdated": "2026-12-29T11:57:48.100Z"
+   "corridorCount": 113,
+   "feeCorridorCount": 113,
+   "lastUpdated": "2027-01-02T09:33:40.507Z"
   },
   {
    "id": "al-jadeed-exchange",
@@ -4164,7 +5085,7 @@
    "id": "ooredoo-money",
    "name": "Ooredoo Money",
    "category": "digital_wallet",
-   "website": "https://www.ooredoo.qa/",
+   "website": "https://www.ooredoomoney.qa/",
    "sendCountries": [
     "QA"
    ],
@@ -4172,16 +5093,16 @@
    "currencies": [],
    "payoutMethods": [],
    "integration": "directory_only",
-   "verification": "unverified",
+   "verification": "site_reviewed",
    "method": null,
    "sourceUrl": null,
    "sourceIds": [],
    "corridorCount": 0,
    "feeCorridorCount": 0,
    "lastUpdated": null,
-   "reviewedOn": null,
-   "reasonCode": "not_reviewed",
-   "reason": "Not reviewed yet"
+   "reviewedOn": "2027-01-02",
+   "reasonCode": "partner_only",
+   "reason": "Rates need a partner agreement with the provider"
   },
   {
    "id": "opal-transfer",

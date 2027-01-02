@@ -1170,15 +1170,15 @@
    "id": "ooredoo-money",
    "name": "Ooredoo Money",
    "category": "digital_wallet",
-   "website": "https://www.ooredoo.qa/",
+   "website": "https://www.ooredoomoney.qa/",
    "sendCountries": [
     "QA"
    ],
    "decision": "pending_review",
-   "reasonCode": "not_reviewed",
-   "reason": "Requested for research; its site has not been reviewed yet.",
-   "reviewedOn": null,
-   "reviewSource": null
+   "reasonCode": "partner_only",
+   "reason": "Rates come from the private server of its mobile app, not from a published page. Permission is needed to use it. Its fee guide says transfers cost from QAR 20, depending on country and amount",
+   "reviewedOn": "2027-01-02",
+   "reviewSource": "https://www.ooredoomoney.qa/fee-guide"
   },
   {
    "id": "opal-transfer",
