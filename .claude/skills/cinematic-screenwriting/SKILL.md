@@ -1,0 +1,16 @@
+---
+name: cinematic-screenwriting
+description: Turn a story into a timed scene-by-scene script and project.json with dialogue, narration, sound and music.
+---
+
+# Screenwriting
+
+Output is `project.json` (shape: `studio/example.project.json`) and nothing that contradicts it.
+
+- 30 to 60 s total. Scenes of 4 to 6 s; default 5, which the budget video model produces.
+- Speech runs about 2.3 words a second, starting 0.3 s in: a 5 s scene holds about 9 words. `assemble` refuses overruns.
+- `lines[].who` is a key of `characters`; `narrator` has no `look`.
+- Delivery tags like `[whispers]` go at the start of a line; they are removed from captions.
+- Every spoken noun should be visible on screen in that scene.
+- `sfx`: one short description of what is heard. `music`: one description for the whole video, instrumental.
+- First scene: hook image and line, no title card.

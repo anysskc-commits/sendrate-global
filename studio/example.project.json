@@ -1,0 +1,138 @@
+{
+ "title": "The Light Under the Sea",
+ "caption": "The Brinewarden found a photo of their own face 300 feet down. Would you take the key?",
+ "hashtags": [
+  "#shortfilm",
+  "#mystery",
+  "#WhatTheWorldIsHiding"
+ ],
+ "music": "slow dark cinematic score, low strings and soft piano, building tension, no vocals",
+ "characters": {
+  "narrator": {
+   "voice_id": ""
+  },
+  "keeper": {
+   "voice_id": "",
+   "look": "photorealistic cinematic still of a comic-book design brought to life, 35mm, vertical composition, full body character reference, neutral grey background: the Keeper, a very tall thin figure in a long barnacle-crusted lighthouse coat, face hidden under a brim, two small pale lights for eyes"
+  },
+  "brinewarden": {
+   "voice_id": "",
+   "look": "photorealistic cinematic still of a comic-book design brought to life, 35mm, vertical composition, character reference sheet, front, side and back views, neutral grey background: the Brinewarden: deep-sea knight in verdigris bronze diving armour, tall finned crest helmet with one horizontal amber visor, torn red sailcloth cape, anchor-chain wrapped around the right gauntlet, broad heavy silhouette"
+  }
+ },
+ "scenes": [
+  {
+   "id": "s01",
+   "seconds": 5,
+   "refs": [
+    "brinewarden"
+   ],
+   "image_prompt": "photorealistic cinematic still, 35mm, vertical composition, @brinewarden underwater shining a torch on a lighthouse standing upright on the seabed, its lamp still turning, cold teal water",
+   "video_prompt": "Slow push in behind the hero's as the lamp beam sweeps across her. One continuous shot, no cuts.",
+   "lines": [
+    {
+     "who": "narrator",
+     "text": "[hushed] This light has been burning underwater for ninety years."
+    }
+   ],
+   "sfx": "deep underwater drone, one slow metallic groan"
+  },
+  {
+   "id": "s02",
+   "seconds": 5,
+   "refs": [
+    "brinewarden"
+   ],
+   "image_prompt": "photorealistic cinematic still, 35mm, vertical composition, @brinewarden reaching for a rusted iron door at the base of the sunken lighthouse, bubbles, torch glow",
+   "video_prompt": "Camera follows the hero's hand; the door swings inward and air rushes out. One continuous shot, no cuts.",
+   "lines": [
+    {
+     "who": "brinewarden",
+     "text": "[whispers] There's air in there."
+    }
+   ],
+   "sfx": "heavy rusted door opening underwater, rush of bubbles"
+  },
+  {
+   "id": "s03",
+   "seconds": 6,
+   "refs": [
+    "brinewarden"
+   ],
+   "image_prompt": "photorealistic cinematic still, 35mm, vertical composition, @brinewarden climbing a dry spiral staircase inside the lighthouse, water dripping, warm light from above",
+   "video_prompt": "Camera follows close behind the hero's up the spiral, rising. One continuous shot, no cuts.",
+   "lines": [
+    {
+     "who": "narrator",
+     "text": "No one built stairs to stay dry down here. Unless someone still uses them."
+    }
+   ],
+   "sfx": "wet boots on iron stairs, distant clockwork"
+  },
+  {
+   "id": "s04",
+   "seconds": 6,
+   "refs": [
+    "brinewarden"
+   ],
+   "image_prompt": "photorealistic cinematic still, 35mm, vertical composition, @brinewarden at the top of the stairs facing walls covered in hundreds of old photographs of divers",
+   "video_prompt": "Orbit around the hero's from the photos to the hero's face. One continuous shot, no cuts.",
+   "lines": [
+    {
+     "who": "brinewarden",
+     "text": "Why is there a picture of my face?"
+    }
+   ],
+   "sfx": "clockwork ticking louder, a low swell"
+  },
+  {
+   "id": "s05",
+   "seconds": 5,
+   "refs": [
+    "brinewarden",
+    "keeper"
+   ],
+   "image_prompt": "photorealistic cinematic still, 35mm, vertical composition, @keeper standing motionless behind the turning lamp, @brinewarden in the foreground in sharp focus, hard amber light",
+   "video_prompt": "Rack focus from the hero's face to the figure as the beam passes. One continuous shot, no cuts.",
+   "lines": [
+    {
+     "who": "keeper",
+     "text": "[calm, deep] You're late. Again."
+    }
+   ],
+   "sfx": "the lamp mechanism stops with a deep clunk"
+  },
+  {
+   "id": "s06",
+   "seconds": 6,
+   "refs": [
+    "brinewarden",
+    "keeper"
+   ],
+   "image_prompt": "photorealistic cinematic still, 35mm, vertical composition, @keeper holding out a brass key to @brinewarden, both lit from below by the lamp",
+   "video_prompt": "Slow push toward the key as his hand opens. One continuous shot, no cuts.",
+   "lines": [
+    {
+     "who": "keeper",
+     "text": "Someone has to keep it shut."
+    },
+    {
+     "who": "brinewarden",
+     "text": "Keep what shut?"
+    }
+   ],
+   "sfx": "low rumble rising from far below"
+  },
+  {
+   "id": "s07",
+   "seconds": 6,
+   "refs": [
+    "brinewarden"
+   ],
+   "image_prompt": "photorealistic cinematic still, 35mm, vertical composition, view down through the lamp room window: an enormous closed eye in the black trench beneath the lighthouse, @brinewarden silhouetted",
+   "video_prompt": "Camera tilts past the hero's shoulder down into the dark; the eye opens at the end. One continuous shot, no cuts.",
+   "lines": [],
+   "sfx": "huge sub-bass heartbeat, then sudden silence"
+  }
+ ]
+}
