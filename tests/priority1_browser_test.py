@@ -9,6 +9,7 @@ import datetime as _dt
 RECENT = (_dt.datetime.now(_dt.timezone.utc) - _dt.timedelta(minutes=10)).isoformat().replace("+00:00", "Z")
 RECENT_ATTR = _dt.datetime.fromisoformat(RECENT.replace("Z", "+00:00")).isoformat(timespec="milliseconds").replace("+00:00", "Z")
 OLD_QUOTE = (_dt.datetime.now(_dt.timezone.utc) - _dt.timedelta(hours=15)).isoformat().replace("+00:00", "Z")
+ANCIENT_QUOTE = (_dt.datetime.now(_dt.timezone.utc) - _dt.timedelta(hours=90)).isoformat().replace("+00:00", "Z")
 FUTURE_QUOTE = (_dt.datetime.now(_dt.timezone.utc) + _dt.timedelta(hours=3)).isoformat().replace("+00:00", "Z")
 
 CORS = {"Access-Control-Allow-Origin": "*"}
@@ -49,6 +50,12 @@ def handler(r):
             # The highest payout (Remitly) was collected 15 hours ago.
             providers = [
                 {"alias":"remitly","name":"Remitly","type":"moneyTransferProvider","quotes":[offer(90,0,dateCollected=OLD_QUOTE)]},
+                {"alias":"wise","name":"Wise","type":"moneyTransferProvider","quotes":[offer(89,5)]},
+            ]
+        if mode == "ancienttop":
+            # The highest payout was collected more than 48 hours ago.
+            providers = [
+                {"alias":"remitly","name":"Remitly","type":"moneyTransferProvider","quotes":[offer(90,0,dateCollected=ANCIENT_QUOTE)]},
                 {"alias":"wise","name":"Wise","type":"moneyTransferProvider","quotes":[offer(89,5)]},
             ]
         if mode in ("oldquote", "notime", "futurequote"):
@@ -412,6 +419,16 @@ with sync_playwright() as pw:
     kind = p.inner_text("#receive-kind") if p.locator("#receive-kind").count() else ""
     best = p.inner_text("#best-offer")
     check("calculator preview does not say Best live quote when the top quote is 15 hours old", "Best live quote" not in kind and "Live provider quote" not in best and "Earlier provider quote" in best, kind + " | " + best[:200])
+    ctx.close()
+
+    ctx,p=fresh("index.html?send=US&receive=NP&amount=1000&sc=USD&tc=NPR", mode="ancienttop")
+    check("a quote over 48 hours old is listed last even with the highest payout", rows(p) == ["wise","remitly"], str(rows(p)))
+    check("the best deal is the current quote", p.locator("#best-offer .qs-bar").get_attribute("data-provider") == "wise" and "best payout" in p.inner_text("#best-offer").lower(), p.inner_text("#best-offer")[:200])
+    old = p.locator('#results .cmp-row[data-provider="remitly"]').inner_text()
+    check("the old quote shows its age and no rank", "3 days old, not ranked" in old and "#1" not in old and "Live" not in old, old)
+    check("the page explains the old quote", "over 48 hours old and listed last" in p.locator("body").inner_text())
+    p.click("#filters-panel summary.filters-summary"); p.select_option("#sort-select","rate"); p.wait_for_timeout(200)
+    check("old quotes stay last in every order", rows(p) == ["wise","remitly"], str(rows(p)))
     ctx.close()
 
     check("no browser script errors",not errors,"; ".join(errors))

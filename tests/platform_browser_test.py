@@ -198,6 +198,17 @@ def main():
         page.wait_for_timeout(300)
         check("email sign-up is sent to the backend", "Check your email" in page.inner_text("#email-msg") and sent and sent[0]["target"] == 25.5 and sent[0]["sendCountry"] == "AE", sent)
         ctx.close()
+        for name in ("aed-to-pkr.html", "provider-sharaf-exchange.html", "coverage.html", "providers.html"):
+            ctx = browser.new_context(viewport={"width": 390, "height": 800})
+            ctx.add_init_script("window.__shift=0;new PerformanceObserver(l=>{for(const e of l.getEntries())__shift+=e.value}).observe({type:'layout-shift',buffered:true})")
+            page = ctx.new_page()
+            # Hold the data back so the page is painted empty first, as on a slow phone.
+            page.route("**/data/*.json*", lambda r: (page.wait_for_timeout(400), r.continue_()))
+            page.goto(base + name)
+            page.wait_for_timeout(1500)
+            shift = page.evaluate("__shift")
+            check(f"{name} does not jump while loading", shift <= 0.1, shift)
+            ctx.close()
         browser.close()
     print(f"{sum(results)}/{len(results)} checks passed")
     return 0 if all(results) else 1

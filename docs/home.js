@@ -350,6 +350,13 @@
     if (item.dataType === "indicative_market_reference") {
       return { label: "Indicative market reference", cls: "qbadge qbadge-ref" };
     }
+    if (item.isOutdated) {
+      var days = Math.floor((Date.now() - Date.parse(quoteTime(item))) / 86400000);
+      return {
+        label: (item.institutionType === "bank" ? "Old bank quote" : "Old quote") + " · " + days + " days old, not ranked",
+        cls: "qbadge qbadge-cached qbadge-stale"
+      };
+    }
     if (item.freshness === "stale" || item.isStale) {
       return {
         label: item.institutionType === "bank" ? "Stale cached bank quote" : "Stale cached quote",
@@ -568,6 +575,8 @@
 
   function sortItems(list, mode) {
     return list.slice().sort(function (a, b) {
+      // Quotes over 48 hours old always come last, whatever the order.
+      if (!a.isOutdated !== !b.isOutdated) return a.isOutdated ? 1 : -1;
       if (mode === "fee") return a.transferFee - b.transferFee || b.recipientGets - a.recipientGets;
       if (mode === "rate") return b.exchangeRate - a.exchangeRate || b.recipientGets - a.recipientGets;
       if (mode === "speed") {
@@ -744,7 +753,8 @@
     var trCount = list.length - bankCount;
     var lead = el("span", "", box, "status-chip status-chip-live");
     el("span", "", lead, "status-dot");
-    var staleCount = list.filter(function (x) { return x.freshness === "stale" || x.isStale; }).length;
+    var oldCount = list.filter(function (x) { return x.isOutdated; }).length;
+    var staleCount = list.filter(function (x) { return !x.isOutdated && (x.freshness === "stale" || x.isStale); }).length;
     if (staleCount) lead.className = "status-chip status-chip-stale";
     el("span", list.length + " verified quote" + (list.length === 1 ? "" : "s"), lead);
     el("span", trCount + " transfer service" + (trCount === 1 ? "" : "s") + " · " + bankCount + " bank" + (bankCount === 1 ? "" : "s"), box, "status-chip");
@@ -753,6 +763,9 @@
       el("span", "Stale quotes: these quotes were retrieved more than 30 minutes ago or are fallback data and may have changed.", box, "status-chip status-chip-stale");
     } else if (cachedCount) {
       el("span", "Cached quotes — saved less than 5 minutes ago", box, "status-chip status-chip-muted");
+    }
+    if (oldCount) {
+      el("span", oldCount + (oldCount === 1 ? " quote is" : " quotes are") + " over 48 hours old and listed last", box, "status-chip status-chip-stale");
     }
   }
 
@@ -778,7 +791,7 @@
     if (!sortedByPayout.length) { box.hidden = true; return; }
     box.hidden = false;
 
-    var ranked = sortedByPayout.slice().sort(function (a, b) { return b.recipientGets - a.recipientGets; });
+    var ranked = sortItems(sortedByPayout, "payout");
     var top = ranked[0];
     var topStale = top.freshness === "stale" || top.isStale;
     var nextBest = ranked.slice(1).filter(function (q) {
@@ -925,13 +938,13 @@
       var tr = el("tr", "", tbody, "cmp-row cmp-row-interactive" + (isBest ? " cmp-row-best" : ""));
       tr.setAttribute("data-provider", item.providerId || item.alias);
       tr.setAttribute("data-freshness", item.freshness || "");
-      var payoutRank = 1 + payoutRanked.filter(function (q) { return q.recipientGets > item.recipientGets; }).length;
+      var payoutRank = 1 + payoutRanked.filter(function (q) { return !q.isOutdated && q.recipientGets > item.recipientGets; }).length;
 
       // 1. Provider / Bank + Rank badge
       var tdProv = el("td", "", tr, "cmp-cell-provider");
       tdProv.setAttribute("data-label", "Provider");
       var pWrap = el("div", "", tdProv, "provider-cell");
-      el("span", "#" + payoutRank, pWrap, "rank-pill" + (isBest ? " rank-pill-best" : ""));
+      el("span", item.isOutdated ? "Old" : "#" + payoutRank, pWrap, "rank-pill" + (isBest ? " rank-pill-best" : ""));
       pWrap.appendChild(makeAvatar(item.name, item.logos, item.alias));
       var pInfo = el("div", "", pWrap, "provider-meta");
       el("span", item.name, pInfo, "provider-name");
@@ -2155,7 +2168,7 @@
       currentList = list;
       currentMeta = { s: s, t: t, sc: sc, tc: tc, amt: amt, generatedAt: payload.generatedAt };
 
-      var cachedCount = list.filter(function (x) { return x.freshness === "cached" || x.freshness === "stale"; }).length;
+      var cachedCount = list.filter(function (x) { return x.freshness === "cached" || (x.freshness === "stale" && !x.isOutdated); }).length;
       var failedQuoteSources = statuses.filter(function (st) {
         return (st.category === "provider_aggregator" || st.category === "direct_provider")
           && (st.status === "error" || st.status === "rate_limited" || st.status === "temporarily-unavailable" || st.status === "api-error");

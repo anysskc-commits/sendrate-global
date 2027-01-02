@@ -85,4 +85,10 @@
 .alert-item.is-reached { border-color: var(--emerald); background: var(--gain-bg); }
 .dash .num { text-align: right; font-variant-numeric: tabular-nums; }
 .section-actions { display: flex; flex-wrap: wrap; gap: 8px; }
-button.view-all-link { font-family: inherit; cursor: pointer; }
+button.view-all-link { padding: 0; border: 0; background: none; font-family: inherit; cursor: pointer; }
+
+/* Keep room for data that is still loading, so the page does not jump when it arrives */
+#rates-view { min-height: 440px; }
+#rates-view[data-provider]:has(> p:only-child), #provider-list:empty, .dash-scroll:has(> table > tbody:empty) { min-height: 100vh; }
+#cov-kpis { min-height: 68px; }
+@media (max-width: 420px) { #cov-kpis { min-height: 306px; } }

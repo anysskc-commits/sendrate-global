@@ -19,7 +19,7 @@ The site never mixes these, and never shows a made-up number.
 | Published rate | The provider's own public rate page, read about every 30 minutes by GitHub Actions | Ranked only when the fee is also published. Otherwise listed by rate, marked "before fees" |
 | Market reference | Frankfurter, ExchangeRate-API, central banks | A yardstick, never a provider offer |
 
-An unknown fee is shown as unknown, never as zero. A published rate disappears after 48 hours, or if it is more than 5% from the market reference.
+An unknown fee is shown as unknown, never as zero. A live quote collected over 48 hours ago shows its age, is listed last and is never the best deal. A published rate disappears after 48 hours, or if it is more than 5% from the market reference.
 
 ## Layout
 
@@ -79,7 +79,7 @@ node tests/test_priority1.mjs && node tests/test_provider_registry.mjs && node -
 python verify_security.py && python scripts/build_pages.py --check
 ```
 
-Browser tests (`tests/*_test.py`) need `pip install playwright==1.63.0`. All of them run in `.github/workflows/security.yml`. `tests/test_universal_fx.mjs` and `tests/live_production_test.py` use the real feeds.
+Browser tests (`tests/*_test.py`) need `pip install playwright==1.63.0`. All of them run in `.github/workflows/security.yml`. `tests/test_universal_fx.mjs`, `tests/live_production_test.py` and `tests/live_corridors_test.py` use the real feeds.
 
 ## Security on GitHub Pages
 

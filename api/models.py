@@ -20,6 +20,18 @@ VALID_INSTITUTION_TYPES = {"money_transfer", "bank", "central_bank"}
 VALID_FRESHNESS = {"live", "cached", "official_published", "indicative", "unavailable"}
 
 
+MAX_RANKED_AGE_HOURS = 48
+
+
+def is_outdated(collected_at: Optional[str]) -> bool:
+    """True when a price was collected too long ago to rank above a current one."""
+    try:
+        when = datetime.fromisoformat(str(collected_at).replace("Z", "+00:00"))
+        return (datetime.now(timezone.utc) - when).total_seconds() > MAX_RANKED_AGE_HOURS * 3600
+    except (TypeError, ValueError):
+        return False
+
+
 def utc_now_iso() -> str:
     return datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
 

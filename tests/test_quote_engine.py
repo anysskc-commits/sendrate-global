@@ -4,6 +4,7 @@ from __future__ import annotations
 import json
 import threading
 import unittest
+from datetime import datetime, timedelta, timezone
 import urllib.request
 from http.server import ThreadingHTTPServer
 
@@ -15,6 +16,10 @@ from api.cache import SourceRateLimiter, TTLCache, UpstreamHTTPError
 from api.engine import QuoteEngine
 from api.models import CorridorRequest, format_delivery_label, parse_iso_duration_minutes, recalculate_payout
 from api.server import make_handler
+
+
+def hours_ago(n):
+    return (datetime.now(timezone.utc) - timedelta(hours=n)).strftime("%Y-%m-%dT%H:%M:%SZ")
 
 
 def fake_opener(routes):
@@ -58,7 +63,7 @@ class QuoteEngineTests(unittest.TestCase):
                             "receivedAmount": 92732.9,
                             "sourceCountry": "US",
                             "targetCountry": "IN",
-                            "dateCollected": "2026-12-28T06:59:05Z",
+                            "dateCollected": hours_ago(1),
                             "deliveryEstimation": {"duration": {"min": "PT30M", "max": "PT30M"}},
                         }
                     ],
@@ -74,7 +79,7 @@ class QuoteEngineTests(unittest.TestCase):
                             "receivedAmount": 93000.0,
                             "sourceCountry": "US",
                             "targetCountry": "IN",
-                            "dateCollected": "2026-12-28T06:45:00Z",
+                            "dateCollected": hours_ago(2),
                         }
                     ],
                 },
@@ -89,7 +94,7 @@ class QuoteEngineTests(unittest.TestCase):
                             "receivedAmount": 90494.57,
                             "sourceCountry": "US",
                             "targetCountry": "IN",
-                            "dateCollected": "2026-12-25T17:23:04Z",
+                            "dateCollected": hours_ago(30),
                         }
                     ],
                 },
@@ -266,6 +271,27 @@ class QuoteEngineTests(unittest.TestCase):
         finally:
             srv.shutdown()
             srv.server_close()
+
+
+class HonestQuoteTests(unittest.TestCase):
+    REQ = CorridorRequest("US", "IN", "USD", "INR", 1000.0)
+
+    def run_engine(self, adapter_cls, payload, host):
+        opener = fake_opener({host: (200, payload)})
+        cache, limiter = TTLCache(), SourceRateLimiter()
+        return QuoteEngine(adapters=[adapter_cls(cache=cache, rate_limiter=limiter, opener=opener)]).compare(self.REQ)
+
+    def test_old_price_is_listed_last_and_never_best(self):
+        def p(alias, rate, hours):
+            return {"alias": alias, "name": alias, "type": "moneyTransferProvider", "quotes": [{
+                "rate": rate, "fee": 0, "receivedAmount": rate * 1000, "sourceCountry": "US", "targetCountry": "IN", "dateCollected": hours_ago(hours)}]}
+        res = self.run_engine(WiseComparisonAdapter, {"providers": [p("xoom", 99, 49), p("wise", 90, 1), p("remitly", 91, 47)]}, "api.wise.com")
+        self.assertEqual([q["alias"] for q in res["quotes"]], ["remitly", "wise", "xoom"])
+
+    def test_remitly_without_a_stated_fee_is_not_quoted(self):
+        for fee in ({}, {"total_fee_amount": None}, {"total_fee_amount": "-1"}):
+            res = self.run_engine(RemitlyDirectAdapter, {"estimate": {"exchange_rate": {"base_rate": "90"}, "fee": fee, "receive_amount": "90000"}}, "api.remitly.io")
+            self.assertEqual(res["quotes"], [], str(fee))
 
 
 if __name__ == "__main__":

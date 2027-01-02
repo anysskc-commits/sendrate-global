@@ -26,6 +26,9 @@ jobs:
       - run: pip install playwright==1.63.0 && playwright install --with-deps chromium
       - name: Verify deployed site with live rate feeds
         run: python tests/live_production_test.py --base-url https://anysskc-commits.github.io/sendrate-global/ --output /tmp/sendrate-live-results.json
+      - name: Compare displayed quotes with the live feed on real routes
+        if: always()
+        run: python tests/live_corridors_test.py --output /tmp/sendrate-live-corridors.json
       - name: Publish verification summary
         if: always()
         run: |
@@ -43,6 +46,11 @@ jobs:
                   lines.append(f"| {r['area']} | {name} | {'PASS' if r['ok'] else 'FAIL'} |")
           else:
               lines.append("The verification run did not produce a report.")
+          c = Path("/tmp/sendrate-live-corridors.json")
+          if c.exists():
+              lines += ["", "## Real routes", "", "| Route | Result | Quotes | Best deal | Payout method known |", "|---|---|---|---|---|"]
+              for r in json.loads(c.read_text())["routes"]:
+                  lines.append(f"| {r['route']} | {r['status']} | {r.get('shown', '-')} | {r.get('best') or '-'} | {r.get('withPayoutMethod', '-')} |")
           with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as f:
               f.write("\n".join(lines) + "\n")
           PY
