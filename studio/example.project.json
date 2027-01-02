@@ -13,11 +13,11 @@
   },
   "keeper": {
    "voice_id": "",
-   "look": "photorealistic cinematic still of a comic-book design brought to life, 35mm, vertical composition, full body character reference, neutral grey background: the Keeper, a very tall thin figure in a long barnacle-crusted lighthouse coat, face hidden under a brim, two small pale lights for eyes"
+   "look": "2D anime style, clean outlines, cel shading, painted background, 16:9 wide composition, full body character reference, neutral grey background: the Keeper, a very tall thin figure in a long barnacle-crusted lighthouse coat, face hidden under a brim, two small pale lights for eyes"
   },
   "brinewarden": {
    "voice_id": "",
-   "look": "photorealistic cinematic still of a comic-book design brought to life, 35mm, vertical composition, character reference sheet, front, side and back views, neutral grey background: the Brinewarden: deep-sea knight in verdigris bronze diving armour, tall finned crest helmet with one horizontal amber visor, torn red sailcloth cape, anchor-chain wrapped around the right gauntlet, broad heavy silhouette"
+   "look": "2D anime style, clean outlines, cel shading, painted background, 16:9 wide composition, character reference sheet, front, side and back views, neutral grey background: the Brinewarden: deep-sea knight in verdigris bronze diving armour, tall finned crest helmet with one horizontal amber visor, torn red sailcloth cape, anchor-chain wrapped around the right gauntlet, broad heavy silhouette"
   }
  },
  "scenes": [
@@ -27,7 +27,7 @@
    "refs": [
     "brinewarden"
    ],
-   "image_prompt": "photorealistic cinematic still, 35mm, vertical composition, @brinewarden underwater shining a torch on a lighthouse standing upright on the seabed, its lamp still turning, cold teal water",
+   "image_prompt": "2D anime style, clean outlines, cel shading, painted background, 16:9 wide composition, @brinewarden underwater shining a torch on a lighthouse standing upright on the seabed, its lamp still turning, cold teal water",
    "video_prompt": "Slow push in behind the hero's as the lamp beam sweeps across her. One continuous shot, no cuts.",
    "lines": [
     {
@@ -43,7 +43,7 @@
    "refs": [
     "brinewarden"
    ],
-   "image_prompt": "photorealistic cinematic still, 35mm, vertical composition, @brinewarden reaching for a rusted iron door at the base of the sunken lighthouse, bubbles, torch glow",
+   "image_prompt": "2D anime style, clean outlines, cel shading, painted background, 16:9 wide composition, @brinewarden reaching for a rusted iron door at the base of the sunken lighthouse, bubbles, torch glow",
    "video_prompt": "Camera follows the hero's hand; the door swings inward and air rushes out. One continuous shot, no cuts.",
    "lines": [
     {
@@ -59,7 +59,7 @@
    "refs": [
     "brinewarden"
    ],
-   "image_prompt": "photorealistic cinematic still, 35mm, vertical composition, @brinewarden climbing a dry spiral staircase inside the lighthouse, water dripping, warm light from above",
+   "image_prompt": "2D anime style, clean outlines, cel shading, painted background, 16:9 wide composition, @brinewarden climbing a dry spiral staircase inside the lighthouse, water dripping, warm light from above",
    "video_prompt": "Camera follows close behind the hero's up the spiral, rising. One continuous shot, no cuts.",
    "lines": [
     {
@@ -75,7 +75,7 @@
    "refs": [
     "brinewarden"
    ],
-   "image_prompt": "photorealistic cinematic still, 35mm, vertical composition, @brinewarden at the top of the stairs facing walls covered in hundreds of old photographs of divers",
+   "image_prompt": "2D anime style, clean outlines, cel shading, painted background, 16:9 wide composition, @brinewarden at the top of the stairs facing walls covered in hundreds of old photographs of divers",
    "video_prompt": "Orbit around the hero's from the photos to the hero's face. One continuous shot, no cuts.",
    "lines": [
     {
@@ -92,7 +92,7 @@
     "brinewarden",
     "keeper"
    ],
-   "image_prompt": "photorealistic cinematic still, 35mm, vertical composition, @keeper standing motionless behind the turning lamp, @brinewarden in the foreground in sharp focus, hard amber light",
+   "image_prompt": "2D anime style, clean outlines, cel shading, painted background, 16:9 wide composition, @keeper standing motionless behind the turning lamp, @brinewarden in the foreground in sharp focus, hard amber light",
    "video_prompt": "Rack focus from the hero's face to the figure as the beam passes. One continuous shot, no cuts.",
    "lines": [
     {
@@ -109,7 +109,7 @@
     "brinewarden",
     "keeper"
    ],
-   "image_prompt": "photorealistic cinematic still, 35mm, vertical composition, @keeper holding out a brass key to @brinewarden, both lit from below by the lamp",
+   "image_prompt": "2D anime style, clean outlines, cel shading, painted background, 16:9 wide composition, @keeper holding out a brass key to @brinewarden, both lit from below by the lamp",
    "video_prompt": "Slow push toward the key as his hand opens. One continuous shot, no cuts.",
    "lines": [
     {
@@ -129,10 +129,11 @@
    "refs": [
     "brinewarden"
    ],
-   "image_prompt": "photorealistic cinematic still, 35mm, vertical composition, view down through the lamp room window: an enormous closed eye in the black trench beneath the lighthouse, @brinewarden silhouetted",
+   "image_prompt": "2D anime style, clean outlines, cel shading, painted background, 16:9 wide composition, view down through the lamp room window: an enormous closed eye in the black trench beneath the lighthouse, @brinewarden silhouetted",
    "video_prompt": "Camera tilts past the hero's shoulder down into the dark; the eye opens at the end. One continuous shot, no cuts.",
    "lines": [],
    "sfx": "huge sub-bass heartbeat, then sudden silence"
   }
- ]
+ ],
+ "headline": "Never take the key"
 }

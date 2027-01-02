@@ -13,7 +13,7 @@ Title / Type (Lore Reel or Original) / Logline / Hook frame and line / Ending / 
 Full body front, side, back and face, neutral background, materials and colours named, no text.
 
 ## Image prompt
-Style, character (wired reference), action pose, place, light, lens, 9:16.
+Style, character (wired reference), action pose, place, light, lens, 16:9.
 
 ## Video prompt
 One camera move. One subject action. How the shot ends. One continuous shot, no cuts.
@@ -22,5 +22,5 @@ One camera move. One subject action. How the shot ends. One continuous shot, no 
 [delivery tag] Line. voice_id, model.
 
 ## project.json
-{"title","caption","hashtags","music","characters":{name:{"voice_id","look"}},
+{"title","headline","caption","hashtags","music","characters":{name:{"voice_id","look"}},
  "scenes":[{"id","seconds","refs","image_prompt","video_prompt","lines":[{"who","text"}],"sfx"}]}

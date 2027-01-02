@@ -5,6 +5,7 @@ description: Plan camera, composition, continuity and transitions like a film di
 
 # Directing
 
+- Follow `VISUAL_STYLE_GUIDE.md` for angles, action beats and transitions.
 - One idea per scene, one continuous shot of 4 to 6 s. No 1-2 s cuts.
 - Never the same framing twice in a row: wide, follow, close, insert, reveal.
 - Prefer moves that carry the viewer: follow from behind, slow push-in, orbit, rack focus, tilt to reveal.

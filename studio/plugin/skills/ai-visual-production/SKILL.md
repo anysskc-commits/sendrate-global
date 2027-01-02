@@ -11,13 +11,14 @@ All generation uses the ElevenLabs connector (`creative_*` tools). Keep one flow
 ## Comic-book design, original characters
 - Record each character in the character database (`MARVEL_CHARACTER_DATABASE.md`): silhouette, 2-3 colours, mask or helmet, physique, signature accessory, powers, flaw.
 - A design must read from its black silhouette alone. No generic suits.
-- Translate drawn shapes into real materials: forged metal, stitched leather, scratches, wet cloth, practical light.
+- House style is 2D anime: read `VISUAL_STYLE_GUIDE.md` and start every image and video prompt with
+  "2D anime style, clean outlines, cel shading, painted background". Generate frames and clips in 16:9.
 - Do not design or prompt Marvel, DC or other owned characters, logos or costumes, or close lookalikes.
 - Reference sheet first (front, side, back, face), approved by the owner, then reused in every frame.
 
 ## Prompts
-- Image: style, subject, action pose, place, light, lens, 9:16. Wire the reference image with `connect_from`; do not redescribe the face.
-- Video: only motion, one camera move and one action. Keep the subject central; captions cover the lower quarter.
+- Image: style, subject, action pose, place, light, lens, 16:9. Wire the reference image with `connect_from`; do not redescribe the face.
+- Video: only motion, one camera move and one action. Keep the subject central; captions sit below the picture.
 - Avoid readable text, fine finger work, crowds, grappling.
 - Inspect every output (hands, extra limbs, face and armour drift) before spending on the next step.
 

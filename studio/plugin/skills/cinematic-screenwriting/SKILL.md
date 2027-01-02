@@ -13,4 +13,5 @@ Output is `project.json` (shape: the template in the new-video skill's `knowledg
 - Delivery tags like `[whispers]` go at the start of a line; they are removed from captions.
 - Every spoken noun should be visible on screen in that scene.
 - `sfx`: one short description of what is heard. `music`: one description for the whole video, instrumental.
+- `headline`: the fixed hook caption, under 35 characters.
 - First scene: hook image and line, no title card.

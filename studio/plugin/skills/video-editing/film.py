@@ -64,6 +64,9 @@ def assemble(folder, p):
     if missing:
         die("missing files:\n  " + "\n  ".join(missing))
     out = folder / "final.mp4"
+    # a headline selects the house layout: 16:9 strip on black with a fixed caption above it
+    height = 608 if p.get("headline") else 1920
+    frame = f"scale=1080:{height}:force_original_aspect_ratio=increase,crop=1080:{height},pad=1080:1920:0:(1920-ih)/2:black"
     with tempfile.TemporaryDirectory() as tmp:
         tmp = Path(tmp)
         subs, parts, start = [], [], 0.0
@@ -90,7 +93,7 @@ def assemble(folder, p):
                 mix.append(f"[{n}:a]aformat=sample_rates=44100:channel_layouts=stereo,volume=0.6[fx]")
                 labels.append("[fx]")
             graph = ";".join(mix + [
-                "[0:v]scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,fps=30,setsar=1[vout]",
+                f"[0:v]{frame},fps=30,setsar=1[vout]",
                 f"{''.join(labels)}amix=inputs={len(labels)}:duration=first:normalize=0[aout]"])
             part = tmp / f"{len(parts):03}.mp4"
             ffmpeg(*inputs, "-filter_complex", graph, "-map", "[vout]", "-map", "[aout]", "-t", seconds,
@@ -100,7 +103,11 @@ def assemble(folder, p):
         (tmp / "list.txt").write_text("".join(f"file '{x.name}'\n" for x in parts))
         ffmpeg("-f", "concat", "-safe", "0", "-i", "list.txt", "-c", "copy", "-f", "mov", "joined.mov", cwd=tmp)
         (tmp / "subs.srt").write_text("\n".join(subs))
-        video = "subtitles=subs.srt:force_style='Fontsize=13,Bold=1,Outline=1,MarginV=60'" if subs else "null"
+        video = f"subtitles=subs.srt:force_style='Fontsize=13,Bold=1,Outline=1,MarginV={45 if p.get('headline') else 60}'" if subs else "null"
+        if p.get("headline"):
+            (tmp / "headline.txt").write_text(p["headline"])
+            video += (",drawtext=textfile=headline.txt:expansion=none:fontsize=48:fontcolor=black:box=1:"
+                      "boxcolor=white:boxborderw=16:x=(w-text_w)/2:y=540")
         inputs, audio = ["-i", "joined.mov"], "[0:a]anull[mix]"
         if p.get("music"):
             inputs += ["-stream_loop", "-1", "-i", folder / "audio" / "music.mp3"]

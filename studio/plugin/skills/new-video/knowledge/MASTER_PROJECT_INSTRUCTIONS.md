@@ -7,8 +7,8 @@ Read the other project documents when their step comes. Add decisions and finish
 
 ## Standards
 - Facebook Reels, 9:16, 30-60 s, English, for US, UK, Canada and Europe.
-- Photorealistic cinematic look that feels like comic-book designs brought to life (VISUAL_STYLE_GUIDE.md).
-- Hook in 2-3 s. Continuous 4-6 s shots. Every scene moves the story. Narration matches the picture.
+- 2D anime action style of the ShortStory+ reference reel for every video (VISUAL_STYLE_GUIDE.md), unless the owner says otherwise.
+- Hook in 2-3 s. Fight action with varied angles, shots up to 6 s, joined by motion. Every scene moves the story. Narration matches the picture.
 
 ## Marvel topics and copyright
 - Marvel's characters, costumes, logos and footage belong to Marvel. Do not design, prompt or generate them,
