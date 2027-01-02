@@ -168,6 +168,7 @@ with sync_playwright() as p:
     page.goto(base + "index.html?send=US&receive=IN&amount=1000&sc=USD&tc=INR", wait_until="networkidle")
     page.click("#filters-panel summary.filters-summary")
     W.check("failed quote source explains error without fabricating rows", page.locator("#results .cmp-row").count() == 0 and "could not be reached" in page.inner_text("#status") and "Unavailable" in page.inner_text("#source-pills"))
+    W.check("failed quote service is not reported as an unsupported route", "load transfer quotes" in page.inner_text("#results") and "No verified remittance providers" not in page.inner_text("main"), page.inner_text("#results")[:200])
 
     hist = [{"date": str(W.TODAY - __import__("datetime").timedelta(days=d)), "base": "USD", "quote": c, "rate": r}
             for c, old, new in (("EUR", 1.0, 1.1), ("GBP", 2.0, 1.0)) for d, r in ((5, old), (0, new))]
@@ -184,6 +185,8 @@ with sync_playwright() as p:
     page.route("**/*", multi_route(th_wise, [{"date": str(W.TODAY), "base": "THB", "quote": "INR", "rate": 2.7297}]))
     page.goto(base + "index.html?send=TH&receive=IN&amount=1000&sc=THB&tc=INR", wait_until="networkidle")
     W.check("TH->IN restores corridor, renders best offer and excludes TapTap Send", page.input_value("#fromCountry") == "TH" and page.input_value("#toCountry") == "IN" and "2,610.55" in page.inner_text("#best-offer") and "Under 1 min" in page.inner_text("#results") and "Taptap" not in page.inner_text("#directory-providers"))
+    W.check("best offer comes straight after the calculator and the theme button sits in the header", page.evaluate("() => document.querySelector('.premium-stage').nextElementSibling.id === 'best-offer' && !!document.querySelector('.site-header .theme-toggle')"))
+    W.check("visitors see plain source names", page.evaluate("() => !/Wise Comparison API v4|Frankfurter API v2/.test(document.querySelector('main').innerText)"))
 
     # Nepal -> India, 100,000 NPR
     page.unroute("**/*")

@@ -59,23 +59,26 @@
         if (lo === hi) { lo -= 1; hi += 1; }
         var pad = (hi - lo) * 0.08;
         lo -= pad; hi += pad;
-        var X = function (d) { return 48 + (dates.indexOf(d) / Math.max(dates.length - 1, 1)) * 536; };
+        /* One unit is one pixel on phones, so labels keep their size. */
+        var W = Math.min(600, Math.round(chart.getBoundingClientRect().width) || 600), R = W - 16;
+        chart.setAttribute("viewBox", "0 0 " + W + " 240");
+        var X = function (d) { return 48 + (dates.indexOf(d) / Math.max(dates.length - 1, 1)) * (R - 48); };
         var Y = function (v) { return 208 - (v - lo) / (hi - lo) * 184; };
 
         /* Gridlines & Y-axis labels */
         [hi, (hi + lo) / 2, lo].forEach(function (v) {
-          svgEl("line", { x1: 48, x2: 584, y1: Y(v).toFixed(1), y2: Y(v).toFixed(1), stroke: "currentColor", "stroke-opacity": ".15", "stroke-dasharray": "3 3" }, chart);
-          var txt = svgEl("text", { x: 4, y: (Y(v) + 4).toFixed(1), fill: "currentColor", "font-size": 10 }, chart);
+          svgEl("line", { x1: 48, x2: R, y1: Y(v).toFixed(1), y2: Y(v).toFixed(1), stroke: "currentColor", "stroke-opacity": ".15", "stroke-dasharray": "3 3" }, chart);
+          var txt = svgEl("text", { x: 4, y: (Y(v) + 4).toFixed(1), fill: "currentColor", "font-size": 12 }, chart);
           txt.textContent = v.toFixed(1);
         });
         /* Baseline 100 line */
         if (100 >= lo && 100 <= hi) {
-          svgEl("line", { x1: 48, x2: 584, y1: Y(100).toFixed(1), y2: Y(100).toFixed(1), stroke: "currentColor", "stroke-opacity": ".35" }, chart);
+          svgEl("line", { x1: 48, x2: R, y1: Y(100).toFixed(1), y2: Y(100).toFixed(1), stroke: "currentColor", "stroke-opacity": ".35" }, chart);
         }
         /* X-axis start/end dates */
-        var dStart = svgEl("text", { x: 48, y: 232, fill: "currentColor", "font-size": 10 }, chart);
+        var dStart = svgEl("text", { x: 48, y: 232, fill: "currentColor", "font-size": 12 }, chart);
         dStart.textContent = dates[0];
-        var dEnd = svgEl("text", { x: 520, y: 232, fill: "currentColor", "font-size": 10 }, chart);
+        var dEnd = svgEl("text", { x: R, y: 232, "text-anchor": "end", fill: "currentColor", "font-size": 12 }, chart);
         dEnd.textContent = dates[dates.length - 1];
 
         var stats = [];
@@ -138,14 +141,14 @@
         chart.onmousemove = function (ev) {
           var rect = chart.getBoundingClientRect();
           if (!rect.width) return;
-          var rel = ((ev.clientX - rect.left) / rect.width) * 600;
-          var frac = (rel - 48) / 536;
+          var rel = ((ev.clientX - rect.left) / rect.width) * W;
+          var frac = (rel - 48) / (R - 48);
           showDateIndex(Math.round(frac * (dates.length - 1)));
         };
         chart.onmouseleave = function () { marker.setAttribute("opacity", "0"); };
         if (tip) tip.textContent = "Hover across the chart to inspect exact dates. Latest observation: " + dates[dates.length - 1] + ".";
 
-        status.textContent = "Showing " + series.length + " currency series against " + b + " (" + dates[0] + " to " + dates[dates.length - 1] + "). Source: Frankfurter API v2.";
+        status.textContent = "Showing " + series.length + " currency series against " + b + " (" + dates[0] + " to " + dates[dates.length - 1] + "). Source: Frankfurter reference rates.";
       })
       .catch(function () { if (id === seq) status.textContent = "Historical data is unavailable right now. Please try again later."; });
   }

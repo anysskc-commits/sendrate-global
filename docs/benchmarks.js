@@ -41,7 +41,7 @@ window.SRBenchmarks = (function () {
   }
   function show(from, to) {
     var box = document.getElementById("past-prices");
-    if (!box) return;
+    if (!box || !D) return;
     var key = from + to;
     if (key === route) return;
     route = key;

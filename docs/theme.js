@@ -29,6 +29,6 @@
       label();
       try { localStorage.setItem(KEY, dark ? "dark" : "light"); } catch (e) { /* storage unavailable */ }
     });
-    document.body.appendChild(btn);
+    (document.querySelector(".site-header .header-inner") || document.body).appendChild(btn);
   });
 })();

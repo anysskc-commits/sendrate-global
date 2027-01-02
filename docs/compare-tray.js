@@ -16,7 +16,7 @@ window.SRTray = (function () {
     Array.prototype.forEach.call(document.querySelectorAll("[data-tray-key]"), function (b) {
       var on = picked.indexOf(b.getAttribute("data-tray-key")) !== -1;
       b.setAttribute("aria-pressed", on ? "true" : "false");
-      b.textContent = on ? "Added ✓" : "Compare";
+      b.textContent = on ? "Added ✓" : "Add to compare";
       b.disabled = !on && picked.length >= MAX;
     });
   }
@@ -78,10 +78,10 @@ window.SRTray = (function () {
   /* Adds a Compare button for one provider row and keeps its latest figures. */
   function button(parent, item) {
     items[item.key] = item;
-    var b = el("button", "Compare", parent, "btn-tray");
+    var b = el("button", "Add to compare", parent, "btn-tray");
     b.type = "button";
     b.setAttribute("data-tray-key", item.key);
-    b.setAttribute("aria-label", "Compare " + item.name + " side by side");
+    b.setAttribute("aria-label", "Add to compare: " + item.name);
     b.addEventListener("click", function (ev) { ev.stopPropagation(); toggle(item.key); });
     if (picked.indexOf(item.key) !== -1) draw(); else syncButtons();
     return b;

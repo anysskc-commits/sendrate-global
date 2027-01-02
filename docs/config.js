@@ -245,7 +245,7 @@ window.SENDRATE_CONFIG = {
       countries: ["US"],
       destinations: ["INR", "NPR"],
       channels: ["International wire transfer", "Online & branch banking"],
-      note: "Live quotes appear automatically on corridors covered by Wise Comparison API v4 (such as US → India). Bank exchange rates and intermediary charges vary by account type."
+      note: "Live quotes appear automatically on corridors covered by the Wise price comparison (such as US → India). Bank exchange rates and intermediary charges vary by account type."
     },
     {
       name: "Wells Fargo",
@@ -255,7 +255,7 @@ window.SENDRATE_CONFIG = {
       countries: ["US"],
       destinations: ["INR", "NPR"],
       channels: ["ExpressSend remittance", "International wire transfer"],
-      note: "Live quotes appear automatically on corridors covered by Wise Comparison API v4 (such as US → India). Rates and receiving charges vary by account and channel."
+      note: "Live quotes appear automatically on corridors covered by the Wise price comparison (such as US → India). Rates and receiving charges vary by account and channel."
     },
     {
       name: "Barclays",

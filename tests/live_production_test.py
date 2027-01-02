@@ -638,7 +638,7 @@ def history(R):
         selected=p.locator('input[name="q"]:checked').evaluate_all("es=>es.map(e=>e.value)")
         expected_series=[q for q in selected if q!=base]
         record("C",f"Analytics {days}-day statistics and source match live response",
-               not problems and len(table)==len(expected_series) and "Frankfurter API v2" in status
+               not problems and len(table)==len(expected_series) and "Frankfurter reference rates" in status
                and p.locator("#an-chart polyline").count()==len(expected_series),
                {"status":status,"series":len(table),"problems":problems})
 

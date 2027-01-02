@@ -3,7 +3,10 @@
   function $(id) { return document.getElementById(id); }
 
   function syncTrustDate() {
-    var d = $("fx-date"), out = $("rd-updated-date");
+    var d = $("fx-date"), out = $("rd-updated-date"), rate = $("fx-rate");
+    var failed = !!rate && rate.textContent === "Rate unavailable", dot = document.querySelector(".rd-trust-dot");
+    if (dot) dot.classList.toggle("is-off", failed);
+    if (failed && out) { out.textContent = "unavailable"; return; }
     if (d && out && d.textContent && d.textContent.trim() !== "\u2014") {
       out.textContent = d.textContent.trim();
     }

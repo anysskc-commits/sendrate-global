@@ -343,6 +343,11 @@
     if (age < -QUOTE_TIME_FUTURE_TOLERANCE_MS) return "unknown";
     return age <= LIVE_QUOTE_MAX_AGE_MS ? "recent" : "older";
   }
+  /* Display only. The source value itself decides whether a quote is the provider's own, so never rename it. */
+  function sourceName(source) {
+    return String(source || "").replace(/Wise Comparison API v4/g, "Wise price comparison")
+      .replace(/Frankfurter API v2( \(Indicative Reference\))?/g, "Frankfurter reference rates");
+  }
   function isOwnQuote(item) {
     return !/^wise comparison/i.test(item.source || "") || (item.providerId || item.alias) === "wise";
   }
@@ -634,13 +639,13 @@
         : st.status === "rate_limited" ? "rate_limited"
         : "error";
       var pill = el("span", "", box, "source-pill source-pill-" + normCls);
-      var tag = (st.status === "ok" || st.status === "live") ? "Live"
+      var tag = (st.status === "ok" || st.status === "live") ? "Loaded"
         : st.status === "cached" ? "Cached"
         : st.status === "stale" ? "Cached (Stale)"
         : (st.status === "empty" || st.status === "unsupported-corridor") ? "No pair data"
         : st.status === "rate_limited" ? "Unavailable"
         : "Unavailable";
-      pill.textContent = st.label + " · " + tag + (st.quoteCount > 0 ? " (" + st.quoteCount + ")" : "");
+      pill.textContent = sourceName(st.label) + " · " + tag + (st.quoteCount > 0 ? " (" + st.quoteCount + ")" : "");
       pill.title = (st.detail || "") + " · Checked " + formatFullTimestamp(st.retrievedAt);
     });
   }
@@ -650,7 +655,7 @@
     if (!box) return;
     box.textContent = "";
     var details = el("details", "", box, "why-no-providers");
-    el("summary", "Why no providers?", details, "why-no-providers-summary");
+    el("summary", reason === "provider-api-unavailable" ? "Why are there no prices?" : "Why no providers?", details, "why-no-providers-summary");
     var body = el("div", "", details, "why-no-providers-body");
     var msg = "";
     if (reason === "invalid-currency-combination") {
@@ -658,7 +663,7 @@
         ? "Sending and receiving currencies are the same (" + s + "), so no cross-currency transfer quote is required."
         : "This currency combination is not valid for international transfer quotes.";
     } else if (reason === "provider-api-unavailable") {
-      msg = "Our connected live quote feed could not be reached right now. Your indicative market reference conversion is still shown above — please try refreshing in a moment.";
+      msg = "The quote service could not be reached, so SendRate does not know which providers serve this route right now. Please try again in a moment.";
     } else if (reason === "quote-temporarily-unavailable") {
       msg = "Live transfer quotes are temporarily rate-limited or unavailable for this route. Please try again shortly.";
     } else {
@@ -704,7 +709,7 @@
         state = "unavailable";
         label = "Unavailable — no verified quote for this route";
       }
-      if (q && partners[id]) label += " (via " + (q.source || "connected quote feed") + ")";
+      if (q && partners[id]) label += " (via " + (sourceName(q.source) || "connected quote feed") + ")";
       entries.push({ name: name || id, label: label, state: state, id: id });
     }
     list.forEach(function (q) { add(q.providerId || q.alias, q.name || q.provider); });
@@ -747,8 +752,8 @@
       var badge = dataStatusMeta(r);
       el("span", badge.label, chip, badge.cls);
       el("span", "1 " + s + " = " + num(r.exchangeRate) + " " + t, chip, "ref-rate");
-      el("span", "≈ " + money(r.recipientGets, t) + " " + t + " · " + r.source, chip, "ref-meta");
-      chip.title = "Source: " + r.source + " (" + r.quoteTimestamp + "). Reference benchmark — not a customer transfer quote.";
+      el("span", "≈ " + money(r.recipientGets, t) + " " + t + " · " + sourceName(r.source), chip, "ref-meta");
+      chip.title = "Source: " + sourceName(r.source) + " (" + r.quoteTimestamp + "). Reference benchmark — not a customer transfer quote.";
     });
   }
 
@@ -759,8 +764,9 @@
     box.classList.remove("status-dup-empty");
     var bankCount = list.filter(isBankItem).length;
     var trCount = list.length - bankCount;
-    var lead = el("span", "", box, "status-chip status-chip-live");
-    el("span", "", lead, "status-dot");
+    var allLive = list.every(isLiveQuote);
+    var lead = el("span", "", box, "status-chip" + (allLive ? " status-chip-live" : ""));
+    if (allLive) el("span", "", lead, "status-dot");
     var oldCount = list.filter(function (x) { return x.isOutdated; }).length;
     var staleCount = list.filter(function (x) { return !x.isOutdated && (x.freshness === "stale" || x.isStale); }).length;
     if (staleCount) lead.className = "status-chip status-chip-stale";
@@ -854,7 +860,7 @@
     var dd = el("dd", "", st);
     el("span", topBadge.label, dd, topBadge.cls);
     var src = el("div", "", dd, "qs-source");
-    el("span", (top.source || "Quote source") + " · ", src);
+    el("span", (sourceName(top.source) || "Quote source") + " · ", src);
     makeTime(top, src, "Quote: ");
 
     var cta = el("div", "", deal, "qs-deal-cta");
@@ -1096,7 +1102,7 @@
       addTile(
         "Delivery & source",
         speedText,
-        "Source: " + item.source
+        "Source: " + sourceName(item.source)
       );
 
       addTile("Recipient payout method", methodText(item), "Reported with this quote");
@@ -1303,12 +1309,12 @@
   var lastFx = null;
 
   function methodBadge(res) {
-    if (res.isStale && res.staleReason === "old-observation") return { text: "Stale · " + (res.source || "Market rate") + " · " + (res.date || "unknown date"), cls: "fx-badge fx-badge-stale" };
+    if (res.isStale && res.staleReason === "old-observation") return { text: "Stale · " + (sourceName(res.source) || "Market rate") + " · " + (res.date || "unknown date"), cls: "fx-badge fx-badge-stale" };
     if (res.isStale) return { text: "Cached (Stale) · Rate from " + (res.date || "unknown date"), cls: "fx-badge fx-badge-stale" };
     if (res.method === "same-currency") return { text: "Same currency (1:1)", cls: "fx-badge fx-badge-same" };
     if (res.isCrossRate || res.method === "cross-rate") return { text: "Calculated cross-rate via USD", cls: "fx-badge fx-badge-cross" };
     if (res.method === "direct-secondary") return { text: "ExchangeRate-API Open · Secondary", cls: "fx-badge fx-badge-secondary" };
-    return { text: (res.source || "Frankfurter API v2") + " · Direct", cls: "fx-badge fx-badge-direct" };
+    return { text: sourceName(res.source) || "Frankfurter reference rates", cls: "fx-badge fx-badge-direct" };
   }
 
   function setFxNote(text, kind) {
@@ -1348,8 +1354,8 @@
     }
     if (res.isStale && res.staleReason === "old-observation") {
       setFxNote(res.date
-        ? "Stale — original rate date " + res.date + ". " + res.source + " returned a rate more than 14 days old. This rate is not current."
-        : "Stale — " + res.source + " did not provide a valid rate date. The freshness of this rate is unknown.", "stale");
+        ? "Stale — original rate date " + res.date + ". " + sourceName(res.source) + " returned a rate more than 14 days old. This rate is not current."
+        : "Stale — " + sourceName(res.source) + " did not provide a valid rate date. The freshness of this rate is unknown.", "stale");
     } else if (res.isStale) {
       setFxNote("Cached (Stale) — original rate date " + res.date + ". Live providers could not be reached, so the last saved rate is shown and is not live.", "stale");
     } else if (res.isCrossRate) {
@@ -1359,7 +1365,7 @@
     }
     if ($("receive-preview") && (!currentList || !currentList.length)) {
       $("receive-preview").textContent = fmtConverted(res.convertedAmount, t);
-      $("receive-preview").title = "Indicative market reference at " + (res.source || "market") + " rate" + (res.isStale ? (res.staleReason === "old-observation" ? " (stale)" : " (cached, stale)") : "") + " — not a guaranteed remittance quote";
+      $("receive-preview").title = "Indicative market reference at " + (sourceName(res.source) || "market") + " rate" + (res.isStale ? (res.staleReason === "old-observation" ? " (stale)" : " (cached, stale)") : "") + " — not a guaranteed remittance quote";
       if ($("receive-kind")) {
         $("receive-kind").textContent = res.isStale
           ? (res.staleReason === "old-observation" ? "Indicative reference (stale)" : "Indicative reference (cached, stale)")
@@ -1657,7 +1663,7 @@
   }
 
   function showComparisonError(sc, tc, s, t) {
-    $("status").textContent = "Live quote service could not be reached right now. No verified remittance providers are currently available for this route.";
+    $("status").textContent = "Prices could not be reached right now. Providers may still serve this route.";
     currentList = [];
     if ($("best-offer")) { $("best-offer").hidden = true; $("best-offer").textContent = ""; }
     if ($("calc-toolbar")) $("calc-toolbar").hidden = true;
@@ -1666,7 +1672,7 @@
     var card = el("div", "", box, "empty-quotes-card comparison-error");
     card.setAttribute("role", "alert");
     el("strong", "We couldn't load transfer quotes.", card, "empty-quotes-title");
-    el("p", "No verified remittance providers are currently available for this route. Please try again.", card, "empty-quotes-body");
+    el("p", "This does not mean that no provider serves this route. Please try again in a moment.", card, "empty-quotes-body");
     var retry = el("button", "Try again", card, "btn-secondary retry-quotes");
     retry.type = "button";
     retry.addEventListener("click", function () { compare(true); });
@@ -2216,7 +2222,7 @@
         }
         var reason = payload.availabilityReason || (failedQuoteSources.length ? "provider-api-unavailable" : "route-not-supported");
         if (failedQuoteSources.length) {
-          $("status").textContent = "Live quote service could not be reached right now. No verified remittance providers are currently available for this route.";
+          $("status").textContent = "Prices could not be reached right now. Providers may still serve this route.";
         } else {
           $("status").textContent = "No verified remittance providers are currently available for this route.";
           $("status").classList.add("status-dup-empty");
@@ -2225,8 +2231,8 @@
         if (emptyBox) {
           emptyBox.textContent = "";
           var emptyCard = el("div", "", emptyBox, "empty-quotes-card");
-          el("strong", "No verified remittance providers are currently available for this route.", emptyCard, "empty-quotes-title");
-          el("p", "Use the separate indicative market reference rate to convert " + s + " → " + t + ". SendRate only displays providers with a verified live quote for this exact corridor.", emptyCard, "empty-quotes-body");
+          el("strong", failedQuoteSources.length ? "We couldn't load transfer quotes." : "No verified remittance providers are currently available for this route.", emptyCard, "empty-quotes-title");
+          el("p", failedQuoteSources.length ? "This does not mean that no provider serves this route. Please try again in a moment." : "Use the separate indicative market reference rate to convert " + s + " → " + t + ". SendRate only displays providers with a verified live quote for this exact corridor.", emptyCard, "empty-quotes-body");
           addGulfJump(emptyCard);
         }
         disablePayoutFilter("Payout options appear when verified quotes are available for this route.");
@@ -2273,13 +2279,6 @@
       $("amount").focus({ preventScroll: true });
     });
   }
-
-  function placeHomeThemeToggle() {
-    var toggle = document.querySelector(".theme-toggle");
-    var header = document.querySelector(".site-header .header-inner");
-    if (toggle && header) header.appendChild(toggle);
-  }
-  setTimeout(placeHomeThemeToggle, 0);
 
   // Relabel quotes that remain on screen after their cache lifetime expires.
   setInterval(function () {
@@ -2484,12 +2483,14 @@
   $("go").onclick = function () {
     compare(false);
     if ($("amount").getAttribute("aria-invalid") === "true") { $("amount").focus(); return; }
-    var card = $("compare-results");
-    scrollToSection(card);
+    var card = $("compare-results"), best = $("best-offer"), atBest = !best.hidden;
+    scrollToSection(atBest ? best : card);
     var id = seq;
     var settle = function () {
       if (id !== seq) return;
       if ($("results").getAttribute("aria-busy") === "true") { setTimeout(settle, 100); return; }
+      if (!atBest && !best.hidden) scrollToSection(best);
+      else if (atBest && best.hidden) scrollToSection(card);
       if ($("results").querySelector(".empty-quotes-card") && window.innerWidth <= 640) scrollToSection($("results"), card);
     };
     setTimeout(settle, 50);
